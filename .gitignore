@@ -9,3 +9,7 @@ __pycache__/
 
 # Local secrets
 secrets.env
+
+# Local library (mirrors the R2 bucket) and credit ledger
+library/
+ledger.json

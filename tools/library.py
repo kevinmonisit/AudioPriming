@@ -1,0 +1,349 @@
+"""The local library: shows, primed episodes, feeds and episode pages.
+
+The library folder mirrors the R2 bucket exactly, so publishing is just an upload:
+
+  library/<token>/shows/<show>/show.json       show metadata (title, channel, art)
+                                cover.jpg       square show art (channel logo)
+                                feed.xml        the podcast feed you follow
+                                episodes/<ep>/  audio-vN.m4a, art.jpg, chapters.json,
+                                                index.html (full text), episode.json
+
+Usage:
+  .venv/bin/python tools/library.py add <example dir> [chunks file]   package a primed episode
+  .venv/bin/python tools/library.py render                            rebuild every feed and page
+  .venv/bin/python tools/library.py list                              shows, episodes, feed addresses
+
+<example dir> needs: <output>.mp3 + .timing.json (from build_example.py), the chunks
+file, scribe.json, and episode.json (source_url, level, summary_en, chapters, ...).
+"""
+import html
+import json
+import secrets as pysecrets
+import subprocess
+import sys
+import urllib.request
+from datetime import datetime, timezone
+from email.utils import format_datetime
+from pathlib import Path
+
+from common import ROOT, SECRETS_FILE, ffmpeg_path, secret
+
+FF = ffmpeg_path()
+LIB = ROOT / "library"
+CACHE = LIB / "_cache"
+ART_SIZE = 1400
+LEVELS = {"beginner": ("principiante", "6–14"), "intermediate": ("intermedio", "8–22"),
+          "advanced": ("avanzado", "10–32")}
+MODE_NAMES = {"P": "inglés primero", "S": "español, inglés, español", "N": "solo español"}
+
+
+# ---- settings ---------------------------------------------------------------
+def token() -> str:
+    """The random folder everything lives under (the unguessable part of every address)."""
+    try:
+        return secret("LIBRARY_TOKEN")
+    except SystemExit:
+        t = pysecrets.token_hex(16)
+        with SECRETS_FILE.open("a") as f:
+            f.write(f"LIBRARY_TOKEN={t}\n")
+        return t
+
+
+def base_url() -> str:
+    try:
+        return secret("PUBLIC_BASE_URL").rstrip("/")
+    except SystemExit:
+        return "https://PUBLIC-BASE-URL-NOT-SET.r2.dev"
+
+
+def root() -> Path:
+    return LIB / token()
+
+
+def url(path: Path) -> str:
+    return f"{base_url()}/{path.relative_to(LIB).as_posix()}"
+
+
+# ---- helpers ----------------------------------------------------------------
+def run(cmd):
+    subprocess.run(cmd, check=True, capture_output=True)
+
+
+def fetch(u: str, dest: Path) -> Path:
+    if not dest.exists():
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+        dest.write_bytes(urllib.request.urlopen(req, timeout=60).read())
+    return dest
+
+
+def square_art(src: Path, dest: Path):
+    """Square image: the picture centred on a blurred, zoomed copy of itself."""
+    s = ART_SIZE
+    run([FF, "-v", "error", "-y", "-i", str(src), "-filter_complex",
+         f"[0]scale={s}:{s}:force_original_aspect_ratio=increase,crop={s}:{s},boxblur=40:2,eq=brightness=-0.08[bg];"
+         f"[0]scale={s}:{s}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2",
+         "-frames:v", "1", "-q:v", "3", str(dest)])
+
+
+def duration(path: Path) -> float:
+    p = subprocess.run([FF.replace("ffmpeg", "ffprobe"), "-v", "error", "-show_entries", "format=duration",
+                        "-of", "csv=p=0", str(path)], capture_output=True, text=True, check=True)
+    return float(p.stdout.strip())
+
+
+def hms(sec: float) -> str:
+    sec = int(round(sec))
+    return f"{sec // 3600}:{sec % 3600 // 60:02d}:{sec % 60:02d}" if sec >= 3600 else f"{sec // 60}:{sec % 60:02d}"
+
+
+def source_info(source_url: str) -> dict:
+    """Title, channel, description and art for a YouTube source (cached; no audio download)."""
+    for f in (CACHE / "sources").glob("*.json"):
+        d = json.loads(f.read_text())
+        if d["url"] == source_url:
+            return d
+    v = json.loads(subprocess.run(["yt-dlp", "-J", "--skip-download", source_url],
+                                  capture_output=True, text=True, check=True).stdout)
+    ch = json.loads(subprocess.run(["yt-dlp", "-J", "--flat-playlist", "--playlist-items", "0", v["channel_url"]],
+                                   capture_output=True, text=True, check=True).stdout)
+    avatar = next((t["url"] for t in ch.get("thumbnails", []) if t.get("id") == "avatar_uncropped"), None)
+    d = {"url": source_url, "id": v["id"], "title": v["title"], "channel": v["channel"],
+         "channel_id": v["channel_id"], "channel_url": v["channel_url"], "handle": v.get("uploader_id"),
+         "description": v.get("description") or "", "duration": v.get("duration"),
+         "upload_date": v.get("upload_date"),
+         "thumbnail": f"https://i.ytimg.com/vi/{v['id']}/maxresdefault.jpg", "avatar": avatar}
+    cached = CACHE / "sources" / f"{v['id']}.json"
+    cached.parent.mkdir(parents=True, exist_ok=True)
+    cached.write_text(json.dumps(d, ensure_ascii=False, indent=1))
+    return d
+
+
+def chunk_texts(ex: Path, spec: dict) -> list[str]:
+    """Spanish text of each chunk, using the same first/last-word matching as build_example.py."""
+    items = [w for w in json.loads((ex / "scribe.json").read_text())["words"] if w["type"] != "spacing"]
+    out, cur = [], 0
+    for c in spec["chunks"]:
+        a = next(k for k in range(cur, len(items)) if items[k]["type"] == "word" and items[k]["text"] == c["first"])
+        b = next(k for k in range(a, len(items)) if items[k]["type"] == "word" and items[k]["text"] == c["last"])
+        out.append(" ".join(items[k]["text"] for k in range(a, b + 1) if items[k]["type"] == "word"))
+        cur = b + 1
+    return out
+
+
+# ---- add a primed episode -----------------------------------------------------
+def add(ex: Path, spec_file: str = "chunks.json"):
+    ex = ex.resolve()
+    spec = json.loads((ex / spec_file).read_text())
+    meta = json.loads((ex / "episode.json").read_text())
+    name = spec.get("output", "example")
+    mix, timing = ex / f"{name}.mp3", json.loads((ex / f"{name}.timing.json").read_text())
+    src = source_info(meta["source_url"])
+    level = meta.get("level", "intermediate")
+
+    # show: one per YouTube channel
+    show_slug = (src.get("handle") or src["channel_id"]).lstrip("@").lower()
+    sdir = root() / "shows" / show_slug
+    (sdir / "episodes").mkdir(parents=True, exist_ok=True)
+    if not (sdir / "show.json").exists():
+        (sdir / "show.json").write_text(json.dumps({
+            "slug": show_slug, "title": f"{src['channel']} · primed", "channel": src["channel"],
+            "channel_url": src["channel_url"], "created": datetime.now(timezone.utc).isoformat()},
+            ensure_ascii=False, indent=1))
+    if not (sdir / "cover.jpg").exists():
+        pic = src["avatar"] or src["thumbnail"]
+        square_art(fetch(pic, CACHE / "art" / f"{src['channel_id']}.img"), sdir / "cover.jpg")
+
+    # episode: one per source and level; a re-make at the same level replaces it
+    ep_slug = src["id"] + ("" if level == "intermediate" else f"-{level}") + (f"-{meta['clip']}".replace("–", "-").replace(":", "") if meta.get("clip") else "")
+    edir = sdir / "episodes" / ep_slug
+    old = json.loads((edir / "episode.json").read_text()) if (edir / "episode.json").exists() else None
+    version = (old["version"] + 1) if old else 1
+    if edir.exists():
+        for f in edir.glob("audio-v*.m4a"):
+            f.unlink()
+    edir.mkdir(parents=True, exist_ok=True)
+
+    title = src["title"]
+    if meta.get("clip"):
+        title += f" (fragmento {meta['clip']})"
+    if level != "intermediate":
+        title += f" ({LEVELS[level][0]})"
+
+    # chapters: each starts where its first chunk's first piece starts
+    first_piece = {}
+    for p in timing:
+        first_piece.setdefault(p["chunk"], p["start"])
+    total = duration(mix)
+    starts = [0.0 if i == 0 else max(0.0, first_piece[c["chunk"]] - 0.3) for i, c in enumerate(meta["chapters"])]
+    chapters = [{"start": round(s, 2), "title": c["title"], "chunk": c["chunk"]}
+                for s, c in zip(starts, meta["chapters"])]
+
+    # audio: AAC in M4A with embedded chapters
+    def esc(t):
+        return "".join("\\" + ch if ch in "=;#\\\n" else ch for ch in t)
+    ffmeta = [";FFMETADATA1", f"title={esc(title)}", f"artist={esc(src['channel'])}", "genre=Podcast"]
+    for i, c in enumerate(chapters):
+        end = chapters[i + 1]["start"] if i + 1 < len(chapters) else total
+        ffmeta += ["[CHAPTER]", "TIMEBASE=1/1000", f"START={int(c['start'] * 1000)}", f"END={int(end * 1000)}",
+                   f"title={esc(c['title'])}"]
+    mf = edir / ".ffmeta.txt"
+    mf.write_text("\n".join(ffmeta) + "\n")
+    audio = edir / f"audio-v{version}.m4a"
+    run([FF, "-v", "error", "-y", "-i", str(mix), "-i", str(mf), "-map", "0:a", "-map_metadata", "1",
+         "-map_chapters", "1", "-c:a", "aac", "-b:a", "96k", "-ac", "1", "-movflags", "+faststart", str(audio)])
+    mf.unlink()
+    (edir / "chapters.json").write_text(json.dumps(
+        {"version": "1.2.0", "chapters": [{"startTime": c["start"], "title": c["title"]} for c in chapters]},
+        ensure_ascii=False, indent=1))
+    square_art(fetch(src["thumbnail"], CACHE / "art" / f"{src['id']}.jpg"), edir / "art.jpg")
+
+    # recipe: everything that shaped this primed episode
+    modes = [m for m in MODE_NAMES if any(c["mode"] == m for c in spec["chunks"])]
+    texts = chunk_texts(ex, spec)
+    recipe = {
+        "Fuente": src["title"], "Canal": src["channel"], "Enlace": src["url"],
+        "Fragmento": meta.get("clip"),
+        "Nivel": f"{LEVELS[level][0]} ({LEVELS[level][1]} sílabas por chunk)",
+        "Modo": ", ".join(MODE_NAMES[m] for m in modes),
+        "Voz en inglés": "George (ElevenLabs Flash v2.5)",
+        "Primes escritos por": meta.get("prime_writer", "Claude (Claude Code)"),
+        "Transcripción": "ElevenLabs Scribe v2",
+        "Chunks": f"{len(spec['chunks'])} ({sum(1 for c in spec['chunks'] if c.get('prime'))} con prime)",
+        "Duración del episodio": hms(total),
+        "Hecho": datetime.now().strftime("%Y-%m-%d"),
+    }
+    recipe = {k: v for k, v in recipe.items() if v}
+    rows = [{"n": k + 1, "mode": c["mode"], "es": texts[k], "en": c.get("prime"),
+             "t": first_piece.get(k + 1)} for k, c in enumerate(spec["chunks"])]
+    (edir / "episode.json").write_text(json.dumps({
+        "slug": ep_slug, "version": version, "title": title, "summary_en": meta["summary_en"],
+        "level": level, "source": src, "recipe": recipe, "chapters": chapters, "rows": rows,
+        "audio": audio.name, "bytes": audio.stat().st_size, "duration": total,
+        "added": (old or {}).get("added", datetime.now(timezone.utc).isoformat()),
+        "updated": datetime.now(timezone.utc).isoformat()}, ensure_ascii=False, indent=1))
+    render_show(sdir)
+    print(f"{'replaced' if old else 'added'}: {title} -> {edir.relative_to(LIB)}")
+    print(f"feed: {url(sdir / 'feed.xml')}")
+
+
+# ---- rendering ----------------------------------------------------------------
+def episodes(sdir: Path) -> list[dict]:
+    eps = [json.loads(f.read_text()) for f in (sdir / "episodes").glob("*/episode.json")]
+    return sorted(eps, key=lambda e: e["added"], reverse=True)
+
+
+def show_notes(ep: dict, page: str) -> str:
+    e = html.escape
+    chap = "".join(f"<li>{hms(c['start'])} {e(c['title'])}</li>" for c in ep["chapters"])
+    rec = "".join(f"<li>{e(k)}: {e(str(v))}</li>" for k, v in ep["recipe"].items())
+    return (f"<p>{e(ep['summary_en'])}</p>"
+            f"<p><a href=\"{e(page)}\">Texto completo (español / inglés)</a> · "
+            f"<a href=\"{e(ep['source']['url'])}\">Original</a></p>"
+            f"<p><b>Capítulos</b></p><ul>{chap}</ul><p><b>Receta</b></p><ul>{rec}</ul>")
+
+
+def render_show(sdir: Path):
+    show = json.loads((sdir / "show.json").read_text())
+    eps = episodes(sdir)
+    e = html.escape
+    items = []
+    for ep in eps:
+        edir = sdir / "episodes" / ep["slug"]
+        page = url(edir / "index.html")
+        (edir / "index.html").write_text(episode_page(ep, show), encoding="utf-8")
+        items.append(f"""  <item>
+    <title>{e(ep['title'])}</title>
+    <guid isPermaLink="false">{e(show['slug'])}/{e(ep['slug'])}</guid>
+    <pubDate>{format_datetime(datetime.fromisoformat(ep['added']))}</pubDate>
+    <enclosure url="{e(url(edir / ep['audio']))}" length="{ep['bytes']}" type="audio/x-m4a"/>
+    <itunes:duration>{int(ep['duration'])}</itunes:duration>
+    <itunes:image href="{e(url(edir / 'art.jpg'))}?v={ep['version']}"/>
+    <podcast:chapters url="{e(url(edir / 'chapters.json'))}" type="application/json+chapters"/>
+    <link>{e(page)}</link>
+    <description><![CDATA[{show_notes(ep, page)}]]></description>
+  </item>""")
+    feed = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0">
+<channel>
+  <title>{e(show['title'])}</title>
+  <link>{e(show['channel_url'])}</link>
+  <language>es</language>
+  <description>Private primed episodes from {e(show['channel'])}: natural English before each piece of Spanish.</description>
+  <itunes:author>audioPrime Natural</itunes:author>
+  <itunes:image href="{e(url(sdir / 'cover.jpg'))}"/>
+  <itunes:category text="Education"><itunes:category text="Language Learning"/></itunes:category>
+  <itunes:explicit>false</itunes:explicit>
+  <itunes:block>Yes</itunes:block>
+  <itunes:type>episodic</itunes:type>
+{chr(10).join(items)}
+</channel>
+</rss>
+"""
+    (sdir / "feed.xml").write_text(feed, encoding="utf-8")
+
+
+def episode_page(ep: dict, show: dict) -> str:
+    e = html.escape
+    chap_at = {c["chunk"]: c["title"] for c in ep["chapters"]}
+    rows = []
+    for r in ep["rows"]:
+        if r["n"] in chap_at:
+            rows.append(f'<tr class="chap"><td colspan="3">{e(chap_at[r["n"]])}</td></tr>')
+        en = e(r["en"]) if r["en"] else '<span class="muted">(solo español)</span>'
+        t = hms(r["t"]) if r["t"] is not None else ""
+        rows.append(f'<tr><td class="t">{t}</td><td lang="es">{e(r["es"])}</td><td lang="en">{en}</td></tr>')
+    rec = "".join(f"<tr><th>{e(k)}</th><td>{e(str(v))}</td></tr>" for k, v in ep["recipe"].items())
+    desc = e(ep["source"]["description"]).replace("\n", "<br>")
+    return f"""<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{e(ep['title'])}</title>
+<style>
+:root{{--bg:#fbfaf7;--fg:#1d1c1a;--muted:#6b6861;--line:#e4e1da;--accent:#b4532a;--chap:#f2eee6}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#161514;--fg:#ecebe8;--muted:#9a968f;--line:#2e2c29;--accent:#e08a5e;--chap:#211f1d}}}}
+body{{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,system-ui,sans-serif}}
+main{{max-width:860px;margin:0 auto;padding:24px 16px 64px}}
+header{{display:flex;gap:16px;align-items:center}} header img{{width:96px;height:96px;border-radius:12px}}
+h1{{font-size:1.35rem;margin:0 0 4px}} .muted{{color:var(--muted)}} a{{color:var(--accent)}}
+table{{width:100%;border-collapse:collapse}} td,th{{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}}
+td.t{{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;width:3.5em}}
+tr.chap td{{background:var(--chap);font-weight:600;padding-top:14px}}
+.recipe th{{font-weight:500;color:var(--muted);width:40%}}
+@media (max-width:600px){{.chunks td[lang=en]{{display:block;padding-top:0;color:var(--muted)}} .chunks td[lang=es]{{display:block;border:0}} .chunks td.t{{display:none}}}}
+</style></head><body><main>
+<header><img src="art.jpg" alt=""><div><h1>{e(ep['title'])}</h1>
+<div class="muted">{e(show['title'])} · <a href="{e(ep['source']['url'])}">original</a></div></div></header>
+<p>{e(ep['summary_en'])}</p>
+<h2>Texto completo</h2>
+<table class="chunks">{''.join(rows)}</table>
+<h2>Receta</h2><table class="recipe">{rec}</table>
+<h2>Del original</h2><p class="muted">{desc}</p>
+</main></body></html>
+"""
+
+
+def render_all():
+    for sdir in sorted((root() / "shows").glob("*")):
+        if (sdir / "show.json").exists():
+            render_show(sdir)
+            print(f"rendered {sdir.name}")
+
+
+def list_all():
+    print(f"library: {root()}\nbase url: {base_url()}")
+    for sdir in sorted((root() / "shows").glob("*")):
+        show = json.loads((sdir / "show.json").read_text())
+        print(f"\n{show['title']}\n  feed: {url(sdir / 'feed.xml')}")
+        for ep in episodes(sdir):
+            print(f"  - {ep['title']} ({hms(ep['duration'])}, v{ep['version']}, {ep['bytes'] / 1e6:.1f} MB)")
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "list"
+    if cmd == "add":
+        add(Path(sys.argv[2]), *(sys.argv[3:4]))
+    elif cmd == "render":
+        render_all()
+    else:
+        list_all()

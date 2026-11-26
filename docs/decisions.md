@@ -51,5 +51,20 @@ Every preference you state goes here: what you decided, why I think you decided 
 - **Plan impact:** publish to a private podcast feed instead of handing over loose MP3s. Episodes get chapter markers.
 - **Host (Nov 26):** Cloudflare R2, at an unguessable address, for you only.
 
+### D10 — Shows, primed episodes and the management site (Nov 26, grilling session)
+- **Said:** one show per YouTube channel or podcast; one primed episode per source, titled with the source's Spanish title; chapters by topic, titled in Spanish; the recipe listed on every episode; the source's own description kept; a management site where you can rename and delete; YouTube thumbnail as art.
+- **Why (inferred):** you want this to feel like a real podcast library you curate, organised the way you think about the content (by channel), and kept in Spanish wherever the content itself is.
+- **Plan impact:** per-show feeds on R2; Cloudflare Worker site behind Access (ADR 0001); show notes = source link, English summary, recipe, chapters; the full ES/EN text by chunk lives on the episode page (show notes have a length limit); re-makes at the same level replace, other levels are separate episodes; an emptied show stays until you delete it.
+
+### D11 — Spotify links via public feeds (Nov 26)
+- **Said:** "I'm going to be pasting in Spotify… are you able to take that and create an audio?"; fallback to YouTube is fine.
+- **Why (inferred):** Spotify is where you find podcasts, so intake should start from there.
+- **Plan impact:** resolve via oEmbed → Apple directory → public RSS → episode by title (ADR 0002); otherwise YouTube; otherwise say it can't be done.
+
+### D12 — Confirm cost first, track credits, no partial episodes (Nov 26)
+- **Said:** "Tell me how much it will cost"; "keep track of how much credits I have left"; if there aren't enough credits, "just tell me I can't make it."
+- **Why (inferred):** ElevenLabs is the one real cost, and you don't want surprises or half-finished episodes.
+- **Plan impact:** a cost confirmation before every paid run; a local credit ledger (your stated balance, monthly reset, actual use per episode); no partial episodes. Intermediate is the default level.
+
 ---
 *Next entries will come from your reactions to Examples 01 and 02.*

@@ -1,0 +1,41 @@
+# audioPrime Natural
+
+Turns Spanish audio into listening episodes where natural English primes each piece of Spanish, published to a private podcast.
+
+## Language
+
+**Source**:
+The original Spanish audio a primed episode is made from: one YouTube video or one podcast episode.
+_Avoid_: Original, input, video
+
+**Primed episode**:
+The listening episode made from one whole source: every chunk of its Spanish, each with its prime, in order.
+_Avoid_: Episode (alone), output, interleaved file
+
+**Show**:
+A private podcast holding the primed episodes from one YouTube channel or one podcast, followed in a podcast app as its own feed. It lives on after its last primed episode is deleted, until you delete it.
+_Avoid_: Mini show, podcast, channel, feed
+
+**Library**:
+All your shows and their primed episodes together: what the management site lists, and what gets uploaded.
+_Avoid_: Bucket, collection, catalog
+
+**Recipe**:
+Every setting that shaped a primed episode: source details, level, mode, voice, prime-writing model, transcription engine, and counts and lengths.
+_Avoid_: Parameters, config, settings
+
+**Credit ledger**:
+The running record of ElevenLabs credits: your last stated balance, the monthly reset, and what each primed episode used.
+_Avoid_: Budget, usage log, balance sheet
+
+**Chunk**:
+One stretch of the source's Spanish that plays as a unit, cut where the speech naturally breaks.
+_Avoid_: Segment, sentence, piece
+
+**Prime**:
+The natural English line heard before a chunk, carrying its meaning without giving away what comes later.
+_Avoid_: Translation, English clip, subtitle
+
+**Chapter**:
+A topic-titled section of a primed episode, titled in Spanish, always starting at a chunk boundary.
+_Avoid_: Part, section

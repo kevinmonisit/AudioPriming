@@ -5,7 +5,7 @@ Turns a Spanish podcast or video into a listening episode where each natural chu
 ## Setup
 
 ```bash
-brew install ffmpeg
+brew install ffmpeg yt-dlp
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY
 ```
@@ -16,6 +16,8 @@ cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY
 
 | Path | What it is |
 |---|---|
+| `GLOSSARY.md` | The words we use: source, primed episode, show, recipe, chunk, prime, chapter, credit ledger |
+| `docs/adr/` | Decision records for choices that are hard to undo (hosting, Spotify links) |
 | `docs/plan.md` | The design (v3), which passed the 5-reviewer panel |
 | `docs/decisions.md` | Every preference you've stated, with the inferred *why*. **Read this first when shaping anything.** |
 | `docs/history/` | Earlier plan versions |
@@ -23,7 +25,10 @@ cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY
 | `examples/example-02/` | Mextalki #192, 8:02–8:43: two-speaker podcast, 12 chunks |
 | `tools/build_example.py` | Builds an example's audio from `source.mp3` + `scribe.json` + `chunks.json` |
 | `tools/transcribe.py` | Word timings and speakers from ElevenLabs Scribe |
+| `tools/library.py` | Packages a primed episode (M4A with chapters, art, episode page) into its show and rebuilds the feed |
+| `tools/ledger.py` | The credit ledger: balance, monthly reset, cost estimates, what each episode used |
 | `tools/common.py` | Reads `secrets.env` and finds ffmpeg |
+| `library/` | *(local only)* Your shows and primed episodes, laid out exactly as they'll be uploaded |
 
 ## How an episode is made
 
@@ -40,7 +45,8 @@ cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY
 | Step | What | Check |
 |---|---|---|
 | 0 | **You:** create the Cloudflare account and R2 bucket, then `npx wrangler login` | Done once |
-| 1 | Publish script: M4A with chapters, upload, `feed.xml` | Example 02 plays in Apple Podcasts, remembers your place and shows chapters |
+| 1 | Packaging and feeds ✅ (`library.py`, `ledger.py`). **Left:** upload to R2 | Example 02 plays in Apple Podcasts, remembers your place and shows chapters |
+| 1b | Management site on Cloudflare, behind your email login | Rename and delete from your phone |
 | 2 | `natural_interleave/`, the chunking algorithm, with tests | Fixes the weak cuts in Examples 01 and 02 |
 | 3 | One-link Claude Code skill: link → finished episode in your feed | — |
 | 4 | First full episode; your reactions logged in `docs/decisions.md` | — |
@@ -60,3 +66,13 @@ cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY
 ```
 
 Add a chunks file name to build a variant, e.g. `examples/example-01 chunks-sandwich-ending.json`. Primes already in `primes/` are reused and never regenerated. `source.mp3` (the original clip) stays local and is needed to rebuild. To transcribe new audio: `.venv/bin/python tools/transcribe.py <audio.mp3> <out.json>`.
+
+## The library
+
+```bash
+.venv/bin/python tools/library.py add examples/example-02   # package a primed episode into its show
+.venv/bin/python tools/library.py list                       # shows, primed episodes, feed addresses
+.venv/bin/python tools/ledger.py                             # credits left
+```
+
+`add` needs an `episode.json` next to the chunks: the source link, level, English summary, and chapters (chunk number plus Spanish title). Re-adding the same source at the same level replaces the primed episode.

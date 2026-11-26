@@ -1,0 +1,12 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=pgHs7-tnTbI",
+  "clip": "8:02–8:43",
+  "level": "intermediate",
+  "prime_writer": "Claude Opus 5.5 (Claude Code)",
+  "summary_en": "One host needed an officially translated document for a court case. They found a translator, paid her to translate, stamp and sign it, and went back to the courthouse — but not before their dad's verdict: the official probably just wants money.",
+  "chapters": [
+    {"chunk": 1, "title": "El documento que necesitaba"},
+    {"chunk": 7, "title": "La traducción oficial"},
+    {"chunk": 10, "title": "De regreso al juzgado"}
+  ]
+}

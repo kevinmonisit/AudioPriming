@@ -21,6 +21,7 @@ from pathlib import Path
 import numpy as np
 import requests
 
+import ledger
 from common import ffmpeg_path, secret
 
 ex = Path(sys.argv[1]).resolve()
@@ -106,6 +107,7 @@ pdir = ex / "primes"
 pdir.mkdir(exist_ok=True)
 texts = [c.get("prime") for c in chunks]
 key = secret("ELEVENLABS_API_KEY")
+new_chars = 0
 for k, text in enumerate(texts):
     out = pdir / f"{k + 1:02d}.mp3"
     if not text or out.exists():
@@ -119,6 +121,7 @@ for k, text in enumerate(texts):
                       timeout=60)
     r.raise_for_status()
     out.write_bytes(r.content)
+    new_chars += len(text)
     print(f"prime {k + 1:02d} generated ({len(text)} chars)")
 en = [fade(trim_silence(decode(pdir / f"{k + 1:02d}.mp3")), 0.005, 0.02) if t else None
       for k, t in enumerate(texts)]
@@ -151,3 +154,6 @@ subprocess.run([FF, "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "
                 "-c:a", "libmp3lame", "-b:a", "192k", str(ex / f"{name}.mp3")], input=pcm.tobytes(), check=True)
 (ex / f"{name}.timing.json").write_text(json.dumps(tmap, indent=1))
 print(f"wrote {name}.mp3: {len(pcm) / SR:.1f} s")
+if new_chars:
+    ledger.record(f"{name}: English primes", new_chars)
+    print(f"ledger: {new_chars} new characters voiced")
