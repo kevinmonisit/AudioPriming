@@ -1,6 +1,6 @@
-"""Get word-level timings for the example clip from ElevenLabs Scribe and save the raw JSON.
+"""Get word-level timings (with speakers) from ElevenLabs Scribe and save the raw JSON.
 
-Usage: <audioPrime venv python> transcribe.py <audioPrime repo> <audio.mp3> <out.json>
+Usage: .venv/bin/python tools/transcribe.py <audio.mp3> <out.json>
 """
 import json
 import sys
@@ -8,16 +8,16 @@ from pathlib import Path
 
 import requests
 
-repo, audio, out = (Path(a) for a in sys.argv[1:4])
+from common import secret
+
+audio, out = (Path(a) for a in sys.argv[1:3])
 if out.exists():
     sys.exit(f"{out} already exists; not paying to transcribe again.")
-sys.path.insert(0, str(repo))
-from src.config import get_elevenlabs_api_key  # noqa: E402
 
 with open(audio, "rb") as f:
     r = requests.post(
         "https://api.elevenlabs.io/v1/speech-to-text",
-        headers={"xi-api-key": get_elevenlabs_api_key()},
+        headers={"xi-api-key": secret("ELEVENLABS_API_KEY")},
         data={"model_id": "scribe_v2", "language_code": "spa",
               "timestamps_granularity": "word", "tag_audio_events": "true", "diarize": "true"},
         files={"file": (audio.name, f, "audio/mpeg")},

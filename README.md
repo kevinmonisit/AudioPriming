@@ -2,7 +2,15 @@
 
 Turns a Spanish podcast or video into a listening episode where each natural chunk of Spanish is **primed by a short, natural English line first**, then plays in the speaker's real voice. Episodes are published to a **private podcast feed** so your podcast app keeps your place and shows chapters.
 
-This project is separate from the audioPrime app (`~/Projects/audioPrime`). It only borrows the app's ffmpeg and ElevenLabs key, and leaves the app untouched.
+## Setup
+
+```bash
+brew install ffmpeg
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY
+```
+
+`secrets.env` holds your API keys. It is git-ignored and must never be committed. A key set as an environment variable takes priority over the file.
 
 ## What's here
 
@@ -14,6 +22,8 @@ This project is separate from the audioPrime app (`~/Projects/audioPrime`). It o
 | `examples/example-01/` | "La araña": kids' story, 14 hand-made chunks, two audio versions |
 | `examples/example-02/` | Mextalki #192, 8:02–8:43: two-speaker podcast, 12 chunks |
 | `tools/build_example.py` | Builds an example's audio from `source.mp3` + `scribe.json` + `chunks.json` |
+| `tools/transcribe.py` | Word timings and speakers from ElevenLabs Scribe |
+| `tools/common.py` | Reads `secrets.env` and finds ffmpeg |
 
 ## How an episode is made
 
@@ -46,7 +56,7 @@ This project is separate from the audioPrime app (`~/Projects/audioPrime`). It o
 ## Rebuilding an example
 
 ```bash
-~/Projects/audioPrime/.venv/bin/python tools/build_example.py ~/Projects/audioPrime examples/example-02
+.venv/bin/python tools/build_example.py examples/example-02
 ```
 
-Example 01 has its own `build.py`, because its chunks are hardcoded; it needs the original story MP3 as an argument. Primes already in `primes/` are reused and never regenerated.
+Example 01 has its own `build.py`, because its chunks are hardcoded; it needs the original story MP3 as an argument. Primes already in `primes/` are reused and never regenerated. To transcribe new audio: `.venv/bin/python tools/transcribe.py <audio.mp3> <out.json>`.

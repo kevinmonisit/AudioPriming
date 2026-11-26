@@ -7,3 +7,6 @@ examples/*/example-*.mp3
 __pycache__/
 *.pyc
 .venv/
+
+# Local secrets
+secrets.env

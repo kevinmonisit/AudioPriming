@@ -1,6 +1,6 @@
 """Build the Example 01 audio from scribe.json + the original MP3.
 
-Usage: <audioPrime venv python> build.py <audioPrime repo> <source.mp3>
+Usage: .venv/bin/python examples/example-01/build.py <source.mp3>
 Writes primes/*.mp3 (cached: never re-generated if present) and two versions:
   example-01-prime-first.mp3   every chunk EN -> ES
   example-01-sandwich-ending.mp3   same, but the punchline is ES -> EN -> ES
@@ -14,10 +14,9 @@ import numpy as np
 import requests
 
 HERE = Path(__file__).resolve().parent
-repo, src_mp3 = Path(sys.argv[1]), Path(sys.argv[2])
-sys.path.insert(0, str(repo))
-from src.bin_paths import ffmpeg_path  # noqa: E402
-from src.config import get_elevenlabs_api_key, get_elevenlabs_voice, get_elevenlabs_tts_model  # noqa: E402
+src_mp3 = Path(sys.argv[1])
+sys.path.insert(0, str(HERE.parent.parent / "tools"))
+from common import ffmpeg_path, secret  # noqa: E402
 
 FF = ffmpeg_path()
 SR = 44100
@@ -122,7 +121,7 @@ pdir.mkdir(exist_ok=True)
 # Free ElevenLabs plans can't use library voices (e.g. the saved "Rachel") via the API.
 # George is a standard voice; male, to contrast with the female Spanish narrator.
 voice = {"name": "George", "voice_id": "JBFqnCBsd6RMkjVDRZzb"}
-model = get_elevenlabs_tts_model()
+model = "eleven_flash_v2_5"
 texts = [c[0] for c in CHUNKS]
 for k, text in enumerate(texts):
     out = pdir / f"{k + 1:02d}.mp3"
@@ -132,13 +131,13 @@ for k, text in enumerate(texts):
             "previous_text": " ".join(texts[max(0, k - 2):k]) or None,
             "next_text": " ".join(texts[k + 1:k + 3]) or None}
     r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice['voice_id']}",
-                      headers={"xi-api-key": get_elevenlabs_api_key()},
+                      headers={"xi-api-key": secret("ELEVENLABS_API_KEY")},
                       params={"output_format": "mp3_44100_128"}, json=body, timeout=60)
     if r.status_code == 400 and "previous_text" in r.text:
         body.pop("previous_text"), body.pop("next_text")
         print("note: stitching rejected, retrying without previous/next text")
         r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice['voice_id']}",
-                          headers={"xi-api-key": get_elevenlabs_api_key()},
+                          headers={"xi-api-key": secret("ELEVENLABS_API_KEY")},
                           params={"output_format": "mp3_44100_128"}, json=body, timeout=60)
     r.raise_for_status()
     out.write_bytes(r.content)

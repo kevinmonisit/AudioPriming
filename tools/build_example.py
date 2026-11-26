@@ -1,6 +1,6 @@
 """Build an interleaved audio example from hand-written chunks.
 
-Usage: <audioPrime venv python> build_example.py <audioPrime repo> <example dir>
+Usage: .venv/bin/python tools/build_example.py <example dir>
 
 The example dir must contain:
   source.mp3    the original audio
@@ -20,10 +20,9 @@ from pathlib import Path
 import numpy as np
 import requests
 
-repo, ex = Path(sys.argv[1]), Path(sys.argv[2]).resolve()
-sys.path.insert(0, str(repo))
-from src.bin_paths import ffmpeg_path  # noqa: E402
-from src.config import get_elevenlabs_api_key  # noqa: E402
+from common import ffmpeg_path, secret
+
+ex = Path(sys.argv[1]).resolve()
 
 FF = ffmpeg_path()
 SR = 44100
@@ -104,7 +103,7 @@ for a, b in spans:
 pdir = ex / "primes"
 pdir.mkdir(exist_ok=True)
 texts = [c.get("prime") for c in chunks]
-key = get_elevenlabs_api_key()
+key = secret("ELEVENLABS_API_KEY")
 for k, text in enumerate(texts):
     out = pdir / f"{k + 1:02d}.mp3"
     if not text or out.exists():
