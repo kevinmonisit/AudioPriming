@@ -16,3 +16,6 @@ ledger.json
 
 # Cloudflare tool cache (account ID and name)
 .wrangler/
+
+# Per-episode working folders (downloaded audio, transcripts, primes)
+work/

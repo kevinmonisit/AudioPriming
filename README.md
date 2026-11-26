@@ -5,7 +5,7 @@ Turns a Spanish podcast or video into a listening episode where each natural chu
 ## Setup
 
 ```bash
-brew install ffmpeg yt-dlp
+brew install ffmpeg
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY
 ```
@@ -24,20 +24,25 @@ cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY
 | `examples/example-01/` | "La araña": kids' story, 14 hand-made chunks, two audio versions |
 | `examples/example-02/` | Mextalki #192, 8:02–8:43: two-speaker podcast, 12 chunks |
 | `natural_interleave/` | The chunker: cuts a timed transcript into natural chunks ([docs/chunking.md](docs/chunking.md)); stdlib only, with tests |
+| `.claude/skills/prime-episode/` | The one-link skill: paste a link in Claude Code and it walks every step below, asking before anything costs credits |
+| `prompts/primes.md` | The rules Claude follows to make the final cuts and write the primes |
+| `tools/intake.py` | Link → work folder: finds the audio (YouTube, Spotify, Apple Podcasts), clips it, estimates the cost |
+| `tools/primes.py` | Hands the draft chunks to the prime writer and checks what comes back |
 | `tools/chunk.py` | Runs the chunker on a transcript and prints or saves the chunks |
 | `tools/build_example.py` | Builds an example's audio from `source.mp3` + `scribe.json` + `chunks.json` |
 | `tools/transcribe.py` | Word timings and speakers from ElevenLabs Scribe |
 | `tools/library.py` | Packages a primed episode (M4A with chapters, art, episode page) into its show and rebuilds the feed |
 | `tools/ledger.py` | The credit ledger: balance, monthly reset, cost estimates, what each episode used |
-| `tools/common.py` | Reads `secrets.env` and finds ffmpeg |
+| `tools/common.py` | Reads `secrets.env` and finds ffmpeg and yt-dlp |
+| `work/` | *(local only)* One folder per episode in progress: audio, transcript, chunks, primes, voices |
 | `library/` | *(local only)* The feed and your primed episodes, laid out exactly as they are in R2 |
 
 ## How an episode is made
 
-1. **Fetch:** YouTube links directly; Spotify links via the show's public feed. Spotify-only shows won't work.
+1. **Fetch:** YouTube and Apple Podcasts links directly; Spotify links via the same episode in Apple's directory, else on YouTube. Spotify-only shows won't work.
 2. **Transcribe:** ElevenLabs Scribe, with word timings, speakers and confidence.
-3. **Chunk:** cut where the speech naturally breaks (pauses, punctuation, clause ends), within length limits for your level.
-4. **Prime:** Claude Code writes natural English for each chunk: no giving away what comes later, vague wording where the transcript is unsure, short replies left Spanish-only.
+3. **Chunk:** the chunker drafts cuts where the speech naturally breaks (pauses, punctuation, clause ends), within length limits for your level.
+4. **Prime:** Claude Code (Opus) fixes the draft's cuts (one sentence per chunk, nothing too long) and writes natural English for each chunk: no giving away what comes later, vague wording where the transcript is unsure, short replies left Spanish-only.
 5. **Voice:** ElevenLabs (George) speaks the primes. Each prime is cached, so it's only paid for once.
 6. **Build:** English prime → Spanish chunk, matched loudness, chapters titled by topic.
 7. **Publish:** upload to Cloudflare R2 and update `feed.xml`, which you follow in Apple Podcasts.
@@ -50,7 +55,7 @@ cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY
 | 1 | Packaging, the feed and upload to R2 ✅ (`library.py`, `ledger.py`) | Example 02 plays in Apple Podcasts, remembers your place and shows chapters |
 | 1b | Management site on Cloudflare, behind your email login | Rename and delete from your phone |
 | 2 | `natural_interleave/`, the chunking algorithm, with tests ✅ | Fixes the weak cuts in Examples 01 and 02 |
-| 3 | One-link Claude Code skill: link → finished episode in your feed | — |
+| 3 | One-link Claude Code skill: link → finished episode in your feed ✅ | A 30-second Mextalki clip made from its link |
 | 4 | First full episode; your reactions logged in `docs/decisions.md` | — |
 
 **Defaults:**

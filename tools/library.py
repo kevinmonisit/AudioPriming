@@ -29,7 +29,7 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
 
-from common import ROOT, SECRETS_FILE, ffmpeg_path, secret
+from common import ROOT, SECRETS_FILE, ffmpeg_path, secret, ytdlp_path
 
 FF = ffmpeg_path()
 LIB = ROOT / "library"
@@ -100,15 +100,18 @@ def hms(sec: float) -> str:
     return f"{sec // 3600}:{sec % 3600 // 60:02d}:{sec % 60:02d}" if sec >= 3600 else f"{sec // 60}:{sec % 60:02d}"
 
 
-def source_info(source_url: str) -> dict:
-    """Title, channel, description and art for a YouTube source (cached; no audio download)."""
+def source_info(source_url: str, folder: Path | None = None) -> dict:
+    """Title, channel, description and art for a source (cached; no audio download).
+    A work folder made by intake.py already has these in source.json (YouTube or podcast)."""
+    if folder and (folder / "source.json").exists():
+        return json.loads((folder / "source.json").read_text())
     for f in (CACHE / "sources").glob("*.json"):
         d = json.loads(f.read_text())
         if d["url"] == source_url:
             return d
-    v = json.loads(subprocess.run(["yt-dlp", "-J", "--skip-download", source_url],
+    v = json.loads(subprocess.run([ytdlp_path(), "-J", "--skip-download", source_url],
                                   capture_output=True, text=True, check=True).stdout)
-    ch = json.loads(subprocess.run(["yt-dlp", "-J", "--flat-playlist", "--playlist-items", "0", v["channel_url"]],
+    ch = json.loads(subprocess.run([ytdlp_path(), "-J", "--flat-playlist", "--playlist-items", "0", v["channel_url"]],
                                    capture_output=True, text=True, check=True).stdout)
     avatar = next((t["url"] for t in ch.get("thumbnails", []) if t.get("id") == "avatar_uncropped"), None)
     d = {"url": source_url, "id": v["id"], "title": v["title"], "channel": v["channel"],
@@ -123,10 +126,14 @@ def source_info(source_url: str) -> dict:
 
 
 def chunk_texts(ex: Path, spec: dict) -> list[str]:
-    """Spanish text of each chunk, using the same first/last-word matching as build_example.py."""
+    """Spanish text of each chunk: item indices (i0/i1) if given, else build_example.py's first/last-word matching."""
     items = [w for w in json.loads((ex / "scribe.json").read_text())["words"] if w["type"] != "spacing"]
     out, cur = [], 0
     for c in spec["chunks"]:
+        if "i0" in c:
+            out.append(" ".join(items[k]["text"] for k in range(c["i0"], c["i1"] + 1) if items[k]["type"] == "word"))
+            cur = c["i1"] + 1
+            continue
         a = next(k for k in range(cur, len(items)) if items[k]["type"] == "word" and items[k]["text"] == c["first"])
         b = next(k for k in range(a, len(items)) if items[k]["type"] == "word" and items[k]["text"] == c["last"])
         out.append(" ".join(items[k]["text"] for k in range(a, b + 1) if items[k]["type"] == "word"))
@@ -156,7 +163,7 @@ def add(ex: Path, spec_file: str = "chunks.json"):
     meta = json.loads((ex / "episode.json").read_text())
     name = spec.get("output", "example")
     mix, timing = ex / f"{name}.mp3", json.loads((ex / f"{name}.timing.json").read_text())
-    src = source_info(meta["source_url"])
+    src = source_info(meta["source_url"], ex)
     level = meta.get("level", "intermediate")
     r = root()
     (r / "episodes").mkdir(parents=True, exist_ok=True)

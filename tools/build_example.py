@@ -11,7 +11,8 @@ The example dir must contain:
 Each chunk spans the words from `first` to `last` (raw Scribe text), searched in
 order from the end of the previous chunk.
 Modes: P = English then Spanish, S = Spanish, English, Spanish again, N = Spanish only.
-Writes primes/NN.mp3 (cached; never regenerated), example.mp3 and example.timing.json.
+Chunks may give item indices ("i0"/"i1", from tools/chunk.py) instead of first/last words.
+Writes primes/*.mp3 (cached by text; never paid for twice), <output>.mp3 and <output>.timing.json.
 """
 import json
 import subprocess
@@ -82,14 +83,17 @@ def trim_silence(x, thresh_db=-45):
     return x[max(idx[0] - int(0.02 * SR), 0): idx[-1] + int(0.04 * SR)] if len(idx) else x
 
 
-# 1. chunks -> word spans
+# 1. chunks -> item spans: chunker output gives item indices (i0/i1); hand-written chunks give words
 spans, cur = [], 0
 for c in chunks:
-    a = next(k for k in range(cur, len(items)) if items[k]["type"] == "word" and items[k]["text"] == c["first"])
-    b = next(k for k in range(a, len(items)) if items[k]["type"] == "word" and items[k]["text"] == c["last"])
-    nxt = items[b + 1] if b + 1 < len(items) else None
-    if nxt and nxt["type"] == "audio_event" and "música" not in nxt["text"] and nxt["start"] - items[b]["end"] < 0.15:
-        b += 1  # keep a moan/laugh with the words it follows
+    if "i0" in c:
+        a, b = c["i0"], c["i1"]
+    else:
+        a = next(k for k in range(cur, len(items)) if items[k]["type"] == "word" and items[k]["text"] == c["first"])
+        b = next(k for k in range(a, len(items)) if items[k]["type"] == "word" and items[k]["text"] == c["last"])
+        nxt = items[b + 1] if b + 1 < len(items) else None
+        if nxt and nxt["type"] == "audio_event" and "música" not in nxt["text"] and nxt["start"] - items[b]["end"] < 0.15:
+            b += 1  # keep a moan/laugh with the words it follows
     spans.append((a, b))
     cur = b + 1
 
@@ -102,35 +106,67 @@ for a, b in spans:
     e = min(items[b]["end"] + PAD_END, (items[b]["end"] + next_start) / 2)
     es.append(fade(decode(src, s, e - s)))
 
-# 3. English primes (cached)
+# 3. English primes, cached by text so an edited prime is re-voiced and nothing is paid for twice
+import hashlib  # noqa: E402
+import time  # noqa: E402
+from concurrent.futures import ThreadPoolExecutor  # noqa: E402
+
 pdir = ex / "primes"
 pdir.mkdir(exist_ok=True)
 texts = [c.get("prime") for c in chunks]
+
+
+def prime_path(k: int, text: str) -> Path:
+    """Keyed by the text alone, so re-cutting (which renumbers chunks) never pays twice for the same line."""
+    legacy = pdir / f"{k + 1:02d}.mp3"   # examples 01/02 were voiced before hashing
+    return legacy if legacy.exists() else pdir / f"{hashlib.sha1(text.encode()).hexdigest()[:12]}.mp3"
+
+
 key = secret("ELEVENLABS_API_KEY")
 new_chars = 0
-for k, text in enumerate(texts):
-    out = pdir / f"{k + 1:02d}.mp3"
-    if not text or out.exists():
-        continue
+
+
+def voice(k: int):
+    global new_chars
+    text = texts[k]
+    out = prime_path(k, text)
     before = [t for t in texts[:k] if t][-2:]
     after = [t for t in texts[k + 1:] if t][:2]
-    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}",
-                      headers={"xi-api-key": key}, params={"output_format": "mp3_44100_128"},
-                      json={"text": text, "model_id": MODEL,
-                            "previous_text": " ".join(before) or None, "next_text": " ".join(after) or None},
-                      timeout=60)
+    for attempt in range(5):
+        r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}",
+                          headers={"xi-api-key": key}, params={"output_format": "mp3_44100_128"},
+                          json={"text": text, "model_id": MODEL,
+                                "previous_text": " ".join(before) or None, "next_text": " ".join(after) or None},
+                          timeout=60)
+        if r.status_code == 429 or r.status_code >= 500:   # busy or rate-limited: back off and retry
+            time.sleep(2 * (attempt + 1))
+            continue
+        r.raise_for_status()
+        out.write_bytes(r.content)
+        new_chars += len(text)
+        return
     r.raise_for_status()
-    out.write_bytes(r.content)
-    new_chars += len(text)
-    print(f"prime {k + 1:02d} generated ({len(text)} chars)")
-en = [fade(trim_silence(decode(pdir / f"{k + 1:02d}.mp3")), 0.005, 0.02) if t else None
-      for k, t in enumerate(texts)]
+
+
+todo = [k for k, t in enumerate(texts) if t and not prime_path(k, t).exists()]
+print(f"{len(todo)} prime(s) to voice, {sum(1 for t in texts if t) - len(todo)} cached")
+try:
+    with ThreadPoolExecutor(max_workers=2) as pool:   # free ElevenLabs plans allow 2 requests at a time
+        for n, _ in enumerate(pool.map(voice, todo), 1):
+            if n % 25 == 0 or n == len(todo):
+                print(f"  voiced {n}/{len(todo)}")
+finally:
+    if new_chars:   # record what was spent even if the run stopped partway
+        ledger.record(f"{ex.name}: English primes", new_chars)
+        print(f"ledger: {new_chars} new characters voiced")
+en = [fade(trim_silence(decode(prime_path(k, t))), 0.005, 0.02) if t else None for k, t in enumerate(texts)]
 
 # 4. one static gain for all primes, matched to the Spanish, through a limiter
-gain_db = lufs(np.concatenate(es)) - lufs(np.concatenate([x for x in en if x is not None])) + EN_GAIN_OFFSET_DB
-en = [run_af(x, f"volume={gain_db:.2f}dB,alimiter=limit=0.95:attack=2:release=40:level=disabled")
-      if x is not None else None for x in en]
-print(f"prime gain {gain_db:+.1f} dB")
+if any(x is not None for x in en):
+    gain_db = lufs(np.concatenate(es)) - lufs(np.concatenate([x for x in en if x is not None])) + EN_GAIN_OFFSET_DB
+    en = [run_af(x, f"volume={gain_db:.2f}dB,alimiter=limit=0.95:attack=2:release=40:level=disabled")
+          if x is not None else None for x in en]
+    print(f"prime gain {gain_db:+.1f} dB")
 
 # 5. assemble
 parts = [fade(decode(src, *spec["intro"]), 0.4, 0.8), silence(0.4)] if "intro" in spec else [silence(0.3)]
@@ -154,6 +190,3 @@ subprocess.run([FF, "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "
                 "-c:a", "libmp3lame", "-b:a", "192k", str(ex / f"{name}.mp3")], input=pcm.tobytes(), check=True)
 (ex / f"{name}.timing.json").write_text(json.dumps(tmap, indent=1))
 print(f"wrote {name}.mp3: {len(pcm) / SR:.1f} s")
-if new_chars:
-    ledger.record(f"{name}: English primes", new_chars)
-    print(f"ledger: {new_chars} new characters voiced")

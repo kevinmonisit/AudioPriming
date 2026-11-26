@@ -49,9 +49,9 @@ Backchannels shorter than 0.7 s don't count as speaker changes. Another speaker'
 
 Back-track the argmin. O(n·W) with W the max words per chunk. All costs are soft, so a solution always exists; chunks forced outside the band are reported as fallbacks.
 
-## 5. Joint loop with the prime writer
+## 5. Final cuts by the prime writer (D14)
 
-If the prime writer marks a chunk unprimeable, re-run the DP locally around it with that boundary penalized. At most 2 retries, then fall back to mode N for that chunk.
+This algorithm makes a **draft**. The prime writer (Opus, `prompts/primes.md` → Cutting) sees each draft chunk with its syllable count and the pauses inside and after it, and may move, split or merge cuts within its batch before writing primes. `tools/primes.py apply` checks that the words are unchanged and in order and that cuts fall between words. It notes chunks over σ_max, and chunks holding two sentences that are each at least σ_min − 2 syllables. A chunk the writer can't prime honestly becomes mode N.
 
 ## Rule-based cues (v1, `natural_interleave/cues.py`)
 

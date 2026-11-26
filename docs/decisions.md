@@ -71,5 +71,10 @@ Every preference you state goes here: what you decided, why I think you decided 
 - **Why (inferred):** following a new feed for every channel is friction; in the podcast app you just want one list of what you've put up.
 - **Plan impact:** a single feed ("audioPrime") with every primed episode; the show (channel) is a label on each episode, with its logo kept for the management site, which groups episodes by show. Replaces D10's per-show feeds and the "empty show stays" rule.
 
+### D14 — Claude makes the final cuts, from the chunker's draft (Nov 26)
+- **Said:** "Would it be better to just have you create the chunks and then just have like a repeatable skill?" Then the two rules: "cut at sentence ends even when the chunk is within the size limit, and give the gist for words that look wrong." A per-episode corrections file for misheard words was "too specific".
+- **Why (inferred):** on the first automatic episode, the chunker's misses were about meaning (a new sentence, too much to hold), which is what you noticed by ear. The hand cuts were better, and you'd rather the tool get there by itself than tune weights or fix transcripts by hand.
+- **Plan impact:** the chunker (`docs/chunking.md`) only makes a draft. The Opus prime writer may move, split or merge cuts inside its batch, copying the Spanish word for word, then writes the primes. Code checks that every word is covered once and in order, and notes chunks over the size limit or holding two sentences that could stand alone. Prime rules: cut at every sentence end unless one sentence is under the level's minimum − 2 syllables; a word that looks wrong (an English word in Spanish, an unintroduced name, a contradicting number) is treated like an unsure word: the prime stays vague there, never repeats it, never guesses. No transcript corrections.
+
 ---
-*Next entries will come from your reactions to Examples 01 and 02.*
+*Next entries will come from your reactions to the episodes.*
