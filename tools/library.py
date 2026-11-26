@@ -1,17 +1,20 @@
-"""The local library: shows, primed episodes, feeds and episode pages.
+"""The local library: primed episodes, the feed and episode pages.
 
+One feed holds every primed episode. Shows (one per YouTube channel or podcast) are only
+labels on each episode, used to group them on the management site.
 The library folder mirrors the R2 bucket exactly, so publishing is just an upload:
 
-  library/<token>/shows/<show>/show.json       show metadata (title, channel, art)
-                                cover.jpg       square show art (channel logo)
-                                feed.xml        the podcast feed you follow
-                                episodes/<ep>/  audio-vN.m4a, art.jpg, chapters.json,
-                                                index.html (full text), episode.json
+  library/<token>/feed.xml          the podcast feed you follow
+                  cover.jpg         the feed's cover
+                  logos/<show>.jpg  each show's square logo (for the site)
+                  episodes/<ep>/    audio-vN.m4a, art.jpg, chapters.json,
+                                    index.html (full text), episode.json
 
 Usage:
   .venv/bin/python tools/library.py add <example dir> [chunks file]   package a primed episode
-  .venv/bin/python tools/library.py render                            rebuild every feed and page
-  .venv/bin/python tools/library.py list                              shows, episodes, feed addresses
+  .venv/bin/python tools/library.py render                            rebuild the feed and every page
+  .venv/bin/python tools/library.py upload                            send new or changed files to R2
+  .venv/bin/python tools/library.py list                              the feed address and episodes
 
 <example dir> needs: <output>.mp3 + .timing.json (from build_example.py), the chunks
 file, scribe.json, and episode.json (source_url, level, summary_en, chapters, ...).
@@ -132,6 +135,21 @@ def chunk_texts(ex: Path, spec: dict) -> list[str]:
 
 
 # ---- add a primed episode -----------------------------------------------------
+FEED_TITLE = "audioPrime"
+
+
+def make_cover(dest: Path):
+    """A simple cover: the feed name on a warm background."""
+    from PIL import Image, ImageDraw, ImageFont
+    s = ART_SIZE
+    bold = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
+    img = Image.new("RGB", (s, s), "#b4532a")
+    d = ImageDraw.Draw(img)
+    d.text((s / 2, s * 0.44), FEED_TITLE, font=ImageFont.truetype(bold, 230), fill="#fbfaf7", anchor="mm")
+    d.text((s / 2, s * 0.62), "EN  →  ES", font=ImageFont.truetype(bold, 110), fill="#f3d2bf", anchor="mm")
+    img.save(dest, quality=90)
+
+
 def add(ex: Path, spec_file: str = "chunks.json"):
     ex = ex.resolve()
     spec = json.loads((ex / spec_file).read_text())
@@ -140,23 +158,23 @@ def add(ex: Path, spec_file: str = "chunks.json"):
     mix, timing = ex / f"{name}.mp3", json.loads((ex / f"{name}.timing.json").read_text())
     src = source_info(meta["source_url"])
     level = meta.get("level", "intermediate")
+    r = root()
+    (r / "episodes").mkdir(parents=True, exist_ok=True)
+    if not (r / "cover.jpg").exists():
+        make_cover(r / "cover.jpg")
 
-    # show: one per YouTube channel
-    show_slug = (src.get("handle") or src["channel_id"]).lstrip("@").lower()
-    sdir = root() / "shows" / show_slug
-    (sdir / "episodes").mkdir(parents=True, exist_ok=True)
-    if not (sdir / "show.json").exists():
-        (sdir / "show.json").write_text(json.dumps({
-            "slug": show_slug, "title": f"{src['channel']} · primed", "channel": src["channel"],
-            "channel_url": src["channel_url"], "created": datetime.now(timezone.utc).isoformat()},
-            ensure_ascii=False, indent=1))
-    if not (sdir / "cover.jpg").exists():
-        pic = src["avatar"] or src["thumbnail"]
-        square_art(fetch(pic, CACHE / "art" / f"{src['channel_id']}.img"), sdir / "cover.jpg")
+    # show: a label per YouTube channel, with its logo for the site
+    show = {"slug": (src.get("handle") or src["channel_id"]).lstrip("@").lower(),
+            "name": src["channel"], "url": src["channel_url"]}
+    logo = r / "logos" / f"{show['slug']}.jpg"
+    if not logo.exists():
+        logo.parent.mkdir(exist_ok=True)
+        square_art(fetch(src["avatar"] or src["thumbnail"], CACHE / "art" / f"{src['channel_id']}.img"), logo)
 
     # episode: one per source and level; a re-make at the same level replaces it
-    ep_slug = src["id"] + ("" if level == "intermediate" else f"-{level}") + (f"-{meta['clip']}".replace("–", "-").replace(":", "") if meta.get("clip") else "")
-    edir = sdir / "episodes" / ep_slug
+    ep_slug = src["id"] + ("" if level == "intermediate" else f"-{level}") + (
+        f"-{meta['clip']}".replace("–", "-").replace(":", "") if meta.get("clip") else "")
+    edir = r / "episodes" / ep_slug
     old = json.loads((edir / "episode.json").read_text()) if (edir / "episode.json").exists() else None
     version = (old["version"] + 1) if old else 1
     if edir.exists():
@@ -182,7 +200,8 @@ def add(ex: Path, spec_file: str = "chunks.json"):
     # audio: AAC in M4A with embedded chapters
     def esc(t):
         return "".join("\\" + ch if ch in "=;#\\\n" else ch for ch in t)
-    ffmeta = [";FFMETADATA1", f"title={esc(title)}", f"artist={esc(src['channel'])}", "genre=Podcast"]
+    ffmeta = [";FFMETADATA1", f"title={esc(title)}", f"artist={esc(src['channel'])}",
+              f"album={FEED_TITLE}", "genre=Podcast"]
     for i, c in enumerate(chapters):
         end = chapters[i + 1]["start"] if i + 1 < len(chapters) else total
         ffmeta += ["[CHAPTER]", "TIMEBASE=1/1000", f"START={int(c['start'] * 1000)}", f"END={int(end * 1000)}",
@@ -218,18 +237,18 @@ def add(ex: Path, spec_file: str = "chunks.json"):
              "t": first_piece.get(k + 1)} for k, c in enumerate(spec["chunks"])]
     (edir / "episode.json").write_text(json.dumps({
         "slug": ep_slug, "version": version, "title": title, "summary_en": meta["summary_en"],
-        "level": level, "source": src, "recipe": recipe, "chapters": chapters, "rows": rows,
+        "level": level, "show": show, "source": src, "recipe": recipe, "chapters": chapters, "rows": rows,
         "audio": audio.name, "bytes": audio.stat().st_size, "duration": total,
         "added": (old or {}).get("added", datetime.now(timezone.utc).isoformat()),
         "updated": datetime.now(timezone.utc).isoformat()}, ensure_ascii=False, indent=1))
-    render_show(sdir)
+    render_all()
     print(f"{'replaced' if old else 'added'}: {title} -> {edir.relative_to(LIB)}")
-    print(f"feed: {url(sdir / 'feed.xml')}")
+    print(f"feed: {url(r / 'feed.xml')}")
 
 
 # ---- rendering ----------------------------------------------------------------
-def episodes(sdir: Path) -> list[dict]:
-    eps = [json.loads(f.read_text()) for f in (sdir / "episodes").glob("*/episode.json")]
+def episodes() -> list[dict]:
+    eps = [json.loads(f.read_text()) for f in (root() / "episodes").glob("*/episode.json")]
     return sorted(eps, key=lambda e: e["added"], reverse=True)
 
 
@@ -243,18 +262,19 @@ def show_notes(ep: dict, page: str) -> str:
             f"<p><b>Capítulos</b></p><ul>{chap}</ul><p><b>Receta</b></p><ul>{rec}</ul>")
 
 
-def render_show(sdir: Path):
-    show = json.loads((sdir / "show.json").read_text())
-    eps = episodes(sdir)
+def render_all():
+    """Rebuild every episode page and the one feed."""
+    r = root()
     e = html.escape
     items = []
-    for ep in eps:
-        edir = sdir / "episodes" / ep["slug"]
+    for ep in episodes():
+        edir = r / "episodes" / ep["slug"]
         page = url(edir / "index.html")
-        (edir / "index.html").write_text(episode_page(ep, show), encoding="utf-8")
+        (edir / "index.html").write_text(episode_page(ep), encoding="utf-8")
         items.append(f"""  <item>
     <title>{e(ep['title'])}</title>
-    <guid isPermaLink="false">{e(show['slug'])}/{e(ep['slug'])}</guid>
+    <itunes:author>{e(ep['show']['name'])}</itunes:author>
+    <guid isPermaLink="false">{e(ep['slug'])}</guid>
     <pubDate>{format_datetime(datetime.fromisoformat(ep['added']))}</pubDate>
     <enclosure url="{e(url(edir / ep['audio']))}" length="{ep['bytes']}" type="audio/x-m4a"/>
     <itunes:duration>{int(ep['duration'])}</itunes:duration>
@@ -266,12 +286,12 @@ def render_show(sdir: Path):
     feed = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0">
 <channel>
-  <title>{e(show['title'])}</title>
-  <link>{e(show['channel_url'])}</link>
+  <title>{FEED_TITLE}</title>
+  <link>{e(url(r / 'feed.xml'))}</link>
   <language>es</language>
-  <description>Private primed episodes from {e(show['channel'])}: natural English before each piece of Spanish.</description>
+  <description>Your primed episodes: natural English before each piece of Spanish.</description>
   <itunes:author>audioPrime Natural</itunes:author>
-  <itunes:image href="{e(url(sdir / 'cover.jpg'))}"/>
+  <itunes:image href="{e(url(r / 'cover.jpg'))}"/>
   <itunes:category text="Education"><itunes:category text="Language Learning"/></itunes:category>
   <itunes:explicit>false</itunes:explicit>
   <itunes:block>Yes</itunes:block>
@@ -280,10 +300,11 @@ def render_show(sdir: Path):
 </channel>
 </rss>
 """
-    (sdir / "feed.xml").write_text(feed, encoding="utf-8")
+    (r / "feed.xml").write_text(feed, encoding="utf-8")
+    print(f"rendered feed: {len(items)} episode(s)")
 
 
-def episode_page(ep: dict, show: dict) -> str:
+def episode_page(ep: dict) -> str:
     e = html.escape
     chap_at = {c["chunk"]: c["title"] for c in ep["chapters"]}
     rows = []
@@ -313,7 +334,7 @@ tr.chap td{{background:var(--chap);font-weight:600;padding-top:14px}}
 @media (max-width:600px){{.chunks td[lang=en]{{display:block;padding-top:0;color:var(--muted)}} .chunks td[lang=es]{{display:block;border:0}} .chunks td.t{{display:none}}}}
 </style></head><body><main>
 <header><img src="art.jpg" alt=""><div><h1>{e(ep['title'])}</h1>
-<div class="muted">{e(show['title'])} · <a href="{e(ep['source']['url'])}">original</a></div></div></header>
+<div class="muted">{e(ep['show']['name'])} · <a href="{e(ep['source']['url'])}">original</a></div></div></header>
 <p>{e(ep['summary_en'])}</p>
 <h2>Texto completo</h2>
 <table class="chunks">{''.join(rows)}</table>
@@ -323,20 +344,47 @@ tr.chap td{{background:var(--chap);font-weight:600;padding-top:14px}}
 """
 
 
-def render_all():
-    for sdir in sorted((root() / "shows").glob("*")):
-        if (sdir / "show.json").exists():
-            render_show(sdir)
-            print(f"rendered {sdir.name}")
+CONTENT_TYPES = {".xml": "application/rss+xml; charset=utf-8", ".m4a": "audio/mp4", ".jpg": "image/jpeg",
+                 ".json": "application/json; charset=utf-8", ".html": "text/html; charset=utf-8"}
+
+
+def upload():
+    """Send new or changed library files to the R2 bucket (via wrangler; you must be logged in)."""
+    import hashlib
+    bucket = secret("R2_BUCKET")
+    state_file = LIB / ".uploaded.json"
+    done = json.loads(state_file.read_text()) if state_file.exists() else {}
+    files = [f for f in sorted(root().rglob("*")) if f.is_file() and f.suffix in CONTENT_TYPES]
+    sent = 0
+    for f in files:
+        key = f.relative_to(LIB).as_posix()
+        digest = hashlib.sha256(f.read_bytes()).hexdigest()
+        if done.get(key) == digest:
+            continue
+        cache = "no-cache" if f.suffix in (".xml", ".html", ".json") else "public, max-age=31536000"
+        subprocess.run(["npx", "--yes", "wrangler", "r2", "object", "put", f"{bucket}/{key}", "--remote",
+                        "--file", str(f), "--content-type", CONTENT_TYPES[f.suffix], "--cache-control", cache],
+                       check=True, capture_output=True)
+        done[key] = digest
+        state_file.write_text(json.dumps(done, indent=1))
+        sent += 1
+        print(f"uploaded {key.split('/', 1)[1]}")
+    # the bucket mirrors the library: anything uploaded before but gone locally is deleted
+    current = {f.relative_to(LIB).as_posix() for f in files}
+    removed = [k for k in done if k not in current]
+    for key in removed:
+        subprocess.run(["npx", "--yes", "wrangler", "r2", "object", "delete", f"{bucket}/{key}", "--remote"],
+                       check=True, capture_output=True)
+        del done[key]
+        state_file.write_text(json.dumps(done, indent=1))
+        print(f"deleted {key.split('/', 1)[1]}")
+    print(f"{sent} uploaded, {len(removed)} deleted, {len(files) - sent} unchanged")
 
 
 def list_all():
-    print(f"library: {root()}\nbase url: {base_url()}")
-    for sdir in sorted((root() / "shows").glob("*")):
-        show = json.loads((sdir / "show.json").read_text())
-        print(f"\n{show['title']}\n  feed: {url(sdir / 'feed.xml')}")
-        for ep in episodes(sdir):
-            print(f"  - {ep['title']} ({hms(ep['duration'])}, v{ep['version']}, {ep['bytes'] / 1e6:.1f} MB)")
+    print(f"feed: {url(root() / 'feed.xml')}")
+    for ep in episodes():
+        print(f"  - [{ep['show']['name']}] {ep['title']} ({hms(ep['duration'])}, v{ep['version']}, {ep['bytes'] / 1e6:.1f} MB)")
 
 
 if __name__ == "__main__":
@@ -345,5 +393,7 @@ if __name__ == "__main__":
         add(Path(sys.argv[2]), *(sys.argv[3:4]))
     elif cmd == "render":
         render_all()
+    elif cmd == "upload":
+        upload()
     else:
         list_all()

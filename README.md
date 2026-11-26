@@ -28,7 +28,7 @@ cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY
 | `tools/library.py` | Packages a primed episode (M4A with chapters, art, episode page) into its show and rebuilds the feed |
 | `tools/ledger.py` | The credit ledger: balance, monthly reset, cost estimates, what each episode used |
 | `tools/common.py` | Reads `secrets.env` and finds ffmpeg |
-| `library/` | *(local only)* Your shows and primed episodes, laid out exactly as they'll be uploaded |
+| `library/` | *(local only)* The feed and your primed episodes, laid out exactly as they are in R2 |
 
 ## How an episode is made
 
@@ -44,8 +44,8 @@ cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY
 
 | Step | What | Check |
 |---|---|---|
-| 0 | **You:** create the Cloudflare account and R2 bucket, then `npx wrangler login` | Done once |
-| 1 | Packaging and feeds ✅ (`library.py`, `ledger.py`). **Left:** upload to R2 | Example 02 plays in Apple Podcasts, remembers your place and shows chapters |
+| 0 | Cloudflare account, `npx wrangler login`, bucket `audioprime` with its public address ✅ | Done once |
+| 1 | Packaging, the feed and upload to R2 ✅ (`library.py`, `ledger.py`) | Example 02 plays in Apple Podcasts, remembers your place and shows chapters |
 | 1b | Management site on Cloudflare, behind your email login | Rename and delete from your phone |
 | 2 | `natural_interleave/`, the chunking algorithm, with tests | Fixes the weak cuts in Examples 01 and 02 |
 | 3 | One-link Claude Code skill: link → finished episode in your feed | — |
@@ -70,9 +70,10 @@ Add a chunks file name to build a variant, e.g. `examples/example-01 chunks-sand
 ## The library
 
 ```bash
-.venv/bin/python tools/library.py add examples/example-02   # package a primed episode into its show
-.venv/bin/python tools/library.py list                       # shows, primed episodes, feed addresses
+.venv/bin/python tools/library.py add examples/example-02   # package a primed episode into the feed
+.venv/bin/python tools/library.py upload                     # send new or changed files to R2
+.venv/bin/python tools/library.py list                       # the feed address and primed episodes
 .venv/bin/python tools/ledger.py                             # credits left
 ```
 
-`add` needs an `episode.json` next to the chunks: the source link, level, English summary, and chapters (chunk number plus Spanish title). Re-adding the same source at the same level replaces the primed episode.
+`add` needs an `episode.json` next to the chunks: the source link, level, English summary, and chapters (chunk number plus Spanish title). Re-adding the same source at the same level replaces the primed episode. Every primed episode goes into one feed; its show (the channel it came from) is only used to group episodes on the management site. `upload` mirrors the library: files deleted locally are deleted from R2 too.

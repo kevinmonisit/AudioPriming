@@ -13,3 +13,6 @@ secrets.env
 # Local library (mirrors the R2 bucket) and credit ledger
 library/
 ledger.json
+
+# Cloudflare tool cache (account ID and name)
+.wrangler/

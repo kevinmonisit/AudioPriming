@@ -12,12 +12,16 @@ _Avoid_: Original, input, video
 The listening episode made from one whole source: every chunk of its Spanish, each with its prime, in order.
 _Avoid_: Episode (alone), output, interleaved file
 
+**Feed**:
+The one private podcast you follow, holding every primed episode you put up.
+_Avoid_: Show, podcast, channel, RSS
+
 **Show**:
-A private podcast holding the primed episodes from one YouTube channel or one podcast, followed in a podcast app as its own feed. It lives on after its last primed episode is deleted, until you delete it.
-_Avoid_: Mini show, podcast, channel, feed
+The YouTube channel or podcast a primed episode came from, used to group episodes on the management site. Not a separate feed.
+_Avoid_: Mini show, channel, podcast
 
 **Library**:
-All your shows and their primed episodes together: what the management site lists, and what gets uploaded.
+All your primed episodes, with the feed: what the management site lists, and what gets uploaded.
 _Avoid_: Bucket, collection, catalog
 
 **Recipe**:
