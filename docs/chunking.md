@@ -53,7 +53,18 @@ Back-track the argmin. O(n·W) with W the max words per chunk. All costs are sof
 
 If the prime writer marks a chunk unprimeable, re-run the DP locally around it with that boundary penalized. At most 2 retries, then fall back to mode N for that chunk.
 
-## Known test cases
+## Rule-based cues (v1, `natural_interleave/cues.py`)
 
-- Example 01, chunks 3/4 ("árbol | colgando"): 0.12 s gap. Should merge; the real pause (0.62 s) is after "tela".
-- Example 02, chunks 7/8 ("morra | para"): no pause. Should not cut there.
+Until an LLM annotation pass supplies clause ends and idiom spans, these rules fill in:
+
+- **u_i (unfinished):** cutting after an article, preposition, conjunction, clitic, possessive or subject pronoun. A comma does not finish it ("Total, le, | le pagamos": a false start); only a sentence end does. Cutting inside a quotation short enough to fit in one chunk also counts.
+- **m_i (split idiom):** a fixed phrase ("de repente", "la neta", "a cambio", …) or an immediate repetition ("acercando, acercando", "sí, sí", "bla, bla").
+- **c_i (clause end):** sentence-ending punctuation; a comma or colon before a discourse marker ("pero", "total", "bueno", …); a colon before an opening quote ("me dijo: «La neta…»"); before "porque / cuando / aunque / mientras / donde", or "para" + infinitive (a purpose clause).
+- **k_i (cue):** the next word is a discourse marker, or the speaker changes.
+- **Speakers:** a turn shorter than 0.7 s between the same other speaker is folded in. A turn up to 3 s between the same other speaker is a backchannel: its own chunk, mode N.
+- **Sounds:** laughs and moans stay with the word before them; music is dropped.
+
+## Known test cases (`natural_interleave/tests/`)
+
+- Example 01: no cut at "árbol | colgando" (0.12 s gap); "acercando, acercando" stays together.
+- Example 02: "Ajá. Sí, sí, va, no sé." is its own Spanish-only chunk; «La neta, … dinero» stays whole; no cut inside "le, le" or "traducir | oficialmente". "morra | para" turned out to be a good cut after all: "para traducir…" opens a purpose clause.

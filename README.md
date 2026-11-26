@@ -23,6 +23,8 @@ cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY
 | `docs/history/` | Earlier plan versions |
 | `examples/example-01/` | "La araña": kids' story, 14 hand-made chunks, two audio versions |
 | `examples/example-02/` | Mextalki #192, 8:02–8:43: two-speaker podcast, 12 chunks |
+| `natural_interleave/` | The chunker: cuts a timed transcript into natural chunks ([docs/chunking.md](docs/chunking.md)); stdlib only, with tests |
+| `tools/chunk.py` | Runs the chunker on a transcript and prints or saves the chunks |
 | `tools/build_example.py` | Builds an example's audio from `source.mp3` + `scribe.json` + `chunks.json` |
 | `tools/transcribe.py` | Word timings and speakers from ElevenLabs Scribe |
 | `tools/library.py` | Packages a primed episode (M4A with chapters, art, episode page) into its show and rebuilds the feed |
@@ -47,7 +49,7 @@ cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY
 | 0 | Cloudflare account, `npx wrangler login`, bucket `audioprime` with its public address ✅ | Done once |
 | 1 | Packaging, the feed and upload to R2 ✅ (`library.py`, `ledger.py`) | Example 02 plays in Apple Podcasts, remembers your place and shows chapters |
 | 1b | Management site on Cloudflare, behind your email login | Rename and delete from your phone |
-| 2 | `natural_interleave/`, the chunking algorithm, with tests | Fixes the weak cuts in Examples 01 and 02 |
+| 2 | `natural_interleave/`, the chunking algorithm, with tests ✅ | Fixes the weak cuts in Examples 01 and 02 |
 | 3 | One-link Claude Code skill: link → finished episode in your feed | — |
 | 4 | First full episode; your reactions logged in `docs/decisions.md` | — |
 
@@ -77,3 +79,10 @@ Add a chunks file name to build a variant, e.g. `examples/example-01 chunks-sand
 ```
 
 `add` needs an `episode.json` next to the chunks: the source link, level, English summary, and chapters (chunk number plus Spanish title). Re-adding the same source at the same level replaces the primed episode. Every primed episode goes into one feed; its show (the channel it came from) is only used to group episodes on the management site. `upload` mirrors the library: files deleted locally are deleted from R2 too.
+
+## The chunker
+
+```bash
+.venv/bin/python tools/chunk.py examples/example-02/scribe.json --from Pero --to dinero.   # print chunks
+python3 -m unittest discover -s natural_interleave/tests -t .                            # run the tests
+```
