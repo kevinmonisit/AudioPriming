@@ -1,0 +1,152 @@
+"""Build an interleaved audio example from hand-written chunks.
+
+Usage: <audioPrime venv python> build_example.py <audioPrime repo> <example dir>
+
+The example dir must contain:
+  source.mp3    the original audio
+  scribe.json   ElevenLabs Scribe output with word timings
+  chunks.json   {"chunks": [{"first", "last", "mode": "P"|"N"|"S", "prime"}...],
+                 optional "intro": [start, dur], "outro": [start, dur]}
+Each chunk spans the words from `first` to `last` (raw Scribe text), searched in
+order from the end of the previous chunk.
+Modes: P = English then Spanish, S = Spanish, English, Spanish again, N = Spanish only.
+Writes primes/NN.mp3 (cached; never regenerated), example.mp3 and example.timing.json.
+"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import requests
+
+repo, ex = Path(sys.argv[1]), Path(sys.argv[2]).resolve()
+sys.path.insert(0, str(repo))
+from src.bin_paths import ffmpeg_path  # noqa: E402
+from src.config import get_elevenlabs_api_key  # noqa: E402
+
+FF = ffmpeg_path()
+SR = 44100
+VOICE_ID = "JBFqnCBsd6RMkjVDRZzb"  # George (standard voice; works on free ElevenLabs plans)
+MODEL = "eleven_flash_v2_5"
+PRE_ES, POST_ES = 0.30, 0.60
+PAD_START, PAD_END = 0.10, 0.07
+FADE = 0.015
+EN_GAIN_OFFSET_DB = -1.0
+HEADROOM = 10 ** (-1.5 / 20)
+
+spec = json.loads((ex / "chunks.json").read_text())
+chunks = spec["chunks"]
+items = [w for w in json.loads((ex / "scribe.json").read_text())["words"] if w["type"] != "spacing"]
+src = ex / "source.mp3"
+
+
+def decode(path, start=None, dur=None):
+    cmd = [FF, "-v", "error"] + (["-ss", f"{start:.3f}"] if start is not None else []) + ["-i", str(path)]
+    cmd += (["-t", f"{dur:.3f}"] if dur is not None else []) + ["-f", "f32le", "-ac", "1", "-ar", str(SR), "-"]
+    return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.float32).copy()
+
+
+def fade(x, fin=FADE, fout=FADE):
+    for n, rev in ((int(fin * SR), False), (int(fout * SR), True)):
+        n = min(n, len(x) // 2)
+        if n:
+            ramp = 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, n))
+            if rev:
+                x[-n:] *= ramp[::-1]
+            else:
+                x[:n] *= ramp
+    return x
+
+
+def silence(sec):
+    return np.zeros(int(sec * SR), np.float32)
+
+
+def run_af(x, af):
+    p = subprocess.run([FF, "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                        "-af", af, "-f", "f32le", "-"], input=x.tobytes(), capture_output=True, check=True)
+    return np.frombuffer(p.stdout, np.float32).copy()
+
+
+def lufs(x):
+    p = subprocess.run([FF, "-hide_banner", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                        "-af", "ebur128", "-f", "null", "-"], input=x.tobytes(), capture_output=True)
+    return float([l for l in p.stderr.decode().splitlines() if l.strip().startswith("I:")][-1].split()[1])
+
+
+def trim_silence(x, thresh_db=-45):
+    idx = np.where(np.abs(x) > 10 ** (thresh_db / 20))[0]
+    return x[max(idx[0] - int(0.02 * SR), 0): idx[-1] + int(0.04 * SR)] if len(idx) else x
+
+
+# 1. chunks -> word spans
+spans, cur = [], 0
+for c in chunks:
+    a = next(k for k in range(cur, len(items)) if items[k]["type"] == "word" and items[k]["text"] == c["first"])
+    b = next(k for k in range(a, len(items)) if items[k]["type"] == "word" and items[k]["text"] == c["last"])
+    nxt = items[b + 1] if b + 1 < len(items) else None
+    if nxt and nxt["type"] == "audio_event" and "música" not in nxt["text"] and nxt["start"] - items[b]["end"] < 0.15:
+        b += 1  # keep a moan/laugh with the words it follows
+    spans.append((a, b))
+    cur = b + 1
+
+# 2. Spanish slices at word boundaries; padding clamped to the middle of each gap
+es = []
+for a, b in spans:
+    prev_end = items[a - 1]["end"] if a > 0 else 0.0
+    next_start = items[b + 1]["start"] if b + 1 < len(items) else items[b]["end"] + 1
+    s = max(items[a]["start"] - PAD_START, (prev_end + items[a]["start"]) / 2)
+    e = min(items[b]["end"] + PAD_END, (items[b]["end"] + next_start) / 2)
+    es.append(fade(decode(src, s, e - s)))
+
+# 3. English primes (cached)
+pdir = ex / "primes"
+pdir.mkdir(exist_ok=True)
+texts = [c.get("prime") for c in chunks]
+key = get_elevenlabs_api_key()
+for k, text in enumerate(texts):
+    out = pdir / f"{k + 1:02d}.mp3"
+    if not text or out.exists():
+        continue
+    before = [t for t in texts[:k] if t][-2:]
+    after = [t for t in texts[k + 1:] if t][:2]
+    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}",
+                      headers={"xi-api-key": key}, params={"output_format": "mp3_44100_128"},
+                      json={"text": text, "model_id": MODEL,
+                            "previous_text": " ".join(before) or None, "next_text": " ".join(after) or None},
+                      timeout=60)
+    r.raise_for_status()
+    out.write_bytes(r.content)
+    print(f"prime {k + 1:02d} generated ({len(text)} chars)")
+en = [fade(trim_silence(decode(pdir / f"{k + 1:02d}.mp3")), 0.005, 0.02) if t else None
+      for k, t in enumerate(texts)]
+
+# 4. one static gain for all primes, matched to the Spanish, through a limiter
+gain_db = lufs(np.concatenate(es)) - lufs(np.concatenate([x for x in en if x is not None])) + EN_GAIN_OFFSET_DB
+en = [run_af(x, f"volume={gain_db:.2f}dB,alimiter=limit=0.95:attack=2:release=40:level=disabled")
+      if x is not None else None for x in en]
+print(f"prime gain {gain_db:+.1f} dB")
+
+# 5. assemble
+parts = [fade(decode(src, *spec["intro"]), 0.4, 0.8), silence(0.4)] if "intro" in spec else [silence(0.3)]
+t = sum(len(p) for p in parts) / SR
+tmap = []
+for k, c in enumerate(chunks):
+    seq = {"P": ["en", "pre", "es", "post"], "S": ["es", "post", "en", "pre", "es", "post"],
+           "N": ["es", "post"]}[c["mode"]]
+    for piece in seq:
+        clip = {"en": en[k], "es": es[k], "pre": silence(PRE_ES), "post": silence(POST_ES)}[piece]
+        if piece in ("en", "es"):
+            tmap.append({"chunk": k + 1, "part": piece, "start": round(t, 3), "end": round(t + len(clip) / SR, 3)})
+        parts.append(clip)
+        t += len(clip) / SR
+parts.append(fade(decode(src, *spec["outro"]), 0.05, 2.0) if "outro" in spec else silence(0.5))
+pcm = np.concatenate(parts)
+# bring the whole mix to podcast loudness; a limiter keeps peaks at -1.5 dBFS
+pcm = run_af(pcm, f"volume={-16.0 - lufs(pcm):.2f}dB,alimiter=limit={HEADROOM:.3f}:attack=2:release=60:level=disabled")
+name = spec.get("output", "example")
+subprocess.run([FF, "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                "-c:a", "libmp3lame", "-b:a", "192k", str(ex / f"{name}.mp3")], input=pcm.tobytes(), check=True)
+(ex / f"{name}.timing.json").write_text(json.dumps(tmap, indent=1))
+print(f"wrote {name}.mp3: {len(pcm) / SR:.1f} s")

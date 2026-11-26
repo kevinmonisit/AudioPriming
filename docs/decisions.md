@@ -1,0 +1,55 @@
+# Decision log
+
+Every preference you state goes here: what you decided, why I think you decided it, and what changes in the plan.
+**"Why (inferred)"** is my guess at your reasoning. Correct it when it's wrong, because the reasoning is what lets later choices follow your taste instead of just your past answers.
+
+---
+
+### D1 — English comes before the Spanish
+- **Said (Nov 17):** "English audio, priming the audio before the Spanish sentence."
+- **Why (inferred):** you want to understand the Spanish *as it plays*, not work it out afterward.
+- **Plan impact:** mode P (English → Spanish) is first-class. The panel pushed back (English first may let you stop processing the Spanish), so the default is settled by a comprehension test on you, not by assertion.
+
+### D2 — Natural translations, not one-to-one
+- **Said:** "not direct translations… an LLM version of the sentence itself."
+- **Why (inferred):** literal translations sound stilted and pull attention onto the English wording rather than the meaning.
+- **Plan impact:** "aligned-natural" primes: idiomatic English that still follows the Spanish order of information. *Open: how far from literal you want to go. See Example 01, B.*
+
+### D3 — Chunking follows the speech, not a fixed count
+- **Said:** "not some N length… dynamic based on rhythm, timing… just all natural."
+- **Why (inferred):** fixed-size chunks cut through phrases and break the speaker's rhythm, which makes the result feel robotic.
+- **Plan impact:** cut points chosen by a cost function over pauses, punctuation, clauses and idioms, optimized over the whole file.
+
+### D4 — Realistic voices
+- **Said:** "realistic audio, not the robotic audio that comes from the current project."
+- **Why (inferred):** robotic TTS is tiring over long listens and makes the English stand out as artificial.
+- **Plan impact:** ElevenLabs narrator instead of Piper.
+
+### D5 — Isolated module
+- **Said (Nov 17):** "all this code is in a particular file… largely unaffected by changes to the general application."
+- **Why (inferred):** the app is in maintenance mode, so you want to iterate on this idea freely without breaking or being blocked by the rest.
+- **Plan impact:** a standalone `natural_interleave/` package with one adapter file into the app.
+
+### D6 — Plan first, then build
+- **Said (Nov 17):** "Tell me the plan first. Don't actually implement."
+- **Why (inferred):** you want to shape the concept before code locks in choices.
+- **Plan impact:** iterate on examples like this before writing code.
+
+### D7 — Claude Code writes the primes, not the API
+- **Said (Nov 26):** "I'd rather just use the Claude Code. Just use it here."
+- **Why (inferred):** no per-token bill on top of the subscription, and the primes come from the same Claude you've been shaping the rules with.
+- **Plan impact:** prime writing happens in this session, not inside the app. Long episodes need batching (for example one helper per section) so a full hour fits in usage limits and context. The API stays an optional fallback.
+
+### D8 — One repeatable command: give a link, get an episode
+- **Said (Nov 26):** "I give you the Spotify link, and then you just sort of just deal with it."
+- **Why (inferred):** the hand-made examples prove the idea; what you want now is something you can use daily without walking through every step.
+- **Plan impact:** a single repeatable workflow from link to finished episode: fetch, transcribe, chunk, prime, build, publish.
+
+### D9 — Listen in a podcast app that remembers your place, with chapters
+- **Said (Nov 26):** "it never like saves my spot… when I put it on Spotify, it plays it like a song. It's not like a podcast."
+- **Why (inferred):** episodes are long and you listen in pieces, so losing your place makes them unusable.
+- **Plan impact:** publish to a private podcast feed instead of handing over loose MP3s. Episodes get chapter markers.
+- **Host (Nov 26):** Cloudflare R2, at an unguessable address, for you only.
+
+---
+*Next entries will come from your reactions to Examples 01 and 02.*

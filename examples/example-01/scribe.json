@@ -1,0 +1,1612 @@
+{
+ "language_code": "spa",
+ "language_probability": 1.0,
+ "text": "[música misteriosa] Era de noche. Ella estaba en el jardín y todo estaba muy oscuro. De repente, una enorme araña comenzó a bajar de un árbol colgando desde su tela y ella se dio cuenta que iba a caer justo sobre ella. Se quiso mover y no pudo. [gimiendo] Se habría paralizado del miedo. La araña seguía bajando. Era negra y peluda. La horrible araña se fue acercando, acercando y ella seguía inmóvil sin saber qué hacer. [gimiendo] Hasta que la horrible araña se paró sobre ella. No sabía qué hacer. No pudo gritar. Entonces pensó y se dijo a sí misma. Qué me importa. Si total, yo solo soy una flor en el jardín. [música alegre]",
+ "words": [
+  {
+   "text": "[música misteriosa]",
+   "start": 11.96,
+   "end": 14.96,
+   "type": "audio_event",
+   "logprob": -0.4523822686211497
+  },
+  {
+   "text": " ",
+   "start": 14.96,
+   "end": 15.04,
+   "type": "spacing",
+   "logprob": -0.004309177864342928
+  },
+  {
+   "text": "Era",
+   "start": 15.06,
+   "end": 15.44,
+   "type": "word",
+   "logprob": -0.0001573438785271719
+  },
+  {
+   "text": " ",
+   "start": 15.44,
+   "end": 15.5,
+   "type": "spacing",
+   "logprob": -2.3841855067985307e-07
+  },
+  {
+   "text": "de",
+   "start": 15.5,
+   "end": 15.62,
+   "type": "word",
+   "logprob": -2.3841855067985307e-07
+  },
+  {
+   "text": " ",
+   "start": 15.62,
+   "end": 15.74,
+   "type": "spacing",
+   "logprob": -1.2636104656849056e-05
+  },
+  {
+   "text": "noche.",
+   "start": 15.74,
+   "end": 16.44,
+   "type": "word",
+   "logprob": -1.070890105362802e-05
+  },
+  {
+   "text": " ",
+   "start": 16.44,
+   "end": 16.44,
+   "type": "spacing",
+   "logprob": -0.0043446677736938
+  },
+  {
+   "text": "Ella",
+   "start": 17.22,
+   "end": 17.58,
+   "type": "word",
+   "logprob": -0.0043446677736938
+  },
+  {
+   "text": " ",
+   "start": 17.58,
+   "end": 17.58,
+   "type": "spacing",
+   "logprob": -0.00021395778458099812
+  },
+  {
+   "text": "estaba",
+   "start": 18.08,
+   "end": 18.58,
+   "type": "word",
+   "logprob": -0.00021395778458099812
+  },
+  {
+   "text": " ",
+   "start": 18.58,
+   "end": 18.62,
+   "type": "spacing",
+   "logprob": -4.768370445162873e-07
+  },
+  {
+   "text": "en",
+   "start": 18.62,
+   "end": 18.7,
+   "type": "word",
+   "logprob": -4.768370445162873e-07
+  },
+  {
+   "text": " ",
+   "start": 18.7,
+   "end": 18.72,
+   "type": "spacing",
+   "logprob": -5.960462772236497e-07
+  },
+  {
+   "text": "el",
+   "start": 18.72,
+   "end": 18.86,
+   "type": "word",
+   "logprob": -5.960462772236497e-07
+  },
+  {
+   "text": " ",
+   "start": 18.86,
+   "end": 18.92,
+   "type": "spacing",
+   "logprob": -1.597391747054644e-05
+  },
+  {
+   "text": "jardín",
+   "start": 18.92,
+   "end": 19.48,
+   "type": "word",
+   "logprob": -1.597391747054644e-05
+  },
+  {
+   "text": " ",
+   "start": 19.48,
+   "end": 19.88,
+   "type": "spacing",
+   "logprob": -2.8132995794294402e-05
+  },
+  {
+   "text": "y",
+   "start": 19.88,
+   "end": 19.92,
+   "type": "word",
+   "logprob": -2.8132995794294402e-05
+  },
+  {
+   "text": " ",
+   "start": 19.92,
+   "end": 20.14,
+   "type": "spacing",
+   "logprob": -6.198863957251888e-06
+  },
+  {
+   "text": "todo",
+   "start": 20.14,
+   "end": 20.4,
+   "type": "word",
+   "logprob": -6.198863957251888e-06
+  },
+  {
+   "text": " ",
+   "start": 20.4,
+   "end": 20.44,
+   "type": "spacing",
+   "logprob": -8.49926145747304e-05
+  },
+  {
+   "text": "estaba",
+   "start": 20.44,
+   "end": 20.98,
+   "type": "word",
+   "logprob": -8.49926145747304e-05
+  },
+  {
+   "text": " ",
+   "start": 20.98,
+   "end": 21.14,
+   "type": "spacing",
+   "logprob": -7.664863369427621e-05
+  },
+  {
+   "text": "muy",
+   "start": 21.14,
+   "end": 21.54,
+   "type": "word",
+   "logprob": -7.664863369427621e-05
+  },
+  {
+   "text": " ",
+   "start": 21.54,
+   "end": 21.6,
+   "type": "spacing",
+   "logprob": -2.3603161025675945e-05
+  },
+  {
+   "text": "oscuro.",
+   "start": 21.6,
+   "end": 22.34,
+   "type": "word",
+   "logprob": -2.0265340672105075e-05
+  },
+  {
+   "text": " ",
+   "start": 22.34,
+   "end": 22.34,
+   "type": "spacing",
+   "logprob": -0.00013243274588603526
+  },
+  {
+   "text": "De",
+   "start": 23.28,
+   "end": 23.38,
+   "type": "word",
+   "logprob": -0.00013243274588603526
+  },
+  {
+   "text": " ",
+   "start": 23.38,
+   "end": 23.44,
+   "type": "spacing",
+   "logprob": -1.311301275563892e-06
+  },
+  {
+   "text": "repente,",
+   "start": 23.44,
+   "end": 24.06,
+   "type": "word",
+   "logprob": -1.2069932466829414e-06
+  },
+  {
+   "text": " ",
+   "start": 24.06,
+   "end": 24.1,
+   "type": "spacing",
+   "logprob": -1.728519782773219e-05
+  },
+  {
+   "text": "una",
+   "start": 24.62,
+   "end": 24.76,
+   "type": "word",
+   "logprob": -1.728519782773219e-05
+  },
+  {
+   "text": " ",
+   "start": 24.76,
+   "end": 24.82,
+   "type": "spacing",
+   "logprob": -2.932505594799295e-05
+  },
+  {
+   "text": "enorme",
+   "start": 24.82,
+   "end": 25.42,
+   "type": "word",
+   "logprob": -2.932505594799295e-05
+  },
+  {
+   "text": " ",
+   "start": 25.42,
+   "end": 25.46,
+   "type": "spacing",
+   "logprob": -0.00014041867689229548
+  },
+  {
+   "text": "araña",
+   "start": 25.46,
+   "end": 26.06,
+   "type": "word",
+   "logprob": -8.496646123603568e-05
+  },
+  {
+   "text": " ",
+   "start": 26.06,
+   "end": 26.4,
+   "type": "spacing",
+   "logprob": -0.00010346830822527409
+  },
+  {
+   "text": "comenzó",
+   "start": 26.4,
+   "end": 26.92,
+   "type": "word",
+   "logprob": -0.00010346830822527409
+  },
+  {
+   "text": " ",
+   "start": 26.92,
+   "end": 26.94,
+   "type": "spacing",
+   "logprob": -3.576278118089249e-07
+  },
+  {
+   "text": "a",
+   "start": 26.96,
+   "end": 27.0,
+   "type": "word",
+   "logprob": -3.576278118089249e-07
+  },
+  {
+   "text": " ",
+   "start": 27.0,
+   "end": 27.04,
+   "type": "spacing",
+   "logprob": -4.0531076592742465e-06
+  },
+  {
+   "text": "bajar",
+   "start": 27.04,
+   "end": 27.38,
+   "type": "word",
+   "logprob": -4.0531076592742465e-06
+  },
+  {
+   "text": " ",
+   "start": 27.38,
+   "end": 27.42,
+   "type": "spacing",
+   "logprob": -5.960462772236497e-07
+  },
+  {
+   "text": "de",
+   "start": 27.42,
+   "end": 27.46,
+   "type": "word",
+   "logprob": -5.960462772236497e-07
+  },
+  {
+   "text": " ",
+   "start": 27.46,
+   "end": 27.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "un",
+   "start": 27.5,
+   "end": 27.6,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 27.6,
+   "end": 27.68,
+   "type": "spacing",
+   "logprob": -0.00014172980445437133
+  },
+  {
+   "text": "árbol",
+   "start": 27.68,
+   "end": 28.04,
+   "type": "word",
+   "logprob": -0.00014172980445437133
+  },
+  {
+   "text": " ",
+   "start": 28.04,
+   "end": 28.16,
+   "type": "spacing",
+   "logprob": -0.0001392267586197704
+  },
+  {
+   "text": "colgando",
+   "start": 28.16,
+   "end": 28.78,
+   "type": "word",
+   "logprob": -6.96133793098852e-05
+  },
+  {
+   "text": " ",
+   "start": 28.78,
+   "end": 28.88,
+   "type": "spacing",
+   "logprob": -1.811964830267243e-05
+  },
+  {
+   "text": "desde",
+   "start": 28.88,
+   "end": 29.26,
+   "type": "word",
+   "logprob": -1.811964830267243e-05
+  },
+  {
+   "text": " ",
+   "start": 29.26,
+   "end": 29.32,
+   "type": "spacing",
+   "logprob": -7.152555099310121e-07
+  },
+  {
+   "text": "su",
+   "start": 29.32,
+   "end": 29.42,
+   "type": "word",
+   "logprob": -7.152555099310121e-07
+  },
+  {
+   "text": " ",
+   "start": 29.42,
+   "end": 29.52,
+   "type": "spacing",
+   "logprob": -2.3603161025675945e-05
+  },
+  {
+   "text": "tela",
+   "start": 29.52,
+   "end": 29.9,
+   "type": "word",
+   "logprob": -2.3603161025675945e-05
+  },
+  {
+   "text": " ",
+   "start": 29.9,
+   "end": 29.9,
+   "type": "spacing",
+   "logprob": -0.012082600966095924
+  },
+  {
+   "text": "y",
+   "start": 30.52,
+   "end": 30.64,
+   "type": "word",
+   "logprob": -0.012082600966095924
+  },
+  {
+   "text": " ",
+   "start": 30.64,
+   "end": 30.7,
+   "type": "spacing",
+   "logprob": -2.5152843591058627e-05
+  },
+  {
+   "text": "ella",
+   "start": 30.76,
+   "end": 31.16,
+   "type": "word",
+   "logprob": -2.5152843591058627e-05
+  },
+  {
+   "text": " ",
+   "start": 31.16,
+   "end": 31.16,
+   "type": "spacing",
+   "logprob": -1.2278481335670222e-05
+  },
+  {
+   "text": "se",
+   "start": 31.6,
+   "end": 31.7,
+   "type": "word",
+   "logprob": -1.2278481335670222e-05
+  },
+  {
+   "text": " ",
+   "start": 31.7,
+   "end": 31.74,
+   "type": "spacing",
+   "logprob": -1.9430925021879375e-05
+  },
+  {
+   "text": "dio",
+   "start": 31.76,
+   "end": 31.92,
+   "type": "word",
+   "logprob": -1.9430925021879375e-05
+  },
+  {
+   "text": " ",
+   "start": 31.92,
+   "end": 32.0,
+   "type": "spacing",
+   "logprob": -9.179073458653875e-06
+  },
+  {
+   "text": "cuenta",
+   "start": 32.0,
+   "end": 32.439,
+   "type": "word",
+   "logprob": -9.179073458653875e-06
+  },
+  {
+   "text": " ",
+   "start": 32.439,
+   "end": 32.56,
+   "type": "spacing",
+   "logprob": -1.4305104514278355e-06
+  },
+  {
+   "text": "que",
+   "start": 32.56,
+   "end": 32.68,
+   "type": "word",
+   "logprob": -1.4305104514278355e-06
+  },
+  {
+   "text": " ",
+   "start": 32.68,
+   "end": 32.759,
+   "type": "spacing",
+   "logprob": -2.4199192921514623e-05
+  },
+  {
+   "text": "iba",
+   "start": 32.759,
+   "end": 32.98,
+   "type": "word",
+   "logprob": -2.4199192921514623e-05
+  },
+  {
+   "text": " ",
+   "start": 32.98,
+   "end": 33.0,
+   "type": "spacing",
+   "logprob": -1.1920928244535389e-07
+  },
+  {
+   "text": "a",
+   "start": 33.0,
+   "end": 33.08,
+   "type": "word",
+   "logprob": -1.1920928244535389e-07
+  },
+  {
+   "text": " ",
+   "start": 33.08,
+   "end": 33.18,
+   "type": "spacing",
+   "logprob": -5.006777428206988e-06
+  },
+  {
+   "text": "caer",
+   "start": 33.18,
+   "end": 33.52,
+   "type": "word",
+   "logprob": -5.006777428206988e-06
+  },
+  {
+   "text": " ",
+   "start": 33.52,
+   "end": 33.62,
+   "type": "spacing",
+   "logprob": -2.634490556374658e-05
+  },
+  {
+   "text": "justo",
+   "start": 33.62,
+   "end": 34.26,
+   "type": "word",
+   "logprob": -2.634490556374658e-05
+  },
+  {
+   "text": " ",
+   "start": 34.26,
+   "end": 34.44,
+   "type": "spacing",
+   "logprob": -7.152555099310121e-07
+  },
+  {
+   "text": "sobre",
+   "start": 34.44,
+   "end": 34.88,
+   "type": "word",
+   "logprob": -7.152555099310121e-07
+  },
+  {
+   "text": " ",
+   "start": 34.88,
+   "end": 35.24,
+   "type": "spacing",
+   "logprob": -4.410646579344757e-05
+  },
+  {
+   "text": "ella.",
+   "start": 35.24,
+   "end": 35.82,
+   "type": "word",
+   "logprob": -3.5666641997522676e-05
+  },
+  {
+   "text": " ",
+   "start": 35.82,
+   "end": 36.12,
+   "type": "spacing",
+   "logprob": -0.0011709030950441957
+  },
+  {
+   "text": "Se",
+   "start": 37.08,
+   "end": 37.18,
+   "type": "word",
+   "logprob": -0.0011709030950441957
+  },
+  {
+   "text": " ",
+   "start": 37.18,
+   "end": 37.34,
+   "type": "spacing",
+   "logprob": -7.986990567587782e-06
+  },
+  {
+   "text": "quiso",
+   "start": 37.34,
+   "end": 37.64,
+   "type": "word",
+   "logprob": -7.986990567587782e-06
+  },
+  {
+   "text": " ",
+   "start": 37.64,
+   "end": 37.72,
+   "type": "spacing",
+   "logprob": -3.6000557884108275e-05
+  },
+  {
+   "text": "mover",
+   "start": 37.72,
+   "end": 38.18,
+   "type": "word",
+   "logprob": -3.6000557884108275e-05
+  },
+  {
+   "text": " ",
+   "start": 38.18,
+   "end": 38.18,
+   "type": "spacing",
+   "logprob": -7.629365427419543e-06
+  },
+  {
+   "text": "y",
+   "start": 38.68,
+   "end": 38.78,
+   "type": "word",
+   "logprob": -7.629365427419543e-06
+  },
+  {
+   "text": " ",
+   "start": 38.78,
+   "end": 38.94,
+   "type": "spacing",
+   "logprob": -1.1920922133867862e-06
+  },
+  {
+   "text": "no",
+   "start": 38.94,
+   "end": 39.1,
+   "type": "word",
+   "logprob": -1.1920922133867862e-06
+  },
+  {
+   "text": " ",
+   "start": 39.1,
+   "end": 39.22,
+   "type": "spacing",
+   "logprob": -2.7418097943154862e-06
+  },
+  {
+   "text": "pudo.",
+   "start": 39.22,
+   "end": 39.66,
+   "type": "word",
+   "logprob": -2.2888152443556465e-06
+  },
+  {
+   "text": " ",
+   "start": 39.66,
+   "end": 39.66,
+   "type": "spacing",
+   "logprob": -0.31412458419799805
+  },
+  {
+   "text": "[gimiendo]",
+   "start": 39.66,
+   "end": 40.38,
+   "type": "audio_event",
+   "logprob": -0.046749873998957504
+  },
+  {
+   "text": " ",
+   "start": 40.38,
+   "end": 40.54,
+   "type": "spacing",
+   "logprob": -3.576278118089249e-07
+  },
+  {
+   "text": "Se",
+   "start": 40.54,
+   "end": 40.64,
+   "type": "word",
+   "logprob": -0.4741753041744232
+  },
+  {
+   "text": " ",
+   "start": 40.64,
+   "end": 40.68,
+   "type": "spacing",
+   "logprob": -0.048679646104574203
+  },
+  {
+   "text": "habría",
+   "start": 40.68,
+   "end": 41.06,
+   "type": "word",
+   "logprob": -0.048679646104574203
+  },
+  {
+   "text": " ",
+   "start": 41.06,
+   "end": 41.16,
+   "type": "spacing",
+   "logprob": -9.691245941212401e-05
+  },
+  {
+   "text": "paralizado",
+   "start": 41.16,
+   "end": 41.92,
+   "type": "word",
+   "logprob": -5.084040981273574e-05
+  },
+  {
+   "text": " ",
+   "start": 41.92,
+   "end": 41.98,
+   "type": "spacing",
+   "logprob": -1.1920928244535389e-07
+  },
+  {
+   "text": "del",
+   "start": 41.98,
+   "end": 42.14,
+   "type": "word",
+   "logprob": -1.1920928244535389e-07
+  },
+  {
+   "text": " ",
+   "start": 42.14,
+   "end": 42.22,
+   "type": "spacing",
+   "logprob": -1.2636104656849056e-05
+  },
+  {
+   "text": "miedo.",
+   "start": 42.22,
+   "end": 42.7,
+   "type": "word",
+   "logprob": -1.889439590740949e-05
+  },
+  {
+   "text": " ",
+   "start": 42.7,
+   "end": 42.7,
+   "type": "spacing",
+   "logprob": -4.0649541915627196e-05
+  },
+  {
+   "text": "La",
+   "start": 43.64,
+   "end": 43.74,
+   "type": "word",
+   "logprob": -4.0649541915627196e-05
+  },
+  {
+   "text": " ",
+   "start": 43.74,
+   "end": 43.8,
+   "type": "spacing",
+   "logprob": -5.6503606174374e-05
+  },
+  {
+   "text": "araña",
+   "start": 43.8,
+   "end": 44.32,
+   "type": "word",
+   "logprob": -3.404521482934797e-05
+  },
+  {
+   "text": " ",
+   "start": 44.32,
+   "end": 44.5,
+   "type": "spacing",
+   "logprob": -0.0005547653418034315
+  },
+  {
+   "text": "seguía",
+   "start": 44.52,
+   "end": 44.98,
+   "type": "word",
+   "logprob": -0.0003698435612022877
+  },
+  {
+   "text": " ",
+   "start": 44.98,
+   "end": 45.02,
+   "type": "spacing",
+   "logprob": -3.6954811548639555e-06
+  },
+  {
+   "text": "bajando.",
+   "start": 45.04,
+   "end": 45.86,
+   "type": "word",
+   "logprob": -4.500140278196341e-06
+  },
+  {
+   "text": " ",
+   "start": 45.86,
+   "end": 45.86,
+   "type": "spacing",
+   "logprob": -3.242440288886428e-05
+  },
+  {
+   "text": "Era",
+   "start": 47.26,
+   "end": 47.56,
+   "type": "word",
+   "logprob": -3.242440288886428e-05
+  },
+  {
+   "text": " ",
+   "start": 47.56,
+   "end": 47.78,
+   "type": "spacing",
+   "logprob": -7.867782187531702e-06
+  },
+  {
+   "text": "negra",
+   "start": 47.8,
+   "end": 48.28,
+   "type": "word",
+   "logprob": -7.867782187531702e-06
+  },
+  {
+   "text": " ",
+   "start": 48.28,
+   "end": 48.32,
+   "type": "spacing",
+   "logprob": -2.7418097943154862e-06
+  },
+  {
+   "text": "y",
+   "start": 48.32,
+   "end": 48.38,
+   "type": "word",
+   "logprob": -2.7418097943154862e-06
+  },
+  {
+   "text": " ",
+   "start": 48.38,
+   "end": 48.62,
+   "type": "spacing",
+   "logprob": -3.933898824470816e-06
+  },
+  {
+   "text": "peluda.",
+   "start": 48.62,
+   "end": 49.44,
+   "type": "word",
+   "logprob": -4.598060562394883e-06
+  },
+  {
+   "text": " ",
+   "start": 49.44,
+   "end": 49.44,
+   "type": "spacing",
+   "logprob": -0.00020561488054227084
+  },
+  {
+   "text": "La",
+   "start": 50.36,
+   "end": 50.48,
+   "type": "word",
+   "logprob": -0.00020561488054227084
+  },
+  {
+   "text": " ",
+   "start": 50.48,
+   "end": 50.54,
+   "type": "spacing",
+   "logprob": -5.209310256759636e-05
+  },
+  {
+   "text": "horrible",
+   "start": 50.54,
+   "end": 51.2,
+   "type": "word",
+   "logprob": -5.209310256759636e-05
+  },
+  {
+   "text": " ",
+   "start": 51.2,
+   "end": 51.26,
+   "type": "spacing",
+   "logprob": -0.00013815402053296566
+  },
+  {
+   "text": "araña",
+   "start": 51.26,
+   "end": 51.86,
+   "type": "word",
+   "logprob": -8.351230012522137e-05
+  },
+  {
+   "text": " ",
+   "start": 51.86,
+   "end": 52.28,
+   "type": "spacing",
+   "logprob": -3.6954811548639555e-06
+  },
+  {
+   "text": "se",
+   "start": 52.28,
+   "end": 52.4,
+   "type": "word",
+   "logprob": -3.6954811548639555e-06
+  },
+  {
+   "text": " ",
+   "start": 52.4,
+   "end": 52.48,
+   "type": "spacing",
+   "logprob": -3.290122185717337e-05
+  },
+  {
+   "text": "fue",
+   "start": 52.48,
+   "end": 52.6,
+   "type": "word",
+   "logprob": -3.290122185717337e-05
+  },
+  {
+   "text": " ",
+   "start": 52.6,
+   "end": 52.66,
+   "type": "spacing",
+   "logprob": -0.0001358893496217206
+  },
+  {
+   "text": "acercando,",
+   "start": 52.66,
+   "end": 53.68,
+   "type": "word",
+   "logprob": -6.894603156979429e-05
+  },
+  {
+   "text": " ",
+   "start": 53.68,
+   "end": 53.76,
+   "type": "spacing",
+   "logprob": -5.6622808187967166e-05
+  },
+  {
+   "text": "acercando",
+   "start": 53.8,
+   "end": 55.04,
+   "type": "word",
+   "logprob": -3.56956479663495e-05
+  },
+  {
+   "text": " ",
+   "start": 55.04,
+   "end": 55.14,
+   "type": "spacing",
+   "logprob": -0.08988045901060104
+  },
+  {
+   "text": "y",
+   "start": 55.14,
+   "end": 55.26,
+   "type": "word",
+   "logprob": -0.08988045901060104
+  },
+  {
+   "text": " ",
+   "start": 55.26,
+   "end": 55.4,
+   "type": "spacing",
+   "logprob": -1.9073304429184645e-05
+  },
+  {
+   "text": "ella",
+   "start": 55.4,
+   "end": 55.78,
+   "type": "word",
+   "logprob": -1.9073304429184645e-05
+  },
+  {
+   "text": " ",
+   "start": 55.78,
+   "end": 55.78,
+   "type": "spacing",
+   "logprob": -0.00035363141796551645
+  },
+  {
+   "text": "seguía",
+   "start": 56.6,
+   "end": 57.16,
+   "type": "word",
+   "logprob": -0.0002357940150711594
+  },
+  {
+   "text": " ",
+   "start": 57.16,
+   "end": 57.2,
+   "type": "spacing",
+   "logprob": -0.0019527667900547385
+  },
+  {
+   "text": "inmóvil",
+   "start": 57.2,
+   "end": 57.94,
+   "type": "word",
+   "logprob": -0.0008985959086982932
+  },
+  {
+   "text": " ",
+   "start": 57.94,
+   "end": 58.14,
+   "type": "spacing",
+   "logprob": -0.0001401803019689396
+  },
+  {
+   "text": "sin",
+   "start": 58.14,
+   "end": 58.38,
+   "type": "word",
+   "logprob": -0.0001401803019689396
+  },
+  {
+   "text": " ",
+   "start": 58.38,
+   "end": 58.54,
+   "type": "spacing",
+   "logprob": -8.344646857949556e-07
+  },
+  {
+   "text": "saber",
+   "start": 58.54,
+   "end": 58.94,
+   "type": "word",
+   "logprob": -8.344646857949556e-07
+  },
+  {
+   "text": " ",
+   "start": 58.94,
+   "end": 59.12,
+   "type": "spacing",
+   "logprob": -6.437280717364047e-06
+  },
+  {
+   "text": "qué",
+   "start": 59.12,
+   "end": 59.3,
+   "type": "word",
+   "logprob": -6.437280717364047e-06
+  },
+  {
+   "text": " ",
+   "start": 59.3,
+   "end": 59.32,
+   "type": "spacing",
+   "logprob": -2.861018856492592e-06
+  },
+  {
+   "text": "hacer.",
+   "start": 59.32,
+   "end": 59.92,
+   "type": "word",
+   "logprob": -9.119371422154169e-06
+  },
+  {
+   "text": " ",
+   "start": 59.92,
+   "end": 59.92,
+   "type": "spacing",
+   "logprob": -0.0013266343157738447
+  },
+  {
+   "text": "[gimiendo]",
+   "start": 59.92,
+   "end": 61.7,
+   "type": "audio_event",
+   "logprob": -0.003007912541306723
+  },
+  {
+   "text": " ",
+   "start": 61.7,
+   "end": 61.7,
+   "type": "spacing",
+   "logprob": -6.198863957251888e-06
+  },
+  {
+   "text": "Hasta",
+   "start": 61.7,
+   "end": 62.04,
+   "type": "word",
+   "logprob": -0.0009215399040840566
+  },
+  {
+   "text": " ",
+   "start": 62.04,
+   "end": 62.12,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "que",
+   "start": 62.12,
+   "end": 62.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 62.24,
+   "end": 62.3,
+   "type": "spacing",
+   "logprob": -1.311301275563892e-06
+  },
+  {
+   "text": "la",
+   "start": 62.3,
+   "end": 62.38,
+   "type": "word",
+   "logprob": -1.311301275563892e-06
+  },
+  {
+   "text": " ",
+   "start": 62.38,
+   "end": 62.42,
+   "type": "spacing",
+   "logprob": -2.52720492426306e-05
+  },
+  {
+   "text": "horrible",
+   "start": 62.42,
+   "end": 62.84,
+   "type": "word",
+   "logprob": -2.52720492426306e-05
+  },
+  {
+   "text": " ",
+   "start": 62.84,
+   "end": 62.88,
+   "type": "spacing",
+   "logprob": -9.440929716220126e-05
+  },
+  {
+   "text": "araña",
+   "start": 62.88,
+   "end": 63.36,
+   "type": "word",
+   "logprob": -7.104580145096406e-05
+  },
+  {
+   "text": " ",
+   "start": 63.36,
+   "end": 63.36,
+   "type": "spacing",
+   "logprob": -7.867782187531702e-06
+  },
+  {
+   "text": "se",
+   "start": 63.84,
+   "end": 63.96,
+   "type": "word",
+   "logprob": -7.867782187531702e-06
+  },
+  {
+   "text": " ",
+   "start": 63.96,
+   "end": 64.08,
+   "type": "spacing",
+   "logprob": -2.0265558760002023e-06
+  },
+  {
+   "text": "paró",
+   "start": 64.08,
+   "end": 64.4,
+   "type": "word",
+   "logprob": -1.579521544670115e-06
+  },
+  {
+   "text": " ",
+   "start": 64.4,
+   "end": 64.5,
+   "type": "spacing",
+   "logprob": -3.576278118089249e-07
+  },
+  {
+   "text": "sobre",
+   "start": 64.5,
+   "end": 64.84,
+   "type": "word",
+   "logprob": -3.576278118089249e-07
+  },
+  {
+   "text": " ",
+   "start": 64.84,
+   "end": 65.08,
+   "type": "spacing",
+   "logprob": -7.450303382938728e-05
+  },
+  {
+   "text": "ella.",
+   "start": 65.099,
+   "end": 65.8,
+   "type": "word",
+   "logprob": -6.003158005114528e-05
+  },
+  {
+   "text": " ",
+   "start": 65.8,
+   "end": 65.8,
+   "type": "spacing",
+   "logprob": -0.002487067598849535
+  },
+  {
+   "text": "No",
+   "start": 67.12,
+   "end": 67.24,
+   "type": "word",
+   "logprob": -0.002487067598849535
+  },
+  {
+   "text": " ",
+   "start": 67.24,
+   "end": 67.34,
+   "type": "spacing",
+   "logprob": -3.3378546504536644e-06
+  },
+  {
+   "text": "sabía",
+   "start": 67.34,
+   "end": 67.74,
+   "type": "word",
+   "logprob": -3.3378546504536644e-06
+  },
+  {
+   "text": " ",
+   "start": 67.74,
+   "end": 67.78,
+   "type": "spacing",
+   "logprob": -1.7404405298293568e-05
+  },
+  {
+   "text": "qué",
+   "start": 67.78,
+   "end": 67.86,
+   "type": "word",
+   "logprob": -1.7404405298293568e-05
+  },
+  {
+   "text": " ",
+   "start": 67.86,
+   "end": 67.88,
+   "type": "spacing",
+   "logprob": -2.3841830625315197e-06
+  },
+  {
+   "text": "hacer.",
+   "start": 67.88,
+   "end": 68.24,
+   "type": "word",
+   "logprob": -0.0008744174436590887
+  },
+  {
+   "text": " ",
+   "start": 68.24,
+   "end": 68.28,
+   "type": "spacing",
+   "logprob": -3.135155202471651e-05
+  },
+  {
+   "text": "No",
+   "start": 68.84,
+   "end": 68.92,
+   "type": "word",
+   "logprob": -3.135155202471651e-05
+  },
+  {
+   "text": " ",
+   "start": 68.92,
+   "end": 69.04,
+   "type": "spacing",
+   "logprob": -5.364403477869928e-06
+  },
+  {
+   "text": "pudo",
+   "start": 69.04,
+   "end": 69.3,
+   "type": "word",
+   "logprob": -5.364403477869928e-06
+  },
+  {
+   "text": " ",
+   "start": 69.3,
+   "end": 69.34,
+   "type": "spacing",
+   "logprob": -1.6331539882230572e-05
+  },
+  {
+   "text": "gritar.",
+   "start": 69.36,
+   "end": 69.82,
+   "type": "word",
+   "logprob": -6.5564699899109e-06
+  },
+  {
+   "text": " ",
+   "start": 69.82,
+   "end": 69.82,
+   "type": "spacing",
+   "logprob": -4.649054244509898e-05
+  },
+  {
+   "text": "Entonces",
+   "start": 70.28,
+   "end": 71.04,
+   "type": "word",
+   "logprob": -4.649054244509898e-05
+  },
+  {
+   "text": " ",
+   "start": 71.04,
+   "end": 71.42,
+   "type": "spacing",
+   "logprob": -0.28119736909866333
+  },
+  {
+   "text": "pensó",
+   "start": 71.42,
+   "end": 71.88,
+   "type": "word",
+   "logprob": -0.2249580621718678
+  },
+  {
+   "text": " ",
+   "start": 71.88,
+   "end": 72.08,
+   "type": "spacing",
+   "logprob": -7.152531907195225e-06
+  },
+  {
+   "text": "y",
+   "start": 72.08,
+   "end": 72.18,
+   "type": "word",
+   "logprob": -7.152531907195225e-06
+  },
+  {
+   "text": " ",
+   "start": 72.18,
+   "end": 72.26,
+   "type": "spacing",
+   "logprob": -3.576278118089249e-07
+  },
+  {
+   "text": "se",
+   "start": 72.26,
+   "end": 72.4,
+   "type": "word",
+   "logprob": -3.576278118089249e-07
+  },
+  {
+   "text": " ",
+   "start": 72.4,
+   "end": 72.44,
+   "type": "spacing",
+   "logprob": -1.9073468138230965e-06
+  },
+  {
+   "text": "dijo",
+   "start": 72.44,
+   "end": 72.84,
+   "type": "word",
+   "logprob": -1.9073468138230965e-06
+  },
+  {
+   "text": " ",
+   "start": 72.84,
+   "end": 72.9,
+   "type": "spacing",
+   "logprob": -2.884823152271565e-05
+  },
+  {
+   "text": "a",
+   "start": 72.9,
+   "end": 73.0,
+   "type": "word",
+   "logprob": -2.884823152271565e-05
+  },
+  {
+   "text": " ",
+   "start": 73.0,
+   "end": 73.1,
+   "type": "spacing",
+   "logprob": -2.0265558760002023e-06
+  },
+  {
+   "text": "sí",
+   "start": 73.1,
+   "end": 73.22,
+   "type": "word",
+   "logprob": -2.0265558760002023e-06
+  },
+  {
+   "text": " ",
+   "start": 73.22,
+   "end": 73.3,
+   "type": "spacing",
+   "logprob": -0.00011073929636040702
+  },
+  {
+   "text": "misma.",
+   "start": 73.3,
+   "end": 73.72,
+   "type": "word",
+   "logprob": -0.04710918650501602
+  },
+  {
+   "text": " ",
+   "start": 73.72,
+   "end": 73.72,
+   "type": "spacing",
+   "logprob": -7.152555099310121e-07
+  },
+  {
+   "text": "Qué",
+   "start": 74.2,
+   "end": 74.38,
+   "type": "word",
+   "logprob": -0.2606036067008972
+  },
+  {
+   "text": " ",
+   "start": 74.38,
+   "end": 74.42,
+   "type": "spacing",
+   "logprob": -4.470248313737102e-05
+  },
+  {
+   "text": "me",
+   "start": 74.42,
+   "end": 74.5,
+   "type": "word",
+   "logprob": -4.470248313737102e-05
+  },
+  {
+   "text": " ",
+   "start": 74.5,
+   "end": 74.5,
+   "type": "spacing",
+   "logprob": -5.125986263010418e-06
+  },
+  {
+   "text": "importa.",
+   "start": 74.5,
+   "end": 75.08,
+   "type": "word",
+   "logprob": -0.00013862799397657
+  },
+  {
+   "text": " ",
+   "start": 75.08,
+   "end": 75.08,
+   "type": "spacing",
+   "logprob": -0.005239564459770918
+  },
+  {
+   "text": "Si",
+   "start": 75.62,
+   "end": 75.76,
+   "type": "word",
+   "logprob": -0.005239564459770918
+  },
+  {
+   "text": " ",
+   "start": 75.76,
+   "end": 75.8,
+   "type": "spacing",
+   "logprob": -0.00014208737411536276
+  },
+  {
+   "text": "total,",
+   "start": 75.8,
+   "end": 76.14,
+   "type": "word",
+   "logprob": -0.00011888298157221773
+  },
+  {
+   "text": " ",
+   "start": 76.14,
+   "end": 76.14,
+   "type": "spacing",
+   "logprob": -0.00026294111739844084
+  },
+  {
+   "text": "yo",
+   "start": 76.88,
+   "end": 76.96,
+   "type": "word",
+   "logprob": -0.00026294111739844084
+  },
+  {
+   "text": " ",
+   "start": 76.96,
+   "end": 77.04,
+   "type": "spacing",
+   "logprob": -9.393251093570143e-05
+  },
+  {
+   "text": "solo",
+   "start": 77.04,
+   "end": 77.28,
+   "type": "word",
+   "logprob": -9.393251093570143e-05
+  },
+  {
+   "text": " ",
+   "start": 77.28,
+   "end": 77.42,
+   "type": "spacing",
+   "logprob": -1.2874520507466514e-05
+  },
+  {
+   "text": "soy",
+   "start": 77.42,
+   "end": 77.6,
+   "type": "word",
+   "logprob": -1.2874520507466514e-05
+  },
+  {
+   "text": " ",
+   "start": 77.6,
+   "end": 77.64,
+   "type": "spacing",
+   "logprob": -2.50339189733495e-06
+  },
+  {
+   "text": "una",
+   "start": 77.64,
+   "end": 77.82,
+   "type": "word",
+   "logprob": -2.50339189733495e-06
+  },
+  {
+   "text": " ",
+   "start": 77.82,
+   "end": 77.9,
+   "type": "spacing",
+   "logprob": -6.151010165922344e-05
+  },
+  {
+   "text": "flor",
+   "start": 77.9,
+   "end": 78.12,
+   "type": "word",
+   "logprob": -6.151010165922344e-05
+  },
+  {
+   "text": " ",
+   "start": 78.12,
+   "end": 78.16,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "en",
+   "start": 78.16,
+   "end": 78.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 78.24,
+   "end": 78.28,
+   "type": "spacing",
+   "logprob": -1.4305104514278355e-06
+  },
+  {
+   "text": "el",
+   "start": 78.28,
+   "end": 78.42,
+   "type": "word",
+   "logprob": -1.4305104514278355e-06
+  },
+  {
+   "text": " ",
+   "start": 78.42,
+   "end": 78.46,
+   "type": "spacing",
+   "logprob": -7.867782187531702e-06
+  },
+  {
+   "text": "jardín.",
+   "start": 78.46,
+   "end": 78.86,
+   "type": "word",
+   "logprob": -6.773188787129974e-05
+  },
+  {
+   "text": " ",
+   "start": 78.86,
+   "end": 78.92,
+   "type": "spacing",
+   "logprob": -0.0031785464379936457
+  },
+  {
+   "text": "[música alegre]",
+   "start": 78.92,
+   "end": 94.06,
+   "type": "audio_event",
+   "logprob": -0.041857930263055704
+  }
+ ],
+ "transcription_id": "j7ADma9NPUsS361La2Yz",
+ "audio_duration_secs": 94.1226875
+}

@@ -1,0 +1,52 @@
+# audioPrime Natural
+
+Turns a Spanish podcast or video into a listening episode where each natural chunk of Spanish is **primed by a short, natural English line first**, then plays in the speaker's real voice. Episodes are published to a **private podcast feed** so your podcast app keeps your place and shows chapters.
+
+This project is separate from the audioPrime app (`~/Projects/audioPrime`). It only borrows the app's ffmpeg and ElevenLabs key, and leaves the app untouched.
+
+## What's here
+
+| Path | What it is |
+|---|---|
+| `docs/plan.md` | The design (v3), which passed the 5-reviewer panel |
+| `docs/decisions.md` | Every preference you've stated, with the inferred *why*. **Read this first when shaping anything.** |
+| `docs/history/` | Earlier plan versions |
+| `examples/example-01/` | "La araña": kids' story, 14 hand-made chunks, two audio versions |
+| `examples/example-02/` | Mextalki #192, 8:02–8:43: two-speaker podcast, 12 chunks |
+| `tools/build_example.py` | Builds an example's audio from `source.mp3` + `scribe.json` + `chunks.json` |
+
+## How an episode is made
+
+1. **Fetch:** YouTube links directly; Spotify links via the show's public feed. Spotify-only shows won't work.
+2. **Transcribe:** ElevenLabs Scribe, with word timings, speakers and confidence.
+3. **Chunk:** cut where the speech naturally breaks (pauses, punctuation, clause ends), within length limits for your level.
+4. **Prime:** Claude Code writes natural English for each chunk: no giving away what comes later, vague wording where the transcript is unsure, short replies left Spanish-only.
+5. **Voice:** ElevenLabs (George) speaks the primes. Each prime is cached, so it's only paid for once.
+6. **Build:** English prime → Spanish chunk, matched loudness, chapters titled by topic.
+7. **Publish:** upload to Cloudflare R2 and update `feed.xml`, which you follow in Apple Podcasts.
+
+## Build plan
+
+| Step | What | Check |
+|---|---|---|
+| 0 | **You:** create the Cloudflare account and R2 bucket, then `npx wrangler login` | Done once |
+| 1 | Publish script: M4A with chapters, upload, `feed.xml` | Example 02 plays in Apple Podcasts, remembers your place and shows chapters |
+| 2 | `natural_interleave/`, the chunking algorithm, with tests | Fixes the weak cuts in Examples 01 and 02 |
+| 3 | One-link Claude Code skill: link → finished episode in your feed | — |
+| 4 | First full episode; your reactions logged in `docs/decisions.md` | — |
+
+**Defaults:**
+- English → Spanish for every chunk
+- intermediate level (8–22 syllables)
+- George as the English voice
+- the other host's backchannels left Spanish-only
+
+**Later:** the separate-model judge, dictation probes, Spanish-first "sandwich" mode, and a second transcriber for cross-checking.
+
+## Rebuilding an example
+
+```bash
+~/Projects/audioPrime/.venv/bin/python tools/build_example.py ~/Projects/audioPrime examples/example-02
+```
+
+Example 01 has its own `build.py`, because its chunks are hardcoded; it needs the original story MP3 as an argument. Primes already in `primes/` are reused and never regenerated.

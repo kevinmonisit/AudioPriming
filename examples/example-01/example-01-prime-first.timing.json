@@ -1,0 +1,170 @@
+[
+ {
+  "chunk": 1,
+  "part": "en",
+  "start": 3.0,
+  "end": 4.985
+ },
+ {
+  "chunk": 1,
+  "part": "es",
+  "start": 5.285,
+  "end": 9.825
+ },
+ {
+  "chunk": 2,
+  "part": "en",
+  "start": 10.425,
+  "end": 12.543
+ },
+ {
+  "chunk": 2,
+  "part": "es",
+  "start": 12.843,
+  "end": 15.473
+ },
+ {
+  "chunk": 3,
+  "part": "en",
+  "start": 16.073,
+  "end": 19.788
+ },
+ {
+  "chunk": 3,
+  "part": "es",
+  "start": 20.088,
+  "end": 25.008
+ },
+ {
+  "chunk": 4,
+  "part": "en",
+  "start": 25.608,
+  "end": 26.715
+ },
+ {
+  "chunk": 4,
+  "part": "es",
+  "start": 27.015,
+  "end": 28.885
+ },
+ {
+  "chunk": 5,
+  "part": "en",
+  "start": 29.485,
+  "end": 32.178
+ },
+ {
+  "chunk": 5,
+  "part": "es",
+  "start": 32.478,
+  "end": 37.948
+ },
+ {
+  "chunk": 6,
+  "part": "en",
+  "start": 38.548,
+  "end": 40.18
+ },
+ {
+  "chunk": 6,
+  "part": "es",
+  "start": 40.48,
+  "end": 43.95
+ },
+ {
+  "chunk": 7,
+  "part": "en",
+  "start": 44.55,
+  "end": 46.026
+ },
+ {
+  "chunk": 7,
+  "part": "es",
+  "start": 46.326,
+  "end": 48.636
+ },
+ {
+  "chunk": 8,
+  "part": "en",
+  "start": 49.236,
+  "end": 52.301
+ },
+ {
+  "chunk": 8,
+  "part": "es",
+  "start": 52.601,
+  "end": 58.571
+ },
+ {
+  "chunk": 9,
+  "part": "en",
+  "start": 59.171,
+  "end": 61.818
+ },
+ {
+  "chunk": 9,
+  "part": "es",
+  "start": 62.118,
+  "end": 66.948
+ },
+ {
+  "chunk": 10,
+  "part": "en",
+  "start": 67.548,
+  "end": 70.029
+ },
+ {
+  "chunk": 10,
+  "part": "es",
+  "start": 70.329,
+  "end": 76.939
+ },
+ {
+  "chunk": 11,
+  "part": "en",
+  "start": 77.539,
+  "end": 80.526
+ },
+ {
+  "chunk": 11,
+  "part": "es",
+  "start": 80.826,
+  "end": 84.996
+ },
+ {
+  "chunk": 12,
+  "part": "en",
+  "start": 85.596,
+  "end": 88.104
+ },
+ {
+  "chunk": 12,
+  "part": "es",
+  "start": 88.404,
+  "end": 91.274
+ },
+ {
+  "chunk": 13,
+  "part": "en",
+  "start": 91.874,
+  "end": 93.573
+ },
+ {
+  "chunk": 13,
+  "part": "es",
+  "start": 93.873,
+  "end": 97.483
+ },
+ {
+  "chunk": 14,
+  "part": "en",
+  "start": 98.083,
+  "end": 101.434
+ },
+ {
+  "chunk": 14,
+  "part": "es",
+  "start": 101.734,
+  "end": 106.524
+ }
+]

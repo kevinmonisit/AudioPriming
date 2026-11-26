@@ -1,0 +1,30 @@
+{
+  "title": "Example 02 — Mextalki #192, 8:02–8:43", "output": "example-02",
+  "chunks": [
+    {"first": "Pero", "last": "documento", "mode": "P",
+     "prime": "But you see, you kind of have to give them a document,"},
+    {"first": "y", "last": "cambio.", "mode": "P",
+     "prime": "and they give you the document in return.",
+     "note": "gist: 'Script' is a low-confidence word (52%), so the prime doesn't name it"},
+    {"first": "Ajá.", "last": "sé.", "mode": "N",
+     "note": "the other host's backchannel; played in Spanish only"},
+    {"first": "Bueno,", "last": "ahí.", "mode": "P",
+     "prime": "Well, that's where I found it."},
+    {"first": "No", "last": "bla.", "mode": "P",
+     "prime": "I didn't find it on the official website of blah, blah, blah."},
+    {"first": "Pero", "last": "va\".", "mode": "P",
+     "prime": "But you're like, \"Okay, fine.\""},
+    {"first": "Total,", "last": "morra", "mode": "P",
+     "prime": "So anyway, we paid this girl"},
+    {"first": "para", "last": "documento.", "mode": "P",
+     "prime": "to officially translate the document."},
+    {"first": "Lo", "last": "todo.", "mode": "P",
+     "prime": "She stamped it, signed it, everything."},
+    {"first": "Lo", "last": "juzgado", "mode": "P",
+     "prime": "We took it in. Today we went back to the courthouse,"},
+    {"first": "y", "last": "dijo:", "mode": "P",
+     "prime": "and before that, my dad told me:"},
+    {"first": "\"La", "last": "dinero.", "mode": "P",
+     "prime": "\"Honestly, I think he wants money.\""}
+  ]
+}
