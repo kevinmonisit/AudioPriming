@@ -54,6 +54,8 @@ Every inter-word gap is a candidate. Score = Scribe gap + Silero VAD (ONNX) spee
 LLM over ~5-minute overlapping windows; spans as word-index ranges verified by code. Marks: clause boundaries; semantic-unit completeness; MWEs/idioms (soft cost, unioned with a curated per-dialect lexicon); discourse markers ("o sea", "pues", "bueno", "che") as **preferred** cuts; false starts/fillers (never primed); per-speaker dialect and register.
 
 ### 5.3 DP — all constraints soft
+> **Exact formulas and weights: [chunking.md](chunking.md).** This section describes the ingredients.
+
 Segment cost = syllable-band penalty (level: beginner ≈ 8–12 syllables, advanced ≈ full clause) + weak-boundary penalty + incomplete-semantic-unit penalty + MWE-split penalty + speaker-change crossing (large, finite).
 - Backchannels < 0.7 s fold into the surrounding chunk.
 - **Overlap:** words from different speakers whose timestamps overlap, or rapid alternation with near-zero gaps → uncuttable region. (pyannote OSD deferred.)
