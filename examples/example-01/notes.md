@@ -52,13 +52,16 @@ Outro music trimmed.
 Files in this folder:
 - `example-01-prime-first.mp3` (1:52): every chunk English → Spanish.
 - `example-01-sandwich-ending.mp3` (1:57): the same, except the punchline is Spanish → English → Spanish (choice A, option b).
+- `chunks.json` / `chunks-sandwich-ending.json`: the chunk plan for each version. They differ only in the last chunk's mode.
+
+Rebuild with `.venv/bin/python tools/build_example.py examples/example-01 [chunks file]`.
 
 How it was made:
 - **Word timings:** ElevenLabs Scribe, saved in `scribe.json`.
 - **Voice:** English by **George** (ElevenLabs Flash v2.5), with neighbouring lines passed in for smoother intonation.
 - **Spanish cuts:** at real word boundaries, with 15 ms fades.
 - **Gaps:** 0.3 s before each Spanish chunk and 0.6 s after it.
-- **Loudness:** the English is matched to the Spanish, then set 1 dB quieter.
+- **Loudness:** the English is matched to the Spanish, then set 1 dB quieter. The whole mix is at podcast loudness (−16 LUFS).
 - **Background sounds:** the two moans in the recording stay with the chunk they follow.
 
 What the real timings showed about this hand-made chunking:

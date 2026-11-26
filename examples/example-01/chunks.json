@@ -1,0 +1,19 @@
+{
+  "title": "Example 01 — La araña (Cuentos Medio de Miedo)", "intro": [12.2, 2.6], "outro": [79.0, 4.5], "output": "example-01-prime-first",
+  "chunks": [
+    {"first": "Era", "last": "jardín", "mode": "P", "prime": "It was night, and she was out in the garden."},
+    {"first": "y", "last": "oscuro.", "mode": "P", "prime": "And everything was really dark."},
+    {"first": "De", "last": "árbol", "mode": "P", "prime": "Suddenly, a huge spider started coming down from a tree,"},
+    {"first": "colgando", "last": "tela", "mode": "P", "prime": "hanging from its web,"},
+    {"first": "y", "last": "ella.", "mode": "P", "prime": "and she realized it was going to land right on top of her."},
+    {"first": "Se", "last": "pudo.", "mode": "P", "prime": "She tried to move, but she couldn't."},
+    {"first": "Se", "last": "miedo.", "mode": "P", "prime": "Had she frozen with fear?"},
+    {"first": "La", "last": "peluda.", "mode": "P", "prime": "The spider kept coming down. It was black and hairy."},
+    {"first": "La", "last": "acercando", "mode": "P", "prime": "The horrible spider came closer, and closer,"},
+    {"first": "y", "last": "hacer.", "mode": "P", "prime": "and she stayed frozen, not knowing what to do."},
+    {"first": "Hasta", "last": "ella.", "mode": "P", "prime": "Until the horrible spider landed right on her."},
+    {"first": "No", "last": "gritar.", "mode": "P", "prime": "She didn't know what to do. She couldn't scream."},
+    {"first": "Entonces", "last": "misma.", "mode": "P", "prime": "Then she thought, and said to herself:"},
+    {"first": "Qué", "last": "jardín.", "mode": "P", "prime": "“What do I care? I'm just a flower in the garden anyway.”"}
+  ]
+}

@@ -1,11 +1,12 @@
 """Build an interleaved audio example from hand-written chunks.
 
-Usage: .venv/bin/python tools/build_example.py <example dir>
+Usage: .venv/bin/python tools/build_example.py <example dir> [chunks file, default chunks.json]
 
 The example dir must contain:
   source.mp3    the original audio
   scribe.json   ElevenLabs Scribe output with word timings
-  chunks.json   {"chunks": [{"first", "last", "mode": "P"|"N"|"S", "prime"}...],
+  chunks.json   (or another file named on the command line, e.g. a variant)
+                {"chunks": [{"first", "last", "mode": "P"|"N"|"S", "prime"}...],
                  optional "intro": [start, dur], "outro": [start, dur]}
 Each chunk spans the words from `first` to `last` (raw Scribe text), searched in
 order from the end of the previous chunk.
@@ -23,6 +24,7 @@ import requests
 from common import ffmpeg_path, secret
 
 ex = Path(sys.argv[1]).resolve()
+spec_file = sys.argv[2] if len(sys.argv) > 2 else "chunks.json"
 
 FF = ffmpeg_path()
 SR = 44100
@@ -34,7 +36,7 @@ FADE = 0.015
 EN_GAIN_OFFSET_DB = -1.0
 HEADROOM = 10 ** (-1.5 / 20)
 
-spec = json.loads((ex / "chunks.json").read_text())
+spec = json.loads((ex / spec_file).read_text())
 chunks = spec["chunks"]
 items = [w for w in json.loads((ex / "scribe.json").read_text())["words"] if w["type"] != "spacing"]
 src = ex / "source.mp3"

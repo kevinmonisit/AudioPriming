@@ -59,4 +59,4 @@ cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY
 .venv/bin/python tools/build_example.py examples/example-02
 ```
 
-Example 01 has its own `build.py`, because its chunks are hardcoded; it needs the original story MP3 as an argument. Primes already in `primes/` are reused and never regenerated. To transcribe new audio: `.venv/bin/python tools/transcribe.py <audio.mp3> <out.json>`.
+Add a chunks file name to build a variant, e.g. `examples/example-01 chunks-sandwich-ending.json`. Primes already in `primes/` are reused and never regenerated. `source.mp3` (the original clip) stays local and is needed to rebuild. To transcribe new audio: `.venv/bin/python tools/transcribe.py <audio.mp3> <out.json>`.

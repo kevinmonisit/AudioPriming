@@ -1,6 +1,5 @@
-# Audio from other people's shows (copyrighted): kept local, not published
+# Original downloaded clips stay local; the finished interleaved examples are committed
 source.mp3
-examples/*/example-*.mp3
 # Generated English primes are ours and are committed (re-voicing them costs credits)
 
 .DS_Store
