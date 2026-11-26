@@ -18,6 +18,7 @@ cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY
 |---|---|
 | `GLOSSARY.md` | The words we use: source, primed episode, show, recipe, chunk, prime, chapter, credit ledger |
 | `docs/adr/` | Decision records for choices that are hard to undo (hosting, Spotify links) |
+| `docs/pipeline.md` | Every step from a pasted link to a published episode, including how the translation is written |
 | `docs/plan.md` | The design (v3), which passed the 5-reviewer panel |
 | `docs/decisions.md` | Every preference you've stated, with the inferred *why*. **Read this first when shaping anything.** |
 | `docs/history/` | Earlier plan versions |
@@ -38,6 +39,8 @@ cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY
 | `library/` | *(local only)* The feed and your primed episodes, laid out exactly as they are in R2 |
 
 ## How an episode is made
+
+In short (the full version, with every rule, is [docs/pipeline.md](docs/pipeline.md)):
 
 1. **Fetch:** YouTube and Apple Podcasts links directly; Spotify links via the same episode in Apple's directory, else on YouTube. Spotify-only shows won't work.
 2. **Transcribe:** ElevenLabs Scribe, with word timings, speakers and confidence.
