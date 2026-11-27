@@ -17,12 +17,29 @@ Run everything from the project root with `.venv/bin/python`. `W` below is the w
 - Clip: only if the user asks for part of the source.
 - If intake says "Can't make this one", tell the user that in one line and stop.
 - If it printed a `matched:` line, tell the user what was matched so they can catch a wrong episode.
+- If it printed an `ads:` line saying ads were inserted, they are removed in step 2 (below). If it says the ads can't be checked (the feed gives no length), tell the user and carry on: nothing is removed.
 
 ## 2. Confirm the cost (required)
 
 Show the user the title, the show, the length and intake's `cost:` line (transcription only; the English voice is Kokoro, free), plus `.venv/bin/python tools/ledger.py show`.
 
+If intake printed an `ads:` line with inserted ads, make it ONE combined question: the ad minutes, the second download (its size, and that it comes from the same podcast feed), and the transcription cost for the ad-free length. Never transcribe the version with ads unless the user says so.
+
 Ask one yes/no question. Spend nothing until they say yes.
+
+On yes, with ads, before transcribing:
+
+```
+.venv/bin/python tools/deads.py W --download
+```
+
+Exit 0: `W/source.mp3` is now the ad-free file; go on. Any other exit: nothing was changed. Tell the user what it printed. For exit 2, read `W/ads.json` and show the `candidates` (times, lengths) and the unknown silent stretches, and let them decide: cut some (`.venv/bin/python tools/deads.py W --copy2 W/copy2.mp3 --also-cut m:ss-m:ss`, copy-1 time), or go on with the ads in. Exit 3 (the host served the same file twice) and exit 5 (too little shared audio): say so; the user chooses whether to transcribe with the ads. An `--also-cut` clip refers to the ad-free timeline afterwards.
+
+**Exit 2 because the same ad is in both copies (the usual case).** The `shared_stretch` candidates are just windows the length of the surplus next to each cut; they are mostly episode, so never offer them as cuts. Instead:
+- A shared stretch shorter than ~2 min with a cut on both sides (look at `shared` and `cuts` in `ads.json`) is an ad that landed in both copies: include it with `--also-cut`.
+- Offer the user to find the rest in the transcript (costs only the leftover minutes of transcription). On yes, write the clean file anyway: `.venv/bin/python tools/deads.py W --copy2 W/copy2.mp3 [--also-cut …] --keep-rest`. Its `ads.json` status is `partial`.
+- After step 3 (transcribe and chunk), and before `primes.py export`: work out where each cut joins in the clean timeline (sum of the kept stretches before it), and read `W/scribe.json` for a minute or two around each join and the very start and end. Leftover ads sit right next to the joins: sponsor reads (often in English), "visit ….com", promo codes, network promos. The episode resumes at the show's own cue ("Esto es Radio Ambulante", "Estamos de vuelta…").
+- Remove the chunks that lie entirely inside those ad spans from `W/chunks.json` (the build only plays chunks, so the audio between them is skipped). Record each span in `ads.json` as `transcript_cuts` (`clean_start`, `clean_end`, `what`), and tell the user what was dropped. Check that the removed total roughly closes the gap between the file and the feed.
 
 If the cost line says NOT ENOUGH, tell them it can't be made this month and stop. Never make part of an episode.
 
@@ -92,6 +109,7 @@ Tell the user:
 - that it's in their audioPrime feed (pull to refresh in Apple Podcasts)
 - the number of chunks and the length
 - the credits left (`tools/ledger.py show`; only transcription used any)
+- if ads were removed: "Removed N ads (m:ss)" (from `W/ads.json`: the number of cuts and `removed_seconds`, plus any `transcript_cuts`)
 
 Don't print the feed URL or the library token unless they ask. Don't commit anything under `work/` or `library/`.
 

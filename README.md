@@ -23,7 +23,7 @@ flowchart TD
 
     subgraph S1["STEP 1 - Scripts make a draft"]
         direction TB
-        intake["intake.py<br/>find audio, clip it, estimate cost"]
+        intake["intake.py<br/>find audio, clip it, estimate cost<br/>(deads.py removes podcast ads)"]
         confirm{{"You confirm the cost"}}
         transcribe["transcribe.py<br/>ElevenLabs Scribe<br/>COSTS CREDITS"]
         chunk["chunk.py<br/>chunking algorithm<br/>DRAFT chunks"]
@@ -64,7 +64,7 @@ The orange step costs credits. The green step is where Claude stops and asks you
 
 ### Step 1: scripts make a draft
 
-- **Intake** finds the audio. YouTube and Apple Podcasts links work directly. A Spotify link is matched to the same episode in Apple's directory, else on YouTube; Spotify-only shows can't be made. It clips the audio if you asked, and estimates the cost.
+- **Intake** finds the audio. YouTube and Apple Podcasts links work directly. A Spotify link is matched to the same episode in Apple's directory, else on YouTube; Spotify-only shows can't be made. It clips the audio if you asked, and estimates the cost. For podcasts whose file is longer than the feed says, it reports the inserted ads; with your yes, `deads.py` downloads a second copy and cuts what differs between the two (the ads), before anything is transcribed (D17).
 - **Confirm.** You say yes or no. If you don't have enough credits, the answer is "can't make it": no partial episodes.
 - **Transcribe.** ElevenLabs Scribe gives every word a start, an end, a confidence and a speaker. The transcript is never edited.
 - **Chunk.** The chunking algorithm scores every gap between words (pause, punctuation, clause end, speaker change) and picks the cheapest set of cuts that keeps each chunk inside the level's syllable range. It is good at pauses and sometimes wrong about meaning, so its output is only a draft.
@@ -133,6 +133,7 @@ npx wrangler login                   # once, for uploads to Cloudflare R2
 | `.claude/skills/manage-library/` | The skill for renaming, deleting and listing primed episodes by naming them loosely |
 | `natural_interleave/` | The chunker (stdlib only), with tests |
 | `tools/intake.py` | Link to work folder: finds the audio, clips it, estimates the cost |
+| `tools/deads.py` | Removes inserted podcast ads by comparing two downloads (`clean.mp3`, `ads.json`) |
 | `tools/transcribe.py` | Word timings and speakers from ElevenLabs Scribe |
 | `tools/chunk.py` | Runs the chunker on a transcript and prints or saves the draft chunks |
 | `tools/primes.py` | Hands the draft to the prime writer, checks what comes back, validates summary and chapters |

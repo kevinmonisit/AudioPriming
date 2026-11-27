@@ -12,6 +12,8 @@ If a podcast episode has no public audio, the same episode is searched on YouTub
 
 Writes work/<slug>/: source.json, source.mp3 (clipped if --clip), episode.json (to be filled in
 by the prime writer). Nothing paid happens here; the cost estimate is printed at the end.
+Podcast hosts insert ads per download. If the file is more than 5 s longer than the feed says, an `ads:` line
+says how much, and the cost is for the ad-free length; tools/deads.py then removes them using a second copy (D17).
 The default voice (Kokoro) is free, so the estimate covers transcription only; --voice elevenlabs adds the voice.
 """
 import argparse
@@ -28,7 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ledger  # noqa: E402
-from common import ROOT, ffmpeg_path, ytdlp_path  # noqa: E402
+from common import ROOT, decoded_seconds, ffmpeg_path, reencode_mp3, ytdlp_path  # noqa: E402
 
 WORK = ROOT / "work"
 CHARS_PER_MINUTE = 800   # English prime characters per minute of Spanish (measured on Examples 01/02)
@@ -148,6 +150,7 @@ def parse_time(t: str) -> float:
 
 
 def fetch_audio(src: dict, folder: Path) -> Path:
+    """Downloads once; a podcast's raw size and SHA-256 are kept in src['audio'] (deads.py compares a second copy to them)."""
     full = folder / "full.mp3"
     if full.exists():
         return full
@@ -158,13 +161,39 @@ def fetch_audio(src: dict, folder: Path) -> Path:
     else:
         tmp = folder / "full.download"
         req = urllib.request.Request(src["audio"]["url"], headers=UA)
+        h = hashlib.sha256()
         with urllib.request.urlopen(req, timeout=120) as r, tmp.open("wb") as f:
             while chunk := r.read(1 << 20):
                 f.write(chunk)
-        subprocess.run([ffmpeg_path(), "-v", "error", "-y", "-i", str(tmp), "-vn", "-c:a", "libmp3lame",
-                        "-q:a", "2", str(full)], check=True)
+                h.update(chunk)
+        src["audio"]["download_bytes"], src["audio"]["download_sha256"] = tmp.stat().st_size, h.hexdigest()
+        reencode_mp3(tmp, full)
         tmp.unlink()
     return full
+
+
+def ads_report(src: dict, folder: Path, full: Path) -> tuple[str, float | None]:
+    """The `ads:` line, and the length (seconds) the cost should be based on when ads are expected (else None)."""
+    if src["kind"] != "podcast":
+        return "", None
+    done = folder / "ads.json"
+    if done.exists() and json.loads(done.read_text()).get("status") == "ok":
+        r = json.loads(done.read_text())
+        return f"ads:     already removed ({len(r['cuts'])}, {mmss(r['removed_seconds'])}); source.mp3 is the ad-free file", None
+    feed = src.get("duration")
+    if not feed:
+        return "ads:     can't be checked (the feed gives no episode length); no ads will be removed unless you say otherwise", None
+    real = decoded_seconds(full)
+    gap = real - feed
+    if gap <= 5:
+        return f"ads:     none expected (file {mmss(real)}, feed {mmss(feed)})", None
+    size = src["audio"].get("download_bytes") or full.stat().st_size
+    return (f"ads:     ~{mmss(gap)} inserted (file {mmss(real)}, feed {mmss(feed)}); "
+            f"removing them needs a second copy ({size / 1e6:.0f} MB)"), feed
+
+
+def mmss(s: float) -> str:
+    return f"{int(round(s)) // 60}:{int(round(s)) % 60:02d}"
 
 
 def main():
@@ -180,12 +209,19 @@ def main():
     slug = src["id"] + (f"-{a.clip.replace(':', '').replace('-', '_')}" if a.clip else "")
     folder = WORK / slug
     folder.mkdir(parents=True, exist_ok=True)
+    old = folder / "source.json"
+    if old.exists():   # a re-run keeps what an earlier run learned (the download's size and hash, an ad-free clip)
+        prev = json.loads(old.read_text())
+        src["audio"].update({k: v for k, v in prev.get("audio", {}).items() if k.startswith("download_")})
+        if "clip_timeline" in prev:
+            src["clip_timeline"] = prev["clip_timeline"]
     full = fetch_audio(src, folder)
+    clean = folder / "clean.mp3"
     source = folder / "source.mp3"
-    if a.clip:
+    if a.clip:   # clip times refer to the ad-free timeline once ads are removed
         start, end = (parse_time(x) for x in a.clip.split("-"))
         subprocess.run([ffmpeg_path(), "-v", "error", "-y", "-ss", f"{start:.3f}", "-t", f"{end - start:.3f}",
-                        "-i", str(full), "-c:a", "libmp3lame", "-q:a", "2", str(source)], check=True)
+                        "-i", str(clean if clean.exists() else full), "-c:a", "libmp3lame", "-q:a", "2", str(source)], check=True)
     elif not source.exists():
         source.symlink_to(full.name)
     dur = float(subprocess.run([ffmpeg_path().replace("ffmpeg", "ffprobe"), "-v", "error", "-show_entries",
@@ -199,14 +235,18 @@ def main():
                                   "prime_writer": "Claude Opus 5.5 (Claude Code)", "summary_en": None,
                                   "chapters": []}, ensure_ascii=False, indent=1))
 
-    minutes = dur / 60
+    ads_line, feed_len = ads_report(src, folder, full)
+    # ads expected: the cost is for the ad-free length (a clip is cut from the ad-free file, so it keeps its own length)
+    minutes = (feed_len if feed_len and not a.clip else dur) / 60
     print(f"folder:  {folder.relative_to(ROOT)}")
     print(f"title:   {src['title']}")
     print(f"show:    {src['channel']}")
     if "match" in src:
         m = src["match"]
         print(f"matched: via {m['via']} (similarity {m['score']})" + (f" — {m['reason']}" if "reason" in m else ""))
-    print(f"length:  {int(minutes)}:{int(dur % 60):02d}" + (f" (clip {a.clip})" if a.clip else ""))
+    print(f"length:  {mmss(minutes * 60)}" + (f" (clip {a.clip})" if a.clip else "") + (f" after removing ads (file {mmss(dur)})" if feed_len and not a.clip else ""))
+    if ads_line:
+        print(ads_line)
     print(f"cost:    {ledger.estimate(int(minutes * CHARS_PER_MINUTE), minutes, voice=a.voice == "elevenlabs")}")
 
 

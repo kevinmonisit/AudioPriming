@@ -86,5 +86,19 @@ Every preference you state goes here: what you decided, why I think you decided 
 - **Why (inferred):** the ElevenLabs voice was the main cost of every episode. A free voice that runs on the Mac removes it, as long as it sounds clear enough to follow. Plain Kokoro was duller than George; a light tuning pass (less rumble, more presence and top end, gentle compression) closed most of the gap, and Fenrir was the voice you liked best.
 - **Plan impact:** `build_example.py` voices primes with Kokoro (`am_fenrir`, speed 1.08) by default, then applies the tuning filter. `tools/setup_kokoro.sh` sets it up once (about 350 MB). Cached lines are named by voice, so Kokoro and ElevenLabs lines never mix. `--voice elevenlabs` keeps the old voice as an option. ElevenLabs stays for transcription (Scribe). The cost estimate and the credit ledger now cover transcription only, unless the ElevenLabs voice is chosen.
 
+### D17 — Removing inserted ads: compare two downloads (Nov 27)
+- **Said:** "Is there any way you can remove the ads?" Then: "Think of a robust algorithm to deal with the ads." After a Haiku panel reviewed the plan, you chose to build the fixes it found (the "Tier 1" list below).
+- **Why (inferred):** podcast hosts (Omny, via podtrac) insert different ads into every download, so the file is longer than the feed says (Radio Ambulante: feed 36:58, file 46:00). Ads in the transcript cost credits and end up in the episode. The episode itself is the same in two downloads and the ads are not, so what differs can be cut, with no ad library or guessing about wording.
+- **Plan impact:** `tools/deads.py` downloads a second copy (a plain request, no spoofed headers), matches the two by audio landmarks and cuts what matches nowhere. The Tier 1 fixes:
+  - **A.** Identical copies stop early: nothing to compare.
+  - **B.** The same ad in the same slot in both copies looks like shared audio. It is never kept silently: if the kept length is over the feed's, shared stretches next to cut points or the file's ends that could explain the surplus are listed for you to decide (`--also-cut` applies your choice).
+  - **C.** Silence that matches nowhere is "unknown", not "ad": only non-silent unmatched audio is cut. A pause at the same offset on both sides stays.
+  - **D.** Repeated audio (theme music) can't mislead the alignment: hashes seen more than 3 times in a copy are ignored, runs must be at least 10 s, and the chain of runs is chosen by dynamic programming over both copies' time.
+  - **E.** A length match isn't enough: decoded kept length within 3 s of the feed's, and at least 85 % of the non-silent audio in every kept minute matched in the other copy.
+  - **F.** The pipeline reads `clean.mp3` (`source.mp3` points at it; a clip is re-cut from it, its times meaning the ad-free timeline). `ads.json` lists every cut and the checks. `full.mp3` and the second copy stay untouched.
+  - **G.** Intake's cost is for the ad-free length, with an `ads:` line; the skill asks one combined question (ad minutes, download size, transcription cost). A feed with no length is reported as "can't be checked", never as "no ads".
+- **Deferred:** an ad library (fingerprints of known ads), host-read ads flagged by the prime writers, SponsorBlock for YouTube, a third download, review audio files for the cuts.
+- **First real run (Radio Ambulante, Nov 27):** the second copy had different ads, and comparing removed 6:07. 2:54 more were the same in both copies (B), and the listed candidates were useless (windows of the surplus length, mostly episode). Asked how to find the rest, you said: "Use the transcript." So `--keep-rest` writes the clean file anyway, and the leftover ads are found in the transcript around each join and their chunks dropped before the primes are written. The total removed, 9:01, matched the 9:02 gap.
+
 ---
 *Next entries will come from your reactions to the episodes.*

@@ -5,6 +5,7 @@ You paste a link in Claude Code. The `prime-episode` skill (`.claude/skills/prim
 | # | Step | Tool | Costs credits? | Writes |
 |---|---|---|---|---|
 | 1 | Intake | `tools/intake.py` | no | `source.json`, `full.mp3`, `source.mp3`, `episode.json` |
+| 1b | Remove ads (podcasts, when intake shows an `ads:` line) | `tools/deads.py` | no; **you say yes**, it downloads a second copy | `copy2.mp3`, `clean.mp3`, `ads.json`; `source.mp3` now points at `clean.mp3` |
 | 2 | Cost check | `tools/ledger.py` | no; **you say yes or no** | — |
 | 3 | Transcribe | `tools/transcribe.py` | yes (Scribe) | `scribe.json` |
 | 4 | Draft cuts | `tools/chunk.py` | no | `chunks.json` (draft) |
@@ -22,11 +23,22 @@ You paste a link in Claude Code. The `prime-episode` skill (`.claude/skills/prim
 - **Apple Podcasts episode:** Apple's directory gives the episode's public audio file.
 - **Spotify episode:** Spotify only gives the title (public oEmbed). That title is searched in Apple's podcast directory (needs ≥ 0.8 similarity), which gives the show's public feed and the audio. If that fails, the title is searched on YouTube (needs ≥ 0.6). If both fail: "Can't make this one." Spotify's own audio is never used (D11, ADR 0002).
 - `--clip` cuts just that part out. The level defaults to intermediate (D12).
+- **Ads (podcasts).** Hosts insert ads per download. If the real (decoded) length is more than 5 s over the feed's, intake prints `ads: ~9:02 inserted (file 46:00, feed 36:58); removing them needs a second copy (53 MB)` and bases the cost on the feed's length. A feed with no length prints "can't be checked" instead (never assumed to mean no ads).
 - It estimates the cost from the length. The default voice (Kokoro) is free, so the estimate covers transcription only. With `--voice elevenlabs` it adds the voice: about 800 English characters per minute of Spanish, at 0.5 credits per character.
+
+## 1b. Remove ads (D17)
+
+Asked together with the cost, as one question. On yes: `.venv/bin/python tools/deads.py W --download`.
+
+1. Download a second copy of the same enclosure (plain request). If it is byte-identical to the first, stop: nothing to compare.
+2. Decode both to 16 kHz mono, fingerprint them (peak-pair landmarks; hashes repeated more than 3 times in one copy are ignored) and find stretches of shared audio: constant time offset, at least 10 s. Dynamic programming picks the chain of stretches increasing in both copies that covers the most time. Offsets are refined to one sample and edges walked out in 25 ms steps while the waveforms agree.
+3. Between two shared stretches, non-silent audio that matches nowhere is an ad. Unmatched silence is "unknown" and kept. Cuts snap to the quietest point inside the margin next to the shared audio, with 15 ms fades.
+4. Checks: the decoded clean length equals the feed's within 3 s, and every kept minute is at least 85 % matched in the other copy. If they pass, `clean.mp3` is written, `source.mp3` points at it (a clip is re-cut from it) and `ads.json` records the cuts. If not, only `ads.json` is written, with candidates (for instance the same ad present in both copies), and the exit code is 2: you decide, and `--also-cut m:ss-m:ss` removes what you choose.
+5. **The same ad in both copies** (common: the first Radio Ambulante episode had 2:54 of them) can't be found by comparing. A short shared stretch with cuts on both sides is one, and is cut. For the rest you can choose `--keep-rest`: the clean file is written anyway (status `partial`), and after transcription Claude reads the transcript around each join, finds the leftover ads (sponsor reads, often in English, up to the show's "Estamos de vuelta"), and drops those chunks before the primes are written. They are recorded in `ads.json` as `transcript_cuts`. This costs only the leftover minutes of transcription.
 
 ## 2. Cost check
 
-Claude shows the title, show, length, estimated credits (transcription) and your balance, and waits for a yes. Not enough credits means "can't make it": no partial episodes (D12).
+Claude shows the title, show, length (ad-free length when ads are expected), estimated credits (transcription) and your balance, and waits for a yes. Not enough credits means "can't make it": no partial episodes (D12).
 
 ## 3. Transcribe
 
@@ -170,4 +182,4 @@ The feed address and the token in it stay private.
 | How the draft is cut | `docs/chunking.md`, `natural_interleave/` |
 | How Claude re-cuts and translates | `prompts/primes.md` |
 | The steps and when to ask you | `.claude/skills/prime-episode/SKILL.md` |
-| Why it's built this way | `docs/decisions.md` (D1–D16), `docs/adr/` |
+| Why it's built this way | `docs/decisions.md` (D1–D17), `docs/adr/` |
