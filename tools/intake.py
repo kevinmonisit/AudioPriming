@@ -1,7 +1,7 @@
 """Intake: turn a pasted link into a work folder with the audio, its details and a cost estimate.
 
 Usage:
-  .venv/bin/python tools/intake.py <link> [--clip 8:00-13:00] [--level intermediate]
+  .venv/bin/python tools/intake.py <link> [--clip 8:00-13:00] [--level intermediate] [--voice kokoro|elevenlabs]
 
 Links:
   YouTube                       downloaded directly (yt-dlp)
@@ -12,6 +12,7 @@ If a podcast episode has no public audio, the same episode is searched on YouTub
 
 Writes work/<slug>/: source.json, source.mp3 (clipped if --clip), episode.json (to be filled in
 by the prime writer). Nothing paid happens here; the cost estimate is printed at the end.
+The default voice (Kokoro) is free, so the estimate covers transcription only; --voice elevenlabs adds the voice.
 """
 import argparse
 import difflib
@@ -171,6 +172,8 @@ def main():
     ap.add_argument("link")
     ap.add_argument("--clip", help="only this part of the source, e.g. 8:00-13:00")
     ap.add_argument("--level", default="intermediate", choices=["beginner", "intermediate", "advanced"])
+    ap.add_argument("--voice", default="kokoro", choices=["kokoro", "elevenlabs"],
+                    help="English voice for the cost estimate (kokoro is free)")
     a = ap.parse_args()
 
     src = resolve(a.link)
@@ -204,7 +207,7 @@ def main():
         m = src["match"]
         print(f"matched: via {m['via']} (similarity {m['score']})" + (f" — {m['reason']}" if "reason" in m else ""))
     print(f"length:  {int(minutes)}:{int(dur % 60):02d}" + (f" (clip {a.clip})" if a.clip else ""))
-    print(f"cost:    {ledger.estimate(int(minutes * CHARS_PER_MINUTE), minutes)}")
+    print(f"cost:    {ledger.estimate(int(minutes * CHARS_PER_MINUTE), minutes, voice=a.voice == "elevenlabs")}")
 
 
 if __name__ == "__main__":

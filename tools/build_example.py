@@ -1,6 +1,9 @@
 """Build an interleaved audio example from hand-written chunks.
 
 Usage: .venv/bin/python tools/build_example.py <example dir> [chunks file, default chunks.json]
+                                                [--voice kokoro|elevenlabs]
+Voice: kokoro (default) is local and free (set up once with tools/setup_kokoro.sh, D16);
+elevenlabs costs credits and is logged to the ledger.
 
 The example dir must contain:
   source.mp3    the original audio
@@ -12,21 +15,28 @@ Each chunk spans the words from `first` to `last` (raw Scribe text), searched in
 order from the end of the previous chunk.
 Modes: P = English then Spanish, S = Spanish, English, Spanish again, N = Spanish only.
 Chunks may give item indices ("i0"/"i1", from tools/chunk.py) instead of first/last words.
-Writes primes/*.mp3 (cached by text; never paid for twice), <output>.mp3 and <output>.timing.json.
+Writes primes/*.mp3 (cached by text and voice, so lines from different voices never mix),
+<output>.mp3, <output>.timing.json and <output>.voice.json (the voice name, read by library.py).
 """
+import argparse
 import json
 import subprocess
 import sys
 from pathlib import Path
 
 import numpy as np
-import requests
 
+import kokoro_voice
 import ledger
-from common import ffmpeg_path, secret
+from common import ROOT, ffmpeg_path, secret
 
-ex = Path(sys.argv[1]).resolve()
-spec_file = sys.argv[2] if len(sys.argv) > 2 else "chunks.json"
+ap = argparse.ArgumentParser()
+ap.add_argument("example")
+ap.add_argument("spec", nargs="?", default="chunks.json")
+ap.add_argument("--voice", choices=["kokoro", "elevenlabs"], default="kokoro")
+args = ap.parse_args()
+ex = Path(args.example).resolve()
+spec_file = args.spec
 
 FF = ffmpeg_path()
 SR = 44100
@@ -37,6 +47,8 @@ PAD_START, PAD_END = 0.10, 0.07
 FADE = 0.015
 EN_GAIN_OFFSET_DB = -1.0
 HEADROOM = 10 ** (-1.5 / 20)
+KOKORO_PY = ROOT / ".venv-kokoro" / "bin" / "python"
+VOICE_NAMES = {"kokoro": "Kokoro Fenrir (local)", "elevenlabs": "George (ElevenLabs Flash v2.5)"}
 
 spec = json.loads((ex / spec_file).read_text())
 chunks = spec["chunks"]
@@ -106,7 +118,7 @@ for a, b in spans:
     e = min(items[b]["end"] + PAD_END, (items[b]["end"] + next_start) / 2)
     es.append(fade(decode(src, s, e - s)))
 
-# 3. English primes, cached by text so an edited prime is re-voiced and nothing is paid for twice
+# 3. English primes, cached by text and voice so an edited prime is re-voiced and nothing is voiced twice
 import hashlib  # noqa: E402
 import time  # noqa: E402
 from concurrent.futures import ThreadPoolExecutor  # noqa: E402
@@ -114,51 +126,68 @@ from concurrent.futures import ThreadPoolExecutor  # noqa: E402
 pdir = ex / "primes"
 pdir.mkdir(exist_ok=True)
 texts = [c.get("prime") for c in chunks]
+# Kokoro names carry a hash of the voice settings too, so changing voice, speed or tuning re-voices
+KOKORO_TAG = hashlib.sha1(f"{kokoro_voice.VOICE}|{kokoro_voice.SPEED}|{kokoro_voice.LANG}|{kokoro_voice.TUNE}".encode()).hexdigest()[:6]
 
 
 def prime_path(k: int, text: str) -> Path:
-    """Keyed by the text alone, so re-cutting (which renumbers chunks) never pays twice for the same line."""
-    legacy = pdir / f"{k + 1:02d}.mp3"   # examples 01/02 were voiced before hashing
-    return legacy if legacy.exists() else pdir / f"{hashlib.sha1(text.encode()).hexdigest()[:12]}.mp3"
+    """Keyed by the text alone, so re-cutting (which renumbers chunks) never voices the same line twice."""
+    h = hashlib.sha1(text.encode()).hexdigest()[:12]
+    if args.voice == "kokoro":
+        return pdir / f"kokoro-fenrir-{KOKORO_TAG}-{h}.mp3"
+    legacy = pdir / f"{k + 1:02d}.mp3"   # examples 01/02 were voiced (ElevenLabs) before hashing
+    return legacy if legacy.exists() else pdir / f"{h}.mp3"
 
 
-key = secret("ELEVENLABS_API_KEY")
-new_chars = 0
+def voice_kokoro(todo):
+    if not KOKORO_PY.exists() or not (kokoro_voice.MODEL_DIR / "kokoro-v1.0.onnx").exists():
+        raise SystemExit("Kokoro voice isn't set up: run tools/setup_kokoro.sh once (about 350 MB)")
+    jobs = [{"text": texts[k], "out": str(prime_path(k, texts[k]))} for k in todo]
+    subprocess.run([str(KOKORO_PY), str(Path(kokoro_voice.__file__)), "-", FF],
+                   input=json.dumps(jobs).encode(), check=True)
 
 
-def voice(k: int):
-    global new_chars
-    text = texts[k]
-    out = prime_path(k, text)
-    before = [t for t in texts[:k] if t][-2:]
-    after = [t for t in texts[k + 1:] if t][:2]
-    for attempt in range(5):
-        r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}",
-                          headers={"xi-api-key": key}, params={"output_format": "mp3_44100_128"},
-                          json={"text": text, "model_id": MODEL,
-                                "previous_text": " ".join(before) or None, "next_text": " ".join(after) or None},
-                          timeout=60)
-        if r.status_code == 429 or r.status_code >= 500:   # busy or rate-limited: back off and retry
-            time.sleep(2 * (attempt + 1))
-            continue
+def voice_elevenlabs(todo):
+    import requests
+    key = secret("ELEVENLABS_API_KEY")
+    new_chars = 0
+
+    def voice(k: int):
+        nonlocal new_chars
+        text = texts[k]
+        out = prime_path(k, text)
+        before = [t for t in texts[:k] if t][-2:]
+        after = [t for t in texts[k + 1:] if t][:2]
+        for attempt in range(5):
+            r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}",
+                              headers={"xi-api-key": key}, params={"output_format": "mp3_44100_128"},
+                              json={"text": text, "model_id": MODEL,
+                                    "previous_text": " ".join(before) or None, "next_text": " ".join(after) or None},
+                              timeout=60)
+            if r.status_code == 429 or r.status_code >= 500:   # busy or rate-limited: back off and retry
+                time.sleep(2 * (attempt + 1))
+                continue
+            r.raise_for_status()
+            out.write_bytes(r.content)
+            new_chars += len(text)
+            return
         r.raise_for_status()
-        out.write_bytes(r.content)
-        new_chars += len(text)
-        return
-    r.raise_for_status()
+
+    try:
+        with ThreadPoolExecutor(max_workers=2) as pool:   # free ElevenLabs plans allow 2 requests at a time
+            for n, _ in enumerate(pool.map(voice, todo), 1):
+                if n % 25 == 0 or n == len(todo):
+                    print(f"  voiced {n}/{len(todo)}")
+    finally:
+        if new_chars:   # record what was spent even if the run stopped partway
+            ledger.record(f"{ex.name}: English primes", new_chars)
+            print(f"ledger: {new_chars} new characters voiced")
 
 
 todo = [k for k, t in enumerate(texts) if t and not prime_path(k, t).exists()]
-print(f"{len(todo)} prime(s) to voice, {sum(1 for t in texts if t) - len(todo)} cached")
-try:
-    with ThreadPoolExecutor(max_workers=2) as pool:   # free ElevenLabs plans allow 2 requests at a time
-        for n, _ in enumerate(pool.map(voice, todo), 1):
-            if n % 25 == 0 or n == len(todo):
-                print(f"  voiced {n}/{len(todo)}")
-finally:
-    if new_chars:   # record what was spent even if the run stopped partway
-        ledger.record(f"{ex.name}: English primes", new_chars)
-        print(f"ledger: {new_chars} new characters voiced")
+print(f"{len(todo)} prime(s) to voice ({args.voice}), {sum(1 for t in texts if t) - len(todo)} cached")
+if todo:
+    (voice_kokoro if args.voice == "kokoro" else voice_elevenlabs)(todo)
 en = [fade(trim_silence(decode(prime_path(k, t))), 0.005, 0.02) if t else None for k, t in enumerate(texts)]
 
 # 4. one static gain for all primes, matched to the Spanish, through a limiter
@@ -189,4 +218,5 @@ name = spec.get("output", "example")
 subprocess.run([FF, "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
                 "-c:a", "libmp3lame", "-b:a", "192k", str(ex / f"{name}.mp3")], input=pcm.tobytes(), check=True)
 (ex / f"{name}.timing.json").write_text(json.dumps(tmap, indent=1))
+(ex / f"{name}.voice.json").write_text(json.dumps({"voice": VOICE_NAMES[args.voice]}))
 print(f"wrote {name}.mp3: {len(pcm) / SR:.1f} s")

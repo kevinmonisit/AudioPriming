@@ -1,7 +1,7 @@
 """The local library: primed episodes, the feed and episode pages.
 
 One feed holds every primed episode. Shows (one per YouTube channel or podcast) are only
-labels on each episode, used to group them on the management site.
+labels on each episode (shown as its author in the feed).
 The library folder mirrors the R2 bucket exactly, so publishing is just an upload:
 
   library/<token>/feed.xml          the podcast feed you follow
@@ -14,7 +14,11 @@ Usage:
   .venv/bin/python tools/library.py add <example dir> [chunks file]   package a primed episode
   .venv/bin/python tools/library.py render                            rebuild the feed and every page
   .venv/bin/python tools/library.py upload                            send new or changed files to R2
-  .venv/bin/python tools/library.py list                              the feed address and episodes
+  .venv/bin/python tools/library.py list                              every primed episode with its slug
+  .venv/bin/python tools/library.py find <words>                      best matches for a title, show or word
+  .venv/bin/python tools/library.py rename <slug> <new title>         rename (kept even if it's re-made)
+  .venv/bin/python tools/library.py delete <slug>                     remove it from the library and the feed
+Rename and delete change the local library; `upload` then publishes the change to R2.
 
 <example dir> needs: <output>.mp3 + .timing.json (from build_example.py), the chunks
 file, scribe.json, and episode.json (source_url, level, summary_en, chapters, ...).
@@ -157,6 +161,12 @@ def make_cover(dest: Path):
     img.save(dest, quality=90)
 
 
+def voice_name(ex: Path, name: str) -> str:
+    """The English voice build_example.py wrote beside the mix. Builds from before D16 have no file and were all George."""
+    f = ex / f"{name}.voice.json"
+    return json.loads(f.read_text())["voice"] if f.exists() else "George (ElevenLabs Flash v2.5)"
+
+
 def add(ex: Path, spec_file: str = "chunks.json"):
     ex = ex.resolve()
     spec = json.loads((ex / spec_file).read_text())
@@ -194,6 +204,9 @@ def add(ex: Path, spec_file: str = "chunks.json"):
         title += f" (fragmento {meta['clip']})"
     if level != "intermediate":
         title += f" ({LEVELS[level][0]})"
+    title_custom = bool(old and old.get("title_custom"))
+    if title_custom:   # you renamed it: a re-make keeps your title
+        title = old["title"]
 
     # chapters: each starts where its first chunk's first piece starts
     first_piece = {}
@@ -232,7 +245,7 @@ def add(ex: Path, spec_file: str = "chunks.json"):
         "Fragmento": meta.get("clip"),
         "Nivel": f"{LEVELS[level][0]} ({LEVELS[level][1]} sílabas por chunk)",
         "Modo": ", ".join(MODE_NAMES[m] for m in modes),
-        "Voz en inglés": "George (ElevenLabs Flash v2.5)",
+        "Voz en inglés": voice_name(ex, name),
         "Primes escritos por": meta.get("prime_writer", "Claude (Claude Code)"),
         "Transcripción": "ElevenLabs Scribe v2",
         "Chunks": f"{len(spec['chunks'])} ({sum(1 for c in spec['chunks'] if c.get('prime'))} con prime)",
@@ -243,7 +256,7 @@ def add(ex: Path, spec_file: str = "chunks.json"):
     rows = [{"n": k + 1, "mode": c["mode"], "es": texts[k], "en": c.get("prime"),
              "t": first_piece.get(k + 1)} for k, c in enumerate(spec["chunks"])]
     (edir / "episode.json").write_text(json.dumps({
-        "slug": ep_slug, "version": version, "title": title, "summary_en": meta["summary_en"],
+        "slug": ep_slug, "version": version, "title": title, "title_custom": title_custom, "summary_en": meta["summary_en"],
         "level": level, "show": show, "source": src, "recipe": recipe, "chapters": chapters, "rows": rows,
         "audio": audio.name, "bytes": audio.stat().st_size, "duration": total,
         "added": (old or {}).get("added", datetime.now(timezone.utc).isoformat()),
@@ -388,10 +401,72 @@ def upload():
     print(f"{sent} uploaded, {len(removed)} deleted, {len(files) - sent} unchanged")
 
 
+# ---- managing primed episodes ------------------------------------------------
 def list_all():
-    print(f"feed: {url(root() / 'feed.xml')}")
+    eps = episodes()
+    total = sum(e["bytes"] for e in eps)
+    print(f"{len(eps)} primed episode(s), {total / 1e6:.1f} MB")
+    for ep in eps:
+        print(f"  {ep['slug']:<28} [{ep['show']['name']}] {ep['title']} "
+              f"({hms(ep['duration'])}, {LEVELS[ep['level']][0]}, added {ep['added'][:10]})")
+
+
+def norm(t: str) -> str:
+    import re
+    import unicodedata
+    t = unicodedata.normalize("NFKD", t.lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", t)).strip()
+
+
+def find(query: str, limit: int = 5):
+    """Rank primed episodes by how well their title, show and slug match the words given."""
+    import difflib
+    q = norm(query)
+    words = q.split()
+    scored = []
     for ep in episodes():
-        print(f"  - [{ep['show']['name']}] {ep['title']} ({hms(ep['duration'])}, v{ep['version']}, {ep['bytes'] / 1e6:.1f} MB)")
+        hay = norm(f"{ep['title']} {ep['show']['name']} {ep['slug']} {ep.get('recipe', {}).get('Fragmento', '')}")
+        hits = sum(1 for w in words if w in hay) / max(len(words), 1)
+        ratio = difflib.SequenceMatcher(None, q, norm(ep["title"])).ratio()
+        scored.append((round(0.7 * hits + 0.3 * ratio, 2), ep))
+    scored.sort(key=lambda x: -x[0])
+    if not scored:
+        print("The library is empty.")
+    for score, ep in scored[:limit]:
+        print(f"  {score:.2f}  {ep['slug']:<28} [{ep['show']['name']}] {ep['title']} (added {ep['added'][:10]})")
+
+
+def episode_dir(slug: str) -> Path:
+    import re
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", slug):
+        raise SystemExit(f"not a slug: {slug!r}")
+    edir = root() / "episodes" / slug
+    if not (edir / "episode.json").exists():
+        raise SystemExit(f"no primed episode {slug!r}; run `library.py list`")
+    return edir
+
+
+def rename(slug: str, title: str):
+    title = " ".join(title.split())
+    if not title or len(title) > 200:
+        raise SystemExit("the new title must be 1–200 characters")
+    edir = episode_dir(slug)
+    ep = json.loads((edir / "episode.json").read_text())
+    old = ep["title"]
+    ep.update(title=title, title_custom=True, updated=datetime.now(timezone.utc).isoformat())
+    (edir / "episode.json").write_text(json.dumps(ep, ensure_ascii=False, indent=1))
+    render_all()
+    print(f"renamed: {old}  ->  {title}  (run `library.py upload` to publish)")
+
+
+def delete(slug: str):
+    import shutil
+    edir = episode_dir(slug)
+    title = json.loads((edir / "episode.json").read_text())["title"]
+    shutil.rmtree(edir)
+    render_all()
+    print(f"deleted: {title}  (run `library.py upload` to remove it from R2 and the feed)")
 
 
 if __name__ == "__main__":
@@ -402,5 +477,11 @@ if __name__ == "__main__":
         render_all()
     elif cmd == "upload":
         upload()
+    elif cmd == "find":
+        find(" ".join(sys.argv[2:]))
+    elif cmd == "rename":
+        rename(sys.argv[2], " ".join(sys.argv[3:]))
+    elif cmd == "delete":
+        delete(sys.argv[2])
     else:
         list_all()

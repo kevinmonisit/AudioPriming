@@ -5,7 +5,8 @@ Kept in ledger.json (git-ignored; on this Mac only). Your stated balance always 
 Usage:
   .venv/bin/python tools/ledger.py                       show balance and recent use
   .venv/bin/python tools/ledger.py set --plan Creator --monthly 100000 --reset-day 14 --balance 87000
-  .venv/bin/python tools/ledger.py estimate --chars 42000          cost check before a paid run
+  .venv/bin/python tools/ledger.py estimate --chars 42000          cost check for an ElevenLabs voice run
+  .venv/bin/python tools/ledger.py estimate --stt-minutes 30 --no-voice   transcription only (Kokoro voice)
   .venv/bin/python tools/ledger.py record "label" --chars 42000 [--stt-minutes 60]
 
 Rates are assumptions until checked against your ElevenLabs usage page.
@@ -18,7 +19,7 @@ from pathlib import Path
 from common import ROOT
 
 FILE = ROOT / "ledger.json"
-TTS_CREDITS_PER_CHAR = 0.5   # Flash v2.5 (assumed; confirm on the usage page)
+TTS_CREDITS_PER_CHAR = 0.5   # ElevenLabs Flash v2.5, only for build_example.py --voice elevenlabs (the default Kokoro voice is free, D16); assumed, confirm on the usage page
 STT_CREDITS_PER_MINUTE = None  # Scribe: unknown how your plan counts it; tracked in minutes until confirmed
 
 
@@ -59,12 +60,13 @@ def cost(chars: int, stt_minutes: float = 0) -> float:
     return c
 
 
-def estimate(chars: int, stt_minutes: float = 0) -> str:
+def estimate(chars: int, stt_minutes: float = 0, voice: bool = True) -> str:
+    """voice=False: the English voice is free (Kokoro), so only transcription is counted."""
     d = current(load())
-    c = cost(chars, stt_minutes)
-    line = f"about {c:,.0f} credits for the English voice"
+    c = cost(chars if voice else 0, stt_minutes)
+    line = f"about {c:,.0f} credits for the English voice" if voice else "no credits for the English voice (Kokoro, free)"
     if stt_minutes and not STT_CREDITS_PER_MINUTE:
-        line += f", plus {stt_minutes:.0f} min of transcription (rate unconfirmed)"
+        line += f"{', plus' if voice else ';'} {stt_minutes:.0f} min of transcription (rate unconfirmed)"
     if d["balance"] is None:
         return line + "; balance unknown (run: ledger.py set ...)"
     left = d["balance"] - c
@@ -99,6 +101,7 @@ if __name__ == "__main__":
     ap.add_argument("--plan"); ap.add_argument("--monthly", type=int); ap.add_argument("--reset-day", type=int)
     ap.add_argument("--balance", type=float); ap.add_argument("--chars", type=int, default=0)
     ap.add_argument("--stt-minutes", type=float, default=0)
+    ap.add_argument("--no-voice", action="store_true", help="estimate transcription only (Kokoro voice is free)")
     a = ap.parse_args()
     if a.cmd == "set":
         d = load()
@@ -111,7 +114,7 @@ if __name__ == "__main__":
         save(d)
         show()
     elif a.cmd == "estimate":
-        print(estimate(a.chars, a.stt_minutes))
+        print(estimate(a.chars, a.stt_minutes, voice=not a.no_voice))
     elif a.cmd == "record":
         record(a.label or "unlabelled", a.chars, a.stt_minutes)
         show()

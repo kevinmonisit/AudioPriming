@@ -17,11 +17,11 @@ The one private podcast you follow, holding every primed episode you put up.
 _Avoid_: Show, podcast, channel, RSS
 
 **Show**:
-The YouTube channel or podcast a primed episode came from, used to group episodes on the management site. Not a separate feed.
+The YouTube channel or podcast a primed episode came from, shown as each primed episode's author and used to find episodes by name. Not a separate feed.
 _Avoid_: Mini show, channel, podcast
 
 **Library**:
-All your primed episodes, with the feed: what the management site lists, and what gets uploaded.
+All your primed episodes, with the feed: what you list, rename and delete by asking Claude, and what gets uploaded.
 _Avoid_: Bucket, collection, catalog
 
 **Recipe**:
@@ -29,7 +29,7 @@ Every setting that shaped a primed episode: source details, level, mode, voice, 
 _Avoid_: Parameters, config, settings
 
 **Credit ledger**:
-The running record of ElevenLabs credits: your last stated balance, the monthly reset, and what each primed episode used.
+The running record of ElevenLabs credits (transcription, and the voice only if the optional ElevenLabs voice is used): your last stated balance, the monthly reset, and what each primed episode used.
 _Avoid_: Budget, usage log, balance sheet
 
 **Chunk**:

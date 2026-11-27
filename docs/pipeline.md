@@ -10,7 +10,7 @@ You paste a link in Claude Code. The `prime-episode` skill (`.claude/skills/prim
 | 4 | Draft cuts | `tools/chunk.py` | no | `chunks.json` (draft) |
 | 5 | Final cuts + translation | `tools/primes.py` + Opus | no | `chunks.json` (final), `chunks.draft.json` |
 | 6 | Summary + chapters | Claude | no | `episode.json` |
-| 7 | Voice + build | `tools/build_example.py` | **yes (main cost)** | `primes/*.mp3`, `episode.mp3`, `episode.timing.json` |
+| 7 | Voice + build | `tools/build_example.py` | no (Kokoro is local and free) | `primes/*.mp3`, `episode.mp3`, `episode.timing.json` |
 | 8 | Publish | `tools/library.py` | no | `library/…`, then R2 |
 | 9 | Report | ledger | no | — |
 
@@ -22,11 +22,11 @@ You paste a link in Claude Code. The `prime-episode` skill (`.claude/skills/prim
 - **Apple Podcasts episode:** Apple's directory gives the episode's public audio file.
 - **Spotify episode:** Spotify only gives the title (public oEmbed). That title is searched in Apple's podcast directory (needs ≥ 0.8 similarity), which gives the show's public feed and the audio. If that fails, the title is searched on YouTube (needs ≥ 0.6). If both fail: "Can't make this one." Spotify's own audio is never used (D11, ADR 0002).
 - `--clip` cuts just that part out. The level defaults to intermediate (D12).
-- It estimates the cost from the length: about 800 English characters per minute of Spanish, at 0.5 credits per character.
+- It estimates the cost from the length. The default voice (Kokoro) is free, so the estimate covers transcription only. With `--voice elevenlabs` it adds the voice: about 800 English characters per minute of Spanish, at 0.5 credits per character.
 
 ## 2. Cost check
 
-Claude shows the title, show, length, estimated credits and your balance, and waits for a yes. Not enough credits means "can't make it": no partial episodes (D12).
+Claude shows the title, show, length, estimated credits (transcription) and your balance, and waits for a yes. Not enough credits means "can't make it": no partial episodes (D12).
 
 ## 3. Transcribe
 
@@ -120,10 +120,15 @@ Claude reads the final chunks and writes:
 
 ## 7. Voice and build
 
-- **Voice:** ElevenLabs Flash v2.5, voice "George". Each line is spoken with its neighbours as context, so the intonation flows.
+- **Voice (default):** Kokoro, voice `am_fenrir`, speed 1.08, US English, run locally by `tools/kokoro_voice.py` (D16). One batch for all missing lines; the model loads once.
+  - Each line then goes through a tuning filter: cut rumble below 80 Hz, a little less at 200 Hz, more presence at 3.5 kHz and above 7.5 kHz, and gentle compression. It is saved as a 44.1 kHz MP3.
+  - Each line is saved by its voice, settings and text (`primes/kokoro-fenrir-<settings>-<text>.mp3`), so changing the voice or the filter re-voices, and ElevenLabs lines never mix in.
+  - Free, so nothing goes in the ledger. If Kokoro isn't set up, the build stops and says to run `tools/setup_kokoro.sh`.
+- **Voice (optional, `--voice elevenlabs`):** ElevenLabs Flash v2.5, voice "George". Costs credits. Each line is spoken with its neighbours as context, so the intonation flows.
   - Two requests at a time, retried when the service is busy.
-  - Each line is saved by its text, so the same line is never paid for twice.
+  - Each line is saved by its text (`primes/<hash>.mp3`), so the same line is never paid for twice.
   - The ledger is updated even if the run stops partway.
+- **Recipe:** the build writes the voice name to `<output>.voice.json`, and `library.py add` shows it in the recipe. A build with no such file (made before D16) is shown as George.
 - **Spanish:** each chunk is cut from the original audio at word boundaries, with a little padding and short fades.
 - **Order:**
   - Mode P: English → 0.3 s → Spanish → 0.6 s.
@@ -143,7 +148,7 @@ The output is `episode.mp3`, plus a timing file recording where each English and
 - **Art:** the thumbnail squared over a blurred copy.
 - **Episode page:** the source link, the English summary, the recipe, the chapters, and the full Spanish and English text chunk by chunk.
 
-It then rebuilds the single private feed (D13). The show is kept as a label for the management site.
+It then rebuilds the single private feed (D13). The show is kept as a label (the episode's author in Podcasts).
 
 A re-make at the same level replaces the episode, as a new audio version. A different level is a separate episode.
 
@@ -165,4 +170,4 @@ The feed address and the token in it stay private.
 | How the draft is cut | `docs/chunking.md`, `natural_interleave/` |
 | How Claude re-cuts and translates | `prompts/primes.md` |
 | The steps and when to ask you | `.claude/skills/prime-episode/SKILL.md` |
-| Why it's built this way | `docs/decisions.md` (D1–D14), `docs/adr/` |
+| Why it's built this way | `docs/decisions.md` (D1–D16), `docs/adr/` |

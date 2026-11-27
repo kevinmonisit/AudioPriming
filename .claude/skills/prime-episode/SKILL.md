@@ -20,7 +20,7 @@ Run everything from the project root with `.venv/bin/python`. `W` below is the w
 
 ## 2. Confirm the cost (required)
 
-Show the user the title, the show, the length and intake's `cost:` line, plus `.venv/bin/python tools/ledger.py show`.
+Show the user the title, the show, the length and intake's `cost:` line (transcription only; the English voice is Kokoro, free), plus `.venv/bin/python tools/ledger.py show`.
 
 Ask one yes/no question. Spend nothing until they say yes.
 
@@ -55,7 +55,9 @@ Then run:
 
 Apply rebuilds `W/chunks.json` from the draft plus the answers. Its `note:` lines are worth a look (a chunk over the size limit, two sentences left in one chunk); send real misses back like problems. If apply lists problems, send them back to that batch's agent (SendMessage) to fix, then apply again.
 
-Apply prints the characters to voice. Check them against the cost:
+With the default Kokoro voice there is nothing more to confirm: the voice is free.
+
+Only if the user asked for the ElevenLabs voice (`--voice elevenlabs`): apply prints the characters to voice. Check them against the cost:
 
 ```
 .venv/bin/python tools/ledger.py estimate --chars <n>
@@ -79,7 +81,7 @@ Read `W/chunks.json` and its primes yourself. Then fill `summary_en` and `chapte
 .venv/bin/python tools/library.py upload
 ```
 
-- `build_example.py` voices the primes. This is the main cost, and it logs itself to the ledger. Voices are cached, so a re-run after a failure pays only for what's missing.
+- `build_example.py` voices the primes with Kokoro (local, free, D16). If it says Kokoro isn't set up, tell the user to run `tools/setup_kokoro.sh` once. `--voice elevenlabs` uses the paid ElevenLabs voice instead (logged to the ledger; ask first). Voices are cached, so a re-run after a failure only voices what's missing.
 - A re-make at the same level replaces the old episode.
 
 ## 7. Report
@@ -89,7 +91,7 @@ Tell the user:
 - the episode title
 - that it's in their audioPrime feed (pull to refresh in Apple Podcasts)
 - the number of chunks and the length
-- the credits left (`tools/ledger.py show`)
+- the credits left (`tools/ledger.py show`; only transcription used any)
 
 Don't print the feed URL or the library token unless they ask. Don't commit anything under `work/` or `library/`.
 
