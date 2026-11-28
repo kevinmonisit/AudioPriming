@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # One-time setup for the free local English voice (Kokoro, D16). Safe to run again.
-#   tools/setup_kokoro.sh
-#   KOKORO_MODEL_SRC=/some/dir tools/setup_kokoro.sh    copy the model files from there instead of downloading
+#   priming/tools/setup_kokoro.sh
+#   KOKORO_MODEL_SRC=/some/dir priming/tools/setup_kokoro.sh    copy the model files from there instead of downloading
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."   # repo root: .venv-kokoro/ and models/ live there
 
 BASE=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 MODEL_DIR=models/kokoro

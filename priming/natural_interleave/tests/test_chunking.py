@@ -1,4 +1,4 @@
-"""Run: python3 -m unittest discover natural_interleave/tests  (from the project root)."""
+"""Run: python3 -m unittest discover -s priming/natural_interleave/tests -t priming  (from the project root)."""
 import json
 import unittest
 from pathlib import Path

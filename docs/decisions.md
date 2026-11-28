@@ -28,7 +28,7 @@ Every preference you state goes here: what you decided, why I think you decided 
 ### D5 — Isolated module
 - **Said (Nov 17):** "all this code is in a particular file… largely unaffected by changes to the general application."
 - **Why (inferred):** the app is in maintenance mode, so you want to iterate on this idea freely without breaking or being blocked by the rest.
-- **Plan impact:** a standalone `natural_interleave/` package with one adapter file into the app.
+- **Plan impact:** a standalone `priming/natural_interleave/` package with one adapter file into the app.
 
 ### D6 — Plan first, then build
 - **Said (Nov 17):** "Tell me the plan first. Don't actually implement."
@@ -74,7 +74,7 @@ Every preference you state goes here: what you decided, why I think you decided 
 ### D14 — Claude makes the final cuts, from the chunker's draft (Nov 26)
 - **Said:** "Would it be better to just have you create the chunks and then just have like a repeatable skill?" Then the two rules: "cut at sentence ends even when the chunk is within the size limit, and give the gist for words that look wrong." A per-episode corrections file for misheard words was "too specific".
 - **Why (inferred):** on the first automatic episode, the chunker's misses were about meaning (a new sentence, too much to hold), which is what you noticed by ear. The hand cuts were better, and you'd rather the tool get there by itself than tune weights or fix transcripts by hand.
-- **Plan impact:** the chunker (`docs/chunking.md`) only makes a draft. The Opus prime writer may move, split or merge cuts inside its batch, copying the Spanish word for word, then writes the primes. Code checks that every word is covered once and in order, and notes chunks over the size limit or holding two sentences that could stand alone. Prime rules: cut at every sentence end unless one sentence is under the level's minimum − 2 syllables; a word that looks wrong (an English word in Spanish, an unintroduced name, a contradicting number) is treated like an unsure word: the prime stays vague there, never repeats it, never guesses. No transcript corrections.
+- **Plan impact:** the chunker (`priming/docs/chunking.md`) only makes a draft. The Opus prime writer may move, split or merge cuts inside its batch, copying the Spanish word for word, then writes the primes. Code checks that every word is covered once and in order, and notes chunks over the size limit or holding two sentences that could stand alone. Prime rules: cut at every sentence end unless one sentence is under the level's minimum − 2 syllables; a word that looks wrong (an English word in Spanish, an unintroduced name, a contradicting number) is treated like an unsure word: the prime stays vague there, never repeats it, never guesses. No transcript corrections.
 
 ### D15 — No website: manage the library by asking Claude (Nov 27)
 - **Said:** "Do I really need this website?… I think I'll just ask you. Just make a skill to do that. So let's scrap everything about this plan." Rename and delete by naming the episode loosely ("I'm just gonna tell you like the word or the title"); Claude picks the match and confirms it before acting.
@@ -84,12 +84,12 @@ Every preference you state goes here: what you decided, why I think you decided 
 ### D16 — English voice: Kokoro Fenrir, local and free (Nov 27)
 - **Said:** After hearing Kokoro tuned and untuned against ElevenLabs George: "The 11 Lives has a sort of like clearer, punchier sound to it than the Kokoro. Is there any way to like make it better". Then, after the tuned version: "Yeah, I like the friend rear one... FRENIR." (Fenrir, tuned).
 - **Why (inferred):** the ElevenLabs voice was the main cost of every episode. A free voice that runs on the Mac removes it, as long as it sounds clear enough to follow. Plain Kokoro was duller than George; a light tuning pass (less rumble, more presence and top end, gentle compression) closed most of the gap, and Fenrir was the voice you liked best.
-- **Plan impact:** `build_example.py` voices primes with Kokoro (`am_fenrir`, speed 1.08) by default, then applies the tuning filter. `tools/setup_kokoro.sh` sets it up once (about 350 MB). Cached lines are named by voice, so Kokoro and ElevenLabs lines never mix. `--voice elevenlabs` keeps the old voice as an option. ElevenLabs stays for transcription (Scribe). The cost estimate and the credit ledger now cover transcription only, unless the ElevenLabs voice is chosen.
+- **Plan impact:** `build_example.py` voices primes with Kokoro (`am_fenrir`, speed 1.08) by default, then applies the tuning filter. `priming/tools/setup_kokoro.sh` sets it up once (about 350 MB). Cached lines are named by voice, so Kokoro and ElevenLabs lines never mix. `--voice elevenlabs` keeps the old voice as an option. ElevenLabs stays for transcription (Scribe). The cost estimate and the credit ledger now cover transcription only, unless the ElevenLabs voice is chosen.
 
 ### D17 — Removing inserted ads: compare two downloads (Nov 27)
 - **Said:** "Is there any way you can remove the ads?" Then: "Think of a robust algorithm to deal with the ads." After a Haiku panel reviewed the plan, you chose to build the fixes it found (the "Tier 1" list below).
 - **Why (inferred):** podcast hosts (Omny, via podtrac) insert different ads into every download, so the file is longer than the feed says (Radio Ambulante: feed 36:58, file 46:00). Ads in the transcript cost credits and end up in the episode. The episode itself is the same in two downloads and the ads are not, so what differs can be cut, with no ad library or guessing about wording.
-- **Plan impact:** `tools/deads.py` downloads a second copy (a plain request, no spoofed headers), matches the two by audio landmarks and cuts what matches nowhere. The Tier 1 fixes:
+- **Plan impact:** `shared/deads.py` downloads a second copy (a plain request, no spoofed headers), matches the two by audio landmarks and cuts what matches nowhere. The Tier 1 fixes:
   - **A.** Identical copies stop early: nothing to compare.
   - **B.** The same ad in the same slot in both copies looks like shared audio. It is never kept silently: if the kept length is over the feed's, shared stretches next to cut points or the file's ends that could explain the surplus are listed for you to decide (`--also-cut` applies your choice).
   - **C.** Silence that matches nowhere is "unknown", not "ad": only non-silent unmatched audio is cut. A pause at the same offset on both sides stays.
@@ -99,6 +99,11 @@ Every preference you state goes here: what you decided, why I think you decided 
   - **G.** Intake's cost is for the ad-free length, with an `ads:` line; the skill asks one combined question (ad minutes, download size, transcription cost). A feed with no length is reported as "can't be checked", never as "no ads".
 - **Deferred:** an ad library (fingerprints of known ads), host-read ads flagged by the prime writers, SponsorBlock for YouTube, a third download, review audio files for the cuts.
 - **First real run (Radio Ambulante, Nov 27):** the second copy had different ads, and comparing removed 6:07. 2:54 more were the same in both copies (B), and the listed candidates were useless (windows of the surplus length, mostly episode). Asked how to find the rest, you said: "Use the transcript." So `--keep-rest` writes the clean file anyway, and the leftover ads are found in the transcript around each join and their chunks dropped before the primes are written. The total removed, 9:01, matched the 9:02 gap.
+
+### D18 — Two projects in one repo: priming and mining (Nov 28)
+- **Said:** "I'd like to separate the implementation of the audio priming and then what we're about to do with the MWEs… but still keep the skills at the top level of the directory, so I can just prompt you." Then: "Instead of MWE, let's make it just Anki or automatic mining", and chose `mining/`.
+- **Why (inferred):** mining is going to be as big as priming, and mixing the two in one `tools/` folder would blur which code belongs to which. But you want one place to talk to: you shouldn't have to know which project a request goes to.
+- **Plan impact:** `priming/` holds the chunker, primes, voice and library; `mining/` holds the i+1 mining and Anki work; `shared/` holds link → transcript (intake, ad removal, Scribe, the credit ledger) so mining reuses the ElevenLabs step without depending on priming. Skills, `docs/decisions.md`, `GLOSSARY.md`, `secrets.env` and `work/` stay at the top; a source is transcribed once in `work/<slug>/` and both projects use it.
 
 ---
 *Next entries will come from your reactions to the episodes.*

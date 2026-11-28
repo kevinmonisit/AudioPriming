@@ -1,6 +1,6 @@
 """Get word-level timings (with speakers) from ElevenLabs Scribe and save the raw JSON.
 
-Usage: .venv/bin/python tools/transcribe.py <audio.mp3> <out.json>
+Usage: .venv/bin/python shared/transcribe.py <audio.mp3> <out.json>
 """
 import json
 import sys

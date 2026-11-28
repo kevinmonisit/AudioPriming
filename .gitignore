@@ -20,6 +20,6 @@ ledger.json
 # Per-episode working folders (downloaded audio, transcripts, primes)
 work/
 
-# Free local English voice (tools/setup_kokoro.sh)
+# Free local English voice (priming/tools/setup_kokoro.sh)
 .venv-kokoro/
 models/

@@ -13,7 +13,7 @@ Input: `primes/in-NN.md` in the work folder. Output: `primes/out-NN.json`, one e
 
 Joined together, the `es` texts must be exactly the batch's words in order: no word added, dropped, reordered or corrected, even when the transcript is obviously wrong (handle that in the prime). Leave out the `‖0.4` pause marks and the `⟨ ?⟩` unsure marks; keep sound tags like `[risa]`. You can't move words across batches.
 
-Then run `.venv/bin/python tools/primes.py apply <work dir>` and fix anything it lists.
+Then run `.venv/bin/python priming/tools/primes.py apply <work dir>` and fix anything it lists.
 
 ## Cutting
 
@@ -86,7 +86,7 @@ Lines marked `ctx` are there so you understand the conversation. Don't answer fo
 
 ## After all batches: the episode details
 
-Fill in `episode.json`, then run `tools/primes.py check <work dir>`:
+Fill in `episode.json`, then run `priming/tools/primes.py check <work dir>`:
 
 - `summary_en`: two or three plain English sentences on what the episode is about. Don't spoil the ending of a story.
 - `chapters`: `[{"chunk": 1, "title": "…"}, …]`. Each chapter starts where the topic changes, titled **in Spanish**, short (2–6 words), in the speaker's own register. Aim for one chapter per 3–6 minutes of source, with at least one; the first starts at chunk 1. Example: "El documento que necesitaba", "La traducción oficial", "De regreso al juzgado".

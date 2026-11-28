@@ -1,8 +1,8 @@
 """Build an interleaved audio example from hand-written chunks.
 
-Usage: .venv/bin/python tools/build_example.py <example dir> [chunks file, default chunks.json]
+Usage: .venv/bin/python priming/tools/build_example.py <example dir> [chunks file, default chunks.json]
                                                 [--voice kokoro|elevenlabs]
-Voice: kokoro (default) is local and free (set up once with tools/setup_kokoro.sh, D16);
+Voice: kokoro (default) is local and free (set up once with priming/tools/setup_kokoro.sh, D16);
 elevenlabs costs credits and is logged to the ledger.
 
 The example dir must contain:
@@ -14,7 +14,7 @@ The example dir must contain:
 Each chunk spans the words from `first` to `last` (raw Scribe text), searched in
 order from the end of the previous chunk.
 Modes: P = English then Spanish, S = Spanish, English, Spanish again, N = Spanish only.
-Chunks may give item indices ("i0"/"i1", from tools/chunk.py) instead of first/last words.
+Chunks may give item indices ("i0"/"i1", from priming/tools/chunk.py) instead of first/last words.
 Writes primes/*.mp3 (cached by text and voice, so lines from different voices never mix),
 <output>.mp3, <output>.timing.json and <output>.voice.json (the voice name, read by library.py).
 """
@@ -27,8 +27,10 @@ from pathlib import Path
 import numpy as np
 
 import kokoro_voice
-import ledger
-from common import ROOT, ffmpeg_path, secret
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))  # common, ledger
+import ledger  # noqa: E402
+from common import ROOT, ffmpeg_path, secret  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("example")
@@ -141,7 +143,7 @@ def prime_path(k: int, text: str) -> Path:
 
 def voice_kokoro(todo):
     if not KOKORO_PY.exists() or not (kokoro_voice.MODEL_DIR / "kokoro-v1.0.onnx").exists():
-        raise SystemExit("Kokoro voice isn't set up: run tools/setup_kokoro.sh once (about 350 MB)")
+        raise SystemExit("Kokoro voice isn't set up: run priming/tools/setup_kokoro.sh once (about 350 MB)")
     jobs = [{"text": texts[k], "out": str(prime_path(k, texts[k]))} for k in todo]
     subprocess.run([str(KOKORO_PY), str(Path(kokoro_voice.__file__)), "-", FF],
                    input=json.dumps(jobs).encode(), check=True)

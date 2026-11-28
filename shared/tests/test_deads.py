@@ -1,6 +1,6 @@
-"""Tests for tools/deads.py on synthetic audio: no fixtures, everything is generated and encoded through ffmpeg.
+"""Tests for shared/deads.py on synthetic audio: no fixtures, everything is generated and encoded through ffmpeg.
 
-Run:  .venv/bin/python -m unittest discover -s tools/tests -t tools
+Run:  .venv/bin/python -m unittest discover -s shared/tests -t shared
 """
 import json
 import subprocess

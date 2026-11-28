@@ -1,15 +1,15 @@
 """Hand the draft chunks to the prime writer, who may re-cut them, and take its chunks and primes back.
 
 Usage:
-  .venv/bin/python tools/primes.py export <work dir> [--batch 60]
-  .venv/bin/python tools/primes.py apply  <work dir>
-  .venv/bin/python tools/primes.py check  <work dir>
+  .venv/bin/python priming/tools/primes.py export <work dir> [--batch 60]
+  .venv/bin/python priming/tools/primes.py apply  <work dir>
+  .venv/bin/python priming/tools/primes.py check  <work dir>
 
 export  saves the chunker's draft as chunks.draft.json and writes primes/in-NN.md, one file per
         batch: numbered draft chunks with speaker, mode, syllable count and Spanish text, pauses
         of 0.25 s or more shown inline as ‖0.4, the pause after each chunk, words Scribe was
         unsure of marked ⟨like this?⟩, and a few chunks of context on each side.
-        The writer follows prompts/primes.md: it may move, split or merge cuts inside its batch,
+        The writer follows priming/prompts/primes.md: it may move, split or merge cuts inside its batch,
         then answers with primes/out-NN.json, the batch's Spanish copied word for word:
           [{"es": "Pero dices: \"Bueno, va\".", "mode": "P", "prime": "But you're like, \"Okay, fine.\""},
            {"es": "Ajá. Sí, sí.", "mode": "N", "prime": null}, ...]
@@ -103,7 +103,7 @@ def export(work: Path, size: int):
                 "",
                 f"Level: {spec.get('level')}, chunks of {lo_b}–{hi_b} Spanish syllables, about {target} ideal.",
                 f"A sentence under {lo_b - 2} syllables is short enough to share a chunk; longer ones get their own.",
-                "Follow prompts/primes.md: fix the cuts where they're wrong, then write the primes.",
+                "Follow priming/prompts/primes.md: fix the cuts where they're wrong, then write the primes.",
                 f"Answer with primes/out-{b + 1:02d}.json. Its \"es\" texts, joined, must be exactly the words",
                 "under Chunks below, in order (leave out the ‖ pause marks and the ⟨ ?⟩ unsure marks).",
                 "Each line shows: number, [speaker], draft mode, syllables, the Spanish, and the pause before the next chunk.",

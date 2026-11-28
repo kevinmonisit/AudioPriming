@@ -11,13 +11,13 @@ The library folder mirrors the R2 bucket exactly, so publishing is just an uploa
                                     index.html (full text), episode.json
 
 Usage:
-  .venv/bin/python tools/library.py add <example dir> [chunks file]   package a primed episode
-  .venv/bin/python tools/library.py render                            rebuild the feed and every page
-  .venv/bin/python tools/library.py upload                            send new or changed files to R2
-  .venv/bin/python tools/library.py list                              every primed episode with its slug
-  .venv/bin/python tools/library.py find <words>                      best matches for a title, show or word
-  .venv/bin/python tools/library.py rename <slug> <new title>         rename (kept even if it's re-made)
-  .venv/bin/python tools/library.py delete <slug>                     remove it from the library and the feed
+  .venv/bin/python priming/tools/library.py add <example dir> [chunks file]   package a primed episode
+  .venv/bin/python priming/tools/library.py render                            rebuild the feed and every page
+  .venv/bin/python priming/tools/library.py upload                            send new or changed files to R2
+  .venv/bin/python priming/tools/library.py list                              every primed episode with its slug
+  .venv/bin/python priming/tools/library.py find <words>                      best matches for a title, show or word
+  .venv/bin/python priming/tools/library.py rename <slug> <new title>         rename (kept even if it's re-made)
+  .venv/bin/python priming/tools/library.py delete <slug>                     remove it from the library and the feed
 Rename and delete change the local library; `upload` then publishes the change to R2.
 
 <example dir> needs: <output>.mp3 + .timing.json (from build_example.py), the chunks
@@ -33,7 +33,8 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
 
-from common import ROOT, SECRETS_FILE, ffmpeg_path, secret, ytdlp_path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))  # common, ledger
+from common import ROOT, SECRETS_FILE, ffmpeg_path, secret, ytdlp_path  # noqa: E402
 
 FF = ffmpeg_path()
 LIB = ROOT / "library"

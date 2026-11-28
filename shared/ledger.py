@@ -3,11 +3,11 @@
 Kept in ledger.json (git-ignored; on this Mac only). Your stated balance always wins.
 
 Usage:
-  .venv/bin/python tools/ledger.py                       show balance and recent use
-  .venv/bin/python tools/ledger.py set --plan Creator --monthly 100000 --reset-day 14 --balance 87000
-  .venv/bin/python tools/ledger.py estimate --chars 42000          cost check for an ElevenLabs voice run
-  .venv/bin/python tools/ledger.py estimate --stt-minutes 30 --no-voice   transcription only (Kokoro voice)
-  .venv/bin/python tools/ledger.py record "label" --chars 42000 [--stt-minutes 60]
+  .venv/bin/python shared/ledger.py                       show balance and recent use
+  .venv/bin/python shared/ledger.py set --plan Creator --monthly 100000 --reset-day 14 --balance 87000
+  .venv/bin/python shared/ledger.py estimate --chars 42000          cost check for an ElevenLabs voice run
+  .venv/bin/python shared/ledger.py estimate --stt-minutes 30 --no-voice   transcription only (Kokoro voice)
+  .venv/bin/python shared/ledger.py record "label" --chars 42000 [--stt-minutes 60]
 
 Rates are assumptions until checked against your ElevenLabs usage page.
 """

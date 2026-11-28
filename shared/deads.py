@@ -1,8 +1,8 @@
 """Remove inserted ads from a podcast download by comparing it with a second download of the same episode.
 
 Usage:
-  .venv/bin/python tools/deads.py work/<slug> --download          fetch a second copy (plain request), then remove ads
-  .venv/bin/python tools/deads.py work/<slug> --copy2 other.mp3   use a second copy you already have
+  .venv/bin/python shared/deads.py work/<slug> --download          fetch a second copy (plain request), then remove ads
+  .venv/bin/python shared/deads.py work/<slug> --copy2 other.mp3   use a second copy you already have
   ... --also-cut 0:00-0:20 [--also-cut ...]                       also remove these stretches (copy-1 time), after you looked at ads.json
 
 Hosts insert ads per download: the episode itself is the same in both copies, the ads differ. In plain words:

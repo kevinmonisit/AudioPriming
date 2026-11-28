@@ -1,6 +1,6 @@
 # audioPrime Natural
 
-Turns Spanish audio into listening episodes where natural English primes each piece of Spanish, published to a private podcast.
+Words used across both projects: **priming** (primed episodes) and **mining** (Anki cards). See the top-level README.
 
 ## Language
 

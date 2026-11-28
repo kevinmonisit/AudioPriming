@@ -4,20 +4,20 @@ You paste a link in Claude Code. The `prime-episode` skill (`.claude/skills/prim
 
 | # | Step | Tool | Costs credits? | Writes |
 |---|---|---|---|---|
-| 1 | Intake | `tools/intake.py` | no | `source.json`, `full.mp3`, `source.mp3`, `episode.json` |
-| 1b | Remove ads (podcasts, when intake shows an `ads:` line) | `tools/deads.py` | no; **you say yes**, it downloads a second copy | `copy2.mp3`, `clean.mp3`, `ads.json`; `source.mp3` now points at `clean.mp3` |
-| 2 | Cost check | `tools/ledger.py` | no; **you say yes or no** | — |
-| 3 | Transcribe | `tools/transcribe.py` | yes (Scribe) | `scribe.json` |
-| 4 | Draft cuts | `tools/chunk.py` | no | `chunks.json` (draft) |
-| 5 | Final cuts + translation | `tools/primes.py` + Opus | no | `chunks.json` (final), `chunks.draft.json` |
+| 1 | Intake | `shared/intake.py` | no | `source.json`, `full.mp3`, `source.mp3`, `episode.json` |
+| 1b | Remove ads (podcasts, when intake shows an `ads:` line) | `shared/deads.py` | no; **you say yes**, it downloads a second copy | `copy2.mp3`, `clean.mp3`, `ads.json`; `source.mp3` now points at `clean.mp3` |
+| 2 | Cost check | `shared/ledger.py` | no; **you say yes or no** | — |
+| 3 | Transcribe | `shared/transcribe.py` | yes (Scribe) | `scribe.json` |
+| 4 | Draft cuts | `priming/tools/chunk.py` | no | `chunks.json` (draft) |
+| 5 | Final cuts + translation | `priming/tools/primes.py` + Opus | no | `chunks.json` (final), `chunks.draft.json` |
 | 6 | Summary + chapters | Claude | no | `episode.json` |
-| 7 | Voice + build | `tools/build_example.py` | no (Kokoro is local and free) | `primes/*.mp3`, `episode.mp3`, `episode.timing.json` |
-| 8 | Publish | `tools/library.py` | no | `library/…`, then R2 |
+| 7 | Voice + build | `priming/tools/build_example.py` | no (Kokoro is local and free) | `primes/*.mp3`, `episode.mp3`, `episode.timing.json` |
+| 8 | Publish | `priming/tools/library.py` | no | `library/…`, then R2 |
 | 9 | Report | ledger | no | — |
 
 ## 1. Intake: find the audio
 
-`.venv/bin/python tools/intake.py "<link>" [--clip 8:00-8:30] [--level intermediate]`
+`.venv/bin/python shared/intake.py "<link>" [--clip 8:00-8:30] [--level intermediate]`
 
 - **YouTube:** yt-dlp downloads the audio and reads the title, channel, description and thumbnail.
 - **Apple Podcasts episode:** Apple's directory gives the episode's public audio file.
@@ -28,7 +28,7 @@ You paste a link in Claude Code. The `prime-episode` skill (`.claude/skills/prim
 
 ## 1b. Remove ads (D17)
 
-Asked together with the cost, as one question. On yes: `.venv/bin/python tools/deads.py W --download`.
+Asked together with the cost, as one question. On yes: `.venv/bin/python shared/deads.py W --download`.
 
 1. Download a second copy of the same enclosure (plain request). If it is byte-identical to the first, stop: nothing to compare.
 2. Decode both to 16 kHz mono, fingerprint them (peak-pair landmarks; hashes repeated more than 3 times in one copy are ignored) and find stretches of shared audio: constant time offset, at least 10 s. Dynamic programming picks the chain of stretches increasing in both copies that covers the most time. Offsets are refined to one sample and edges walked out in 25 ms steps while the waveforms agree.
@@ -52,7 +52,7 @@ The raw transcript is kept as-is and never edited.
 
 ## 4. Draft cuts (the algorithm)
 
-`natural_interleave/` cuts the transcript into chunks using `docs/chunking.md`:
+`priming/natural_interleave/` cuts the transcript into chunks using `priming/docs/chunking.md`:
 
 - **Boundary strength:** every gap between words gets a strength score. It combines the pause length, the punctuation, whether a clause ends there, and discourse markers or speaker changes.
 - **Cut cost:** cutting gets more expensive when it would:
@@ -80,7 +80,7 @@ This is only a **draft**: it gets the pauses right but sometimes misses meaning.
 - words Scribe wasn't sure of, marked `⟨like this?⟩`
 - three chunks of context on each side
 
-One Opus agent per batch follows `prompts/primes.md`.
+One Opus agent per batch follows `priming/prompts/primes.md`.
 
 **Re-cutting.** The agent may move, split or merge the draft's cuts, copying the Spanish word for word:
 - Cut at every sentence end, unless one of the sentences is under the level's minimum − 2 syllables (6 for intermediate).
@@ -132,10 +132,10 @@ Claude reads the final chunks and writes:
 
 ## 7. Voice and build
 
-- **Voice (default):** Kokoro, voice `am_fenrir`, speed 1.08, US English, run locally by `tools/kokoro_voice.py` (D16). One batch for all missing lines; the model loads once.
+- **Voice (default):** Kokoro, voice `am_fenrir`, speed 1.08, US English, run locally by `priming/tools/kokoro_voice.py` (D16). One batch for all missing lines; the model loads once.
   - Each line then goes through a tuning filter: cut rumble below 80 Hz, a little less at 200 Hz, more presence at 3.5 kHz and above 7.5 kHz, and gentle compression. It is saved as a 44.1 kHz MP3.
   - Each line is saved by its voice, settings and text (`primes/kokoro-fenrir-<settings>-<text>.mp3`), so changing the voice or the filter re-voices, and ElevenLabs lines never mix in.
-  - Free, so nothing goes in the ledger. If Kokoro isn't set up, the build stops and says to run `tools/setup_kokoro.sh`.
+  - Free, so nothing goes in the ledger. If Kokoro isn't set up, the build stops and says to run `priming/tools/setup_kokoro.sh`.
 - **Voice (optional, `--voice elevenlabs`):** ElevenLabs Flash v2.5, voice "George". Costs credits. Each line is spoken with its neighbours as context, so the intonation flows.
   - Two requests at a time, retried when the service is busy.
   - Each line is saved by its text (`primes/<hash>.mp3`), so the same line is never paid for twice.
@@ -179,7 +179,7 @@ The feed address and the token in it stay private.
 
 | What | File |
 |---|---|
-| How the draft is cut | `docs/chunking.md`, `natural_interleave/` |
-| How Claude re-cuts and translates | `prompts/primes.md` |
+| How the draft is cut | `priming/docs/chunking.md`, `priming/natural_interleave/` |
+| How Claude re-cuts and translates | `priming/prompts/primes.md` |
 | The steps and when to ask you | `.claude/skills/prime-episode/SKILL.md` |
-| Why it's built this way | `docs/decisions.md` (D1–D17), `docs/adr/` |
+| Why it's built this way | `docs/decisions.md` (D1–D17), `priming/docs/adr/` |

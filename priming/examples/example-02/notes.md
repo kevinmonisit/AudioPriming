@@ -7,7 +7,7 @@ Audio: `example-02.mp3` (1:08).
 - the chunking used **real word timings and pauses**
 - the transcript has **two speakers**
 - the audio is at podcast loudness
-- built with the reusable `tools/build_example.py`
+- built with the reusable `priming/tools/build_example.py`
 
 **Range:** you asked for 8:00–8:45. I trimmed to the nearest natural boundaries. 8:00 lands mid-laugh, and 8:45 lands mid-sentence ("Dile: Oye, y para…").
 

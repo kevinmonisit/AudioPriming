@@ -1,7 +1,7 @@
 """Intake: turn a pasted link into a work folder with the audio, its details and a cost estimate.
 
 Usage:
-  .venv/bin/python tools/intake.py <link> [--clip 8:00-13:00] [--level intermediate] [--voice kokoro|elevenlabs]
+  .venv/bin/python shared/intake.py <link> [--clip 8:00-13:00] [--level intermediate] [--voice kokoro|elevenlabs]
 
 Links:
   YouTube                       downloaded directly (yt-dlp)
@@ -13,7 +13,7 @@ If a podcast episode has no public audio, the same episode is searched on YouTub
 Writes work/<slug>/: source.json, source.mp3 (clipped if --clip), episode.json (to be filled in
 by the prime writer). Nothing paid happens here; the cost estimate is printed at the end.
 Podcast hosts insert ads per download. If the file is more than 5 s longer than the feed says, an `ads:` line
-says how much, and the cost is for the ad-free length; tools/deads.py then removes them using a second copy (D17).
+says how much, and the cost is for the ad-free length; shared/deads.py then removes them using a second copy (D17).
 The default voice (Kokoro) is free, so the estimate covers transcription only; --voice elevenlabs adds the voice.
 """
 import argparse

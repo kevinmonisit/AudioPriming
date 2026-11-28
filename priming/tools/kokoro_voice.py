@@ -10,7 +10,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]  # repo root (priming/tools/ -> ../..)
 MODEL_DIR = ROOT / "models" / "kokoro"
 VOICE, SPEED, LANG = "am_fenrir", 1.08, "en-us"
 # podcast-voice treatment: cut rumble, lift presence and the top of what Kokoro has (it stops at 12 kHz),

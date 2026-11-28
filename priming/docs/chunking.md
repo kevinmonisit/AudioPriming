@@ -51,9 +51,9 @@ Back-track the argmin. O(n·W) with W the max words per chunk. All costs are sof
 
 ## 5. Final cuts by the prime writer (D14)
 
-This algorithm makes a **draft**. The prime writer (Opus, `prompts/primes.md` → Cutting) sees each draft chunk with its syllable count and the pauses inside and after it, and may move, split or merge cuts within its batch before writing primes. `tools/primes.py apply` checks that the words are unchanged and in order and that cuts fall between words. It notes chunks over σ_max, and chunks holding two sentences that are each at least σ_min − 2 syllables. A chunk the writer can't prime honestly becomes mode N.
+This algorithm makes a **draft**. The prime writer (Opus, `priming/prompts/primes.md` → Cutting) sees each draft chunk with its syllable count and the pauses inside and after it, and may move, split or merge cuts within its batch before writing primes. `priming/tools/primes.py apply` checks that the words are unchanged and in order and that cuts fall between words. It notes chunks over σ_max, and chunks holding two sentences that are each at least σ_min − 2 syllables. A chunk the writer can't prime honestly becomes mode N.
 
-## Rule-based cues (v1, `natural_interleave/cues.py`)
+## Rule-based cues (v1, `priming/natural_interleave/cues.py`)
 
 Until an LLM annotation pass supplies clause ends and idiom spans, these rules fill in:
 
@@ -64,7 +64,7 @@ Until an LLM annotation pass supplies clause ends and idiom spans, these rules f
 - **Speakers:** a turn shorter than 0.7 s between the same other speaker is folded in. A turn up to 3 s between the same other speaker is a backchannel: its own chunk, mode N.
 - **Sounds:** laughs and moans stay with the word before them; music is dropped.
 
-## Known test cases (`natural_interleave/tests/`)
+## Known test cases (`priming/natural_interleave/tests/`)
 
 - Example 01: no cut at "árbol | colgando" (0.12 s gap); "acercando, acercando" stays together.
 - Example 02: "Ajá. Sí, sí, va, no sé." is its own Spanish-only chunk; «La neta, … dinero» stays whole; no cut inside "le, le" or "traducir | oficialmente". "morra | para" turned out to be a good cut after all: "para traducir…" opens a purpose clause.

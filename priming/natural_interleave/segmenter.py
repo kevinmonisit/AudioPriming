@@ -1,4 +1,4 @@
-"""Cut a timed transcript into chunks. The math is in docs/chunking.md.
+"""Cut a timed transcript into chunks. The math is in priming/docs/chunking.md.
 
 Input is the item list from an ElevenLabs Scribe response (words and audio events; spacing
 items removed). Output chunks refer back to those item indices, so a builder can slice audio.

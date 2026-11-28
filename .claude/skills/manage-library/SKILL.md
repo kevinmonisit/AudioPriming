@@ -10,10 +10,10 @@ The user names a primed episode loosely ("the Lecumberri one", "the spider story
 ## 1. Find it
 
 ```
-.venv/bin/python tools/library.py find <the user's words>
+.venv/bin/python priming/tools/library.py find <the user's words>
 ```
 
-This prints the best matches, best first: score, slug, show, title and date added. To see everything instead, run `tools/library.py list`.
+This prints the best matches, best first: score, slug, show, title and date added. To see everything instead, run `priming/tools/library.py list`.
 
 ## 2. Confirm which one
 
@@ -29,14 +29,14 @@ If two matches are close, list them as numbered options instead and ask which. I
 
 Rename (the user's new title, exactly as they gave it):
 ```
-.venv/bin/python tools/library.py rename <slug> <new title>
-.venv/bin/python tools/library.py upload
+.venv/bin/python priming/tools/library.py rename <slug> <new title>
+.venv/bin/python priming/tools/library.py upload
 ```
 
 Delete:
 ```
-.venv/bin/python tools/library.py delete <slug>
-.venv/bin/python tools/library.py upload
+.venv/bin/python priming/tools/library.py delete <slug>
+.venv/bin/python priming/tools/library.py upload
 ```
 
 `upload` publishes the new feed and removes a deleted episode's files from R2.

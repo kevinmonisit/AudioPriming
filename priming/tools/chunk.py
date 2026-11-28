@@ -1,7 +1,7 @@
 """Chunk a Scribe transcript and print or save the result.
 
 Usage:
-  .venv/bin/python tools/chunk.py <scribe.json> [--level intermediate] [--from WORD] [--to WORD] [--out chunks.json]
+  .venv/bin/python priming/tools/chunk.py <scribe.json> [--level intermediate] [--from WORD] [--to WORD] [--out chunks.json]
 
 --from/--to limit the range to the first occurrence of WORD (raw Scribe text) and the first
 occurrence of the --to WORD after it. --out writes a chunks file (no primes yet) for build_example.py.
