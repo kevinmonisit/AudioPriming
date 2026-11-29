@@ -105,5 +105,38 @@ Every preference you state goes here: what you decided, why I think you decided 
 - **Why (inferred):** mining is going to be as big as priming, and mixing the two in one `tools/` folder would blur which code belongs to which. But you want one place to talk to: you shouldn't have to know which project a request goes to.
 - **Plan impact:** `priming/` holds the chunker, primes, voice and library; `mining/` holds the i+1 mining and Anki work; `shared/` holds link → transcript (intake, ad removal, Scribe, the credit ledger) so mining reuses the ElevenLabs step without depending on priming. Skills, `docs/decisions.md`, `GLOSSARY.md`, `secrets.env` and `work/` stay at the top; a source is transcribed once in `work/<slug>/` and both projects use it.
 
+### D19 — Priming's Spanish cuts stay as they are (Nov 28)
+- **Said:** after hearing six chunk endings cut as now vs. extended to real silence (`work/cut-check/ends-now-vs-grown.mp3`): "Sounds fine already."
+- **Why (inferred):** by loudness, about a third of chunk ends cut ~90 ms early (Scribe's word ends run early, and the end pad is 70 ms), but in context, with the next prime coming right after, it isn't audible enough to matter.
+- **Plan impact:** `build_example.py` keeps its fixed pads. The grow-to-silence cutter is for mining only, where a card plays a single sentence on its own and a bad cut can be rejected.
+
+### D20 — Quick decisions in mining go to OpenAI's Decisions API (Nov 28)
+- **Said:** after comparing the OpenAI Decisions API, TypeSafe's Jev and Claude Haiku 5.5 for the first, quick parsing layer: "Decisions API".
+- **Why (inferred):** it's available now (Jev is early access), it returns typed answers with probabilities (a dial for how much goes to the bigger model), and it takes up to 400 questions per request, so an episode is about two calls. Cost is a fraction of a cent either way.
+- **Plan impact:** mining's ingest script calls the Decisions API for lemma doubts (a choice) and "new learnable expression in this sentence?" (a predicate). It needs `OPENAI_API_KEY` in `secrets.env`. This is an exception to D7 for these quick decisions only; Opus mining work stays in Claude Code. Sonnet still finds the span and writes the citation form for flagged sentences. Layer 1 stays behind a small interface (question + allowed answers in, probabilities out), so Jev or Haiku can be compared on the gold set later.
+
+### D21 — No spaCy: one Sonnet pass parses each source, through the API (Nov 28)
+- **Said:** asked which is cheaper for the Sonnet step, subagents or the API: "I think it would be… what's more practical and easier." Then, about spaCy: "Why would it run spaCy… can we remove that step?" and "Okay, let's drop it from the plan."
+- **Why (inferred):** you'd rather pay a few cents per episode for one simple step that runs on its own than save them with more moving parts. spaCy was there only as a free first pass, and it handles casual Mexican speech poorly (it needed hand-written patches in the old app).
+- **Plan impact:** mining's ingest is one script. Sonnet, through the Anthropic API (`ANTHROPIC_API_KEY` in `secrets.env`), reads each batch of sentences once and returns every word's lemma and every expression (span, category, citation form) in a fixed JSON format; roughly 20–30 cents per 30-minute episode. No spaCy, no lexicon pre-matching, no quick gate before Sonnet. **Revises D20:** the Decisions API moves from ingest to mining time (ranking candidate sentences for a target, yes/no checks on a card sentence). Judgment work stays in Claude Code (D7).
+
+### D22 — Send cards in batches from the dashboard; every dud improves the next ones (Nov 28)
+- **Said:** "I see the dashboard, and then I see the 5 cards… press a button, and it sends the cards on… another top 5 comes up… So in one day I could just send 40 new cards." "I can see clearly how it's funneling from the different shows… I can uncheck or remove from that batch." And: "There's gonna be some duds, and I'm gonna tell you why this card doesn't work… I want you to continuously improve that. Write that down somewhere in this mining project."
+- **Why (inferred):** you want to see each card before it reaches Anki and decide how many to take on, instead of an invisible automatic feed, and to see which shows your cards come from. And you expect the card-making to learn from your corrections rather than repeat its mistakes.
+- **Plan impact:** the dashboard's main page is **Send**: the top 5 ready cards across all shows, a funnel showing which shows they come from, full card contents, uncheck with a one-click reason, and a Send button that pushes them to Anki and brings up the next 5. The automatic drip feed becomes optional. The ready-card buffer must hold a sitting's worth (40–50). All dud feedback (dashboard reasons, Anki tags and AI-instructions field, chat) goes into `mining/FEEDBACK.md`. Patterns become rules in `mining/prompts/cards.md`, and the dashboard tracks the dud rate per batch. This also replaces the "no website" leaning for mining (D15 still covers the library).
+
+### D23 — Every i+1 card is made when a source comes in; shows are sorted lists, merged (Nov 28)
+- **Said:** "For each show or episode, you just make all the cards that are necessary… not exactly like 40, 50… just as many cards as necessary. And then we only save the I+1s." "It could be 40, it could be 100, it could be 200… sort of like a heap… each one has a heap, and then we just merge."
+- **Why (inferred):** making a fixed buffer ahead of a sending session is bookkeeping you don't want. A source has a natural number of good cards, and you want all of them ready, so how many you send is up to you on the day.
+- **Plan impact:** replaces D22's "ready buffer of 40–50". "Make cards from this" turns **every i+1 sentence** in the source into a finished card once (Claude in Claude Code, D7), however many that is. Non-i+1 sentences are kept only as parsed text. Each show's cards form a sorted list (heap); the Send page shows the top 5 of a k-way merge of all of them, with no limit on how many batches you send. Each card is re-checked before it's shown (target known → retired; became i+2 → hidden; same item already sent → retired), and an optional variety penalty is available but off.
+
+### D24 — Candidates when a source comes in, cards written only to keep ~15 ready (Nov 29)
+- **Said:** "Yes, revise it" (accepting the adversarial panel's fixes, including this change to D23).
+- **Why:** the panel ([review](../mining/docs/reviews/2026-11-29-card-algorithm-panel.md) §3) found three problems with writing every card up front:
+  - it costs 45–90 minutes of Claude per episode;
+  - the backlog keeps old rules after feedback;
+  - the first source processed claims a nugget even when a later source has a better span.
+- **Plan impact:** **revises D23.** Every i+1 span in a source is still found and kept, as a scored **candidate** (code plus the Sonnet ingest, no card writing). The Send page re-scores and sorts all candidates against your current known model when it loads, and keeps the best candidate per item-sense across all sources. This replaces the per-show heaps and the k-way merge. Claude writes cards (through the API, ~3¢ each) only to keep ~15 finished cards ready at the top. The per-show view on the dashboard stays: it's a filter on the same ranking. Nuggets are now **item-senses**, and an item-sense has one *active* card (a leech gets a new clip). Details: [mining/docs/card-algorithm.md](../mining/docs/card-algorithm.md).
+
 ---
 *Next entries will come from your reactions to the episodes.*
