@@ -76,15 +76,17 @@ Ingest answers two questions for every sentence: **what are its words, in dictio
 | 1 | Build the prompt | code | `prompts/ingest.md` + the **existing senses** for word forms in the batch, looked up through a form → lemma map from earlier episodes | designed |
 | 2 | Annotate | Claude (Sonnet or Opus, open) | every word: lemma, POS, sense, flags; every expression however basic (D28), including bent and split ones; hard grammar | **built, tested** |
 | 3 | Format check | code | every word once, no context words, valid expressions; retry if broken (`work/ingest-gold/check.py`) | **built** |
-| 4 | Review | Jev (or another second model) | flags what's missing or wrong, with a reason | designed (D30) |
+| 4 | Review | Decisions API judges candidates; a chat model for an open review | code proposes possible missed expressions (pieces of known expressions near each other, Claude's unlisted n-grams); the Decisions API answers "is this an expression here?" with a probability | designed (D30) |
 | 5 | Ruling | Claude | accepts or rejects each flag against the prompt's rules; **one round**; disputes go to you | designed (D30) |
-| 6 | Sense check | a quick model (Haiku or Jev) | only when a **new** sense key appears for a lemma that already has senses: same or new? Merges only when sure | designed (D32) |
+| 6 | Sense check | Decisions API (Haiku as fallback) | only when a **new** sense key appears for a lemma that already has senses: same or new? Merges only when sure | designed (D32) |
 | 7 | Save | code | tokens and expressions (word positions) into `mining.db`; new items added | designed |
-| 8 | Rate new items | Jev | once per new item-sense: how common in everyday speech, 1–5, plus region | designed (D31) |
+| 8 | Rate new items | Decisions API | once per new item-sense: how common in everyday speech, 1–5, plus region | designed (D31) |
 
 **Batches:** 30 lines each plus 2 context lines either side, header with the episode summary (`tools/gold_batches.py`). 50–60 lines may be cheaper per word; untested.
 
 **Senses list (D32).** A `senses` table: lemma, key, meaning (with synonyms), one example sentence. Seeded with the ~200 words whose meaning differs in Mexico. Step 1 shows it so the model reuses keys (`fresa/posh`, never a new `fresa/snobby`); step 6 repairs what slips through by comparing **example sentences**, not labels. A merge turns the old key into an **alias**, so cards, known state and candidates follow it. A wrong merge is worse than a wrong split (you'd be treated as knowing a meaning you don't), so when unsure, keep it new and flag it. Same word ≠ same sense: *pedo* has `pedo/problem` and `pedo/drunk`.
+
+**Why the Decisions API fits steps 4, 6 and 8.** It answers bounded questions (yes/no, or one of 1–5) with probabilities, up to 400 per request, for almost nothing. So "merge only when sure" becomes a probability threshold, and a rating comes with how confident it is. What it can't do is write an open list, so the review can't be "what did Claude miss?": code proposes the candidates and the API judges each one. Spanish quality is untested.
 
 **Usefulness rating (D31).** Recurrence across *your* sources can't rank anything while the library is small, and frequency lists don't cover expressions or slang. A 1–5 rating with fixed anchors (5 = daily in casual Mexican speech, *o sea*; 1 = a one-off) plus a region tag fills that gap. Stored once per item-sense; its weight in the nugget value is still to be set.
 
@@ -128,7 +130,7 @@ TypeSafe's Jev (a "System One" model: typed answers with calibrated probabilitie
 
 ### Where it runs
 
-- **Ingest** is one script that calls `claude -p` per batch on your Pro plan (D29, replacing D21's API route); Jev or another second model for the review and rating steps (D30, D31).
+- **Ingest** is one script that calls `claude -p` per batch on your Pro plan (D29, replacing D21's API route); the OpenAI Decisions API for the review, sense-check and rating steps (D30–D32).
 - **Quick mining decisions** go through the OpenAI Decisions API (needs `OPENAI_API_KEY`, D20).
 - **Judgment** (checking meanings, writing explanations, choosing the final span) is the card-writing step: Sonnet through the API in the unattended top-up (D26), or Claude Code when you're in a session.
 
