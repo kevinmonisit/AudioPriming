@@ -28,33 +28,33 @@ What this repo adds that he doesn't have:
 | Matt's piece | What's already here | What we take, what we add |
 |---|---|---|
 | Parse once into SQLite; Anki holds only real cards | `work/<slug>/scribe.json` + `chunks.json` (transcribed once, D12) | `mining/mining.db`: sources, sentences, tokens (lemma, POS, Scribe time and confidence), **items** (lemmas *and* MWEs), known state, cards. Filled by `ingest`, never re-parsed. |
-| Known words from an old Anki deck | plan v1's known model (decks, CEFR floor, your marks) | Same, plus Anki **review state** (mature = known) and tags. CEFR floor as a fallback only. |
+| Known words from an old Anki deck | plan v1's known model (decks, CEFR floor, your marks) | Same, plus Anki **review state** (mature = known; suspended cards ignored, D27) and tags. CEFR floor as a fallback only. |
 | Your own content is the frequency list | plan v1 idea 6, "learn next" | `unknown`: the most frequent unknown items across everything you've primed or ingested. Expressions count as items. |
 | Comprehension % and i+1 counts per piece of content | none | `stats <slug>`: "you know 91% of the tokens; 48 i+1 sentences". Can also show *before* you prime, to pick a level or decide whether a source is worth it. |
 | Agent harness: `i1`, `find`, numbered context, mine a word range | priming's harness: `primes.py export/apply`, chunks as `i0..i1` word indices | Same pattern. Scribe word indices are the numbering, and a mine command takes `slug w_from-w_to`. The span can cross chunk boundaries or trim a long chunk. |
-| Forced alignment for exact word timing | Scribe gives start/end per word, but **measured tight**: on 626 clean pauses, its word ends are a median ~130 ms early and its starts ~100 ms late (p90 ~450 ms), with sound still present just past its edge 91–95% of the time | Scribe says *which* word and roughly *where*; it is not cut-ready. Grow to silence from its edges is **required**. Add forced alignment only if that step rejects too many good sentences. |
-| Grow to silence; reject if under ~50 ms of silence | priming pads a fixed 100/70 ms, clamped to the gap's midpoint (`build_example.py`); `deads.py` snaps cuts to the quietest point | A cutter for mining (`mining/cut.py`): grow to silence, and reject so the agent picks another sentence. Priming keeps its fixed pads: you listened and its cuts sound fine (D19). |
+| Forced alignment for exact word timing | Scribe gives start/end per word, but **measured tight**: on 626 clean pauses, its word ends are a median ~130 ms early and its starts ~100 ms late (p90 ~450 ms), with sound still present just past its edge 91–95% of the time | Scribe says *which* word and roughly *where*; it is not cut-ready. Cut points are **measured from the waveform** and snapped to Scribe's gaps ([card-algorithm](docs/card-algorithm.md) step 2). Add forced alignment only if that rejects too many good spans. |
+| Grow to silence; reject if under ~50 ms of silence | priming pads a fixed 100/70 ms, clamped to the gap's midpoint (`build_example.py`); `deads.py` snaps cuts to the quietest point | A cutter for mining (`mining/cut.py`, planned): cut points from measured quiet runs (with an absolute floor so a music bed isn't "silence"), zero-gap speaker changes treated as overlap, and a span with no clean cut point is never offered. Priming keeps its fixed pads: you listened and its cuts sound fine (D19). |
 | Episode summary for context | `episode.json` → `summary_en`, Spanish chapter titles | Reuse as-is for primed sources. For sources that were only ingested, Claude writes the summary while ingesting. |
-| Scene explanation on the card | the primes around the chunk say what's going on | The card gets the scene from the summary + chapter + neighboring primes, written by Claude in Code (free, D7). |
+| Scene explanation on the card | the primes around the chunk say what's going on | The card gets the scene from the summary + chapter + neighboring primes, written when the card is written: through the API in the unattended top-up (D24), or in Claude Code when you're in a session. |
 | Real dictionary to ground the definition | none | Spanish Wiktionary (open licence) for words. For Mexican slang the LLM has to lean on context; flag low-confidence definitions. |
 | Monolingual definition shown only if you know every word in it, else L2; `sync` flips them later | old app: Spanish explanation first, English behind a toggle; and the **prime** as a natural English gloss | Write both. Show the **Spanish** explanation when it's comprehensible under the known model, else the English one. `sync` re-checks as you learn. Same rule as fading primes (below). |
-| Reject doubtful text ("abundance mindset") | Scribe confidence per word; primes "never surer than the transcript" | Hard rule in code: no low-confidence words in the mined span, and no `[risa]`/`[música]` in the middle. The agent only fixes obvious mistakes in sentences it mines. |
+| Reject doubtful text ("abundance mindset") | Scribe confidence per word; primes "never surer than the transcript" | Scribe's confidence turned out to be overconfident (only ~0.5% of words below −0.5), so it's a **weak** filter: a per-episode floor in code, plus no `[…]` event inside a span. Mishearings are mainly caught by Claude when writing the card, only for spans it mines. |
 | Waveform drawn on the card front | none | Peak values stored in a field, drawn by the note template. Cheap, and it helps you hear where the target is. |
 | Tags `redo` / `park` (30 days) / `known`; Ray's "AI instructions" field | none (plan v1 had a review website) | `sync-anki` reads the tags and acts. Add an **AI instructions** field for free-form notes ("use a shorter sentence", "this is Spain Spanish"). |
-| Nightly cron tops up to 30 new cards | Claude Code scheduled tasks; the `prime-episode` skill | A `mine` skill = the workflow prompt. Run by hand ("mine 10 from the Lecumberri episode") or scheduled, topping up to N **new** cards so a skipped day doesn't pile up. |
+| Nightly cron tops up to 30 new cards | Claude Code scheduled tasks; the `prime-episode` skill | The always-running process keeps **~15 finished cards** ready at the top of the ranking and tops up after each Send (D24). Same idea as his top-up (no pile-up on skipped days), but driven by your sending rather than a nightly cron. A `mine` skill still lets you do it by hand in Claude Code. |
 | Jellyfin heartbeat: mine only what you actually watched | Apple Podcasts keeps your place, but we can't read it | No watch signal. Proxy: mine from what you *primed* recently, or what you say you listened to. You can also mine before you listen (plan v1's warm-up idea). |
 
 ## Where they pull against each other
 
 - **Automation vs. confirming the cost first (D12).** Matt's loop downloads and processes everything on its own. Here, transcription spends ElevenLabs credits, so it stays manual and confirmed. Mining an **already transcribed** source costs nothing, so *that* part can run on a schedule.
 - **Words vs. chunks.** Matt targets one unknown **word** per card. The old app and plan v1 target **expressions**. Keep both as one kind of thing ("item"): i+1 means exactly one unknown item, whether a lemma or an MWE. Don't count a word as unknown when the only reason is that it sits inside a known MWE.
-- **Website vs. Anki.** Plan v1 had a local review site. Matt shows you don't need one: review happens in Anki, through tags. This also matches D15 (no website when chat is enough). Proposal: **no site in v1**. Maybe later, read-only, for stats (comprehension per source, "learn next", how much you've listened).
+- **Website vs. Anki.** Matt shows reviewing doesn't need a website: it happens in Anki, through tags, and that stays true here. But you asked for a local dashboard for **choosing and sending** cards and seeing what's going on (D22), so there is one. Reviewing stays in Anki.
 - **Mining needs Anki open.** AnkiConnect only works while Anki desktop is running. A scheduled run should make the cards and **queue** them in `mining.db`, then push them the next time Anki is open (or the skill opens Anki first).
 - **Primed listening vs. untouched audio for cards.** The card plays the original Spanish only, never the prime. The prime goes on the back as the gloss.
 
-## Parsing: one Sonnet pass (D21)
+## Parsing: one Claude pass, then checks (D21, revised by D29–D32)
 
-Ingest answers two questions for every sentence: **what are its words, in dictionary form** (lemmas), and **which multiword expressions are in it**. Both come from **one Sonnet pass** over each source, called from the ingest script through the Anthropic API. There's no spaCy and no separate first layer: Sonnet reads the casual speech in context, which is where a rule-based lemmatizer stumbles (attached pronouns, slang, spoken forms).
+Ingest answers two questions for every sentence: **what are its words, in dictionary form** (lemmas), and **which multiword expressions are in it**. Both come from **one Claude pass** over each batch, run headless in Claude Code (`claude -p`) on the Pro plan rather than through the API (D29). There's no spaCy and no separate first layer: the model reads the casual speech in context, which is where a rule-based lemmatizer stumbles (attached pronouns, slang, spoken forms). Since Dec 5 the pass is followed by a review, a ruling and a sense check (below).
 
 ### First, what each item is
 
@@ -67,16 +67,55 @@ Ingest answers two questions for every sentence: **what are its words, in dictio
 - **Input:** batches of sentences (chunks), each with its Scribe word numbers, plus the neighboring lines and the episode summary for context. Also sent: the list of **expression types already in `mining.db`**, so Sonnet reuses their citation forms instead of inventing variants.
 - **Output (fixed JSON format, checked by the script):** for each word, its lemma and part of speech; for each expression, its word positions, PARSEME category, citation form and a one-line note. The script rejects an answer whose words don't match the transcript, as `primes.py apply` does today.
 - **Consistency:** a small table in `mining.db` remembers the lemma given to each word form. The script flags any form that gets a different lemma later (it may be right, e.g. *vino* the noun vs. *vino* from *venir*), rather than silently storing both.
-- **Recall over precision:** ingest errs toward including a possible expression. Nothing reaches a card without Opus checking it in context at mining time, so an over-eager ingest costs a little extra attention, never a bad card.
+- **Recall over precision:** ingest errs toward including a possible expression. Nothing reaches a card without the card-writing model checking it in context at mining time, so an over-eager ingest costs a little extra attention, never a bad card.
 
-### Cost (rough, API list prices)
+### The ingest pipeline, per batch (designed Dec 5–7)
 
-One 30-minute episode is about 4,000 words (~21,500 characters). Writing a lemma for every word dominates: roughly **20–30 cents per episode** with Sonnet 5.5 ($2 / $10 per million input / output tokens), about half that through the Batch API. That's small next to the ElevenLabs transcription of the same episode.
+| # | Step | Who | What | Status |
+|---|---|---|---|---|
+| 1 | Build the prompt | code | `prompts/ingest.md` + the **existing senses** for word forms in the batch, looked up through a form → lemma map from earlier episodes | designed |
+| 2 | Annotate | Claude (Sonnet or Opus, open) | every word: lemma, POS, sense, flags; every expression however basic (D28), including bent and split ones; hard grammar | **built, tested** |
+| 3 | Format check | code | every word once, no context words, valid expressions; retry if broken (`work/ingest-gold/check.py`) | **built** |
+| 4 | Review | Jev (or another second model) | flags what's missing or wrong, with a reason | designed (D30) |
+| 5 | Ruling | Claude | accepts or rejects each flag against the prompt's rules; **one round**; disputes go to you | designed (D30) |
+| 6 | Sense check | a quick model (Haiku or Jev) | only when a **new** sense key appears for a lemma that already has senses: same or new? Merges only when sure | designed (D32) |
+| 7 | Save | code | tokens and expressions (word positions) into `mining.db`; new items added | designed |
+| 8 | Rate new items | Jev | once per new item-sense: how common in everyday speech, 1–5, plus region | designed (D31) |
 
-### Measure before trusting it
+**Batches:** 30 lines each plus 2 context lines either side, header with the episode summary (`tools/gold_batches.py`). 50–60 lines may be cheaper per word; untested.
 
-- **A gold set, made once:** about 300 sentences from example-02 and the Lecumberri episode, labeled by Opus at high effort (lemmas, expression spans, citation forms). You spot-check 50.
-- **Score Sonnet's pass against it** at low and medium effort: lemma accuracy, expression recall and precision, how often citation forms match. Keep the gold set for re-checking whenever the prompt or model changes.
+**Senses list (D32).** A `senses` table: lemma, key, meaning (with synonyms), one example sentence. Seeded with the ~200 words whose meaning differs in Mexico. Step 1 shows it so the model reuses keys (`fresa/posh`, never a new `fresa/snobby`); step 6 repairs what slips through by comparing **example sentences**, not labels. A merge turns the old key into an **alias**, so cards, known state and candidates follow it. A wrong merge is worse than a wrong split (you'd be treated as knowing a meaning you don't), so when unsure, keep it new and flag it. Same word ≠ same sense: *pedo* has `pedo/problem` and `pedo/drunk`.
+
+**Usefulness rating (D31).** Recurrence across *your* sources can't rank anything while the library is small, and frequency lists don't cover expressions or slang. A 1–5 rating with fixed anchors (5 = daily in casual Mexican speech, *o sea*; 1 = a one-off) plus a region tag fills that gap. Stored once per item-sense; its weight in the nugget value is still to be set.
+
+### Cost and tokens (measured Dec 5, `claude -p`, no tools)
+
+| Per batch (~30 lines) | Input | Output (thinking) | API-equivalent |
+|---|---|---|---|
+| Opus, high effort | ~7k | ~9k (4–5k) | $0.23–0.24 |
+| Sonnet, medium effort | ~7k | 4–9k (0–4k) | $0.06–0.12 |
+
+An hour-long episode is ~36 batches: ~0.6M tokens either way, ~$8.5 (Opus) or ~$2–4 (Sonnet) at API prices. On the Pro plan there's no bill; what's spent is the usage allowance, and Opus uses ~2.5–3× Sonnet's. A lean `claude -p` call uses ~16k tokens per batch, against ~64k for a subagent. Not yet measured: what share of a 5-hour window one episode takes (check `/usage` before and after one Sonnet episode).
+
+### Measured against a gold set
+
+The gold set exists: 10 batches, 300 lines, 2,386 words from Lecumberri and Radio Ambulante, labelled by Opus at high effort with **the same prompt** the tested model gets (`work/ingest-gold-v3/`). Results so far ([review](docs/reviews/2026-12-04-ingest-effort.md)):
+
+- **Effort:** Sonnet medium beats low by 2.7 points of expression F1.
+- **Sonnet medium vs Opus:** expression F1 86 (P 92, R 81), Mexican slang recall 95, sense P/R 72/75, lemma accuracy 96.8.
+- **Noise floor:** Opus re-run against its own key scores F1 91 (2 batches), so the true gap is ~5 points. Sonnet's misses are mostly basic items (*lo que*, *de … a*), plus a few real ones (*ir guindado*, *en pleno*, *con morbo*).
+- **Opus catches bent and split forms** (*nos vamos a casar* → *casarse*, *les tomó afecto a* → *tomarle afecto a alguien*).
+- **Still unchecked by you:** the gold itself. Only a human or a different model can find Opus's own blind spots.
+
+### Verifying the new steps before building them
+
+| Step | Test | Passes if |
+|---|---|---|
+| Review + ruling | run on the 10 gold batches; you check accepted items, skim rejections | most accepted items are real misses (80%+) |
+| Senses list | ingest both seed episodes with and without it | near-zero duplicate keys with it |
+| Sense check | ~50 same/different sentence pairs from the gold | almost no wrong merges |
+| Rating | two models rate the same ~200 items; single words vs frequency data | most within 1 level; you look at 2+ gaps |
+| Whole pipeline | the frozen ~100-candidate set | good cards rank above duds |
 
 ### Quick decisions at mining time (Decisions API, D20 as revised by D21)
 
@@ -89,9 +128,9 @@ TypeSafe's Jev (a "System One" model: typed answers with calibrated probabilitie
 
 ### Where it runs
 
-- **Ingest** is one script: Sonnet through the Anthropic API (needs `ANTHROPIC_API_KEY` in `secrets.env`, D21).
+- **Ingest** is one script that calls `claude -p` per batch on your Pro plan (D29, replacing D21's API route); Jev or another second model for the review and rating steps (D30, D31).
 - **Quick mining decisions** go through the OpenAI Decisions API (needs `OPENAI_API_KEY`, D20).
-- **Judgment** (Opus checking meanings, writing explanations, choosing the final span) stays in Claude Code, as with the primes (D7).
+- **Judgment** (checking meanings, writing explanations, choosing the final span) is the card-writing step: Sonnet through the API in the unattended top-up (D26), or Claude Code when you're in a session.
 
 ## The loop, end to end
 
@@ -155,7 +194,7 @@ Your heap idea turned into one simpler thing: a few thousand candidates are re-s
 
 ### Who writes the cards
 
-**Claude, through the API** (Opus, about 3¢ a card), started by the always-running process whenever fewer than ~15 finished cards are waiting at the top. That way it works unattended, and every card is written under the latest rules from your feedback. When you're working in Claude Code, the same step can run in the session instead. Before writing, a quick Decisions API check drops spans whose meaning can't be guessed from the clip alone.
+**Claude, through the API**: Sonnet 5.5, which beat Haiku in a blind test (D26). Estimated at ~0.6¢ a card: 5 cards per call with the shared prompt cached, and for primed sources the gloss and scene note reused from the primes and summary. It's started by the always-running process whenever fewer than ~15 finished cards are waiting at the top. That way it works unattended, and every card is written under the latest rules from your feedback. When you're working in Claude Code, the same step can run in the session instead. Before writing, a quick Decisions API check drops spans whose meaning can't be guessed from the clip alone.
 
 ### The always-running process
 
@@ -214,7 +253,7 @@ Some cards will be duds. Every reason you give, whether by unchecking on the das
 | Command | Does |
 |---|---|
 | `ingest <work dir>` | Parse once: one Sonnet pass gives every word's lemma and every expression (see "Parsing"). Sentences = chunks. Idempotent. |
-| `sync-anki` | Pull decks + review state + tags into `mining.db`; act on `redo`/`park`/`known`; push queued cards if Anki is open. |
+| `sync-anki` | Pull decks + review state + tags into `mining.db`, skipping suspended cards (D27); act on `redo`/`park`/`known`; push queued cards if Anki is open. |
 | `stats [slug]` | Comprehension % and i+1 count, per source or overall. |
 | `unknown [--n 50]` | The most frequent unknown items in your own content. |
 | `i1 [slug]` / `find <item>` | i+1 sentences overall, or ones that teach a given item. |
@@ -233,7 +272,7 @@ Which span becomes a card, how it's cut and what goes on it: [docs/card-algorith
 
 - **Front:** the Spanish clip + waveform.
 - **Back:** the sentence with the target highlighted · explanation (Spanish if comprehensible, else English; the other one behind a toggle) · the prime as a gloss · scene note · source, chapter and timestamp · an AI-instructions field.
-- **Later:** a cloze version for expressions (from the old app), and other moments where the same expression came up (plan v1 idea 2).
+- **Later:** other moments where the same expression came up (plan v1 idea 2). No cloze card for now (D27).
 
 ## Build order
 
@@ -248,10 +287,10 @@ Which span becomes a card, how it's cut and what goes on it: [docs/card-algorith
 ## Questions for you
 
 1. **Reviewing stays in Anki** (tags `redo` / `park` / `known`), and the dashboard is for choosing and sending. OK?
-2. **Which decks count as known,** and is "mature" (21+ days) the bar?
+2. **Which decks count as known,** and is "mature" (21+ days) the bar? (Suspended cards never count, D27.)
 3. **Definition language:** Spanish-first when comprehensible, else English, the way Matt does it?
 4. **Batch size** (5?). Should the ranking have the optional variety penalty, and should an automatic drip feed exist at all, or only manual sending?
 5. **Pausing:** by show, by episode, or both?
-6. **Card writing:** through the API (about 3¢ a card, unattended top-up, D24) as now planned, or only in Claude Code?
+6. ~~Card writing~~: decided in D26 (Sonnet, through the API).
 7. **The removal reasons** on the dashboard: are bad cut, wrong meaning, too easy, too hard, boring and transcription error the right one-click list?
 8. **Fading primes** (build step 7): do you want episodes to change based on what you know?

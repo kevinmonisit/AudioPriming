@@ -1,142 +1,239 @@
 # Decision log
 
-Every preference you state goes here: what you decided, why I think you decided it, and what changes in the plan.
-**"Why (inferred)"** is my guess at your reasoning. Correct it when it's wrong, because the reasoning is what lets later choices follow your taste instead of just your past answers.
+A living record of the choices you've made across both projects, and my best guess at why. It's for you to look back on and see how your thinking moves, and for me to keep later work in step with your taste.
+
+**It is not a rulebook.** An entry says what you chose at the time, not what must always be done. When there's a good reason to try something else, I can propose it; I'll name the entry I'm departing from and why, and if you agree, that becomes a new entry.
+
+**How it's kept**
+- Entries are summaries in my own words, not quotes.
+- "Why" is inferred unless you told me; correct it when it's wrong.
+- Every entry carries a status: **current**, **open** (not settled), **revised by Dn** (partly changed) or **replaced by Dn**. Old entries are never deleted, only re-marked, so the history stays readable.
+- When a new decision conflicts with an older one, both entries are marked and the change is written up in [Where your thinking changed](#where-your-thinking-changed), including tensions that aren't resolved yet.
 
 ---
 
-### D1 — English comes before the Spanish
-- **Said (Nov 17):** "English audio, priming the audio before the Spanish sentence."
-- **Why (inferred):** you want to understand the Spanish *as it plays*, not work it out afterward.
-- **Plan impact:** mode P (English → Spanish) is first-class. The panel pushed back (English first may let you stop processing the Spanish), so the default is settled by a comprehension test on you, not by assertion.
+## Where things stand now
 
-### D2 — Natural translations, not one-to-one
-- **Said:** "not direct translations… an LLM version of the sentence itself."
-- **Why (inferred):** literal translations sound stilted and pull attention onto the English wording rather than the meaning.
-- **Plan impact:** "aligned-natural" primes: idiomatic English that still follows the Spanish order of information. *Open: how far from literal you want to go. See Example 01, B.*
+**Priming**
+- English prime before each Spanish chunk (D1, open), in natural English that keeps the Spanish order of ideas (D2, open on how loose).
+- Code drafts the cuts; Claude makes the final ones, cutting at sentence ends and staying vague on words that look misheard (D3, D14). Spanish cut padding stays as is (D19).
+- Voice: Kokoro Fenrir, local and free (D16).
+- One command from link to episode (D8), with a cost check first and no half-finished episodes (D12).
+- One private podcast feed with chapters (D9, D13). The library is managed by asking Claude; no website (D15).
+- Podcast ads removed by comparing two downloads, plus the transcript for what's left (D17).
 
-### D3 — Chunking follows the speech, not a fixed count
-- **Said:** "not some N length… dynamic based on rhythm, timing… just all natural."
-- **Why (inferred):** fixed-size chunks cut through phrases and break the speaker's rhythm, which makes the result feel robotic.
-- **Plan impact:** cut points chosen by a cost function over pauses, punctuation, clauses and idioms, optimized over the whole file.
+**Mining**
+- Lives in `mining/`, sharing intake and transcription with priming through `shared/` (D18).
+- Ingest: one Claude pass per batch, no spaCy (D21), run in Claude Code on the Pro plan, not the API (D29). It lists every expression, however basic (D28). Sonnet or Opus for it is still open. Proposed and not yet tested: a second model reviews and Claude rules (D30), a 1–5 usefulness rating (D31), one shared list of sense keys (D32). The Decisions API handles quick yes/no checks at mining time (D20 as revised).
+- Every i+1 span is kept as a scored candidate; cards are written only to keep ~15 ready (D24), by Sonnet (D26).
+- You send cards in batches of 5 from a dashboard, and every dud feeds back into the card rules (D22).
+- One card type, the audio-front listening card; suspended Anki cards are ignored (D27).
 
-### D4 — Realistic voices
-- **Said:** "realistic audio, not the robotic audio that comes from the current project."
-- **Why (inferred):** robotic TTS is tiring over long listens and makes the English stand out as artificial.
-- **Plan impact:** ElevenLabs narrator instead of Piper.
-
-### D5 — Isolated module
-- **Said (Nov 17):** "all this code is in a particular file… largely unaffected by changes to the general application."
-- **Why (inferred):** the app is in maintenance mode, so you want to iterate on this idea freely without breaking or being blocked by the rest.
-- **Plan impact:** a standalone `priming/natural_interleave/` package with one adapter file into the app.
-
-### D6 — Plan first, then build
-- **Said (Nov 17):** "Tell me the plan first. Don't actually implement."
-- **Why (inferred):** you want to shape the concept before code locks in choices.
-- **Plan impact:** iterate on examples like this before writing code.
-
-### D7 — Claude Code writes the primes, not the API
-- **Said (Nov 26):** "I'd rather just use the Claude Code. Just use it here."
-- **Why (inferred):** no per-token bill on top of the subscription, and the primes come from the same Claude you've been shaping the rules with.
-- **Plan impact:** prime writing happens in this session, not inside the app. Long episodes need batching (for example one helper per section) so a full hour fits in usage limits and context. The API stays an optional fallback.
-
-### D8 — One repeatable command: give a link, get an episode
-- **Said (Nov 26):** "I give you the Spotify link, and then you just sort of just deal with it."
-- **Why (inferred):** the hand-made examples prove the idea; what you want now is something you can use daily without walking through every step.
-- **Plan impact:** a single repeatable workflow from link to finished episode: fetch, transcribe, chunk, prime, build, publish.
-
-### D9 — Listen in a podcast app that remembers your place, with chapters
-- **Said (Nov 26):** "it never like saves my spot… when I put it on Spotify, it plays it like a song. It's not like a podcast."
-- **Why (inferred):** episodes are long and you listen in pieces, so losing your place makes them unusable.
-- **Plan impact:** publish to a private podcast feed instead of handing over loose MP3s. Episodes get chapter markers.
-- **Host (Nov 26):** Cloudflare R2, at an unguessable address, for you only.
-
-### D10 — Shows, primed episodes and the management site (Nov 26, grilling session)
-- **Said:** one show per YouTube channel or podcast; one primed episode per source, titled with the source's Spanish title; chapters by topic, titled in Spanish; the recipe listed on every episode; the source's own description kept; a management site where you can rename and delete; YouTube thumbnail as art.
-- **Why (inferred):** you want this to feel like a real podcast library you curate, organised the way you think about the content (by channel), and kept in Spanish wherever the content itself is.
-- **Plan impact:** ~~per-show feeds~~ (replaced by D13) on R2; Cloudflare Worker site behind Access (ADR 0001); show notes = source link, English summary, recipe, chapters; the full ES/EN text by chunk lives on the episode page (show notes have a length limit); re-makes at the same level replace, other levels are separate episodes; an emptied show stays until you delete it.
-
-### D11 — Spotify links via public feeds (Nov 26)
-- **Said:** "I'm going to be pasting in Spotify… are you able to take that and create an audio?"; fallback to YouTube is fine.
-- **Why (inferred):** Spotify is where you find podcasts, so intake should start from there.
-- **Plan impact:** resolve via oEmbed → Apple directory → public RSS → episode by title (ADR 0002); otherwise YouTube; otherwise say it can't be done.
-
-### D12 — Confirm cost first, track credits, no partial episodes (Nov 26)
-- **Said:** "Tell me how much it will cost"; "keep track of how much credits I have left"; if there aren't enough credits, "just tell me I can't make it."
-- **Why (inferred):** ElevenLabs is the one real cost, and you don't want surprises or half-finished episodes.
-- **Plan impact:** a cost confirmation before every paid run; a local credit ledger (your stated balance, monthly reset, actual use per episode); no partial episodes. Intermediate is the default level.
-
-### D13 — One feed for everything; shows only on the website (Nov 26)
-- **Said:** "I don't think we need to have all these separate shows… just one feed… The separate shows is something organized on the website itself."
-- **Why (inferred):** following a new feed for every channel is friction; in the podcast app you just want one list of what you've put up.
-- **Plan impact:** a single feed ("audioPrime") with every primed episode; the show (channel) is a label on each episode, with its logo kept for the management site, which groups episodes by show. Replaces D10's per-show feeds and the "empty show stays" rule.
-
-### D14 — Claude makes the final cuts, from the chunker's draft (Nov 26)
-- **Said:** "Would it be better to just have you create the chunks and then just have like a repeatable skill?" Then the two rules: "cut at sentence ends even when the chunk is within the size limit, and give the gist for words that look wrong." A per-episode corrections file for misheard words was "too specific".
-- **Why (inferred):** on the first automatic episode, the chunker's misses were about meaning (a new sentence, too much to hold), which is what you noticed by ear. The hand cuts were better, and you'd rather the tool get there by itself than tune weights or fix transcripts by hand.
-- **Plan impact:** the chunker (`priming/docs/chunking.md`) only makes a draft. The Opus prime writer may move, split or merge cuts inside its batch, copying the Spanish word for word, then writes the primes. Code checks that every word is covered once and in order, and notes chunks over the size limit or holding two sentences that could stand alone. Prime rules: cut at every sentence end unless one sentence is under the level's minimum − 2 syllables; a word that looks wrong (an English word in Spanish, an unintroduced name, a contradicting number) is treated like an unsure word: the prime stays vague there, never repeats it, never guesses. No transcript corrections.
-
-### D15 — No website: manage the library by asking Claude (Nov 27)
-- **Said:** "Do I really need this website?… I think I'll just ask you. Just make a skill to do that. So let's scrap everything about this plan." Rename and delete by naming the episode loosely ("I'm just gonna tell you like the word or the title"); Claude picks the match and confirms it before acting.
-- **Why (inferred):** the site's only real jobs were rename and delete, and doing them from the Mac in Claude Code is enough. A second place that can change the library would force the master copy into Cloudflare (a Worker, a timer, a login), which is a lot of machinery for two buttons.
-- **Plan impact:** the management site (step 1b, ADR 0001's Worker behind Access) is dropped and its plan deleted. The Mac's `library/` stays the master copy that R2 mirrors. `library.py` gains `find`, `rename` and `delete`; the `manage-library` skill finds the episode from the user's words, confirms it, acts, uploads. A rename is kept through re-makes (`title_custom`). Supersedes the site parts of D10 and D13 and of ADR 0001.
-
-### D16 — English voice: Kokoro Fenrir, local and free (Nov 27)
-- **Said:** After hearing Kokoro tuned and untuned against ElevenLabs George: "The 11 Lives has a sort of like clearer, punchier sound to it than the Kokoro. Is there any way to like make it better". Then, after the tuned version: "Yeah, I like the friend rear one... FRENIR." (Fenrir, tuned).
-- **Why (inferred):** the ElevenLabs voice was the main cost of every episode. A free voice that runs on the Mac removes it, as long as it sounds clear enough to follow. Plain Kokoro was duller than George; a light tuning pass (less rumble, more presence and top end, gentle compression) closed most of the gap, and Fenrir was the voice you liked best.
-- **Plan impact:** `build_example.py` voices primes with Kokoro (`am_fenrir`, speed 1.08) by default, then applies the tuning filter. `priming/tools/setup_kokoro.sh` sets it up once (about 350 MB). Cached lines are named by voice, so Kokoro and ElevenLabs lines never mix. `--voice elevenlabs` keeps the old voice as an option. ElevenLabs stays for transcription (Scribe). The cost estimate and the credit ledger now cover transcription only, unless the ElevenLabs voice is chosen.
-
-### D17 — Removing inserted ads: compare two downloads (Nov 27)
-- **Said:** "Is there any way you can remove the ads?" Then: "Think of a robust algorithm to deal with the ads." After a Haiku panel reviewed the plan, you chose to build the fixes it found (the "Tier 1" list below).
-- **Why (inferred):** podcast hosts (Omny, via podtrac) insert different ads into every download, so the file is longer than the feed says (Radio Ambulante: feed 36:58, file 46:00). Ads in the transcript cost credits and end up in the episode. The episode itself is the same in two downloads and the ads are not, so what differs can be cut, with no ad library or guessing about wording.
-- **Plan impact:** `shared/deads.py` downloads a second copy (a plain request, no spoofed headers), matches the two by audio landmarks and cuts what matches nowhere. The Tier 1 fixes:
-  - **A.** Identical copies stop early: nothing to compare.
-  - **B.** The same ad in the same slot in both copies looks like shared audio. It is never kept silently: if the kept length is over the feed's, shared stretches next to cut points or the file's ends that could explain the surplus are listed for you to decide (`--also-cut` applies your choice).
-  - **C.** Silence that matches nowhere is "unknown", not "ad": only non-silent unmatched audio is cut. A pause at the same offset on both sides stays.
-  - **D.** Repeated audio (theme music) can't mislead the alignment: hashes seen more than 3 times in a copy are ignored, runs must be at least 10 s, and the chain of runs is chosen by dynamic programming over both copies' time.
-  - **E.** A length match isn't enough: decoded kept length within 3 s of the feed's, and at least 85 % of the non-silent audio in every kept minute matched in the other copy.
-  - **F.** The pipeline reads `clean.mp3` (`source.mp3` points at it; a clip is re-cut from it, its times meaning the ad-free timeline). `ads.json` lists every cut and the checks. `full.mp3` and the second copy stay untouched.
-  - **G.** Intake's cost is for the ad-free length, with an `ads:` line; the skill asks one combined question (ad minutes, download size, transcription cost). A feed with no length is reported as "can't be checked", never as "no ads".
-- **Deferred:** an ad library (fingerprints of known ads), host-read ads flagged by the prime writers, SponsorBlock for YouTube, a third download, review audio files for the cuts.
-- **First real run (Radio Ambulante, Nov 27):** the second copy had different ads, and comparing removed 6:07. 2:54 more were the same in both copies (B), and the listed candidates were useless (windows of the surplus length, mostly episode). Asked how to find the rest, you said: "Use the transcript." So `--keep-rest` writes the clean file anyway, and the leftover ads are found in the transcript around each join and their chunks dropped before the primes are written. The total removed, 9:01, matched the 9:02 gap.
-
-### D18 — Two projects in one repo: priming and mining (Nov 28)
-- **Said:** "I'd like to separate the implementation of the audio priming and then what we're about to do with the MWEs… but still keep the skills at the top level of the directory, so I can just prompt you." Then: "Instead of MWE, let's make it just Anki or automatic mining", and chose `mining/`.
-- **Why (inferred):** mining is going to be as big as priming, and mixing the two in one `tools/` folder would blur which code belongs to which. But you want one place to talk to: you shouldn't have to know which project a request goes to.
-- **Plan impact:** `priming/` holds the chunker, primes, voice and library; `mining/` holds the i+1 mining and Anki work; `shared/` holds link → transcript (intake, ad removal, Scribe, the credit ledger) so mining reuses the ElevenLabs step without depending on priming. Skills, `docs/decisions.md`, `GLOSSARY.md`, `secrets.env` and `work/` stay at the top; a source is transcribed once in `work/<slug>/` and both projects use it.
-
-### D19 — Priming's Spanish cuts stay as they are (Nov 28)
-- **Said:** after hearing six chunk endings cut as now vs. extended to real silence (`work/cut-check/ends-now-vs-grown.mp3`): "Sounds fine already."
-- **Why (inferred):** by loudness, about a third of chunk ends cut ~90 ms early (Scribe's word ends run early, and the end pad is 70 ms), but in context, with the next prime coming right after, it isn't audible enough to matter.
-- **Plan impact:** `build_example.py` keeps its fixed pads. The grow-to-silence cutter is for mining only, where a card plays a single sentence on its own and a bad cut can be rejected.
-
-### D20 — Quick decisions in mining go to OpenAI's Decisions API (Nov 28)
-- **Said:** after comparing the OpenAI Decisions API, TypeSafe's Jev and Claude Haiku 5.5 for the first, quick parsing layer: "Decisions API".
-- **Why (inferred):** it's available now (Jev is early access), it returns typed answers with probabilities (a dial for how much goes to the bigger model), and it takes up to 400 questions per request, so an episode is about two calls. Cost is a fraction of a cent either way.
-- **Plan impact:** mining's ingest script calls the Decisions API for lemma doubts (a choice) and "new learnable expression in this sentence?" (a predicate). It needs `OPENAI_API_KEY` in `secrets.env`. This is an exception to D7 for these quick decisions only; Opus mining work stays in Claude Code. Sonnet still finds the span and writes the citation form for flagged sentences. Layer 1 stays behind a small interface (question + allowed answers in, probabilities out), so Jev or Haiku can be compared on the gold set later.
-
-### D21 — No spaCy: one Sonnet pass parses each source, through the API (Nov 28)
-- **Said:** asked which is cheaper for the Sonnet step, subagents or the API: "I think it would be… what's more practical and easier." Then, about spaCy: "Why would it run spaCy… can we remove that step?" and "Okay, let's drop it from the plan."
-- **Why (inferred):** you'd rather pay a few cents per episode for one simple step that runs on its own than save them with more moving parts. spaCy was there only as a free first pass, and it handles casual Mexican speech poorly (it needed hand-written patches in the old app).
-- **Plan impact:** mining's ingest is one script. Sonnet, through the Anthropic API (`ANTHROPIC_API_KEY` in `secrets.env`), reads each batch of sentences once and returns every word's lemma and every expression (span, category, citation form) in a fixed JSON format; roughly 20–30 cents per 30-minute episode. No spaCy, no lexicon pre-matching, no quick gate before Sonnet. **Revises D20:** the Decisions API moves from ingest to mining time (ranking candidate sentences for a target, yes/no checks on a card sentence). Judgment work stays in Claude Code (D7).
-
-### D22 — Send cards in batches from the dashboard; every dud improves the next ones (Nov 28)
-- **Said:** "I see the dashboard, and then I see the 5 cards… press a button, and it sends the cards on… another top 5 comes up… So in one day I could just send 40 new cards." "I can see clearly how it's funneling from the different shows… I can uncheck or remove from that batch." And: "There's gonna be some duds, and I'm gonna tell you why this card doesn't work… I want you to continuously improve that. Write that down somewhere in this mining project."
-- **Why (inferred):** you want to see each card before it reaches Anki and decide how many to take on, instead of an invisible automatic feed, and to see which shows your cards come from. And you expect the card-making to learn from your corrections rather than repeat its mistakes.
-- **Plan impact:** the dashboard's main page is **Send**: the top 5 ready cards across all shows, a funnel showing which shows they come from, full card contents, uncheck with a one-click reason, and a Send button that pushes them to Anki and brings up the next 5. The automatic drip feed becomes optional. The ready-card buffer must hold a sitting's worth (40–50). All dud feedback (dashboard reasons, Anki tags and AI-instructions field, chat) goes into `mining/FEEDBACK.md`. Patterns become rules in `mining/prompts/cards.md`, and the dashboard tracks the dud rate per batch. This also replaces the "no website" leaning for mining (D15 still covers the library).
-
-### D23 — Every i+1 card is made when a source comes in; shows are sorted lists, merged (Nov 28)
-- **Said:** "For each show or episode, you just make all the cards that are necessary… not exactly like 40, 50… just as many cards as necessary. And then we only save the I+1s." "It could be 40, it could be 100, it could be 200… sort of like a heap… each one has a heap, and then we just merge."
-- **Why (inferred):** making a fixed buffer ahead of a sending session is bookkeeping you don't want. A source has a natural number of good cards, and you want all of them ready, so how many you send is up to you on the day.
-- **Plan impact:** replaces D22's "ready buffer of 40–50". "Make cards from this" turns **every i+1 sentence** in the source into a finished card once (Claude in Claude Code, D7), however many that is. Non-i+1 sentences are kept only as parsed text. Each show's cards form a sorted list (heap); the Send page shows the top 5 of a k-way merge of all of them, with no limit on how many batches you send. Each card is re-checked before it's shown (target known → retired; became i+2 → hidden; same item already sent → retired), and an optional variety penalty is available but off.
-
-### D24 — Candidates when a source comes in, cards written only to keep ~15 ready (Nov 29)
-- **Said:** "Yes, revise it" (accepting the adversarial panel's fixes, including this change to D23).
-- **Why:** the panel ([review](../mining/docs/reviews/2026-11-29-card-algorithm-panel.md) §3) found three problems with writing every card up front:
-  - it costs 45–90 minutes of Claude per episode;
-  - the backlog keeps old rules after feedback;
-  - the first source processed claims a nugget even when a later source has a better span.
-- **Plan impact:** **revises D23.** Every i+1 span in a source is still found and kept, as a scored **candidate** (code plus the Sonnet ingest, no card writing). The Send page re-scores and sorts all candidates against your current known model when it loads, and keeps the best candidate per item-sense across all sources. This replaces the per-show heaps and the k-way merge. Claude writes cards (through the API, ~3¢ each) only to keep ~15 finished cards ready at the top. The per-show view on the dashboard stays: it's a filter on the same ranking. Nuggets are now **item-senses**, and an item-sense has one *active* card (a leech gets a new clip). Details: [mining/docs/card-algorithm.md](../mining/docs/card-algorithm.md).
+**Across both**
+- Plan before building (D6). Each project stays isolated from the rest of the app (D5).
 
 ---
-*Next entries will come from your reactions to the episodes.*
+
+## Where your thinking changed
+
+Contradictions and reversals, newest first. Each says what moved and what seems to have driven it.
+
+**Who writes things: Claude Code or the API? (D7 → D20, D21, D24–D26 → D29) — swinging back to Claude Code; card writing unresolved**
+D7 said primes are written in Claude Code, not through the API, to avoid per-token bills. Mining then moved ingest (D21) and card writing (D24–D26) to the API, and added OpenAI for quick checks (D20). On Dec 5 you moved ingest back to Claude Code on the Pro plan (D29), once a real measurement showed an hour-long episode would cost several dollars at API prices. So the principle seems to be "subscription over per-token bills, unless a step really needs to run unattended". Still open: card writing (D26) and its unattended top-up rely on the API. Do they move too, and if so, how does the top-up run when you're not in a session? A second model (Jev, D30–D31) would add a non-Claude bill back in.
+
+**Card models (D24 → D25 → D26)**
+Opus at ~3¢ a card felt too expensive; Haiku was to be used if good enough; a blind test showed it missed the warnings that matter most (vulgarity, regional meanings), so Sonnet. Cheaper won until quality on the important cases was at stake.
+
+**How many cards to make, and when (D22 → D23 → D24)**
+First a ready buffer of 40–50 (D22), then every i+1 card made up front per source (D23), then a review panel showed up-front writing was slow, went stale after feedback, and locked in worse spans, so now candidates up front and cards on demand (D24). You went from "a buffer" to "everything" and landed in between.
+
+**Where the Decisions API is used (D20 → D21)**
+Chosen for the first parsing layer, then moved to mining time once a single Sonnet pass replaced the whole layered ingest. Simplicity beat the cheaper multi-step design.
+
+**Websites (D10 → D15, and D22) — a deliberate split, worth watching**
+D10 planned a management site; D15 dropped it, since rename and delete by asking Claude was enough. D22 then brought a website back for mining. These don't strictly conflict (managing a library vs. looking at cards before they go to Anki), but the leaning against "another place that can change things" from D15 may come up again as the dashboard grows.
+
+**Voice: realism vs. cost (D4 → D16)**
+ElevenLabs was chosen for realism. Once it was clear it was the main cost per episode, a tuned free local voice was close enough. You accepted a slightly less punchy sound to remove the cost.
+
+**Feeds: per show → one (D10 → D13 → D15)**
+Per-show feeds were planned, then dropped for one feed with shows as labels on a website, then the website itself went. Each step removed friction or machinery.
+
+**Chunking: algorithm → judgment (D3 → D14)**
+D3 put the cuts in a cost function. After hearing real output, the misses were about meaning, so Claude now makes the final cuts and the algorithm only drafts. Not a reversal of the goal (natural cuts), but of who achieves it.
+
+**Cut padding: priming and mining differ on purpose (D19)**
+Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early cuts weren't audible in context. Not a contradiction, but the two projects now cut audio differently.
+
+### Patterns I see (inferred)
+- **Less machinery wins** when the extra parts only save a little (D13, D15, D16, D21).
+- **Judgment over tuning:** where an algorithm's misses are about meaning, you move the decision to Claude rather than tune weights (D14, D17's transcript step).
+- **Cheap until it matters:** you push costs down hard, but not on the parts you notice (D26).
+- **Hear it, then decide:** most settled choices came after listening to or seeing a real example (D16, D19, D26), and two that haven't had one are still open (D1, D2).
+
+---
+
+## Log
+
+### D1 — English comes before the Spanish (Nov 17) · **open**
+- **Decided:** each Spanish chunk is preceded by its English prime.
+- **Why (inferred):** you want to understand the Spanish as it plays, not work it out afterward.
+- **Changes:** English → Spanish is the main mode. A review panel worried English first lets you stop processing the Spanish, so the default waits on a comprehension test on you.
+
+### D2 — Natural translations, not one-to-one (Nov 17) · **open**
+- **Decided:** primes are idiomatic English, not word-for-word.
+- **Why (inferred):** literal translations sound stilted and pull attention to the English wording instead of the meaning.
+- **Changes:** "aligned-natural" primes: idiomatic, but following the Spanish order of information. Open: how far from literal to go (Example 01, B).
+
+### D3 — Chunking follows the speech, not a fixed count (Nov 17) · **revised by D14**
+- **Decided:** chunk lengths follow the speaker's rhythm, not a set size.
+- **Why (inferred):** fixed sizes cut through phrases and sound robotic.
+- **Changes:** cut points chosen by a cost function over pauses, punctuation, clauses and idioms, across the whole file. D14 made this a draft only.
+
+### D4 — Realistic voices (Nov 17) · **replaced by D16**
+- **Decided:** the English voice should sound human.
+- **Why (inferred):** robotic TTS tires you over long listens and makes the English stand out.
+- **Changes:** ElevenLabs instead of Piper.
+
+### D5 — Isolated module (Nov 17) · **current**
+- **Decided:** the new work lives apart from the main app.
+- **Why (inferred):** the app is in maintenance mode; you want to iterate freely without breaking it or being blocked by it.
+- **Changes:** a standalone package with one adapter into the app.
+
+### D6 — Plan first, then build (Nov 17) · **current**
+- **Decided:** shape the idea in plans and examples before code.
+- **Why (inferred):** code locks in choices before you've settled them.
+- **Changes:** examples first, implementation on your go-ahead.
+
+### D7 — Claude Code writes the primes, not the API (Nov 26) · **current for priming; see "Who writes things"**
+- **Decided:** prime writing happens in this session.
+- **Why (inferred):** no per-token bill on top of the subscription, and the same Claude that learned your rules writes the primes.
+- **Changes:** long episodes are batched (one helper per section) to fit usage limits. The API is an optional fallback.
+
+### D8 — One repeatable command: link in, episode out (Nov 26) · **current**
+- **Decided:** you give a link; everything else is handled.
+- **Why (inferred):** the hand-made examples proved the idea; now you want daily use without walking through steps.
+- **Changes:** one workflow: fetch, transcribe, chunk, prime, build, publish.
+
+### D9 — A podcast app that remembers your place, with chapters (Nov 26) · **current**
+- **Decided:** episodes go to a private podcast feed, not loose MP3s.
+- **Why (inferred):** episodes are long and heard in pieces; a player that loses your place makes them unusable.
+- **Changes:** private feed on Cloudflare R2 at an unguessable address; chapter markers.
+
+### D10 — Shows, episodes and a management site (Nov 26) · **revised by D13 and D15**
+- **Decided:** one show per channel or podcast; episodes titled with the source's Spanish title; Spanish topic chapters; recipe and source description in the notes; a site to rename and delete; YouTube thumbnail as art.
+- **Why (inferred):** you want a real library, organised the way you think about it (by channel), and in Spanish wherever the content is.
+- **Changes:** show notes = source link, English summary, recipe, chapters; full ES/EN text on the episode page; same-level re-makes replace. The per-show feeds went in D13, the site in D15.
+
+### D11 — Spotify links via public feeds (Nov 26) · **current**
+- **Decided:** Spotify links should work, falling back to YouTube.
+- **Why (inferred):** Spotify is where you find podcasts.
+- **Changes:** oEmbed → Apple directory → public RSS → episode by title (ADR 0002), else YouTube, else say it can't be done.
+
+### D12 — Confirm cost, track credits, no partial episodes (Nov 26) · **current**
+- **Decided:** you see the cost before every paid run; credits are tracked; if they're short, no episode.
+- **Why (inferred):** ElevenLabs is the one real cost and you don't want surprises or half-built episodes.
+- **Changes:** cost confirmation, a local credit ledger, Intermediate as the default level. Since D16 this covers transcription only.
+
+### D13 — One feed for everything (Nov 26) · **current; site part replaced by D15**
+- **Decided:** one feed; shows become labels.
+- **Why (inferred):** following a feed per channel is friction; in the player you just want one list.
+- **Changes:** a single "audioPrime" feed; show is a label, grouped on the site. Replaces D10's per-show feeds.
+
+### D14 — Claude makes the final cuts from the chunker's draft (Nov 26) · **current**
+- **Decided:** Claude adjusts the chunker's cuts; cut at sentence ends; stay vague on words that look misheard; no per-episode transcript corrections.
+- **Why (inferred):** the first automatic episode's misses were about meaning, which you heard and the algorithm didn't. You'd rather the tool get there itself than tune weights or hand-fix transcripts.
+- **Changes:** the chunker ([chunking.md](../priming/docs/chunking.md)) drafts; the prime writer may move, split or merge cuts within its batch, copying the Spanish exactly. Code checks coverage and flags oversized or two-sentence chunks. A suspicious word gets a vague prime, never a guess.
+
+### D15 — No website: manage the library by asking Claude (Nov 27) · **current**
+- **Decided:** drop the site; rename and delete by naming an episode loosely, with Claude confirming the match.
+- **Why (inferred):** the site's only jobs were rename and delete, and a second place that changes the library would push the master copy into Cloudflare for two buttons.
+- **Changes:** site and its plan dropped. The Mac's `library/` is the master, mirrored to R2. `library.py` gains find, rename, delete; the `manage-library` skill uses them. Renames survive re-makes.
+
+### D16 — English voice: Kokoro Fenrir, local and free (Nov 27) · **current; replaces D4**
+- **Decided:** after comparing against ElevenLabs, a tuned Kokoro Fenrir.
+- **Why (inferred):** ElevenLabs was the main cost per episode. Plain Kokoro was duller; light tuning closed most of the gap, and Fenrir was your favourite.
+- **Changes:** Kokoro (`am_fenrir`, speed 1.08) plus a tuning filter by default; `--voice elevenlabs` stays an option. ElevenLabs still transcribes.
+
+### D17 — Remove inserted ads by comparing two downloads (Nov 27) · **current**
+- **Decided:** find ads robustly without an ad library; then, for ads both downloads share, use the transcript.
+- **Why (inferred):** hosts insert different ads per download, which costs transcription credits and ends up in the episode. What differs between two copies is the ad.
+- **Changes:** `shared/deads.py` aligns two downloads and cuts what matches nowhere, with checks against the feed's length; leftover shared ads are found in the transcript and their chunks dropped. Details in [pipeline.md §1b](../priming/docs/pipeline.md). Deferred: an ad library, host-read ads, SponsorBlock, a third download.
+
+### D18 — Two projects in one repo: priming and mining (Nov 28) · **current**
+- **Decided:** split priming and mining (originally "MWE") into folders, keeping skills and shared docs at the top.
+- **Why (inferred):** mining will be as big as priming, but you want one place to talk to without knowing which project a request belongs to.
+- **Changes:** `priming/`, `mining/`, and `shared/` for link → transcript. A source is transcribed once in `work/<slug>/`.
+
+### D19 — Priming's Spanish cuts stay as they are (Nov 28) · **current**
+- **Decided:** after listening to current vs. extended cut ends, no change.
+- **Why (inferred):** about a third of ends cut ~90 ms early, but with the next prime right after, it isn't audible enough to matter.
+- **Changes:** fixed pads stay. The grow-to-silence cutter is for mining, where a sentence plays alone.
+
+### D20 — Quick decisions go to OpenAI's Decisions API (Nov 28) · **revised by D21**
+- **Decided:** the Decisions API, over Jev and Haiku, for quick typed decisions.
+- **Why (inferred):** available now, gives probabilities (a dial for what goes to a bigger model), batches hundreds of questions per call, costs a fraction of a cent.
+- **Changes:** needs `OPENAI_API_KEY`. An exception to D7 for quick decisions only, kept behind a small interface so others can be compared later. D21 moved it from ingest to mining time.
+
+### D21 — No spaCy: one Sonnet pass parses each source, via the API (Nov 28) · **current; "via the API" revised by D29**
+- **Decided:** the simpler, more practical route: drop spaCy and the layered ingest.
+- **Why (inferred):** a few cents per episode is worth one step that runs by itself; spaCy handled casual Mexican speech poorly.
+- **Changes:** Sonnet through the API returns every lemma and expression per batch as fixed JSON (~20–30¢ per 30 minutes). Decisions API moves to mining time.
+
+### D22 — Send cards in batches from a dashboard; duds improve the next ones (Nov 28) · **current; buffer part replaced by D23/D24**
+- **Decided:** see the top 5 cards, uncheck any, send to Anki, repeat as often as you like; see which shows they come from; explain duds and have card-making learn from them.
+- **Why (inferred):** you want to see each card before it reaches Anki and set your own pace, and you expect the system to learn from corrections.
+- **Changes:** a **Send** page with a show funnel, one-click removal reasons, and a Send button. All dud feedback goes into [FEEDBACK.md](../mining/FEEDBACK.md); patterns become rules in `mining/prompts/cards.md`; dud rate tracked per batch. A website for mining, despite D15.
+
+### D23 — Make every i+1 card when a source comes in (Nov 28) · **replaced by D24**
+- **Decided:** no fixed buffer; make all of a source's i+1 cards, however many; shows as sorted lists merged on the Send page.
+- **Why (inferred):** a buffer is bookkeeping; a source has its own natural number of good cards.
+- **Changes:** per-show heaps with a k-way merge, each card re-checked before showing.
+
+### D24 — Candidates up front, cards written to keep ~15 ready (Nov 29) · **current; cost and model revised by D25/D26**
+- **Decided:** accept the review panel's fixes, including this change to D23.
+- **Why:** writing every card up front took 45–90 minutes of Claude per episode, went stale after feedback, and let the first source claim an item a later source did better ([review](../mining/docs/reviews/2026-11-29-card-algorithm-panel.md) §3).
+- **Changes:** every i+1 span is kept as a scored candidate; the Send page re-ranks all of them against what you currently know, keeping the best per item-sense across sources; cards are written only to keep ~15 ready. The per-show view becomes a filter. Details: [card-algorithm.md](../mining/docs/card-algorithm.md).
+
+### D25 — Haiku if good enough, else Sonnet; not Opus (Nov 29) · **replaced by D26**
+- **Decided:** ~3¢ a card is too much; test Haiku, fall back to Sonnet.
+- **Why:** card writing is short and grounded; Opus mostly paid for re-sending the same instructions.
+- **Changes:** 5 cards per call with cached instructions; primes reused for primed sources; a blind Haiku-vs-Sonnet test; Opus only redoes flagged duds.
+
+### D26 — Sonnet writes the cards (Dec 2) · **current**
+- **Decided:** Sonnet, after the blind test.
+- **Why:** Sonnet won 6 of 13, Haiku none, 7 ties. Haiku's misses were the ones that matter most (vulgarity, a meaning-changing gloss, regional meanings). The cost difference is about $2 a month. ([write-up](../mining/docs/reviews/2026-12-02-haiku-vs-sonnet.md))
+- **Changes:** Sonnet via the API (~0.6¢ a card), batched and cached. Opus only for flagged duds. Haiku may be re-tested once writers get dictionary entries.
+
+### D27 — No cloze cards for now; suspended Anki cards are ignored (Dec 2) · **current**
+- **Decided:** drop cloze cards; skip suspended cards when reading Anki.
+- **Why (inferred):** one card type keeps v1 simple; a suspended card isn't being studied, so it says nothing about what you know.
+- **Changes:** one note type, the audio-front listening card. Suspended cards never make an item known or count as its active card. Suspending a mined card is still logged as a possible dud.
+
+### D28 — Ingest lists every multiword expression, however basic (Dec 5) · **current**
+- **Decided:** expressions are a listing task: every multiword expression and grammatical construction (*por qué*, *a veces*, *poder + infinitivo* as well as *de plano*). Whether one matters is decided by the known-words model, not by ingest.
+- **Why:** the old rule ("a meaning you couldn't predict from its parts") was a judgment call. Opus and Sonnet split on basic items like *por qué*, and real ones got dropped along with them. You sided with listing everything.
+- **Changes:** `mining/prompts/ingest.md` rewritten to match. The gold set's expressions, which Opus labelled inclusively, stay the reference.
+
+### D29 — Ingest runs in Claude Code on the Pro plan, not through the API (Dec 5) · **current; revises D21**
+- **Decided:** ingest runs as headless `claude -p` calls under your subscription. The answer key and the model being tested always get exactly the same prompt.
+- **Why:** measured per batch, an hour-long episode is ~$8.5 at Opus API prices and ~$2–4 at Sonnet's. On Pro there's no bill, only usage allowance. You also caught that the first answer key had an extra instruction Sonnet never saw, which made the comparison unfair.
+- **Changes:** one lean call per batch (~16k tokens, against ~64k for a subagent). Still open: Sonnet (F1 86 vs Opus, about a third of the allowance) or Opus (more thorough). Also open: what share of a 5-hour window one episode takes.
+
+### D30 — A second model reviews ingest, Claude rules, one round (Dec 7) · **open (proposed, untested)**
+- **Proposed:** your idea. A different model (Jev) reads each batch and Claude's labels and flags what's missing or wrong. Claude then accepts or rejects each flag against the prompt's rules. Anything still disputed after one round goes to you.
+- **Why:** every score so far is Opus graded by Opus, and only a different model or a human can find its blind spots. One round, because a back-and-forth costs each time and may never settle.
+- **Changes:** none yet. Test it on the 10 gold batches first. Unknowns:
+  - whether Jev handles Spanish;
+  - whether a typed-answer model can do an open "what's missing?" review (if not, another model does it);
+  - whether it runs on every episode or only on the answer key.
+
+### D31 — Rate each new item 1–5 for how common it is, with a region (Dec 7) · **open (proposed, untested)**
+- **Proposed:** your idea. A model (Jev) rates each new item-sense once: 5 = daily in casual Mexican speech, down to 1 = a one-off. It also tags a region (Mexico / Latin America / general / Spain).
+- **Why (inferred):** while the library is small, recurrence across your sources can't rank anything. Frequency lists don't cover expressions or slang.
+- **Changes:** none yet. Its weight in the nugget value is still to be set. Test it by having two models rate the same ~200 items.
+
+### D32 — One shared list of sense keys; merge only when sure (Dec 7) · **open (proposed)**
+- **Proposed:** sense keys (`fresa/posh`) come from a `senses` table that ingest is shown and must reuse. A small model (Haiku recommended, or Jev) checks any new key for a word that already has senses, by comparing example sentences. Merged keys become aliases.
+- **Why:** free-written keys would split one meaning into several (`fresa/posh` vs `fresa/snobby`), so learning one wouldn't count for the other. A wrong merge is worse than a wrong split, because it hides a meaning you don't know.
+- **Changes:** none yet. Test the check on ~50 same/different sentence pairs from the gold set.

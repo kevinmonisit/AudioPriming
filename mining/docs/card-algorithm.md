@@ -57,7 +57,7 @@ WHEN THE SEND PAGE LOADS  (code, instant)
   rank        re-check every candidate against what you know now,
               keep the best per item-sense across all sources, sort
 
-TOP-UP: KEEP ~15 FINISHED CARDS READY  (API; ~3¢ a card)
+TOP-UP: KEEP ~15 FINISHED CARDS READY  (API: Sonnet; D25, D26)
   6 judge     Decisions API: could the meaning be guessed from this clip?
   7 Claude    pick / trim / reject, check for mishearings, write the card
   8 card      cut audio, waveform, fields
@@ -87,10 +87,16 @@ The one Sonnet pass from D21 does more than lemmas. For every word it returns:
 
 Transparent collocations (*tomar una decisión*) are recorded but never count as unknown. Split expressions (*echarle … ganas*) are stored as a set of word positions, not a range.
 
+Ingest **lists** every multiword expression, however basic (D28); this list of categories decides which can block i+1. The full ingest pipeline (review, ruling, sense check, rating) is in [PLAN.md](../PLAN.md#the-ingest-pipeline-per-batch-designed-dec-57).
+
+**Sense keys come from one list (D32).** An item is lemma + sense: `fresa` (strawberry) and `fresa/posh` are different items, so an old *fresa* = strawberry card doesn't make `fresa/posh` known. Keys are reused from a shared `senses` table, and merged keys become aliases, so the same meaning always gets the same key across episodes. Anki cards are matched to keys from the same table.
+
+**Words inside an expression don't count on their own.** When a span is checked, a word whose position belongs to an expression in that span (a known one, or the nugget itself) isn't counted as a separate unknown. It works by position: *ganas* elsewhere in the span still counts. Collocations don't cover their words.
+
 ## The known model
 
 You know an item-sense if one of these is true:
-1. **Anki:** a **mature** card (21+ days) teaches it. The card's text decides the sense; if it can't be told, the most common sense.
+1. **Anki:** a **mature** card (21+ days) teaches it. The card's text decides the sense; if it can't be told, the most common sense. **Suspended cards are ignored** everywhere Anki is read: they never make anything known (D27).
 2. **Triage:** you marked it known in the **one-time triage**. Before the first run, the dashboard lists the top ~150 candidate nuggets, and you click known or unknown on each. That fixes most of the model's errors for the price of a few minutes (Panel §1).
 3. **Mark:** you marked it `known` later (Anki tag or dashboard).
 4. **CEFR floor:** it's in a CEFR band you cover at ≥ 95% (v1 used 80%, which marked too much as known).
@@ -107,7 +113,7 @@ These never count as known from the floor or a cognate guess: false friends, and
 
 A **nugget** is an item-sense that occurs in this source and is:
 - **unknown** (above);
-- **available**: not `park`ed (30 days), and it has no active card in Anki;
+- **available**: not `park`ed (30 days), and it has no active card in Anki (a suspended card isn't active, D27);
 - **real**: not a name, number, hesitation sound, audio event or English word. Interjections and discourse markers (*órale*, *híjole*, *chale*, *aguas*, *¿mande?*) **are** nuggets (Panel §5);
 - **not only mentioned**: at least one occurrence where it's used rather than talked about.
 
@@ -211,14 +217,23 @@ This catches clips like *"Mano, yo traigo el de Galatasaray, no son fachas tampo
 
 ### Step 7. Claude makes the call
 
-Claude writes the cards through the API, because the process runs unattended:
-- the model is Opus;
-- one card is ~5k tokens in and ~0.5k out, about 3¢;
-- 15 cards cost about 45¢;
-- when you're working in Claude Code, it can do the same thing in the session.
+Claude writes the cards through the API, because the process runs unattended (D25, D26):
 
-For each nugget, Claude sees:
-- the judge's survivors (up to 3), each with the line before and after, all words numbered;
+- **Model:** **Sonnet 5.5**. It beat Haiku 5.5 in a blind test on 13 real nuggets (6–0, 7 ties), mainly on register and gloss fixes for crude Mexican slang ([write-up](reviews/2026-12-02-haiku-vs-sonnet.md)). Opus is used only to redo a card you flagged as a dud.
+- **Batched:** 5 nuggets per call (one top-up), so the instructions, rules and episode summary are sent once per call, and they're **prompt-cached** across calls.
+- **Reused, not rewritten:** for a primed source, the English gloss is the primes over the span and the scene note comes from the episode summary and chapter, so the model writes only the choice, the explanation and the register. For a source that was only ingested, it writes the gloss and scene note too.
+- **Lean input:** the best 1–2 candidates that passed the judge, not 3; only the candidates' own words are numbered.
+- **Cost, estimated** (~1,800 new input tokens and ~250 output per card):
+
+  | Model | Per card | 15 cards | 10 cards/day for a month |
+  |---|---|---|---|
+  | Sonnet | ~0.6¢ | ~9¢ | ~$1.80 |
+
+  These are estimates until the first real calls are logged; the ledger records actual token use per card.
+- **In a Claude Code session,** the same step can run there instead, at no extra cost.
+
+For each nugget, the model sees:
+- the judge's survivors (the best 1–2; the next ones if it rejects them), each with the line before and after;
 - the episode summary and chapter;
 - **a dictionary entry** for the item (Wiktionary, via `dict`). Every explanation is grounded in it, so Claude doesn't invent meanings for slang (Panel §8, the "wrong meaning" dud);
 - any `mention` spans of the same nugget, which are often the hosts defining it;
@@ -230,9 +245,8 @@ It then:
 2. **Picks** the best span, or **trims** it at existing cut points (the cutter checks this), or **rejects all**, with a reason. If all are rejected, the next 3 candidates are tried **once**, then the nugget is skipped for now and logged.
 3. **Writes the card:**
    - the explanation (English in practice, Spanish when comprehensible);
-   - a natural English gloss of the span, in priming's aligned style;
-   - a one-line scene note;
-   - the **register** (vulgar / informal / regional) where it applies.
+   - the **register** (vulgar / informal / regional) where it applies;
+   - for a source that wasn't primed: a natural English gloss of the span in priming's aligned style, and a one-line scene note.
 
 ### Step 8. The card
 
@@ -289,7 +303,7 @@ Each dashboard removal reason points at a likely step:
 Guards against over-tuning (Panel §8):
 
 - **Every card stores why it was chosen:** the score components, the judge's answer, Claude's reason, and the model and prompt versions. `mine.py why <card>` prints it, so a dud can be traced to the term that ranked it.
-- **Duds you notice in Anki weeks later** are logged as implicit feedback: suspends, leeches, and three or more lapses in the first week.
+- **Duds you notice in Anki weeks later** are logged as implicit feedback: suspending a mined card, leeches, and three or more lapses in the first week. (This only logs feedback; a suspended card still counts for nothing in the known model.)
 - **A weight changes only after 3+ duds of the same kind,** and only if the labelled set doesn't get worse.
 - **Claude condenses FEEDBACK.md into rules in `cards.md`** (the log stays, but Claude reads the rules).
 
@@ -303,7 +317,7 @@ Guards against over-tuning (Panel §8):
 | Span length | 3–25 words, 1.2–10 s (best 6–14 words); set phrases from 2 words, 0.6 s |
 | Confidence floor | this episode's 2nd percentile of logprob (≈ −0.2) |
 | CEFR floor | bands with ≥ 95% coverage |
-| Known from Anki | mature cards (21+ days) |
+| Known from Anki | mature cards (21+ days); suspended cards ignored |
 | Candidates per nugget sent to the judge | best of up to 3 different occurrences |
 | If Claude rejects all | try the next 3 once |
 | Finished cards kept ready | ~15 |
@@ -317,19 +331,18 @@ Guards against over-tuning (Panel §8):
    - Take ~100 top candidates and label each with you: good card, bad card (and why), or no card should exist.
    - This set is frozen. It tunes the judge threshold, and every later change to a weight or rule is replayed against it before it's accepted.
 2. **Red-team baseline.** On the panel's 18 hand-walked nuggets, v1's rules gave 8 good cards, 4 bad cards and 6 with no card. v2 should turn most of the "no card" results (*coyote*, *la bestia*, *Benito*, *no mames*) into candidates, and drop the bad ones in steps 4 or 6.
-3. **After launch:** the dud rate per batch on the dashboard, alongside the labelled-set score. Batches alone mix changes in the algorithm with changes in which sources are queued.
+3. **Which model writes cards:** settled for now (D26, Sonnet). Re-run the blind Haiku-vs-Sonnet comparison on the labelled set when the card rules change a lot, or once writers get a dictionary entry; Haiku would save ~$2 a month.
+4. **After launch:** the dud rate per batch on the dashboard, alongside the labelled-set score. Batches alone mix changes in the algorithm with changes in which sources are queued.
 
 ## Questions for you
 
-1. **Card writing through the API**, at about 3¢ a card, so the top-up runs unattended. The other option is only when you're in Claude Code. OK?
-2. **Tag words** (*güey*, *mano*, *o sea*, *no mames*, *la neta*) don't block i+1 and get their own cards early. Agree, or have you already learned them?
-3. **The one-time triage** of ~150 nuggets before the first run: a few minutes of clicking. Worth it?
-4. **A second context when a card matures:** off by default. Do you want it on?
-5. **Backchannels left in the clip,** greyed out in the text: OK?
+1. **Tag words** (*güey*, *mano*, *o sea*, *no mames*, *la neta*) don't block i+1 and get their own cards early. Agree, or have you already learned them?
+2. **The one-time triage** of ~150 nuggets before the first run: a few minutes of clicking. Worth it?
+3. **A second context when a card matures:** off by default. Do you want it on?
+4. **Backchannels left in the clip,** greyed out in the text: OK?
 
 ## Later
 
 - **Exchange cards:** a short back-and-forth as one clip with speaker labels, i+1 across both speakers and ≤ 25 words. Covers ideas finished by the other speaker, and question-and-answer pairs where the question gives context for a nugget in the answer. Comes in once the Lecumberri count says it's worth it.
 - **Grammar cards:** a tense or mood (*hubieran dicho*) as the one new thing. Grammar features already count toward i+1 (step 0); this would make them cards too.
-- **A cloze card for expressions** (from the old app's "Spanish Chunking Cloze"), for producing them, not only recognizing them.
 - **Laughter:** spans with `[risas]` are dropped in v1; they may be fine once fades are tuned.
