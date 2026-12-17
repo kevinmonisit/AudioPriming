@@ -58,7 +58,7 @@ WHEN THE SEND PAGE LOADS  (code, instant)
               keep the best per item-sense across all sources, sort
 
 TOP-UP: KEEP ~15 FINISHED CARDS READY  (API: Sonnet; D25, D26)
-  6 judge     Decisions API: could the meaning be guessed from this clip?
+  6 judge     Claude (card writer): could the meaning be guessed from this clip? (D33)
   7 Claude    pick / trim / reject, check for mishearings, write the card
   8 card      cut audio, waveform, fields
 ```
@@ -207,7 +207,7 @@ Whenever fewer than ~15 finished cards are waiting at the top of the ranking, th
 
 ### Step 6. Quick judge
 
-This is the Decisions API (D20). For each nugget being topped up, take its **best candidate from up to 3 different occurrences** (from any source) and ask one predicate:
+Since D33 this is done by the card writer itself, not the Decisions API (D20, replaced). For each nugget being topped up, take its **best candidate from up to 3 different occurrences** (from any source) and ask one predicate:
 
 > "A learner hears only this clip. Could they guess what *‹nugget›* means here, without the story around it?"
 

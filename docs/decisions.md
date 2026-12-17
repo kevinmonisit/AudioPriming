@@ -24,7 +24,7 @@ A living record of the choices you've made across both projects, and my best gue
 
 **Mining**
 - Lives in `mining/`, sharing intake and transcription with priming through `shared/` (D18).
-- Ingest: one Claude pass per batch, no spaCy (D21), run in Claude Code on the Pro plan, not the API (D29). It lists every expression, however basic (D28). Sonnet or Opus for it is still open. Proposed and not yet tested: a second model reviews and Claude rules (D30), a 1–5 usefulness rating (D31), one shared list of sense keys (D32). The Decisions API handles quick yes/no checks at mining time (D20 as revised).
+- Ingest: one Claude pass per batch, no spaCy (D21), run in Claude Code on the Pro plan, not the API (D29). It lists every expression, however basic (D28). Sonnet or Opus for it is still open. Proposed and not yet tested: a second model reviews and Claude rules (D30), a 1–5 usefulness rating (D31), one shared list of sense keys (D32). No OpenAI Decisions API in the pipeline (D33).
 - Every i+1 span is kept as a scored candidate; cards are written only to keep ~15 ready (D24), by Sonnet (D26).
 - You send cards in batches of 5 from a dashboard, and every dud feeds back into the card rules (D22).
 - One card type, the audio-front listening card; suspended Anki cards are ignored (D27).
@@ -170,7 +170,7 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **Why (inferred):** about a third of ends cut ~90 ms early, but with the next prime right after, it isn't audible enough to matter.
 - **Changes:** fixed pads stay. The grow-to-silence cutter is for mining, where a sentence plays alone.
 
-### D20 — Quick decisions go to OpenAI's Decisions API (Nov 28) · **revised by D21**
+### D20 — Quick decisions go to OpenAI's Decisions API (Nov 28) · **replaced by D33**
 - **Decided:** the Decisions API, over Jev and Haiku, for quick typed decisions.
 - **Why (inferred):** available now, gives probabilities (a dial for what goes to a bigger model), batches hundreds of questions per call, costs a fraction of a cent.
 - **Changes:** needs `OPENAI_API_KEY`. An exception to D7 for quick decisions only, kept behind a small interface so others can be compared later. D21 moved it from ingest to mining time.
@@ -220,7 +220,7 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **Why:** measured per batch, an hour-long episode is ~$8.5 at Opus API prices and ~$2–4 at Sonnet's. On Pro there's no bill, only usage allowance. You also caught that the first answer key had an extra instruction Sonnet never saw, which made the comparison unfair.
 - **Changes:** one lean call per batch (~16k tokens, against ~64k for a subagent). Still open: Sonnet (F1 86 vs Opus, about a third of the allowance) or Opus (more thorough). Also open: what share of a 5-hour window one episode takes.
 
-### D30 — A second model reviews ingest, Claude rules, one round (Dec 7) · **open (proposed, untested)**
+### D30 — A second model reviews ingest, Claude rules, one round (Dec 7) · **open; Decisions API part replaced by D33**
 - **Proposed:** your idea. A second opinion from the OpenAI Decisions API (which you call Jev). It answers typed questions with probabilities and can't write a free list. So code proposes possible missed expressions (pieces of known expressions close together, unlisted word groups), and the API answers "is this an expression here?" for each. Claude then accepts or rejects each flag against the prompt's rules. Anything still disputed after one round goes to you.
 - **Why:** every score so far is Opus graded by Opus, and only a different model or a human can find its blind spots. One round, because a back-and-forth costs each time and may never settle.
 - **Changes:** none yet. Test it on the 10 gold batches first. Unknowns:
@@ -228,12 +228,17 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
   - whether code-proposed candidates catch enough of what Claude misses, or a chat model is needed for an open review;
   - whether it runs on every episode or only on the answer key.
 
-### D31 — Rate each new item 1–5 for how common it is, with a region (Dec 7) · **open (proposed, untested)**
+### D31 — Rate each new item 1–5 for how common it is, with a region (Dec 7) · **open; rater changed by D33**
 - **Proposed:** your idea. The Decisions API rates each new item-sense once, as one of 1–5 with probabilities: 5 = daily in casual Mexican speech, down to 1 = a one-off. It also tags a region (Mexico / Latin America / general / Spain).
 - **Why (inferred):** while the library is small, recurrence across your sources can't rank anything. Frequency lists don't cover expressions or slang.
 - **Changes:** none yet. Its weight in the nugget value is still to be set. Test it by having two models rate the same ~200 items.
 
-### D32 — One shared list of sense keys; merge only when sure (Dec 7) · **open (proposed)**
+### D32 — One shared list of sense keys; merge only when sure (Dec 7) · **open; checker changed by D33**
 - **Proposed:** sense keys (`fresa/posh`) come from a `senses` table that ingest is shown and must reuse. The Decisions API checks any new key (Haiku as fallback) for a word that already has senses, by comparing example sentences, and a merge happens only above a high probability threshold. Merged keys become aliases.
 - **Why:** free-written keys would split one meaning into several (`fresa/posh` vs `fresa/snobby`), so learning one wouldn't count for the other. A wrong merge is worse than a wrong split, because it hides a meaning you don't know.
 - **Changes:** none yet. Test the check on ~50 same/different sentence pairs from the gold set.
+
+### D33 — The Decisions API leaves the pipeline (Dec 17) · **current; replaces D20, revises D30–D32**
+- **Decided:** no OpenAI Decisions API in ingest or mining. It may still be used as an extra, non-Claude voter when building a new answer key, as a testing tool only.
+- **Why:** it ranked last when Opus judged it on many examples; it can only judge candidates, never find what was missed; its Spanish is untested; and its one advantage, cost, doesn't matter at 1–3 episodes a week, which also keeps everything in Claude Code. Recommended by the Dec 17 adversarial panel.
+- **Changes:** step 4 becomes a second independent Claude pass, with a Claude ruling on items where the two differ (D30); sense checks (D32) and ratings (D31) are done by Claude; the guessability check moves into the card writer's clip choice. Which model does each is being settled by the Dec 17 tests. `OPENAI_API_KEY` is no longer needed (revoke the key that was pasted in chat).

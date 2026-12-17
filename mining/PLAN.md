@@ -76,17 +76,17 @@ Ingest answers two questions for every sentence: **what are its words, in dictio
 | 1 | Build the prompt | code | `prompts/ingest.md` + the **existing senses** for word forms in the batch, looked up through a form → lemma map from earlier episodes | designed |
 | 2 | Annotate | Claude (Sonnet or Opus, open) | every word: lemma, POS, sense, flags; every expression however basic (D28), including bent and split ones; hard grammar | **built, tested** |
 | 3 | Format check | code | every word once, no context words, valid expressions; retry if broken (`work/ingest-gold/check.py`) | **built** |
-| 4 | Review | Decisions API judges candidates; a chat model for an open review | code proposes possible missed expressions (pieces of known expressions near each other, Claude's unlisted n-grams); the Decisions API answers "is this an expression here?" with a probability | designed (D30) |
+| 4 | Review | Claude, second independent pass (model being tested, D33) | a second pass over the same lines; code compares the two and proposes extra candidates (repeats of expressions found elsewhere in the episode) | designed (D30, D33) |
 | 5 | Ruling | Claude | accepts or rejects each flag against the prompt's rules; **one round**; disputes go to you | designed (D30) |
-| 6 | Sense check | Decisions API (Haiku as fallback) | only when a **new** sense key appears for a lemma that already has senses: same or new? Merges only when sure | designed (D32) |
+| 6 | Sense check | Claude (D33) | only when a **new** sense appears for a lemma that already has senses: same or new? Merges only when sure | designed (D32, D33) |
 | 7 | Save | code | tokens and expressions (word positions) into `mining.db`; new items added | designed |
-| 8 | Rate new items | Decisions API | once per new item-sense: how common in everyday speech, 1–5, plus region | designed (D31) |
+| 8 | Rate new items | Claude, batched (D33) | once per new item-sense: how common in everyday speech, 1–5, plus region | designed (D31, D33) |
 
 **Batches:** 30 lines each plus 2 context lines either side, header with the episode summary (`tools/gold_batches.py`). 50–60 lines may be cheaper per word; untested.
 
 **Senses list (D32).** A `senses` table: lemma, key, meaning (with synonyms), one example sentence. Seeded with the ~200 words whose meaning differs in Mexico. Step 1 shows it so the model reuses keys (`fresa/posh`, never a new `fresa/snobby`); step 6 repairs what slips through by comparing **example sentences**, not labels. A merge turns the old key into an **alias**, so cards, known state and candidates follow it. A wrong merge is worse than a wrong split (you'd be treated as knowing a meaning you don't), so when unsure, keep it new and flag it. Same word ≠ same sense: *pedo* has `pedo/problem` and `pedo/drunk`.
 
-**Why the Decisions API fits steps 4, 6 and 8.** It answers bounded questions (yes/no, or one of 1–5) with probabilities, up to 400 per request, for almost nothing. So "merge only when sure" becomes a probability threshold, and a rating comes with how confident it is. What it can't do is write an open list, so the review can't be "what did Claude miss?": code proposes the candidates and the API judges each one. Spanish quality is untested.
+**No Decisions API (D33).** Steps 4, 6 and 8 were planned for OpenAI's Decisions API. It ranked last when Opus judged it, it can only judge candidates (never find what was missed), and its low cost doesn't matter at 1–3 episodes a week, so Claude does these steps. It may still serve as an extra non-Claude voter when building an answer key.
 
 **Usefulness rating (D31).** Recurrence across *your* sources can't rank anything while the library is small, and frequency lists don't cover expressions or slang. A 1–5 rating with fixed anchors (5 = daily in casual Mexican speech, *o sea*; 1 = a one-off) plus a region tag fills that gap. Stored once per item-sense; its weight in the nugget value is still to be set.
 
@@ -119,19 +119,13 @@ The gold set exists: 10 batches, 300 lines, 2,386 words from Lecumberri and Radi
 | Rating | two models rate the same ~200 items; single words vs frequency data | most within 1 level; you look at 2+ gaps |
 | Whole pipeline | the frozen ~100-candidate set | good cards rank above duds |
 
-### Quick decisions at mining time (Decisions API, D20 as revised by D21)
+### Quick decisions at mining time (D33, replacing D20)
 
-The OpenAI Decisions API answers bounded questions with probabilities, up to 400 per request (GA, $0.10 per million input tokens, output free). With Sonnet reading every sentence in ingest, a quick gate there would save nothing, so it moves to mining, where its answer types fit:
-
-- **The guessability check before a card is written** (a *predicate*, used as a hard cutoff): "A learner hears only this clip. Could they guess what *‹nugget›* means here, without the story around it?" (card-algorithm step 6).
-- Other yes/no checks where they help ("is this a backchannel?"). Probabilities are used as thresholds tuned on a labelled set, not as weights, until they're shown to be calibrated.
-
-TypeSafe's Jev (a "System One" model: typed answers with calibrated probabilities, early access, Spanish not stated) can be compared later behind the same small interface: question + allowed answers in, probabilities out.
+The guessability check ("could a learner guess what *‹nugget›* means from this clip alone?") is done by the card writer while it chooses the clip, not by a separate API. No OpenAI key is needed.
 
 ### Where it runs
 
-- **Ingest** is one script that calls `claude -p` per batch on your Pro plan (D29, replacing D21's API route); the OpenAI Decisions API for the review, sense-check and rating steps (D30–D32).
-- **Quick mining decisions** go through the OpenAI Decisions API (needs `OPENAI_API_KEY`, D20).
+- **Ingest** is one script that calls `claude -p` per batch on your Pro plan (D29, replacing D21's API route); review, sense checks and ratings are Claude too (D33).
 - **Judgment** (checking meanings, writing explanations, choosing the final span) is the card-writing step: Sonnet through the API in the unattended top-up (D26), or Claude Code when you're in a session.
 
 ## The loop, end to end
@@ -196,7 +190,7 @@ Your heap idea turned into one simpler thing: a few thousand candidates are re-s
 
 ### Who writes the cards
 
-**Claude, through the API**: Sonnet 5.5, which beat Haiku in a blind test (D26). Estimated at ~0.6¢ a card: 5 cards per call with the shared prompt cached, and for primed sources the gloss and scene note reused from the primes and summary. It's started by the always-running process whenever fewer than ~15 finished cards are waiting at the top. That way it works unattended, and every card is written under the latest rules from your feedback. When you're working in Claude Code, the same step can run in the session instead. Before writing, a quick Decisions API check drops spans whose meaning can't be guessed from the clip alone.
+**Claude, through the API**: Sonnet 5.5, which beat Haiku in a blind test (D26). Estimated at ~0.6¢ a card: 5 cards per call with the shared prompt cached, and for primed sources the gloss and scene note reused from the primes and summary. It's started by the always-running process whenever fewer than ~15 finished cards are waiting at the top. That way it works unattended, and every card is written under the latest rules from your feedback. When you're working in Claude Code, the same step can run in the session instead. The writer drops spans whose meaning can't be guessed from the clip alone (D33).
 
 ### The always-running process
 
