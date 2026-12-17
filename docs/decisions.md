@@ -39,7 +39,7 @@ A living record of the choices you've made across both projects, and my best gue
 Contradictions and reversals, newest first. Each says what moved and what seems to have driven it.
 
 **Who writes things: Claude Code or the API? (D7 → D20, D21, D24–D26 → D29) — swinging back to Claude Code; card writing unresolved**
-D7 said primes are written in Claude Code, not through the API, to avoid per-token bills. Mining then moved ingest (D21) and card writing (D24–D26) to the API, and added OpenAI for quick checks (D20). On Dec 5 you moved ingest back to Claude Code on the Pro plan (D29), once a real measurement showed an hour-long episode would cost several dollars at API prices. So the principle seems to be "subscription over per-token bills, unless a step really needs to run unattended". Still open: card writing (D26) and its unattended top-up rely on the API. Do they move too, and if so, how does the top-up run when you're not in a session? A second model (Jev, D30–D31) would add a non-Claude bill back in.
+D7 said primes are written in Claude Code, not through the API, to avoid per-token bills. Mining then moved ingest (D21) and card writing (D24–D26) to the API, and added OpenAI for quick checks (D20). On Dec 5 you moved ingest back to Claude Code on the Pro plan (D29), once a real measurement showed an hour-long episode would cost several dollars at API prices. So the principle seems to be "subscription over per-token bills, unless a step really needs to run unattended". Still open: card writing (D26) and its unattended top-up rely on the API. Do they move too, and if so, how does the top-up run when you're not in a session? Using the OpenAI Decisions API for review, sense checks and ratings (D30–D32) adds a non-Claude bill back in, though a very small one.
 
 **Card models (D24 → D25 → D26)**
 Opus at ~3¢ a card felt too expensive; Haiku was to be used if good enough; a blind test showed it missed the warnings that matter most (vulgarity, regional meanings), so Sonnet. Cheaper won until quality on the important cases was at stake.
@@ -221,19 +221,19 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **Changes:** one lean call per batch (~16k tokens, against ~64k for a subagent). Still open: Sonnet (F1 86 vs Opus, about a third of the allowance) or Opus (more thorough). Also open: what share of a 5-hour window one episode takes.
 
 ### D30 — A second model reviews ingest, Claude rules, one round (Dec 7) · **open (proposed, untested)**
-- **Proposed:** your idea. A different model (Jev) reads each batch and Claude's labels and flags what's missing or wrong. Claude then accepts or rejects each flag against the prompt's rules. Anything still disputed after one round goes to you.
+- **Proposed:** your idea. A second opinion from the OpenAI Decisions API (which you call Jev). It answers typed questions with probabilities and can't write a free list. So code proposes possible missed expressions (pieces of known expressions close together, unlisted word groups), and the API answers "is this an expression here?" for each. Claude then accepts or rejects each flag against the prompt's rules. Anything still disputed after one round goes to you.
 - **Why:** every score so far is Opus graded by Opus, and only a different model or a human can find its blind spots. One round, because a back-and-forth costs each time and may never settle.
 - **Changes:** none yet. Test it on the 10 gold batches first. Unknowns:
-  - whether Jev handles Spanish;
-  - whether a typed-answer model can do an open "what's missing?" review (if not, another model does it);
+  - how well the Decisions API handles Spanish;
+  - whether code-proposed candidates catch enough of what Claude misses, or a chat model is needed for an open review;
   - whether it runs on every episode or only on the answer key.
 
 ### D31 — Rate each new item 1–5 for how common it is, with a region (Dec 7) · **open (proposed, untested)**
-- **Proposed:** your idea. A model (Jev) rates each new item-sense once: 5 = daily in casual Mexican speech, down to 1 = a one-off. It also tags a region (Mexico / Latin America / general / Spain).
+- **Proposed:** your idea. The Decisions API rates each new item-sense once, as one of 1–5 with probabilities: 5 = daily in casual Mexican speech, down to 1 = a one-off. It also tags a region (Mexico / Latin America / general / Spain).
 - **Why (inferred):** while the library is small, recurrence across your sources can't rank anything. Frequency lists don't cover expressions or slang.
 - **Changes:** none yet. Its weight in the nugget value is still to be set. Test it by having two models rate the same ~200 items.
 
 ### D32 — One shared list of sense keys; merge only when sure (Dec 7) · **open (proposed)**
-- **Proposed:** sense keys (`fresa/posh`) come from a `senses` table that ingest is shown and must reuse. A small model (Haiku recommended, or Jev) checks any new key for a word that already has senses, by comparing example sentences. Merged keys become aliases.
+- **Proposed:** sense keys (`fresa/posh`) come from a `senses` table that ingest is shown and must reuse. The Decisions API checks any new key (Haiku as fallback) for a word that already has senses, by comparing example sentences, and a merge happens only above a high probability threshold. Merged keys become aliases.
 - **Why:** free-written keys would split one meaning into several (`fresa/posh` vs `fresa/snobby`), so learning one wouldn't count for the other. A wrong merge is worse than a wrong split, because it hides a meaning you don't know.
 - **Changes:** none yet. Test the check on ~50 same/different sentence pairs from the gold set.

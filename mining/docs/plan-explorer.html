@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>audioPrime plan explorer</title>
+<meta name="claude:search" content="An interactive map of the audioPrime plan: a Spanish podcast pipeline that primes episodes and mines Anki cards. Click any stage to open its inner steps, drill down to details, decisions and open questions, and see what is built versus planned. Works like a clickable system diagram or drill-down flowchart, with a build order and decision list below.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical plan you return to, calm and exact
+   IDEA a lab poster of the pipeline: one route through stations, each station opens into its own sheet
+   PICTURE the flow of the current level, drawn large, every station clickable, colored by build status
+   COLOUR white ground, oxford blue band and built stations, magenta only for "next up"
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT laptop: flow left, detail sheet right (sticky); phone: breadcrumb, flow, sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1530,#e8ecf6);--soft:light-dark(#55607a,#9aa6c2);--line:light-dark(#c9d0de,#2a3658);--panel:light-dark(#f3f5fa,#0d1a3a);--blue:#0b1f4b;--blueink:light-dark(#0b1f4b,#cfe0ff);--tint:light-dark(#dfe6f4,#1b2b55);--acc:#e0115f;--band:#0b1f4b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+h2{font-size:28px;margin-bottom:14px}
+h3{font-size:22px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:#fff;padding-bottom:28px}
+header p{max-width:60ch;color:#d7def0;margin:12px 0 0;font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:22px}
+.figs div{border-top:1px solid #3a4f80;padding-top:8px}
+.figs b{display:block;font:700 clamp(26px,3.4vw,36px)/1 "Red Hat Display",sans-serif}
+.figs span{color:#c3cce3;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:14px;color:#d7def0}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:6px;border:1.5px solid #fff}
+.lg-built{background:#fff}.lg-partial{background:linear-gradient(90deg,#fff 50%,transparent 50%)}.lg-planned{background:transparent}.lg-prop{border-style:dashed!important}.lg-next{background:var(--acc);border-color:var(--acc)!important}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:16px;font-size:15px}
+.crumbs button{font:inherit;background:none;border:0;color:var(--blueink);padding:8px 6px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.crumbs button[aria-current]{text-decoration:none;font-weight:700;color:var(--ink);cursor:default}
+.crumbs span{color:var(--soft)}
+.explore{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.flowhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.flowhead p{margin:0;color:var(--soft);font-size:14px}
+.flow{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,.66fr);align-items:center;position:relative;padding-bottom:30px}
+.row:last-child{padding-bottom:0}
+.row:not(:last-child)::after{content:"";position:absolute;left:calc((100% - 30px) * .6024 / 2);bottom:6px;width:0;height:18px;border-left:1.5px solid var(--soft)}
+.row:not(:last-child)::before{content:"";position:absolute;left:calc((100% - 30px) * .6024 / 2 - 5px);bottom:4px;border:5px solid transparent;border-top:7px solid var(--soft);border-bottom:0}
+.row.solo{grid-template-columns:minmax(0,1fr)}
+.row.solo::after{left:50%}.row.solo::before{left:calc(50% - 5px)}
+.harr{height:0;border-top:1.5px solid var(--soft);position:relative;margin:0 4px}
+.harr::after{content:"";position:absolute;right:-2px;top:-6px;border:5px solid transparent;border-left:7px solid var(--soft);border-right:0}
+.node{font:inherit;color:var(--ink);text-align:left;width:100%;min-height:64px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;transition:transform .15s}
+.node:hover{border-color:var(--blueink)}
+.side .node{grid-template-columns:minmax(0,1fr)}.side .node .n{display:none}.side .node .s,.side .node .go{grid-column:1;grid-row:auto}
+.node:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.node .n{grid-row:1/3;font:700 15px "Red Hat Display",sans-serif;color:var(--soft);min-width:1.4em}
+.node .t{font:700 17px/1.2 "Red Hat Display",sans-serif}
+.node .s{grid-column:2;font-size:14px;color:var(--soft);line-height:1.3}
+.node .go{grid-row:1/3;grid-column:3;font-size:13px;color:var(--soft);white-space:nowrap}
+.st-built{background:var(--blue);border-color:var(--blue);color:#fff}
+.st-built .s,.st-built .n,.st-built .go{color:#c9d4ee}
+.st-partial{background:linear-gradient(90deg,var(--tint) 50%,var(--bg) 50%);border-color:var(--blueink)}
+.st-proposed,.st-yes{border-style:dashed}
+.st-next{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.node.sel{outline:3px solid var(--acc);outline-offset:2px}
+.back{grid-column:1/-1;font-size:14px;color:var(--soft);margin:6px 0 0 4px}
+.back b{color:var(--ink);font-weight:500}
+.sheet{background:var(--panel);border-radius:14px;padding:clamp(18px,2.4vw,28px);position:sticky;top:16px;max-height:calc(100svh - 32px);overflow:auto}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;border:1.5px solid var(--blueink);color:var(--blueink);white-space:nowrap}
+.chip.built{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chip.proposed,.chip.yes{border-style:dashed}
+.chip.next{border-color:var(--acc);color:var(--acc)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px;font-size:14px;color:var(--soft)}
+.sheet p{margin:0 0 12px}
+.sheet ul{margin:0 0 14px;padding-left:1.2em}
+.sheet li{margin-bottom:6px}
+.sheet h4{font:700 15px "Red Hat Display",sans-serif;margin:18px 0 8px}
+.inside{display:grid;gap:6px;margin-bottom:6px}
+.inside button{font:inherit;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer;color:var(--ink)}
+.inside button:hover{border-color:var(--blueink)}
+.inside small{color:var(--soft)}
+.decs{display:flex;flex-wrap:wrap;gap:6px}
+.decs span{font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+code{font-size:14px;overflow-wrap:anywhere;background:color-mix(in srgb,var(--line) 40%,transparent);padding:1px 5px;border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:4px 0 14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;font-size:14px;color:var(--soft)}
+td.num,th.num{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.build{display:grid;gap:0;counter-reset:b}
+.bstep{display:grid;grid-template-columns:3.2em minmax(0,1.2fr) minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+.bstep .k{font:700 30px/1 "Red Hat Display",sans-serif;color:var(--soft)}
+.bstep.next .k{color:var(--acc)}
+.bstep h3{font-size:19px;margin-bottom:4px}
+.bstep p{margin:0;color:var(--soft);font-size:15px}
+.bstep .res{font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px)}
+.qs li{margin-bottom:8px}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:900px){.explore{grid-template-columns:minmax(0,1fr)}.sheet{position:static;max-height:none}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);padding-bottom:30px}.row .harr{display:none}.row .side{margin:8px 0 0 22px}.row:not(:last-child)::after{left:50%}.row:not(:last-child)::before{left:calc(50% - 5px)}.bstep{grid-template-columns:2.4em minmax(0,1fr)}.bstep .res{grid-column:2}.cols{grid-template-columns:minmax(0,1fr)}table{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.node:active{transform:scale(.985)}.sheet.fresh{animation:fade .25s ease-out}@keyframes fade{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Priming is built. Mining is a tested ingest prompt and a design.</h1>
+  <p>The whole audioPrime plan as one route: paste a link, get a primed episode, and get i+1 Anki cards from the same transcript. Click any station to open it; stations with steps open into their own map.</p>
+  <div class="figs">
+   <div><b id="f-built">0</b><span>of 13 stations built</span></div>
+   <div><b id="f-partial">0</b><span>partly built</span></div>
+   <div><b id="f-planned">0</b><span>planned</span></div>
+   <div><b>86 vs 91</b><span>Sonnet vs Opus, expression F1</span></div>
+  </div>
+  <div class="legend">
+   <span><i class="lg-built"></i>Built</span><span><i class="lg-partial"></i>Partly built</span><span><i class="lg-planned"></i>Planned</span><span><i class="lg-planned lg-prop"></i>Proposed or needs your yes</span><span><i class="lg-next"></i>Next up</span>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="band" id="explorer" aria-label="Plan explorer">
+ <div class="wrap">
+  <nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
+  <div class="explore">
+   <div>
+    <div class="flowhead"><h2 id="flowtitle">The whole loop</h2><p id="flowhint">Click a station</p></div>
+    <ol class="flow" id="flow"></ol>
+   </div>
+   <aside class="sheet" id="sheet" aria-live="polite"></aside>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="build" style="border-top:1px solid var(--line)">
+ <div class="wrap">
+  <h2>What gets built, in order</h2>
+  <div class="build" id="buildlist"></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+ <div class="wrap cols">
+  <div>
+   <h2>Decisions behind it</h2>
+   <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Decision</th><th>Status</th></tr></thead><tbody id="dectable"></tbody></table></div>
+  </div>
+  <div>
+   <h2>Still open</h2>
+   <ul class="qs" id="openlist"></ul>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">Generated from <code>mining/PLAN.md</code>, <code>mining/docs/card-algorithm.md</code>, <code>docs/decisions.md</code> and the ingest review of Dec 4–5. Costs are measured where marked, otherwise estimates.</div></footer>
+
+<script>
+{
+const DEC={
+D9:"A podcast app that remembers your place, with chapters",D12:"Confirm cost, track credits, no partial episodes",D13:"One feed for everything",D14:"Claude makes the final cuts from the chunker's draft",D15:"No website: manage the library by asking Claude",D16:"English voice: Kokoro Fenrir, local and free",D17:"Remove inserted ads by comparing two downloads",D18:"Two projects in one repo: priming and mining",D20:"Quick decisions go to OpenAI's Decisions API",D21:"No spaCy: one model pass parses each source",D22:"Send cards in batches from a dashboard; duds improve the next ones",D24:"Candidates up front, cards written to keep ~15 ready",D26:"Sonnet writes the cards",D27:"No cloze cards; suspended Anki cards are ignored",D28:"Ingest lists every multiword expression, however basic",D29:"Ingest runs in Claude Code on the Pro plan",D30:"A second model reviews ingest, Claude rules, one round",D31:"Rate each new item 1–5, with a region",D32:"One shared list of sense keys; merge only when sure"};
+const DSTAT={D9:"current",D12:"current",D13:"current",D14:"current",D15:"current",D16:"current",D17:"current",D18:"current",D20:"revised by D21",D21:"current; API part revised by D29",D22:"current",D24:"current",D26:"current",D27:"current",D28:"current",D29:"current",D30:"open, untested",D31:"open, untested",D32:"open"};
+const ST={built:"Built",partial:"Partly built",planned:"Planned",proposed:"Proposed, untested",yes:"Needs your yes",next:"Next up"};
+
+const T={id:"root",t:"The whole loop",s:"",kids:[
+{id:"link",t:"Link you paste",s:"YouTube, Spotify, Apple",st:"built",who:"Code: shared/intake.py",
+ what:"You paste a link in Claude Code and say \"prime this\", \"make cards from this\", or both. Intake finds the audio, clips it if you asked for a range, and removes inserted podcast ads by comparing two downloads.",
+ pts:["Spotify links resolve through the show's public feed","Nothing is spent before you confirm the cost","\"Make cards\" and \"prime\" share the same transcript; it's made once"],
+ dec:["D11","D12","D17","D18"].filter(d=>DEC[d]),files:["shared/intake.py","shared/deads.py"]},
+{id:"transcribe",t:"Transcribe once",s:"ElevenLabs Scribe → work/&lt;slug&gt;",st:"built",who:"Code: shared/transcribe.py",side:{id:"priming",t:"Priming",s:"Primed episode feed",st:"built",who:"Scripts + Claude Code",
+  what:"Each natural chunk of Spanish is introduced by a short natural English line (the prime), then plays in the speaker's real voice. Episodes go to one private feed in Apple Podcasts, with chapters.",
+  kids:[
+   {id:"p-chunk",t:"Draft chunks",s:"chunk.py",st:"built",who:"Code",what:"The chunking algorithm cuts the transcript into draft chunks at pauses and sentence ends."},
+   {id:"p-primes",t:"Fix cuts, write primes",s:"Claude Opus, primes.md",st:"built",who:"Claude Code",what:"Claude makes the final cuts from the draft and writes each English prime, in natural English that keeps the Spanish order of ideas. primes.py checks the result.",dec:["D14","D2"].filter(d=>DEC[d])},
+   {id:"p-summary",t:"Summary and chapters",s:"Claude",st:"built",who:"Claude Code",what:"Claude writes the episode summary and Spanish chapter titles. Mining reuses the summary as context for ingest and as the scene note on cards."},
+   {id:"p-voice",t:"Voice the primes",s:"Kokoro Fenrir, local",st:"built",who:"Code",what:"The English primes are spoken by a local Kokoro voice, free, so the only cost per episode is transcription.",dec:["D16"]},
+   {id:"p-publish",t:"Publish to the feed",s:"One private podcast feed",st:"built",who:"Code",what:"The episode joins your one private feed. Rename, delete or list episodes by asking Claude; there's no website.",dec:["D9","D13","D15"]},
+   {id:"p-fade",t:"Fade primes you don't need",s:"Known chunks play Spanish-only",st:"yes",who:"Planned, build step 7",what:"Once mining knows what you know, a chunk whose items you all know could play without its English prime. It changes how episodes sound, so it waits for your yes."}]},
+ what:"The episode is transcribed once by ElevenLabs Scribe. Every word gets a time and a confidence, and the transcript is split into speaker chunks. Both projects read the same work folder.",
+ pts:["Word times are accurate to about 0.1 s and run tight, so mining measures real cut points from the audio","Costs credits, so the cost is confirmed first and a ledger tracks it","Word numbers in ingest are Scribe token indexes"],
+ dec:["D12","D18"],files:["shared/transcribe.py","work/&lt;slug&gt;/scribe.json","work/&lt;slug&gt;/chunks.json"]},
+{id:"ingest",t:"Ingest",s:"Label every word and expression",st:"partial",who:"Claude Code (claude -p) + Decisions API",
+ what:"Turns the transcript into labelled words and expressions. One Claude call per batch of 30 lines gives every word its lemma, sense and flags, and lists every multiword expression, however bent or split. Checks around it keep the labels honest and the sense keys consistent.",
+ pts:["Measured: Sonnet scores 86 expression F1 against a same-prompt Opus key; Opus scores 91 against itself, so the real gap is about 5 points","An hour-long episode is ~36 batches, ~0.6M tokens. On your Pro plan there's no bill; Opus uses ~2.5–3× Sonnet's allowance","Steps 2–3 are built and tested; the rest is designed"],
+ dec:["D21","D28","D29","D30","D31","D32"],files:["mining/prompts/ingest.md","mining/tools/score_ingest.py","work/ingest-gold-v3/"],
+ open:["Sonnet or Opus for step 2","Run the review on every episode, or only on the answer key?","30 or 60 lines per batch","Does estar + slang adjective count as an expression?"],
+ kids:[
+  {id:"i-prompt",t:"Build the prompt",s:"Batch + existing senses",st:"planned",who:"Code",
+   what:"Each batch is the header (show, kind of speech, episode summary), 2 context lines before and after, and the lines to label with every word numbered. The prompt also lists the senses that already exist for words in the batch, so the model reuses their keys.",
+   pts:["Senses are looked up before labelling, so the lookup goes by word form through a form → lemma map from earlier episodes","Example: <i>fresa/posh: posh, snobby, preppy; \"no seas tan fresa\"</i>"],dec:["D32"],files:["mining/tools/gold_batches.py"]},
+  {id:"i-annotate",t:"Annotate",s:"Words, senses, MWEs",st:"built",who:"Claude (Sonnet or Opus, open)",
+   what:"One JSON answer per batch: every word with lemma, part of speech, sense and flags; every expression with its word positions, citation form, category and gloss; hard grammar features.",
+   pts:["<b>Sense</b> only when the first dictionary meaning would mislead: <i>fresa</i> = posh, <i>lana</i> = money","<b>Flags:</b> false friend, cognate, name, number, hesitation, English, register, mention","<b>Expressions:</b> listed however basic (<i>a veces</i>, <i>para que</i>), including bent forms: <i>le está echando muchas ganas</i> → <i>echarle ganas</i>","<b>Grammar:</b> past subjunctive, pluperfect subjunctive, conditional perfect, future perfect, clitic clusters"],
+   dec:["D28","D29"],files:["mining/prompts/ingest.md"]},
+  {id:"i-check",t:"Format check",s:"Every word exactly once",st:"built",who:"Code",
+   what:"Rejects an answer that skips a word, labels a word twice, labels a context line, or has a broken expression. A failed batch is retried.",files:["work/ingest-gold/check.py"]},
+  {id:"i-review",t:"Review",s:"Decisions API judges suspects",st:"proposed",who:"Code + OpenAI Decisions API",
+   what:"A second opinion, because every score so far is Opus graded by Opus. The Decisions API answers typed questions with probabilities and can't write a free list, so code proposes possible missed expressions and the API judges each one.",
+   pts:["Suspects: pieces of known expressions near each other (<i>echar</i> + <i>ganas</i> within a few words), and word groups Claude didn't list","Question per suspect: \"is this an expression here?\" with a probability","If suspects miss too much, a chat model does an open review instead"],dec:["D30"],
+   open:["How well does the Decisions API handle Spanish?","Do code-proposed suspects catch enough of what Claude misses?"]},
+  {id:"i-rule",t:"Ruling",s:"Accept or reject, one round",st:"proposed",who:"Claude, then you",
+   what:"Claude accepts or rejects each flag against the prompt's rules, not against \"was I right?\", so it doesn't just defend its first answer. One round only; anything still disputed goes to you.",
+   pts:["Example: <i>ir guindado</i> not listed → accept. <i>estaba cansada</i> as an expression → reject (plain estar + adjective). <i>la casa</i> → reject (free combination)","Every rejection is logged so you can skim them"],dec:["D30"]},
+  {id:"i-sense",t:"Sense check",s:"Same meaning or new?",st:"proposed",who:"Decisions API (Haiku as fallback)",
+   what:"Runs only when a new sense key appears for a word that already has senses. It compares the new usage's sentence with each existing sense's example sentence: same meaning or new?",
+   pts:["Same word isn't same sense: <i>pedo/problem</i> and <i>pedo/drunk</i> stay separate","A wrong merge hides a meaning you don't know; a wrong split only makes a duplicate. So it merges only above a high probability, and otherwise keeps it new and flags it","A merged key becomes an alias: <i>fresa/snobby</i> → <i>fresa/posh</i>, and cards and known state follow it"],
+   dec:["D32"],open:["Test on ~50 same/different pairs from the gold set: almost no wrong merges?"]},
+  {id:"i-save",t:"Save",s:"Into mining.db",st:"planned",who:"Code",
+   what:"Words (lemma, sense, flags, time, confidence) and expressions (exact word positions, even split ones) go into mining.db. New items and new senses are added. Ingest never runs twice on the same source."},
+  {id:"i-rate",t:"Rate new items",s:"1–5 and region",st:"proposed",who:"Decisions API",
+   what:"Once per new item-sense: how common it is in everyday speech, as one of 1–5 with probabilities, plus a region tag.",
+   pts:["5: daily in casual Mexican speech (<i>o sea</i>, <i>¿qué onda?</i>)","4: common, any native (<i>darse cuenta</i>)","3: known, now and then (<i>poner peros</i>)","2: rare, regional, dated (<i>ir guindado</i>)","1: a one-off","Region: Mexico / Latin America / general / Spain"],
+   dec:["D31"],open:["Its weight in the nugget value","Two models rate the same ~200 items: within 1 level?"]}]},
+{id:"db",t:"mining.db",s:"Items, senses, known state",st:"planned",who:"Code (SQLite)",side:{id:"known",t:"What you know",s:"The known model",st:"planned",who:"Code",
+  what:"You know an item-sense when a mature Anki card (21+ days) teaches it, you marked it known in the one-time triage or later, or it's in a CEFR band you cover at 95%+.",
+  pts:["An item is lemma + sense: an old <i>fresa</i> = strawberry card doesn't make <i>fresa/posh</i> known","False friends and non-basic senses are never known from the CEFR floor","English words and guessable cognates never block i+1","Tag words (<i>güey</i>, <i>mano</i>, <i>o sea</i>) don't block until each has had its own card","Words inside a known expression don't count on their own: by position, not by word"],dec:["D27","D32"]},
+ what:"Everything is parsed once into one database outside Anki: sources, sentences, tokens, items (lemmas and expressions, each in a sense), the senses list, known state, candidates and cards. Anki holds only cards you actually study.",
+ pts:["Tables: sources, sentences, tokens, items, senses (+ aliases), known, candidates, cards","Each source is ingested once and never re-parsed"],files:["mining/mining.db (planned)"]},
+{id:"candidates",t:"Find candidates",s:"Nuggets, cuts, spans, filters",st:"planned",who:"Code",
+ what:"Every i+1 moment in a source becomes a scored candidate when the source comes in. Code only, minutes per episode, no card writing yet.",
+ dec:["D24"],files:["mining/docs/card-algorithm.md","mining/cut.py (planned)"],
+ kids:[
+  {id:"c-nuggets",t:"Nuggets",s:"Unknown item-senses here",st:"planned",who:"Code",
+   what:"A nugget is an item-sense in this source that you don't know, has no active card, isn't parked, is real (not a name, number or hesitation), and is used at least once rather than only talked about.",
+   pts:["Interjections and discourse markers count: <i>órale</i>, <i>híjole</i>, <i>aguas</i>","Value = 0.55 recurrence across your sources + 0.20 expression + 0.15 level fit + 0.10 heard this week","The 1–5 rating (proposed) would take part of recurrence's weight while the library is small"]},
+  {id:"c-cuts",t:"Cut points",s:"Measured from the waveform",st:"planned",who:"Code: cut.py",
+   what:"Scribe's word gaps are mostly not silence, so cut points come from the audio: quiet runs of 80 ms+ within 6 dB of the local floor, with that floor below −50 dBFS.",
+   pts:["Under a music bed there's no clean floor: a longer fade, or no cut","A speaker change with a gap ≤ 50 ms is overlap, never a cut","Each cut point gets a boundary strength: pause, punctuation, clause end, a discourse marker next"]},
+  {id:"c-spans",t:"Spans",s:"Every span around each use",st:"planned",who:"Code",
+   what:"For each occurrence of a nugget, every stretch that starts and ends at cut points, holds the whole nugget, stays in one speaker's turn, and is 3–25 words and 1.2–10 s.",
+   pts:["A backchannel (<i>ajá</i> for under a second) doesn't end a turn","Set phrases can be 2 words, 0.6 s","Repeated audio, like a cold open, counts once"]},
+  {id:"c-filters",t:"Filters",s:"Hard rules",st:"planned",who:"Code",
+   what:"A span is dropped if it has another unknown item-sense or hard grammar besides the nugget, overlapping voices, a bracketed event like [risas], a low-confidence word, a cut-off ending, or if the nugget is only being talked about there."},
+  {id:"c-quality",t:"Quality, then store",s:"Best span per occurrence",st:"planned",who:"Code",
+   what:"Each surviving span gets a quality score, and the best span per occurrence is stored as a candidate with every score component.",
+   pts:["Quality = 0.35 one idea + 0.30 shows the meaning + 0.15 brief + 0.20 clear","\"Shows\" outweighs \"brief\": a span that reaches back for the clause that explains the nugget wins"]}]},
+{id:"rank",t:"Rank",s:"Re-check against what you know",st:"planned",who:"Code, each time the Send page loads",
+ what:"All candidates from all shows are re-checked and sorted from scratch every time, so nothing goes stale.",
+ pts:["Drop anything no longer i+1; a span that was i+2 shows up once you learn one of its words","Score = value × (0.5 + 0.5 × quality): value first, quality can at most halve it","Keep the best candidate per item-sense across all sources","Leave out paused shows, parked items and items with an active card","Optional variety penalty: off by default"],dec:["D24"]},
+{id:"dashboard",t:"Dashboard: send 5",s:"You pick the batch",st:"planned",who:"Local web page, always running",
+ what:"A local page at localhost. The Send page shows the top 5 ready cards across all shows, where they come from, and lets you uncheck any with a one-click reason before sending them to Anki. Do it eight times and that's 40 cards.",
+ pts:["Pages: Send, Today, Shows (with pause), Cards, History; Library and Progress later","Removal reasons: bad cut, wrong meaning, too easy, too hard, boring, transcription error","Anki must be open to send; nothing is lost if it isn't"],dec:["D22"],open:["Batch size 5?","Pause by show, by episode, or both?","Is that the right list of removal reasons?"]},
+{id:"write",t:"Write cards",s:"Keep ~15 ready",st:"planned",who:"Decisions API + Sonnet",
+ what:"Whenever fewer than ~15 finished cards wait at the top of the ranking, the next ones are written. One send of 5 triggers 5 more in the background.",
+ dec:["D24","D26"],open:["Card writing is planned through the API, while ingest moved to Claude Code. How does the unattended top-up run on your Pro plan?"],
+ kids:[
+  {id:"w-judge",t:"Quick judge",s:"Could you guess it from the clip?",st:"planned",who:"Decisions API",
+   what:"For each nugget, the best candidates from up to 3 different occurrences are asked one question: could a learner guess what it means from this clip alone? Below the threshold, the span is out.",dec:["D20"]},
+  {id:"w-claude",t:"Claude makes the call",s:"Pick, trim or reject; write",st:"planned",who:"Sonnet, 5 cards per call",
+   what:"Claude checks for mishearings, picks the best span (or trims it, or rejects all), and writes the explanation and register. It's grounded in a Wiktionary entry, so it doesn't invent meanings for slang.",
+   pts:["For primed sources, the gloss and scene note are reused from the primes and summary","Estimated ~0.6¢ a card through the API","Reads the rules distilled from FEEDBACK.md, not the whole log"],dec:["D26"]},
+  {id:"w-card",t:"The card",s:"Audio front, meaning back",st:"planned",who:"Code",
+   what:"Front: the clip with short fades and the waveform, nugget region marked. Back: the sentence with the nugget highlighted, one line of meaning plus register, and folded below it the explanation, gloss, scene note and source.",dec:["D27"]}]},
+{id:"anki",t:"Anki",s:"You study and tag cards",st:"built",who:"You",side:{id:"feedback",t:"Your feedback",s:"FEEDBACK.md → rules",st:"partial",who:"You + Claude",
+  what:"Every reason a card is a dud, from the dashboard, Anki tags or chat, is logged in FEEDBACK.md and turned into a rule in the card prompt. The log exists; the loop doesn't run yet.",
+  pts:["Each reason points at a step: bad cut → cut points; wrong meaning → senses or the card prompt; too easy → the known model","A weight changes only after 3+ duds of the same kind, and only if the labelled set doesn't get worse","mine.py why <card> shows why any card was chosen"],files:["mining/FEEDBACK.md"]},
+ what:"Reviewing stays in Anki. Tags are the feedback channel: redo, park (30 days) and known, plus an optional AI-instructions field.",
+ pts:["One note type: the audio-front listening card; no cloze for now","Suspended cards are ignored everywhere"],dec:["D27"]},
+{id:"sync",t:"sync-anki",s:"Mature cards become known",st:"planned",who:"Code, every few minutes while Anki is open",
+ back:"Loops back to <b>mining.db</b>: the next ranking uses what you know now. And to <b>Priming</b>: known chunks could lose their prime (needs your yes).",
+ what:"Reads review states and tags from Anki through AnkiConnect, updates what you know, and acts on redo, park and known. Suspends, leeches and early lapses are logged as possible duds.",
+ pts:["Mature (21+ days) means known","Leech (8 lapses): the card gets a clip from another source"],dec:["D27"],open:["Which decks count as known, and is 21 days the bar?"]}
+]};
+
+const byId={},parent={};
+const walk=(n,p)=>{byId[n.id]=n;if(p)parent[n.id]=p.id;(n.kids||[]).forEach(k=>{walk(k,n);if(k.side)walk(k.side,n)})};
+walk(T,null);
+const all=T.kids.flatMap(k=>k.side?[k,k.side]:[k]);
+const cnt=s=>all.filter(n=>s.includes(n.st)).length;
+document.getElementById("f-built").textContent=cnt(["built"]);
+document.getElementById("f-partial").textContent=cnt(["partial"]);
+document.getElementById("f-planned").textContent=cnt(["planned","proposed","yes"]);
+
+const flow=document.getElementById("flow"),sheet=document.getElementById("sheet"),crumbs=document.getElementById("crumbs");
+const nodeBtn=(n,i,cls)=>`<button class="node st-${n.st}${cls||""}" data-id="${n.id}"${i!=null?` aria-label="${i}. ${n.t}"`:""}>${i!=null?`<span class="n">${i}</span>`:`<span class="n"></span>`}<span class="t">${n.t}</span><span class="s">${n.s||""}</span><span class="go">${n.kids?"open ›":""}</span></button>`;
+const chain=id=>{const c=[];let x=id;while(x){c.unshift(byId[x]);x=parent[x]}return c};
+
+function render(id){
+ let sel=byId[id]?id:"root";
+ const node=byId[sel];
+ const view=node.kids?node:byId[parent[sel]];
+ const numbered=view.id!=="root";
+ flow.innerHTML=view.kids.map((k,i)=>{
+  const side=k.side?`<span class="harr" aria-hidden="true"></span><div class="side">${nodeBtn(k.side,null)}</div>`:"";
+  const back=k.back?`<div class="back">↺ ${k.back}</div>`:"";
+  return `<li class="row${k.side?"":" solo"}">${nodeBtn(k,numbered?i+1:null)}${side}${back}</li>`}).join("");
+ flow.querySelectorAll(".node").forEach(b=>{if(b.dataset.id===sel)b.classList.add("sel");b.addEventListener("click",()=>go(b.dataset.id))});
+ document.getElementById("flowtitle").textContent=view.id==="root"?"The whole loop":view.t+": inside";
+ document.getElementById("flowhint").textContent=view.id==="root"?"Click a station; \"open ›\" ones have steps inside":"Click a step for its details";
+ const c=chain(sel);
+ crumbs.innerHTML=c.map((n,i)=>`${i?"<span>›</span>":""}<button data-id="${n.id}"${i===c.length-1?' aria-current="page"':""}>${n.id==="root"?"Whole plan":n.t}</button>`).join("");
+ crumbs.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.id)));
+ sheet.innerHTML=sel==="root"?intro():detail(node);
+ sheet.querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.id)));
+ sheet.classList.remove("fresh");void sheet.offsetWidth;sheet.classList.add("fresh");sheet.scrollTop=0;
+}
+function intro(){
+ return `<h3>How to read this</h3><div class="meta">${Object.entries(ST).map(([k,v])=>`<span class="chip ${k}">${v}</span>`).join("")}</div>
+ <p>The route runs top to bottom. A link becomes a transcript once; priming and mining both use it. Mining labels the transcript, finds moments with exactly one thing you don't know, ranks them, and writes cards only for the top ones you choose to send.</p>
+ <p>What you learn in Anki flows back up: the next ranking uses it, and later the episodes themselves could drop primes you no longer need.</p>
+ <h4>Start with</h4><div class="inside">${["ingest","candidates","write","priming"].map(i=>`<button data-id="${i}"><b>${byId[i].t}</b><br><small>${byId[i].s}</small></button>`).join("")}</div>`;
+}
+function detail(n){
+ const list=(a)=>a&&a.length?`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`:"";
+ let h=`<h3>${n.t}</h3><div class="meta"><span class="chip ${n.st}">${ST[n.st]}</span>${n.who?`<span>${n.who}</span>`:""}</div><p>${n.what||""}</p>${list(n.pts)}`;
+ if(n.kids)h+=`<h4>Inside: ${n.kids.length} steps</h4><div class="inside">${n.kids.map((k,i)=>`<button data-id="${k.id}"><b>${i+1}. ${k.t}</b> <span class="chip ${k.st}" style="margin-left:6px">${ST[k.st]}</span><br><small>${k.s}</small></button>`).join("")}</div>`;
+ if(n.open&&n.open.length)h+=`<h4>Open questions</h4>${list(n.open)}`;
+ const d=(n.dec||[]).filter(x=>DEC[x]);
+ if(d.length)h+=`<h4>Decisions</h4><div class="decs">${d.map(x=>`<span><b>${x}</b> ${DEC[x]}</span>`).join("")}</div>`;
+ if(n.files&&n.files.length)h+=`<h4>Files</h4><p>${n.files.map(f=>`<code>${f}</code>`).join(" ")}</p>`;
+ const p=parent[n.id];
+ if(p&&p!=="root")h+=`<h4>Part of</h4><div class="inside"><button data-id="${p}">← ${byId[p].t}</button></div>`;
+ return h;
+}
+function go(id){if(location.hash.slice(1)!==id)location.hash=id;else render(id)}
+addEventListener("hashchange",()=>render(location.hash.slice(1)||"root"));
+render(location.hash.slice(1)||"root");
+
+const BUILD=[
+{k:"0",next:1,t:"Test the new ingest checks",d:"On the 10 gold batches: the review flow, the sense check on ~50 pairs, ratings on ~200 items. Then one full Sonnet episode with /usage checked before and after.",r:"Which checks earn their keep; Sonnet or Opus; how much of a 5-hour window an episode takes"},
+{k:"1",t:"ingest, sync-anki, stats",d:"On one primed episode, with the senses table. One-time triage of ~150 items (known or unknown). Label ~100 candidates as the frozen test set.",r:"\"I understand X% of this episode, and it has N i+1 spans\""},
+{k:"2",t:"cut.py",d:"Cut points measured from the waveform, tested on Lecumberri and Radio Ambulante.",r:"Clean clip edges on both seed shows"},
+{k:"3",t:"show, find, i1, unknown + the mine skill",d:"Mining by hand in a Claude Code session.",r:"\"Mine 5 from X\" works"},
+{k:"4",t:"make",d:"Finished cards with the waveform, pushed by hand to a test deck.",r:"First real cards in Anki"},
+{k:"5",t:"Candidates, ranking, top-up, always-running process",d:"The candidates table, the ranking re-checked on every load, the ~15-card top-up, and the tags loop.",r:"Cards arrive without you asking"},
+{k:"6",t:"The dashboard",d:"Send, Shows (with pause), Cards, History first; Library and Progress after.",r:"Choose and send 5 at a time"},
+{k:"7",t:"Known chunks lose their prime",d:"Priming side. Changes how episodes sound.",r:"Needs your yes"}];
+document.getElementById("buildlist").innerHTML=BUILD.map(b=>`<div class="bstep${b.next?" next":""}"><span class="k">${b.k}</span><div><h3>${b.t}${b.next?' <span class="chip next">Next up</span>':""}</h3><p>${b.d}</p></div><div class="res">${b.r}</div></div>`).join("");
+
+document.getElementById("dectable").innerHTML=Object.entries(DEC).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td><td>${DSTAT[k]||""}</td></tr>`).join("");
+
+const OPEN=["<b>Ingest model:</b> Sonnet (86 vs 91, about a third of your allowance) or Opus. Step 0 decides it.","<b>Card writing:</b> planned through the API, while ingest moved to Claude Code. How does the unattended top-up run?","<b>estar + slang adjective</b> (<i>estar cagado</i>): an expression or not?","<b>Batch size:</b> 30 or 60 lines.","<b>The \"TypeSafe's Jev\" lines</b> in D20 and the plan: remove as a mistake?","<b>Which decks count as known</b>, and is 21 days the bar?","<b>Definition language:</b> Spanish when comprehensible, else English?","<b>Fading primes:</b> should episodes change based on what you know?"];
+document.getElementById("openlist").innerHTML=OPEN.map(o=>`<li>${o}</li>`).join("");
+}
+</script>
+</body>
+</html>
