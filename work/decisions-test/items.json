@@ -1,0 +1,692 @@
+{
+ "yield": [
+  {
+   "id": "y1",
+   "item": "güey",
+   "gloss": "dude, man (address term)",
+   "source": "L",
+   "example": "Ah, ¿sí? O sea, ya están en, en, en los dos, güey."
+  },
+  {
+   "id": "y2",
+   "item": "no mames",
+   "gloss": "no way! / you're kidding (vulgar)",
+   "source": "L",
+   "example": "No mames. Oye, pero no la estaba agitando, ¿no?"
+  },
+  {
+   "id": "y3",
+   "item": "la neta",
+   "gloss": "honestly / the truth",
+   "source": "L",
+   "example": "La neta, estoy pinche decepcionado del gobierno mexicano."
+  },
+  {
+   "id": "y4",
+   "item": "a huevo",
+   "gloss": "of course / damn right (vulgar)",
+   "source": "L",
+   "example": "A huevo. Yo sabía que la tenía que imprimir."
+  },
+  {
+   "id": "y5",
+   "item": "o sea",
+   "gloss": "I mean / that is",
+   "source": "L",
+   "example": "Ah, ¿sí? O sea, ya están en, en, en los dos, güey."
+  },
+  {
+   "id": "y6",
+   "item": "mano",
+   "gloss": "bro (address term)",
+   "source": "L",
+   "example": "A veces así vienen, mano. A veces…"
+  },
+  {
+   "id": "y7",
+   "item": "ándale",
+   "gloss": "right / exactly / go on",
+   "source": "L",
+   "example": "Ándale. Mhm."
+  },
+  {
+   "id": "y8",
+   "item": "chido",
+   "gloss": "cool",
+   "source": "L",
+   "example": "Qué chido, mano."
+  },
+  {
+   "id": "y9",
+   "item": "ahorita",
+   "gloss": "right now / in a bit",
+   "source": "L",
+   "example": "No, mano. No, mano. Aunque ahorita estoy, estoy-"
+  },
+  {
+   "id": "y10",
+   "item": "ni modo",
+   "gloss": "oh well, nothing to be done",
+   "source": "L",
+   "example": "Tú dices: \"Bueno, okey, es un trámite, ya ni modo\"."
+  },
+  {
+   "id": "y11",
+   "item": "igual y",
+   "gloss": "maybe",
+   "source": "L",
+   "example": "Igual y tu papá lo hizo, mano, ¿sabes? O sea..."
+  },
+  {
+   "id": "y12",
+   "item": "pinche",
+   "gloss": "damn, lousy (vulgar intensifier)",
+   "source": "L",
+   "example": "La neta, estoy pinche decepcionado del gobierno mexicano."
+  },
+  {
+   "id": "y13",
+   "item": "estar cagado",
+   "gloss": "to be fed up / pissed off (vulgar)",
+   "source": "L",
+   "example": "Estoy cagado con el sistema, ¿no?"
+  },
+  {
+   "id": "y14",
+   "item": "ciscado",
+   "gloss": "jumpy, wary after a bad experience",
+   "source": "L",
+   "example": "Ah, está ciscado, ¿verdad?"
+  },
+  {
+   "id": "y15",
+   "item": "apendejarse",
+   "gloss": "to act stupidly, get flustered (vulgar)",
+   "source": "L",
+   "example": "No, me-- la neta me apendejé y estoy cagado, mano."
+  },
+  {
+   "id": "y16",
+   "item": "de chocolate",
+   "gloss": "fake, not real",
+   "source": "L",
+   "example": "Son falsas, son, eh, son simbólicas, son de chocolate."
+  },
+  {
+   "id": "y17",
+   "item": "en fachas",
+   "gloss": "sloppily dressed",
+   "source": "L",
+   "example": "Y tú así de: \"Y yo en estas fachas, güey\", ¿no? [risa]"
+  },
+  {
+   "id": "y18",
+   "item": "juzgado",
+   "gloss": "court (here: the civil-registry court)",
+   "source": "L",
+   "example": "mi novia, mi prometida, fuimos a, al juzgado."
+  },
+  {
+   "id": "y19",
+   "item": "folio",
+   "gloss": "reference number on a form",
+   "source": "L",
+   "example": "Llego y me dice: \"Necesito el folio de tu cita\"."
+  },
+  {
+   "id": "y20",
+   "item": "registro civil",
+   "gloss": "civil registry office",
+   "source": "L",
+   "example": "Dirección General Registro Civil,"
+  },
+  {
+   "id": "y21",
+   "item": "acta de nacimiento",
+   "gloss": "birth certificate",
+   "source": "L",
+   "example": "“Esta acta de nacimiento necesita estar traducida al español”."
+  },
+  {
+   "id": "y22",
+   "item": "cita",
+   "gloss": "appointment",
+   "source": "L",
+   "example": "pero ya no tengo citas hasta el siguiente año\"."
+  },
+  {
+   "id": "y23",
+   "item": "trámite",
+   "gloss": "bureaucratic procedure",
+   "source": "L",
+   "example": "Tú dices: \"Bueno, okey, es un trámite, ya ni modo\"."
+  },
+  {
+   "id": "y24",
+   "item": "propina",
+   "gloss": "tip (gratuity)",
+   "source": "L",
+   "example": "pero el hecho de pagar una propina de 15%, güey,"
+  },
+  {
+   "id": "y25",
+   "item": "hacer falta",
+   "gloss": "to be needed",
+   "source": "L",
+   "example": "ni siquiera le hizo falta-"
+  },
+  {
+   "id": "y26",
+   "item": "de hecho",
+   "gloss": "in fact",
+   "source": "L",
+   "example": "Igual y, igual te hubieran dicho: \"¿Sabes qué? De hecho,"
+  },
+  {
+   "id": "y27",
+   "item": "morra",
+   "gloss": "girl, young woman (slang)",
+   "source": "L",
+   "example": "Total, le, le pagamos a una morra"
+  },
+  {
+   "id": "y28",
+   "item": "esas madres",
+   "gloss": "those things/that crap (vulgar 'madre')",
+   "source": "L",
+   "example": "eh, digan si esas madres, esos matrimonios tienen validez"
+  },
+  {
+   "id": "y29",
+   "item": "varo",
+   "gloss": "money (slang; also a peso)",
+   "source": "L",
+   "example": "Ahuevo ...ahí te va un, un, no sé, güey, no sé cuánto varo, güey,"
+  },
+  {
+   "id": "y30",
+   "item": "gringo",
+   "gloss": "American (person from the US)",
+   "source": "L",
+   "example": "Equis. Salí con él y con sus otros dos amigos gringos"
+  },
+  {
+   "id": "y31",
+   "item": "chela",
+   "gloss": "beer (slang)",
+   "source": "L",
+   "example": "Ojalá se compren una chela artesanal."
+  },
+  {
+   "id": "y32",
+   "item": "atorar",
+   "gloss": "to catch/nab someone (e.g. police)",
+   "source": "L",
+   "example": "Como: \"Ah, fue en esa avenida donde me atoró un policía\"."
+  },
+  {
+   "id": "y33",
+   "item": "periplo",
+   "gloss": "long journey with stops",
+   "source": "R",
+   "example": "Y este periplo que describe es su ruta de trabajo."
+  },
+  {
+   "id": "y34",
+   "item": "desgarbado",
+   "gloss": "lanky, ungainly",
+   "source": "R",
+   "example": "Era un hombre desgarbado,"
+  },
+  {
+   "id": "y35",
+   "item": "coyote",
+   "gloss": "people smuggler",
+   "source": "R",
+   "example": "pero no tanto del guía al que se le conoce como coyote,"
+  },
+  {
+   "id": "y36",
+   "item": "la bestia",
+   "gloss": "the freight train migrants ride",
+   "source": "R",
+   "example": "Más le toca ir guindado en la bestia"
+  },
+  {
+   "id": "y37",
+   "item": "guindado",
+   "gloss": "hanging on, clinging",
+   "source": "R",
+   "example": "aguantando sueño, guindado en un tren, caminando días y noches."
+  },
+  {
+   "id": "y38",
+   "item": "dizque",
+   "gloss": "supposedly",
+   "source": "R",
+   "example": "Las mismas autoridades dizque te siguen porque eres coyote,"
+  },
+  {
+   "id": "y39",
+   "item": "lo de menos",
+   "gloss": "the least important thing",
+   "source": "R",
+   "example": "Para ellos es lo de menos."
+  },
+  {
+   "id": "y40",
+   "item": "sin escrúpulos",
+   "gloss": "unscrupulous",
+   "source": "R",
+   "example": "Por manos de personas sin escrúpulos, que son coyotes,"
+  },
+  {
+   "id": "y41",
+   "item": "tráiler",
+   "gloss": "semi-trailer truck",
+   "source": "R",
+   "example": "que llegan a Tapachula, contratan un tráiler,"
+  },
+  {
+   "id": "y42",
+   "item": "agotar (un recurso)",
+   "gloss": "to use up, exhaust",
+   "source": "R",
+   "example": "El último recurso que agota el inmigrante ya es el tren,"
+  },
+  {
+   "id": "y43",
+   "item": "forjarse",
+   "gloss": "to forge/build for oneself",
+   "source": "R",
+   "example": "En este trabajo, tú mismo te forjas tu currículo,"
+  },
+  {
+   "id": "y44",
+   "item": "darse cuenta",
+   "gloss": "to realize",
+   "source": "R",
+   "example": "Pero lamentablemente yo me di cuenta después,"
+  },
+  {
+   "id": "y45",
+   "item": "con ganas de",
+   "gloss": "eager to, in the mood to",
+   "source": "R",
+   "example": "con ganas de hablar, de hacer chistes, de disfrutar del paisaje."
+  },
+  {
+   "id": "y46",
+   "item": "camión de bomberos",
+   "gloss": "fire truck",
+   "source": "R",
+   "example": "Nos chocamos violentamente con un camión de bomberos"
+  },
+  {
+   "id": "y47",
+   "item": "sin embargo",
+   "gloss": "however",
+   "source": "R",
+   "example": "Describe la noche más aterradora de su vida y, sin embargo,"
+  },
+  {
+   "id": "y48",
+   "item": "en vez de",
+   "gloss": "instead of",
+   "source": "R",
+   "example": "y maletines en vez de capas y poderes especiales."
+  },
+  {
+   "id": "y49",
+   "item": "tumbar (del poder)",
+   "gloss": "to topple, overthrow",
+   "source": "R",
+   "example": "El nuevo gobierno, el que lo tumbó del poder, está furioso"
+  },
+  {
+   "id": "y50",
+   "item": "sobornar",
+   "gloss": "to bribe",
+   "source": "R",
+   "example": "Tienes que sobornar policías, federales, migración,"
+  },
+  {
+   "id": "y51",
+   "item": "deportado",
+   "gloss": "deported",
+   "source": "R",
+   "example": "Gente que viene deportada nuevamente"
+  },
+  {
+   "id": "y52",
+   "item": "migratorio",
+   "gloss": "related to migration",
+   "source": "R",
+   "example": "Para nosotros en Radio Ambulante, el tema migratorio es central,"
+  },
+  {
+   "id": "y53",
+   "item": "de indocumentado",
+   "gloss": "as an undocumented migrant",
+   "source": "R",
+   "example": "yo viajé para Estados Unidos de indocumentado."
+  },
+  {
+   "id": "y54",
+   "item": "frontera",
+   "gloss": "border",
+   "source": "R",
+   "example": "Y Monterrey, la frontera."
+  },
+  {
+   "id": "y55",
+   "item": "quedar (lo que te va a quedar)",
+   "gloss": "to be left over",
+   "source": "R",
+   "example": "Si tú cobras siete mil dólares, lo que te van a quedar,"
+  },
+  {
+   "id": "y56",
+   "item": "o sea que",
+   "gloss": "so (consequence)",
+   "source": "R",
+   "example": "O sea que automáticamente hay un cambio en tu vida."
+  }
+ ],
+ "guess": [
+  {
+   "id": "g1",
+   "nugget": "la neta",
+   "gloss": "honestly",
+   "source": "L",
+   "clip": "y antes de esto mi papá me dijo: \"La neta, yo creo que quiere dinero."
+  },
+  {
+   "id": "g2",
+   "nugget": "la neta",
+   "gloss": "honestly",
+   "source": "L",
+   "clip": "La neta, estoy pinche decepcionado del gobierno mexicano."
+  },
+  {
+   "id": "g3",
+   "nugget": "estar cagado",
+   "gloss": "fed up",
+   "source": "L",
+   "clip": "Estoy muy molesto con esas personas. Estoy cagado con el sistema, ¿no?"
+  },
+  {
+   "id": "g4",
+   "nugget": "estar cagado",
+   "gloss": "fed up",
+   "source": "L",
+   "clip": "Estoy cagado con el sistema, ¿no?"
+  },
+  {
+   "id": "g5",
+   "nugget": "a huevo",
+   "gloss": "of course",
+   "source": "L",
+   "clip": "A huevo. Yo sabía que la tenía que imprimir."
+  },
+  {
+   "id": "g6",
+   "nugget": "atorar",
+   "gloss": "catch/nab",
+   "source": "L",
+   "clip": "Como: \"Ah, fue en esa avenida donde me atoró un policía\"."
+  },
+  {
+   "id": "g7",
+   "nugget": "atorar",
+   "gloss": "catch/nab",
+   "source": "L",
+   "clip": "Ahí- Ándale ...encontraron mi punto débil, ahí me atoraron."
+  },
+  {
+   "id": "g8",
+   "nugget": "de chocolate",
+   "gloss": "fake",
+   "source": "L",
+   "clip": "Son falsas, son, eh, son simbólicas, son de chocolate."
+  },
+  {
+   "id": "g9",
+   "nugget": "de chocolate",
+   "gloss": "fake",
+   "source": "L",
+   "clip": "Ajá. Un mexicano diría: \"Esta es una boda de chocolate\"."
+  },
+  {
+   "id": "g10",
+   "nugget": "ciscado",
+   "gloss": "wary/jumpy",
+   "source": "L",
+   "clip": "Ah, está ciscado, ¿verdad?"
+  },
+  {
+   "id": "g11",
+   "nugget": "ciscado",
+   "gloss": "wary/jumpy",
+   "source": "L",
+   "clip": "ya estamos, ya estamos ciscados, mano. Ciscados."
+  },
+  {
+   "id": "g12",
+   "nugget": "en fachas",
+   "gloss": "sloppily dressed",
+   "source": "L",
+   "clip": "Y tú así de: \"Y yo en estas fachas, güey\", ¿no? [risa]"
+  },
+  {
+   "id": "g13",
+   "nugget": "fachas",
+   "gloss": "sloppy clothes",
+   "source": "L",
+   "clip": "Mano, yo traigo el de Galatasaray, no son fachas tampoco\". [risa]"
+  },
+  {
+   "id": "g14",
+   "nugget": "ni modo",
+   "gloss": "oh well",
+   "source": "L",
+   "clip": "Tú dices: \"Bueno, okey, es un trámite, ya ni modo\"."
+  },
+  {
+   "id": "g15",
+   "nugget": "igual y",
+   "gloss": "maybe",
+   "source": "L",
+   "clip": "Igual y tu papá lo hizo, mano, ¿sabes? O sea..."
+  },
+  {
+   "id": "g16",
+   "nugget": "chido",
+   "gloss": "cool",
+   "source": "L",
+   "clip": "Qué chido, mano."
+  },
+  {
+   "id": "g17",
+   "nugget": "folio",
+   "gloss": "reference number",
+   "source": "L",
+   "clip": "Llego y me dice: \"Necesito el folio de tu cita\"."
+  },
+  {
+   "id": "g18",
+   "nugget": "folio",
+   "gloss": "reference number",
+   "source": "L",
+   "clip": "\"Sí, solo, creo que solo necesitas ese folio, ese número\"."
+  },
+  {
+   "id": "g19",
+   "nugget": "propina",
+   "gloss": "tip",
+   "source": "L",
+   "clip": "pero el hecho de pagar una propina de 15%, güey,"
+  },
+  {
+   "id": "g20",
+   "nugget": "chela",
+   "gloss": "beer",
+   "source": "L",
+   "clip": "Ojalá se compren una chela artesanal."
+  },
+  {
+   "id": "g21",
+   "nugget": "morra",
+   "gloss": "girl",
+   "source": "L",
+   "clip": "Total, le, le pagamos a una morra"
+  },
+  {
+   "id": "g22",
+   "nugget": "varo",
+   "gloss": "money",
+   "source": "L",
+   "clip": "Ahuevo ...ahí te va un, un, no sé, güey, no sé cuánto varo, güey,"
+  },
+  {
+   "id": "g23",
+   "nugget": "ahorita",
+   "gloss": "right now",
+   "source": "L",
+   "clip": "No, mano. No, mano. Aunque ahorita estoy, estoy-"
+  },
+  {
+   "id": "g24",
+   "nugget": "hacer falta",
+   "gloss": "be needed",
+   "source": "L",
+   "clip": "ni siquiera le hizo falta-"
+  },
+  {
+   "id": "g25",
+   "nugget": "pinche",
+   "gloss": "damn (intensifier)",
+   "source": "L",
+   "clip": "voy a ir y voy a imprimir ese pinche numerito,"
+  },
+  {
+   "id": "g26",
+   "nugget": "juzgado",
+   "gloss": "court",
+   "source": "L",
+   "clip": "mi novia, mi prometida, fuimos a, al juzgado."
+  },
+  {
+   "id": "g27",
+   "nugget": "periplo",
+   "gloss": "long journey",
+   "source": "R",
+   "clip": "Y este periplo que describe es su ruta de trabajo."
+  },
+  {
+   "id": "g28",
+   "nugget": "coyote",
+   "gloss": "people smuggler",
+   "source": "R",
+   "clip": "pero no tanto del guía al que se le conoce como coyote, el que vive de cruzar inmigrantes por las fronteras"
+  },
+  {
+   "id": "g29",
+   "nugget": "dizque",
+   "gloss": "supposedly",
+   "source": "R",
+   "clip": "Las mismas autoridades dizque te siguen porque eres coyote,"
+  },
+  {
+   "id": "g30",
+   "nugget": "guindado",
+   "gloss": "hanging on",
+   "source": "R",
+   "clip": "aguantando sueño, guindado en un tren, caminando días y noches."
+  },
+  {
+   "id": "g31",
+   "nugget": "guindado",
+   "gloss": "hanging on",
+   "source": "R",
+   "clip": "Más le toca ir guindado en la bestia aguantando frío, sol, hambre, sueño."
+  },
+  {
+   "id": "g32",
+   "nugget": "lo de menos",
+   "gloss": "least important",
+   "source": "R",
+   "clip": "Para ellos es lo de menos."
+  },
+  {
+   "id": "g33",
+   "nugget": "lo de menos",
+   "gloss": "least important",
+   "source": "R",
+   "clip": "te meten en un tráiler cuarenta, cincuenta, sesenta. Para ellos es lo de menos."
+  },
+  {
+   "id": "g34",
+   "nugget": "desgarbado",
+   "gloss": "lanky, ungainly",
+   "source": "R",
+   "clip": "Era un hombre desgarbado,"
+  },
+  {
+   "id": "g35",
+   "nugget": "desgarbado",
+   "gloss": "lanky, ungainly",
+   "source": "R",
+   "clip": "Era un hombre desgarbado, además con un atractivo impresionante"
+  },
+  {
+   "id": "g36",
+   "nugget": "sin escrúpulos",
+   "gloss": "unscrupulous",
+   "source": "R",
+   "clip": "Por manos de personas sin escrúpulos, que son coyotes,"
+  },
+  {
+   "id": "g37",
+   "nugget": "agotar",
+   "gloss": "exhaust/use up",
+   "source": "R",
+   "clip": "El último recurso que agota el inmigrante ya es el tren,"
+  },
+  {
+   "id": "g38",
+   "nugget": "forjarse",
+   "gloss": "forge for oneself",
+   "source": "R",
+   "clip": "En este trabajo, tú mismo te forjas tu currículo, tú mismo te forjas tu destino."
+  },
+  {
+   "id": "g39",
+   "nugget": "sobornar",
+   "gloss": "to bribe",
+   "source": "R",
+   "clip": "Tienes que sobornar policías, federales, migración,"
+  },
+  {
+   "id": "g40",
+   "nugget": "tumbar",
+   "gloss": "topple",
+   "source": "R",
+   "clip": "El nuevo gobierno, el que lo tumbó del poder, está furioso"
+  },
+  {
+   "id": "g41",
+   "nugget": "darse cuenta",
+   "gloss": "realize",
+   "source": "R",
+   "clip": "Pero lamentablemente yo me di cuenta después,"
+  },
+  {
+   "id": "g42",
+   "nugget": "camión de bomberos",
+   "gloss": "fire truck",
+   "source": "R",
+   "clip": "Nos chocamos violentamente con un camión de bomberos"
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "status": "partial",
+ "feed_seconds": 2218.0,
+ "copy1_seconds": 2760.4636875,
+ "copy2_seconds": 2893.2440625,
+ "copy2": "copy2.mp3",
+ "cuts": [
+  {
+   "start": 0.0,
+   "end": 19.789,
+   "length": 19.789,
+   "method": "landmark-alignment+waveform-edge"
+  },
+  {
+   "start": 78.25,
+   "end": 107.711,
+   "length": 29.461,
+   "method": "landmark-alignment+waveform-edge"
+  },
+  {
+   "start": 686.175,
+   "end": 871.333,
+   "length": 185.159,
+   "method": "landmark-alignment+waveform-edge+you asked"
+  },
+  {
+   "start": 1896.531,
+   "end": 1962.825,
+   "length": 66.294,
+   "method": "landmark-alignment+waveform-edge"
+  },
+  {
+   "start": 2693.85,
+   "end": 2760.464,
+   "length": 66.614,
+   "method": "landmark-alignment+waveform-edge"
+  }
+ ],
+ "shared": [
+  {
+   "start": 19.975,
+   "end": 78.25,
+   "offset_in_copy2": 45.009
+  },
+  {
+   "start": 107.9,
+   "end": 686.175,
+   "offset_in_copy2": 53.6294
+  },
+  {
+   "start": 758.275,
+   "end": 804.6,
+   "offset_in_copy2": 110.3674
+  },
+  {
+   "start": 872.075,
+   "end": 1671.075,
+   "offset_in_copy2": 89.1559
+  },
+  {
+   "start": 1671.075,
+   "end": 1896.375,
+   "offset_in_copy2": 89.1559
+  },
+  {
+   "start": 1962.825,
+   "end": 2693.85,
+   "offset_in_copy2": 67.9445
+  }
+ ],
+ "unknown_silent": [],
+ "kept_seconds": 2393.148,
+ "removed_seconds": 367.316,
+ "checks": {
+  "length": {
+   "ok": false,
+   "kept_seconds": 2393.148,
+   "feed_seconds": 2218.0,
+   "surplus_seconds": 175.148,
+   "tolerance": 3.0
+  },
+  "match_density_per_kept_minute": {
+   "ok": true,
+   "minimum_allowed": 0.85,
+   "minutes": [
+    {
+     "start": 19.8,
+     "end": 109.2,
+     "matched": 0.999
+    },
+    {
+     "start": 109.2,
+     "end": 169.2,
+     "matched": 1.0
+    },
+    {
+     "start": 169.2,
+     "end": 229.2,
+     "matched": 1.0
+    },
+    {
+     "start": 229.2,
+     "end": 289.2,
+     "matched": 1.0
+    },
+    {
+     "start": 289.2,
+     "end": 349.2,
+     "matched": 1.0
+    },
+    {
+     "start": 349.2,
+     "end": 409.2,
+     "matched": 1.0
+    },
+    {
+     "start": 409.2,
+     "end": 469.2,
+     "matched": 1.0
+    },
+    {
+     "start": 469.2,
+     "end": 529.2,
+     "matched": 1.0
+    },
+    {
+     "start": 529.2,
+     "end": 589.2,
+     "matched": 1.0
+    },
+    {
+     "start": 589.2,
+     "end": 649.2,
+     "matched": 1.0
+    },
+    {
+     "start": 649.2,
+     "end": 894.4,
+     "matched": 0.999
+    },
+    {
+     "start": 894.4,
+     "end": 954.4,
+     "matched": 1.0
+    },
+    {
+     "start": 954.4,
+     "end": 1014.4,
+     "matched": 1.0
+    },
+    {
+     "start": 1014.4,
+     "end": 1074.4,
+     "matched": 1.0
+    },
+    {
+     "start": 1074.4,
+     "end": 1134.4,
+     "matched": 1.0
+    },
+    {
+     "start": 1134.4,
+     "end": 1194.4,
+     "matched": 1.0
+    },
+    {
+     "start": 1194.4,
+     "end": 1254.4,
+     "matched": 1.0
+    },
+    {
+     "start": 1254.4,
+     "end": 1314.4,
+     "matched": 1.0
+    },
+    {
+     "start": 1314.4,
+     "end": 1374.4,
+     "matched": 1.0
+    },
+    {
+     "start": 1374.4,
+     "end": 1434.4,
+     "matched": 1.0
+    },
+    {
+     "start": 1434.4,
+     "end": 1494.4,
+     "matched": 1.0
+    },
+    {
+     "start": 1494.4,
+     "end": 1554.4,
+     "matched": 1.0
+    },
+    {
+     "start": 1554.4,
+     "end": 1614.4,
+     "matched": 1.0
+    },
+    {
+     "start": 1614.4,
+     "end": 1674.4,
+     "matched": 1.0
+    },
+    {
+     "start": 1674.4,
+     "end": 1734.4,
+     "matched": 1.0
+    },
+    {
+     "start": 1734.4,
+     "end": 1794.4,
+     "matched": 1.0
+    },
+    {
+     "start": 1794.4,
+     "end": 1854.4,
+     "matched": 1.0
+    },
+    {
+     "start": 1854.4,
+     "end": 1980.7,
+     "matched": 1.0
+    },
+    {
+     "start": 1980.7,
+     "end": 2040.7,
+     "matched": 1.0
+    },
+    {
+     "start": 2040.7,
+     "end": 2100.7,
+     "matched": 1.0
+    },
+    {
+     "start": 2100.7,
+     "end": 2160.7,
+     "matched": 1.0
+    },
+    {
+     "start": 2160.7,
+     "end": 2220.7,
+     "matched": 1.0
+    },
+    {
+     "start": 2220.7,
+     "end": 2280.7,
+     "matched": 1.0
+    },
+    {
+     "start": 2280.7,
+     "end": 2340.7,
+     "matched": 1.0
+    },
+    {
+     "start": 2340.7,
+     "end": 2400.7,
+     "matched": 1.0
+    },
+    {
+     "start": 2400.7,
+     "end": 2460.7,
+     "matched": 1.0
+    },
+    {
+     "start": 2460.7,
+     "end": 2520.7,
+     "matched": 1.0
+    },
+    {
+     "start": 2520.7,
+     "end": 2580.7,
+     "matched": 1.0
+    },
+    {
+     "start": 2580.7,
+     "end": 2640.7,
+     "matched": 1.0
+    },
+    {
+     "start": 2640.7,
+     "end": 2693.8,
+     "matched": 1.0
+    }
+   ]
+  },
+  "clean_file_length": {
+   "ok": true,
+   "decoded_seconds": 2393.14
+  }
+ },
+ "transcript_cuts": [
+  {
+   "clean_start": 0.0,
+   "clean_end": 58.1,
+   "what": "Apple Gift Card + State Farm (English)"
+  },
+  {
+   "clean_start": 1546.09,
+   "clean_end": 1661.97,
+   "what": "Viome + State Farm (English)"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "level": "intermediate",
+ "chunks": [
+  {
+   "i0": 0,
+   "i1": 3,
+   "mode": "P",
+   "text": "El cinco, güey.",
+   "syllables": 4,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 4,
+   "i1": 18,
+   "mode": "P",
+   "text": "Ajá. Pero ves que tienes, tienes como que darle un documento y Script te da",
+   "syllables": 24,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 19,
+   "i1": 22,
+   "mode": "P",
+   "text": "el documento a cambio.",
+   "syllables": 8,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 23,
+   "i1": 29,
+   "mode": "N",
+   "text": "Ajá. Sí, sí, sí, va, no sé.",
+   "syllables": 8,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 30,
+   "i1": 34,
+   "mode": "P",
+   "text": "Bueno, yo lo encontré ahí,",
+   "syllables": 9,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 35,
+   "i1": 46,
+   "mode": "P",
+   "text": "no lo encontré en la página oficial de bla, bla, bla, bla.",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 47,
+   "i1": 57,
+   "mode": "P",
+   "text": "Pero dices: \"Bueno, va\". Total, le, le pagamos a una morra",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 58,
+   "i1": 66,
+   "mode": "P",
+   "text": "para traducir oficialmente el documento. Lo selló, lo firmó",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  }
+ ]
+}

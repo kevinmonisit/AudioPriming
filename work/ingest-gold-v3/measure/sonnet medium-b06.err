@@ -1,0 +1,2 @@
+Warning: Unknown --effort value '--tools' — ignoring it and using the default effort. Valid values: low, medium, high, xhigh, max.
+[claude-code:unrecognized_model] {"model":"sonnet medium","query_source":"sdk"}
