@@ -23,3 +23,6 @@ work/
 # Free local English voice (priming/tools/setup_kokoro.sh)
 .venv-kokoro/
 models/
+
+# Agent skill mirrors (kept local)
+.agents/
