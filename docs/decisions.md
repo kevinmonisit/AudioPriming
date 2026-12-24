@@ -14,6 +14,8 @@ A living record of the choices you've made across both projects, and my best gue
 
 ## Where things stand now
 
+The whole plan for both projects: [PLAN.md](../PLAN.md).
+
 **Priming**
 - English prime before each Spanish chunk (D1, open), in natural English that keeps the Spanish order of ideas (D2, open on how loose).
 - Code drafts the cuts; Claude makes the final ones, cutting at sentence ends and staying vague on words that look misheard (D3, D14). Spanish cut padding stays as is (D19).
@@ -22,7 +24,7 @@ A living record of the choices you've made across both projects, and my best gue
 - One private podcast feed with chapters (D9, D13). The library is managed by asking Claude; no website (D15).
 - Podcast ads removed by comparing two downloads, plus the transcript for what's left (D17).
 
-**Mining** (full plan: [mining/PLAN.md](../mining/PLAN.md))
+**Mining**
 - Lives in `mining/`, sharing intake and transcription with priming through `shared/` (D18).
 - Opus reads each episode once, listing every word and expression with its meaning in that line (D28, D35). Everything runs in Claude Code; no API (D29, D35).
 - What's new to you is decided by meaning, against a list made from your Anki cards (D37). Suspended cards are ignored (D27).

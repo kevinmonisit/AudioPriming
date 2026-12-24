@@ -181,7 +181,7 @@ python3 -m unittest discover -s priming/natural_interleave/tests -t priming     
 
 **Remaining**
 - Your check of the feed on your iPhone: your place is kept, chapters show, pull-to-refresh picks up new episodes.
-- A first full-length primed episode. Your reactions go in `docs/decisions.md`.
+- Your reactions to the first long primed episodes (30 minutes of Mextalki #192, and a full Radio Ambulante episode). They go in `docs/decisions.md`.
 
 **Later:** a separate-model judge, dictation probes, Spanish-first "sandwich" mode for every chunk, and a second transcriber for cross-checking.
 

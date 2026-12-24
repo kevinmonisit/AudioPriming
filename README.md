@@ -1,11 +1,11 @@
 # audioPrime Natural
 
-Learning Spanish from real podcasts and videos. Two projects in one repo, sharing the step that turns a link into a transcript.
+Learning Spanish from real podcasts and videos. Two projects in one repo, sharing the step that turns a link into a transcript. **The whole plan is in [PLAN.md](PLAN.md).**
 
 | Project | What it makes | Status |
 |---|---|---|
 | [**priming/**](priming/README.md) | **Primed episodes**: each natural chunk of Spanish is introduced by a short English line (the prime), then plays in the speaker's real voice. Published to a private feed you follow in Apple Podcasts. | Working |
-| [**mining/**](mining/PLAN.md) | **Automatic mining**: finds the i+1 chunks and expressions in a source (one new thing each, against what you already know) and turns them into Anki cards with the real audio. | Brainstorm ([plan](mining/PLAN.md)) |
+| [**mining/**](PLAN.md#part-3-mining-cards-from-the-real-audio) | **Automatic mining**: finds the words and expressions in a source that are new to you, and turns them into Anki cards with the real audio. | First 42 cards made; website next |
 
 ## How you use it
 

@@ -1,8 +1,8 @@
 # How a card is chosen and made
 
-> **Dec 24:** the current method is in [PLAN.md](../PLAN.md). This page is the older, more detailed design. Its notes on pauses, two speakers and interruptions are still useful; the known-word model, value formula, top-up process and API card writing are not used.
+> **Dec 24:** the current method is in [PLAN.md](../../PLAN.md). This page is the older, more detailed design. Its notes on pauses, two speakers and interruptions are still useful; the known-word model, value formula, top-up process and API card writing are not used.
 
-Status: **design draft v2**, nothing built. Revised after [the adversarial panel review](reviews/2026-11-29-card-algorithm-panel.md); the "Panel" tags (§1–§8) point to its sections. Part of [the mining plan](../PLAN.md). Priming's equivalent is [priming/docs/chunking.md](../../priming/docs/chunking.md).
+Status: **design draft v2**, nothing built. Revised after [the adversarial panel review](reviews/2026-11-29-card-algorithm-panel.md); the "Panel" tags (§1–§8) point to its sections. Part of [the mining plan](../history/plan-v2.md). Priming's equivalent is [priming/docs/chunking.md](../../priming/docs/chunking.md).
 
 ## What a good card is
 

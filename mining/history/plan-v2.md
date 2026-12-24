@@ -1,6 +1,6 @@
 # Mining: plan v2 (brainstorm, draft)
 
-> **Replaced on 2026-12-24 by [plan v3](../PLAN.md).** Kept for the record.
+> **Replaced on 2026-12-24 by [the whole plan, v3](../../PLAN.md).** Kept for the record.
 
 Status: **brainstorm.** Nothing is built and none of this is decided. Choices go into `docs/decisions.md` once you react.
 
