@@ -117,6 +117,8 @@ A **nugget** is an item-sense that occurs in this source and is:
 - **real**: not a name, number, hesitation sound, audio event or English word. Interjections and discourse markers (*órale*, *híjole*, *chale*, *aguas*, *¿mande?*) **are** nuggets (Panel §5);
 - **not only mentioned**: at least one occurrence where it's used rather than talked about.
 
+> **Replaced (D34):** the order now comes from the four-level scale in [prompts/ranking.md](../prompts/ranking.md), not from this formula. Kept for the record.
+
 Each nugget's **value** is between 0 and 1. It's computed at **rank time**, because its inputs change (Panel §3, §4):
 
 ```

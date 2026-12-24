@@ -1,0 +1,58 @@
+# How important is this word? (the ranking criteria)
+
+Claude is the judge. Use this page every time, for every new word or expression, and don't rate from memory of an earlier session. The idea comes from CEFR: some things should be learned before others. The scale here covers slang and standard words together, because CEFR lists leave slang out and *güey* matters more than most B2 words.
+
+## The question
+
+> **If this learner spent time with Mexican friends and listened to casual Mexican podcasts, how often would they hear this, in this meaning?**
+
+| Level | Name | How often | Anchors |
+|---|---|---|---|
+| **1** | Core | Every day. You can't follow a casual conversation without it. | *güey*, *no mames*, *o sea*, *está padre*, *¿qué pedo?*, *una madre* (a thing), *efectivo* |
+| **2** | Common | Most weeks. | *no hay de otra*, *aventarse algo*, *pasarse de lanza*, *la banda* (people), *cobrar* (collect), *quitarse* (move aside) |
+| **3** | Occasional | Every month or two. You'd be glad to know it, but you'd manage. | *de cajón*, *clavarse* (pocket money), *estar mal visto*, *si te contara* |
+| **4** | Rare | A few times a year, or only when one topic comes up. | *un fajo*, *el cempasúchil*, *caerse con* (cough up money) |
+
+Compare with the anchors, not only with the descriptions. Ask: is it heard more or less than *pasarse de lanza*? Than *de cajón*?
+
+## Rules for the judge
+
+1. **Rate the meaning, not the word.** *Banda* = people is 2. *Banda* = stripe is 4.
+2. **Rate the learner's world:** casual spoken Mexican Spanish. Not writing, not Spain, not Spanish in general.
+3. **Standard and slang on the same scale.** Slang gets no bonus and no penalty. Neither does swearing.
+4. **Don't let the episode decide.** A word said seven times in one Day of the Dead episode can still be 4.
+5. **Don't rate difficulty, or how fun it is.** Only how often it's heard.
+6. **One level, one short reason.** If torn between two levels, choose the rarer one and add `?`. Evidence can move it up later.
+7. **Rate before looking** at how the learner graded the card.
+8. **The learner overrules.** If they say a level is wrong, change it, note it here as an anchor if it helps, and re-check similar items.
+
+## What moves a level
+
+| Evidence | Change |
+|---|---|
+| Same meaning turns up in episodes from **two different shows** | up 1, once. Two episodes of one show can just be how that host talks |
+| The learner says they missed it while listening | up 1 |
+| Graded **Boring** | not offered again. If it comes up in a later episode, it starts 1 level lower |
+| Graded **Too easy** | known, so it leaves the list |
+| Graded **Bury** or **Too hard** | no change: the word still matters, only the clip was wrong |
+
+Once about 10 episodes are in, real counts take over: the share of episodes a meaning appears in replaces the guess, and the level is only used for new words.
+
+## From level to order
+
+1. **Level,** 1 first.
+2. **Easier clip first** within a level: one speaker, 6 seconds or less, no other new item, no broken-off words.
+3. **Variety:** no more than two vulgar cards in a row, and no three in a row on one topic.
+
+New cards are limited to about 15 a week, so this order decides what gets learned at all.
+
+## Ratings so far (No Hay Tos, "¿Un México Cashless?", 2026-12-24)
+
+Claude's judgment, not counts. Least sure between 2 and 3.
+
+- **1:** padre · ¿qué pedo? · ya se chingó · el vato · una madre · efectivo · y ya
+- **2:** no hay de otra · la banda · pasarse de lanza · aventarse algo · echarle huevos · quitarse · cobrar · caer (fall for it) · chingarse algo (eat up) · meter en pedos a alguien · de morro · y cacho · el estacionamiento · el poli · tener saldo · loco (man)
+- **3:** ¿qué dice la vida? · de cajón · clavarse · estar mal visto · de pura cagada · meter al bote · aprovecharse · pendejez · la ofrenda · si te contara · el viene viene · al pedo `?` · estar en la pendeja `?` · darle en la madre `?`
+- **4:** un fajo · el cempasúchil · caerse con · el castre `?` · írsele
+
+A quick look at the four transcripts on file agrees where it can: *vato* 15 times, *una madre* (thing) in three episodes. Most of the others appear in only one episode, so four episodes can't confirm them yet.

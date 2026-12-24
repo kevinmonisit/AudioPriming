@@ -80,7 +80,7 @@ Ingest answers two questions for every sentence: **what are its words, in dictio
 | 5 | Ruling | Claude | accepts or rejects each flag against the prompt's rules; **one round**; disputes go to you | designed (D30) |
 | 6 | Sense check | Claude (D33) | only when a **new** sense appears for a lemma that already has senses: same or new? Merges only when sure | designed (D32, D33) |
 | 7 | Save | code | tokens and expressions (word positions) into `mining.db`; new items added | designed |
-| 8 | Rate new items | Claude, batched (D33) | once per new item-sense: how common in everyday speech, 1–5, plus region | designed (D31, D33) |
+| 8 | Rate new items | Claude, by written criteria (D34) | once per new item-sense: level 1 (Core) to 4 (Rare) | first 42 rated |
 
 **Batches:** 30 lines each plus 2 context lines either side, header with the episode summary (`tools/gold_batches.py`). 50–60 lines may be cheaper per word; untested.
 
@@ -88,7 +88,7 @@ Ingest answers two questions for every sentence: **what are its words, in dictio
 
 **No Decisions API (D33).** Steps 4, 6 and 8 were planned for OpenAI's Decisions API. It ranked last when Opus judged it, it can only judge candidates (never find what was missed), and its low cost doesn't matter at 1–3 episodes a week, so Claude does these steps. It may still serve as an extra non-Claude voter when building an answer key.
 
-**Usefulness rating (D31).** Recurrence across *your* sources can't rank anything while the library is small, and frequency lists don't cover expressions or slang. A 1–5 rating with fixed anchors (5 = daily in casual Mexican speech, *o sea*; 1 = a one-off) plus a region tag fills that gap. Stored once per item-sense; its weight in the nugget value is still to be set.
+**What to learn first (D34, replacing D31).** Claude gives every new item-sense a level from 1 (heard every day) to 4 (rare), slang and standard words on one scale, following [prompts/ranking.md](prompts/ranking.md). Order: level, then easier clip, then variety. Real counts take over once about 10 episodes are in.
 
 ### Cost and tokens (measured Dec 5, `claude -p`, no tools)
 
@@ -179,6 +179,7 @@ What you described: you send a link and say "prime this", "make cards from this"
 
 Your heap idea turned into one simpler thing: a few thousand candidates are re-scored and sorted from scratch when the Send page loads, which takes milliseconds. Per-show lists and a k-way merge would give the same order, but the stored scores would go stale and the hidden-card case would be awkward.
 
+- *Replaced by D34 (four levels, no formula); kept for the record.*
 - **The score** is `value · (0.5 + 0.5 · quality)`:
   - **value** is how much the nugget is worth: how many of **your** sources it occurs in (your content is the frequency list), an expression bonus, level fit, and a recency bonus computed today;
   - **quality** is how good this span is: one idea, the meaning is guessable, brief, clear.

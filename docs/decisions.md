@@ -28,6 +28,7 @@ A living record of the choices you've made across both projects, and my best gue
 - Every i+1 span is kept as a scored candidate; cards are written only to keep ~15 ready (D24), by Sonnet (D26).
 - You send cards in batches of 5 from a dashboard, and every dud feeds back into the card rules (D22).
 - One card type, the audio-front listening card; suspended Anki cards are ignored (D27).
+- What to learn first: a four-level scale judged by Claude from written criteria, slang included (D34).
 
 **Across both**
 - Plan before building (D6). Each project stays isolated from the rest of the app (D5).
@@ -228,7 +229,7 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
   - whether code-proposed candidates catch enough of what Claude misses, or a chat model is needed for an open review;
   - whether it runs on every episode or only on the answer key.
 
-### D31 — Rate each new item 1–5 for how common it is, with a region (Dec 7) · **open; rater changed by D33**
+### D31 — Rate each new item 1–5 for how common it is, with a region (Dec 7) · **replaced by D34**
 - **Proposed:** your idea. The Decisions API rates each new item-sense once, as one of 1–5 with probabilities: 5 = daily in casual Mexican speech, down to 1 = a one-off. It also tags a region (Mexico / Latin America / general / Spain).
 - **Why (inferred):** while the library is small, recurrence across your sources can't rank anything. Frequency lists don't cover expressions or slang.
 - **Changes:** none yet. Its weight in the nugget value is still to be set. Test it by having two models rate the same ~200 items.
@@ -240,5 +241,10 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 
 ### D33 — The Decisions API leaves the pipeline (Dec 17) · **current; replaces D20, revises D30–D32**
 - **Decided:** no OpenAI Decisions API in ingest or mining. It may still be used as an extra, non-Claude voter when building a new answer key, as a testing tool only.
-- **Why:** it ranked last when Opus judged it on many examples; it can only judge candidates, never find what was missed; its Spanish is untested; and its one advantage, cost, doesn't matter at 1–3 episodes a week, which also keeps everything in Claude Code. Recommended by the Dec 17 adversarial panel.
+- **Why:** it can only judge candidates, never find what was missed; it came third of three in a test of usefulness ratings, but narrowly (0.87 against Haiku's 0.89 and Sonnet's 0.93, compared with Opus), and that test never asked it about word meanings; and its one advantage, cost, doesn't matter at 1–3 episodes a week, which also keeps everything in Claude Code. Recommended by the Dec 17 adversarial panel.
 - **Changes:** step 4 becomes a second independent Claude pass, with a Claude ruling on items where the two differ (D30); sense checks (D32) and ratings (D31) are done by Claude; the guessability check moves into the card writer's clip choice. Which model does each is being settled by the Dec 17 tests. `OPENAI_API_KEY` is no longer needed (revoke the key that was pasted in chat).
+
+### D34 — One four-level scale decides what to learn first, and Claude judges it (Dec 24) · **current; replaces D31 and the CEFR "level fit"**
+- **Decided:** use CEFR's idea (some things come first) without its word lists. Every new word or expression, slang included, gets a level from 1 (Core, heard every day) to 4 (Rare), for its meaning in casual Mexican Spanish. Claude rates it, following a written set of criteria.
+- **Why:** you pointed out that slang like *güey* matters even though no official list ranks it. Counting across your episodes can't rank anything yet, with so few of them.
+- **Changes:** criteria, anchors and first ratings in [mining/prompts/ranking.md](../mining/prompts/ranking.md). Order is level, then easier clip, then variety. Real counts take over after about 10 episodes. The old value formula (recurrence 55%, expression 20%, level 15%, recency 10%) is not used.
