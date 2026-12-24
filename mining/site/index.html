@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>audioPrime cards</title>
+<meta name="claude:search" content="Choose which Spanish flashcards go to Anki. It shows the top five audio cards across podcasts, one at a time: play the clip, keep, bury or reject with a reason, then send the kept ones as an Anki file and get the next five. Also lists shows, every card, word lists and past batches. Pink cut-paper look. A card queue, flashcard triage tool and mining dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0d17);--ink:light-dark(#2a1020,#fbeaf3);--soft:light-dark(#6f5063,#cda9bd);--line:light-dark(#efd3e2,#4a283f);--pink:light-dark(#d6177a,#a8105e);--ptext:light-dark(#b80f66,#ff8fc4);--mark:light-dark(#ffd23e,#8a5a00);--tint:light-dark(#fcf0f6,#2a1522);--on:light-dark(#2a1020,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:700}h1{font-size:20px}h2{font-size:27px;margin-bottom:6px}h3{font-size:18px}
+p{margin:0}.soft{color:var(--soft)}.small{font-size:14px}
+.in{width:100%;max-width:1120px;margin-inline:auto;padding-inline:max(16px,3vw)}
+header{background:var(--pink);color:#fff;padding-top:12px}
+header .in{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap}
+header svg{display:block;width:100%;height:28px;margin-top:8px;color:var(--bg)}
+nav{display:flex;gap:2px;flex:1 1 auto;order:2}
+nav a{color:#fff;text-decoration:none;padding:10px 13px;border-radius:22px;font-weight:500;min-height:44px}
+nav a[aria-current]{background:#fff;color:#b80f66}
+#tell{order:3;border-color:#fff;color:#fff}
+button,.btn{font:500 16px Rubik,system-ui,sans-serif;min-height:44px;border-radius:22px;border:1.5px solid var(--ptext);background:none;color:var(--ptext);padding:0 16px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.main{background:var(--mark);border-color:var(--mark);color:var(--on);font-weight:700}
+[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.quiet{border:0;padding:0 8px;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+input,textarea,select{font:16px Rubik,system-ui,sans-serif;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:10px;padding:10px 12px;width:100%}
+main{padding-block:16px 56px}
+#save{position:fixed;z-index:3;right:16px;bottom:16px;max-width:calc(100vw - 32px);font-size:14px;background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 14px}#save:empty{display:none}
+.two{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start}
+.banner{background:var(--tint);border-radius:14px;padding:14px 16px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.banner p{flex:1 1 260px}
+.dots{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.dots button{width:44px;padding:0;border-color:var(--line);color:var(--soft)}
+.dots .keep{background:var(--mark);border-color:var(--mark);color:var(--on)}.dots .bury,.dots .no{background:var(--tint)}.dots [aria-current]{outline:3px solid var(--pink);outline-offset:1px}
+#play{width:100%;min-height:104px;border-radius:16px;background:var(--pink);border:0;color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:14px 18px;text-align:start}
+#play .ico{width:34px;height:34px;fill:currentColor}
+#play .w{position:relative}#play .wave{display:block;width:100%;height:58px;color:#ffffffa8}#play .wave .on{color:#ffd23e}
+#play .hd{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0;opacity:0}
+#play .lab{grid-column:1/-1;font-size:14px;font-weight:400;margin-top:-6px}
+.under{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#hid{margin:18px 0;width:100%;min-height:64px;border-style:dashed}
+.line{font-size:clamp(21px,3.2vw,27px);line-height:1.35;margin:8px 0 12px;font-weight:500}
+mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 3px}
+.mean{font-size:19px}.txt{margin-top:18px}.txt p+p{margin-top:6px}.nt{color:var(--ptext)}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;min-height:36px;padding:6px 0}
+.lv{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lv button{padding:0 12px}
+.ask{background:var(--tint);border-radius:12px;padding:14px;margin-top:14px}.ask p{margin-bottom:10px;font-weight:500}.ask div{display:flex;flex-wrap:wrap;gap:8px}
+.dec{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:20px}.dec button{min-height:56px;border-radius:12px;font-size:18px}
+.why{margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.rej{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.rej button{border-radius:12px;padding:0 13px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+aside h3{margin:0 0 8px}aside section+section{margin-top:26px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--pink)}.bar.full i{background:var(--mark)}
+.rows{list-style:none;margin:0;padding:0}.rows li{border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}
+.rows .g{flex:1 1 200px}.rows small{display:block;color:var(--soft);font-size:14px}.rows .go{border:0;border-radius:6px;padding:0;text-align:start;color:var(--ink);min-height:44px;flex:1 1 200px;font-weight:500}
+.tag{font-size:14px;color:var(--soft);white-space:nowrap}.tag.keep{color:var(--ptext);font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.seg button{padding:0 13px}
+.show{border-top:2px solid var(--pink);padding:18px 0 26px}h2+p+.show{margin-top:16px}.show>.t{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.ep{background:var(--tint);border-radius:14px;padding:16px;margin-top:12px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;margin-top:12px}.nums button{display:grid;align-content:start;border:0;background:none;padding:0;text-align:start;border-radius:6px;min-height:44px;color:var(--soft);font-weight:400;font-size:14px;line-height:1.3}.nums b{display:block;font-size:26px;color:var(--ink);line-height:1.1}.nums button:enabled b{text-decoration:none}.nums button:enabled{text-decoration:underline;text-underline-offset:3px}
+dialog{border:0;border-radius:18px;padding:22px;width:min(520px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0008}
+dialog label{display:flex;gap:10px;align-items:center;min-height:44px}dialog input[type=radio]{width:20px;height:20px;accent-color:var(--pink)}dialog .end{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.field{display:grid;gap:4px;margin-top:12px;font-size:14px;color:var(--soft)}
+[hidden]{display:none!important}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){header h1{flex:1 1 auto}#tell{order:1}nav{flex:1 1 100%;justify-content:space-between}nav a{padding:10px 11px}.keys{display:none}}
+@media(hover:none){.keys{display:none}}
+@media(prefers-reduced-motion:no-preference){.card{animation:f .2s ease-out}@keyframes f{from{opacity:.3;transform:translateX(10px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>audioPrime cards</h1><nav id="nav" aria-label="Pages"><a href="#send">Send</a><a href="#shows">Shows</a><a href="#cards">Cards</a><a href="#history">History</a></nav><button id="tell">Tell Claude</button></div>
+<svg aria-hidden="true" preserveAspectRatio="xMidYMax slice" viewBox="0 0 900 30"><defs><pattern id="p" width="60" height="30" patternUnits="userSpaceOnUse"><path fill="currentColor" d="M0 30V22a6 6 0 0 1 12 0 6 6 0 0 1 12 0 6 6 0 0 1 12 0 6 6 0 0 1 12 0 6 6 0 0 1 12 0V30ZM30 2l4 5-4 5-4-5ZM12 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM48 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></pattern></defs><rect width="900" height="30" fill="url(#p)"/></svg></header>
+<main class="in"><p id="save" aria-live="polite"></p><div id="view"><p class="soft">Loading your cards…</p></div></main>
+<dialog id="fb" aria-labelledby="fbt"><form method="dialog"><h2 id="fbt">Tell Claude</h2>
+<label><input type="radio" name="kind" value="off" id="k-off" checked> Something is off, or could be better</label>
+<label><input type="radio" name="kind" value="word" id="k-word"> A word I heard that isn't here</label>
+<label><input type="radio" name="kind" value="missed" id="k-missed"> I missed this one while listening</label>
+<textarea id="fbx" rows="4" aria-label="What you want to say" maxlength="2000"></textarea>
+<div class="end"><button value="no" class="quiet">Close</button><button value="yes" class="main" id="fbs">Save</button></div></form></dialog>
+<script src="anki.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

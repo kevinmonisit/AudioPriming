@@ -38,7 +38,7 @@ Asked together with the cost, as one question. On yes: `.venv/bin/python shared/
 
 ## 2. Cost check
 
-Claude shows the title, show, length (ad-free length when ads are expected), estimated credits (transcription) and your balance, and waits for a yes. Not enough credits means "can't make it": no partial episodes (D12).
+Claude shows the title, show, length (ad-free length when ads are expected), estimated credits (transcription) and your balance, and waits for a yes. Not enough credits means "can't make it": no partial episodes (D12). **Today this check can't trigger:** the credit price per minute was never filled in, so only minutes are shown (see PLAN.md, part 1).
 
 ## 3. Transcribe
 
@@ -162,7 +162,7 @@ The output is `episode.mp3`, plus a timing file recording where each English and
 
 It then rebuilds the single private feed (D13). The show is kept as a label (the episode's author in Podcasts).
 
-A re-make at the same level replaces the episode, as a new audio version. A different level is a separate episode.
+A re-make at the same level replaces the episode, as a new audio version. A different level should be a separate episode, but today it overwrites the first one (see PLAN.md, part 2).
 
 `library.py upload` sends only the files that changed to Cloudflare R2 and deletes files that were removed. Apple Podcasts picks the episode up from the feed.
 

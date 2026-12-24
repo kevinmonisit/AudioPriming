@@ -7,7 +7,7 @@
 
 Accuracy and quality come before cost. You do about 1–3 episodes a week. The mistake to fear most is **missing an idiom, expression or word you don't know**, because you'd never notice.
 
-Version 4 was checked by four readers against every document, test and our whole conversation; what they found is in [the audit](docs/reviews/2026-12-24-plan-audit/README.md). Why things are the way they are: [docs/decisions.md](docs/decisions.md). The same plan as a clickable map: *audioPrime plan map*, a private page.
+Version 4 was checked by four readers against every document and test, and our conversation since Dec 17 (only summaries exist for the weeks before), then again by a fifth. What they found is in [the audit](docs/reviews/2026-12-24-plan-audit/README.md). Why things are the way they are: [docs/decisions.md](docs/decisions.md). The same plan as a clickable map: *audioPrime plan map*, a private page (ask Claude for the link). The Dec 9 plan explorer is retired.
 
 **For Claude:** re-read this page before summarising the plan or building from it. When something is built, check it here line by line. When something is dropped, say so here with the reason. When this page changes, update the map.
 
@@ -68,11 +68,11 @@ Clear speech by one or two people works best. Many voices at once works worst.
 | Cost check | **Half working.** It shows minutes, not credits (see part 1) |
 | Primed episodes, voice, private feed | **Working.** Built: a 30-second clip, 30 minutes of Mextalki #192, a full Radio Ambulante episode. Your reactions to the two long ones were never written down |
 | Known list from Anki | **Made, checked by Claude only.** 3,255 cards read; 2,829 different items count as known |
-| Reading an episode for cards | **Works by hand.** First: No Hay Tos, "¿Un México Cashless?", 181 new items, at least 5 of which you already had |
+| Reading an episode for cards | **Works by hand.** First: No Hay Tos, "¿Un México Cashless?", 181 new items |
 | Clips, cards, blind check | **Works by hand.** 42 cards. You've graded 3 |
 | Ranking | **Written down.** The 42 are rated; the other 139 aren't |
-| Website | Two simple pages exist: the word list (retired) and the grading page (in use). The real one isn't built |
-| Anki file | Not built |
+| Website | **First version is up** (Dec 24): Send, Shows, Cards, History. The word list and the grading page are retired |
+| Anki file | **The website makes it.** The file is sound, but nobody has opened one in Anki yet |
 | Does it help you understand more? | **Not measured,** for either tool |
 
 ---
@@ -124,8 +124,8 @@ Clear speech by one or two people works best. Many voices at once works worst.
 
 **Known problems**
 - **Each writer sees only its own part of the episode.** In Mextalki #192 a host explains that *cagado* means very annoyed, and later parts still say "shitting bricks" and "I'm shitting myself". Fix: one reader first makes a sheet for the whole episode (speakers, story, running jokes, words the hosts explain).
-- **Some replies that mean something get no English,** like "muy molesto", which was the explanation.
-- **Doubtful words are almost never marked** (3 in 10,202), so it depends on the writer noticing.
+- **Some replies that mean something get no English,** like "muy molesto", which was the explanation. Fix: only empty replies (*ajá*, *sí*) stay Spanish.
+- **Doubtful words are almost never marked** (3 in 10,202), so it depends on the writer noticing. Fix: mark words the transcriber was less than about 60% sure of (about 56 in those two episodes).
 - **A second level of the same episode would overwrite the first.**
 - **Running the hand-out step twice deletes finished answers.** Costs time, not credits.
 
@@ -135,7 +135,7 @@ Clear speech by one or two people works best. Many voices at once works worst.
 
 # Part 3. Mining: cards from the real audio
 
-**What guards against missing something you don't know:** every word must be accounted for, unsure counts as new, a familiar word with an unusual meaning counts as new, and you can always see what was skipped and add what you heard. **What doesn't:** anything Opus always misses. Both reading passes, the blind check and our answer key were all Opus, and we don't know how often it misses. Your ears are the only check that isn't Claude.
+**What guards against missing something you don't know:** every word must be accounted for, unsure counts as new, a familiar word with an unusual meaning counts as new, a similar form counts as its own item, and the website shows you everything that was skipped and lets you add what you heard. **What doesn't:** anything Opus always misses. Both reading passes, the blind check and our answer key were all Opus, and we don't know how often it misses. Your ears are the only check that isn't Claude.
 
 ## What makes a good card
 
@@ -153,7 +153,7 @@ Clear speech by one or two people works best. Many voices at once works worst.
 Starts from the transcript in part 1. Scripts and instructions: [tools/episode](mining/tools/episode/README.md).
 
 ### Once: your known list
-- Opus reads a copy of your Anki cards that have reached 21 days, leaving out suspended ones and the conjugation deck. It writes what each card **teaches**: root form, meaning, example. The rules: [known/RULES.md](mining/tools/known/RULES.md).
+- Opus reads a copy of your Anki cards that have reached 21 days, leaving out suspended ones and the conjugation deck. So far that means three decks: 1 Sentence Mining, 1.31 Spanish Vocab and 1.2 Audio Sentence Mining (3,255 cards). About 435 learned cards in other decks weren't read, so words that are only there will come up as new. It writes what each card **teaches**: root form, meaning, example. The rules: [known/RULES.md](mining/tools/known/RULES.md).
 - **Known means a word in one meaning,** not the word alone. Other expressions in a card's sentence are "seen", which never counts as known.
 - **Known on a card isn't the same as caught by ear.** Half of these cards were last reviewed over a year ago, and many were learned by reading. Bury and Too hard show where that matters.
 - 292 cards were unclear. 206 of them count as known, 86 don't. If a word ever seems wrongly skipped, start there.
@@ -161,7 +161,7 @@ Starts from the transcript in part 1. Scripts and instructions: [tools/episode](
 - A card you were sent isn't offered again, even before it counts as learned.
 
 ### 1. Read every line
-- One Opus reader per section of about 95 lines lists **every** word and expression with what it means **in that line**. A script proves no word was skipped, apart from about 130 small ones like *ya*, *que* and *se*.
+- One Opus reader per section of about 95 lines lists **every** word and expression with what it means **in that line**. A script proves no word was skipped, apart from about 140 small ones like *ya*, *que* and *se*.
 - **Misheard?** The reader says what was probably said. That item only becomes a card if you confirm it by ear.
 - If the episode wasn't primed, Claude writes a short summary first, for the cards' context lines.
 - Leave out intros, sponsors and songs. A moment replayed at the start counts once.
@@ -170,10 +170,10 @@ Starts from the transcript in part 1. Scripts and instructions: [tools/episode](
 
 ### 2. Compare with what you know
 - For every word you have a card for, Claude reads your card's meaning next to the line. If it isn't clearly the same, it counts as new.
-- **Near matches first:** small endings (*cacho*, *cachito*) and added words (*aprovecharse*, *aprovecharse de*). Same meaning: known. Close but not certain: the card says "you have: …". *Not built yet; it let through at least five things you already had.*
+- **A near match is its own item.** *Y cacho* and *y cachito* are separate, and so are *aprovecharse* and *aprovecharse de*. Being close to a card you have never hides anything; the new card just says "you have: *y cachito*" (your decision, D44).
 - Also compare with every earlier item: already a card, skip; buried, waiting or too hard, offer it if this clip is better; boring, one level lower.
 - A word that looks English but means something else goes on the new list.
-- **Two lists you can always look at:** *skipped because you know it* (about 270 of 1,100 in the first episode) and *probably know* (606 words with no card that look basic). Tap one and it joins your list.
+- **Two lists on the website:** *skipped as known* (260 in the first episode, each with your card's meaning next to the line) and *probably know* (606 words with no card that look basic). Tap one and it joins your list.
 - **Never tested:** before the second episode, about 30 tricky pairs (two meanings of *pedo*, *mano*, *parar*); none may be merged.
 
 ### 3. Rank everything new
@@ -181,7 +181,8 @@ Starts from the transcript in part 1. Scripts and instructions: [tools/episode](
 - Up one level: two different shows use it, or you say you missed it while listening. Down one: Boring.
 - Order: level, expressions before single words, easier clip (one speaker, 6 seconds or less, nothing else new, no broken words), then variety (no more than two vulgar cards in a row, no three on one topic).
 - After about 10 episodes, real counts replace the guess.
-- **Cards are written for the best ones first,** about 20 an episode. The rest keep their level and wait; ask for more any time. *The first episode was done the other way round: 42 picked by hand, then ranked.*
+- Levels come first. The clip finder then runs on every new item, and its result settles the order inside each level.
+- **Cards are written for the best ones first,** about 20 an episode (suggested). The rest keep their level and wait; ask for more any time. *The first episode was done the other way round: 42 picked by hand, then ranked.*
 
 ### 4. Find the clip
 - Pauses are measured in the audio before anything is picked. In tests this doubled the usable clips (8 to 16, and 11 to 22, out of 40). The price: some good idioms have no clean clip.
@@ -193,7 +194,7 @@ Starts from the transcript in part 1. Scripts and instructions: [tools/episode](
 ### 5–6. Write, then check blind
 - Opus writes the card. For slang it isn't sure of, it looks the meaning up, or says it isn't sure.
 - A second Opus gets the clip without the answer and works out the meaning ([how](mining/tools/episode/blind_check.md)). Every note gets fixed or answered.
-- First episode: all 42 meanings matched. Alone, 5 clips fully show the meaning, 29 partly, 8 not at all. **Notes on 7 cards are still open** and get fixed before the website goes up.
+- First episode: all 42 meanings matched. Alone, 5 clips fully show the meaning, 29 partly, 8 not at all. Seven notes were left open at first. One clip was recut (*clavarse*). For the others there is no real pause where the checker wanted the cut, so the card explains what's missing.
 
 ### 7. You choose, and it goes to Anki
 That's the website, part 4.
@@ -202,7 +203,7 @@ That's the website, part 4.
 
 # Part 4. The website
 
-A private page only you can open, on your phone or Mac. It replaces the program that plan v2 wanted running on your Mac. You asked to build it now and give feedback by using it. Until it's ready, **keep grading on the current page; nothing is lost.**
+**The first version is up since Dec 24.** It's a private page only you can open, on your phone or Mac; ask Claude for the link. It replaces the program that plan v2 wanted running on your Mac. You give feedback by using it. The code is in [mining/site](mining/site), without your cards or audio.
 
 ### Send (the home page)
 - **The top 5 cards across all your shows,** best first. You can change 5 to another number.
@@ -212,8 +213,9 @@ A private page only you can open, on your phone or Mac. It replaces the program 
 - **Decide on each card:** Keep, Bury, or reject with a reason: bad cut, makes no sense alone, wrong meaning, transcription error, too easy, too hard, boring. A note is optional. "Too hard" lets you tap the words you didn't know, and they join your list. Cards you skip stay in the list.
 - **What do you hear?** A garbled line asks this first, with the likely versions as buttons.
 - **Listen first:** hides the text until you ask for it.
-- **At least as fast as the grading page:** the next clip plays by itself, one tap decides, Skip, Back, keys 1–7 and space, starts where you left off, says whether it saved, and lets you copy your grades if saving fails.
-- **Send:** the kept cards go into the Anki file, and the next 5 appear, re-ranked. The same meaning never shows up twice, even from two shows.
+- **At least as fast as the grading page:** the next clip plays by itself, one tap decides, Skip, Back, a key for each of the nine choices and space to replay, starts where you left off, says whether it saved, and lets you copy your grades if saving fails.
+- **Send:** saves your decisions as a batch, and the next 5 appear, re-ranked. The same meaning never shows up twice, even from two shows.
+- **Get Anki file:** one file with every kept card since your last file, so eight Sends don't mean eight files. A card counts as sent once it's in a file; the page can't see whether you opened it.
 - **A counter** of new cards this week. It never stops you.
 
 ### Shows
@@ -244,42 +246,51 @@ A private page only you can open, on your phone or Mac. It replaces the program 
 - **Progress:** how many Core and Common words you've learned, cards per week.
 
 ### What it records
-Your decisions and notes, how often you replay a clip, how long you take, and whether you needed the text. Many replays means the audio is hard, even if you keep the card. Each card also keeps its exact times, level and reason, and which version of the card rules made it, so a bad one can be traced.
+Your decisions and notes, how often you replay a clip, how long you take, and whether you needed the text. Many replays means the audio is hard, even if you keep the card. Each card also keeps its exact times, level and reason, so a bad one can be traced. Not recorded yet: which version of the card rules made it.
 
 ### What it can't do
 - Reach Anki on your Mac, see whether Anki is open, or read your reviews.
 - Make new cards. That happens when you ask Claude here.
 
 ### Done when
-- [ ] Send shows the top 5 across shows, with a count per show; 5 can be changed
-- [ ] Tapping a show gives its own ranked list
-- [ ] Every card plays, and plays its context
-- [ ] Waveform on each card, with the new word's place marked
-- [ ] Level and reason shown for each card
-- [ ] Keep, Bury, Skip, Back and all seven reject reasons work, with notes
-- [ ] "Too hard" can add the words you didn't know
-- [ ] Garbled lines ask what you hear
-- [ ] Listen first works, the next clip plays by itself, and the keys work
-- [ ] The next 5 appear after Send, re-ranked, with no repeated meaning
-- [ ] The weekly counter counts
-- [ ] Shows and episodes can be paused
-- [ ] Skipped, probably know, waiting and buried lists are there, and anything can be brought back
-- [ ] Cards can be searched, and a decision can be changed
-- [ ] History lists every batch and the misses per episode
-- [ ] The feedback box works on every page
-- [ ] Every "empty" case above says something useful
+Ticked means tested on Dec 24, on a computer and at phone size, with a stand-in for the saved data.
+- [x] Send shows the top 5 across shows, with a count per show; 5 can be changed
+- [x] Tapping a show gives its own ranked list
+- [x] Every card plays, and plays its context
+- [x] Waveform on each card, with the new word's place marked
+- [x] Level and reason shown for each card
+- [x] Keep, Bury, Skip, Back and all seven reject reasons work, with notes
+- [x] "Too hard" can add the words you didn't know
+- [x] Garbled lines ask what you hear
+- [x] Listen first works, the next clip plays by itself, and the keys work
+- [x] The next 5 appear after Send, re-ranked, with no repeated meaning
+- [x] The weekly counter counts
+- [x] Shows and episodes can be paused
+- [x] Skipped, probably know, waiting and buried lists are there, and anything can be brought back
+- [x] Cards can be searched, and a decision can be changed
+- [x] History lists every batch and the misses per episode
+- [x] The feedback box works on every page
+- [x] Every "empty" case above says something useful
 - [ ] The Anki file opens in Anki, in the right deck, with sound; opening it twice makes no doubles
-- [ ] Carried over: your grades, *aguantar vara* as known, and a second look at *y cacho*, which you kept before we saw you have *y cachito*
-- [ ] The notes still open on 7 cards are fixed
-- [ ] It says when something wasn't saved
-- [ ] It works on a phone
+- [x] Carried over: your 3 grades and *aguantar vara* as known
+- [x] The notes still open on 7 cards are fixed, or explained on the card
+- [x] Replays, time taken and whether you needed the text are recorded
+- [x] Shows lists the counts: new, waiting, sent, buried, no card yet, no clean clip, skipped
+- [x] History shows the share of rejected cards, and an earlier Anki file can be made again
+- [x] On every page you can add a word you heard, or say you missed one while listening
+- [x] You can copy your decisions if saving fails
+- [x] A card that's already in a file says what to do in Anki
+- [x] Only you can open it
+- [ ] Each card records which card rules made it
+- [x] It says when something wasn't saved
+- [x] It works on a phone
 
 ## What your feedback changes
 
 | You choose | The card | The word | What Claude changes |
 |---|---|---|---|
 | **Keep** | goes to Anki | one active card | |
-| **Bury** | waits | not known; returns with a clearer clip, after about two months, or when you ask | picks slower clips if you bury many |
+| **Bury** | waits | not known; returns with a clearer clip, or when you ask | picks slower clips if you bury many |
 | **Bad cut** | recut or replaced | stays | how clips are cut |
 | **Makes no sense alone** | longer clip or better context line | stays | which clips get picked |
 | **Wrong meaning** | fixed | stays | the card rules; similar cards are rechecked |
@@ -296,8 +307,8 @@ Your decisions and notes, how often you replay a clip, how long you take, and wh
 
 ## Getting cards into Anki
 
-1. **First: a file.** One tap on the website, or Claude sends it. You open it, and Anki adds the cards with sound, best first, to the deck named in the file. Your other cards and card designs aren't touched.
-   - Suggested: a subdeck "Podcast cards" inside 1.2 Audio Sentence Mining. You still study it with 1.2, it can have its own daily limit, and deleting it undoes everything. If the name is wrong, Anki quietly makes a new deck.
+1. **First: a file.** One tap on the website, or ask Claude for it in the chat. You open it, and Anki adds the cards with sound, best first, to the deck named in the file. A web page may only save it with the ending .zip, so in Anki choose File, Import. Claude's version ends in .apkg and opens with a double-click. Your other cards and card designs aren't touched.
+   - Suggested: a subdeck "Podcast cards" inside 1.2 Audio Sentence Mining. You still study it with 1.2, it can have its own daily limit, and deleting it undoes everything. If the name is wrong, Anki quietly makes a new deck. You can change the name in the website's settings.
    - A fixed card should update the old one, not make a second. To be tested first.
 2. **Later, if the file gets annoying: one command on your Mac** that sends the kept cards through AnkiConnect. It needs Anki open and the add-on installed.
 
@@ -311,8 +322,8 @@ Not measured yet. This was in both older plans and had quietly disappeared. None
 
 | Test | What it tells you | When |
 |---|---|---|
-| **A listening check:** about 10 minutes of clips from an episode you haven't heard | a starting point to compare with later | **before you study the first cards; it can't be done afterwards** |
-| The same check again | whether you understand more | after 4–6 weeks |
+| **A listening check:** about 10 minutes of clips picked at random, fast and messy ones included, from an episode you haven't heard | a starting point to compare with later | **before you study the first cards; it can't be done afterwards** |
+| The same kind of check with **new** clips, from an episode you haven't heard or had cards from | whether you understand more | after 4–6 weeks |
 | **What stops you?** 40 clips, each miss sorted into "didn't know the word", "knew it but didn't hear it", "lost the thread" | whether cards are the right fix. If unknown words cause under a third of the misses, dictation and relistening would help more | together with the first check |
 | **Hold a few good words back** and compare them later with the ones you studied | whether the cards did it | from the first batch |
 | **Type what you hear,** 10 short lines a week without English | whether primed episodes help | any time |
@@ -329,7 +340,7 @@ Not measured yet. This was in both older plans and had quietly disappeared. None
 | **One transcript for both** | Working |
 | **A primed episode gives its cards a head start:** the primes and the summary help write the English and the context line | Planned |
 | **Prime "¿Un México Cashless?"** for free, since it's already transcribed | Any time you ask |
-| **Primes fade as you learn:** English drops out where you know everything in a chunk. Per show, in small steps, and it goes back if you follow less. English-first and Spanish-first are never mixed from one chunk to the next | Needs your yes |
+| **Primes fade as you learn:** English drops out where you know everything in a chunk. Per show, in small steps, and it goes back if you follow less. English-first and Spanish-first are never mixed from one chunk to the next, unless you choose it for punchlines (question 21) | Needs your yes |
 | **A hint in place of the full line,** leaving out the new word | Idea, needs your yes |
 | **Second listen:** the same episode with less English | Idea; free |
 | **Warm-up:** meet an episode's 5 most useful clips before you listen | Idea, later |
@@ -358,12 +369,13 @@ The clips are cut differently on purpose. In an episode, chunks play in context,
 | Transcripts, primes, earlier tests, your card text | branch `gold-data` | public (D41) |
 | Primed episodes | `library/` on your Mac, copied to Cloudflare | yes, at an address only you have |
 | Keys, and the feed's address | `secrets.env` on your Mac | yes, never in the repo |
-| Known list | `known_items.csv`, sent to you. Planned home: the website's private storage | yes |
+| Known list | `known_items.csv`, sent to you. Suggested home: the website's private storage; you decide (question 9) | yes |
 | Cards, clips, your decisions | the website; Claude also saves a copy each time you're done | yes |
+| The two short hand-made examples, with audio | `priming/examples/` in this repo | public |
 | Episode audio | your Mac. Both No Hay Tos files are also in the current cloud session | yes |
 | Working files of the first mined episode | the current cloud session only; they can be remade | yes |
 
-**Four things can't be recreated:** paid transcripts, your reasons for rejecting cards, the exact audio that goes with a transcript (a second download can have different ads, and the times no longer match), and a listening check from before the first cards. **Nothing on your Mac has a second copy yet.** Lose `secrets.env` and the feed starts again at a new address.
+**Four things can't be recreated:** paid transcripts, your reasons for rejecting cards, the exact audio that goes with a transcript (a second download can have different ads, and the times no longer match), and a listening check from before the first cards. **No second copy yet:** the episode audio on your Mac, `secrets.env`, and any new transcript until it's pushed. After each new episode, Claude pushes its transcript and primes to `gold-data`. Lose `secrets.env` and the feed starts again at a new address.
 
 ## How Claude works with you
 
@@ -379,6 +391,8 @@ The clips are cut differently on purpose. In an episode, chunks play in context,
 
 # Not building now
 
+Only the rows with a D-number, the OpenAI row and the always-running program were your decisions. The rest are Claude's suggestions about what can wait. If you want one sooner, say so.
+
 | Left out | Bring it back when |
 |---|---|
 | **Priming** | |
@@ -386,6 +400,7 @@ The clips are cut differently on purpose. In an episode, chunks play in context,
 | Your own player with flags | Apple Podcasts isn't enough |
 | Automatic checks of the finished audio (cut-off lines, clicks) | you hear one |
 | Finding ads the host reads aloud, a list of known ads, a third download | those ads bother you |
+| A check that the English doesn't give away something said later | you hear it happen. Until then only the writer's rule prevents it |
 | A longer pause or slower voice for beginners | you use another level |
 | **Mining** | |
 | A program always running on your Mac, automatic top-ups | asking for the next batch becomes a chore |
@@ -412,12 +427,12 @@ The clips are cut differently on purpose. In an episode, chunks play in context,
 
 # What happens next
 
-1. **Build the website** and tick off its list. The reviewers' warning, for balance: nothing beyond Send matters until 20 cards are in Anki. So Send comes first, and you can start using it while the rest follows.
+1. ~~Build the website.~~ **Done:** the first version is up. **You use it and say what's off.** The reviewers' warning, for balance: nothing more gets added until 20 cards are in Anki.
 2. **The listening check,** if you want one. Before step 4.
-3. **You review.** Claude fixes the rejects, logs the reasons and makes the Anki file.
+3. **You review on the website.** Say when you're done; Claude fixes the rejects and logs the reasons.
 4. **Study the first 20 cards** for a week.
-5. **Second episode** ("Loco México Mágico"): the near-match check and the 30 tricky pairs first, then two reading passes one last time. If you want this episode for the listening check, that comes first.
-6. **Turn mining into a skill,** so "make cards from this" and "prime this and make cards" work the way "prime this" does. You asked for this on Dec 23.
+5. **Second episode** ("Loco México Mágico"): the 30 tricky pairs first, and two fixes to the reading rules (one clear definition of a word's ordinary meaning, and one spelling per word: *a huevo*, *güey*, *pues*). Then two reading passes one last time. If you want this episode for the listening check, that comes first.
+6. **Turn mining into a skill,** so "make cards from this" and "prime this and make cards" work the way "prime this" does. You asked for this on Dec 24.
 7. **More shows,** so the top 5 really comes from several. Needs their audio from your Mac. Radio Ambulante also needs a pause finder that copes with music.
 
 ---
@@ -429,12 +444,13 @@ The clips are cut differently on purpose. In an episode, chunks play in context,
 - Five of your own cards look wrong: *mamalona* (usually awesome), *mora* (blackberry), *plebes* (kids, guys), *pendiente* (suitor is *pretendiente*), *de mala suerte* (sketchy is *de mala muerte*).
 - On your iPhone: does the feed keep your place, show chapters and pick up new episodes?
 - Keep a copy of `secrets.env` in a password manager.
+- Delete the old OpenAI key on OpenAI's website if you haven't yet. Nothing uses it any more.
 
 **Before the first cards go to Anki**
 1. **Do you want the listening check first?** About 10 minutes, and it can't be done later. If yes, don't listen to "Loco México Mágico" before it.
-2. **How many new cards a week?** Suggested: about 15, roughly 30–50 minutes of reviews a week. At 10 a day it could be 20–35 minutes every day within months. (A simulation that guessed your speed.)
+2. **How many new cards a week, and how many per episode?** Suggested: about 15 a week, and about 20 written per episode so you have some to reject. 15 a week is roughly 30–50 minutes of reviews a week. At 10 a day it could be 20–35 minutes every day within months. (A simulation that guessed your speed.)
 3. **The deck's exact name.** Is 1.2 Audio Sentence Mining inside another deck?
-4. **OK to install one small free package** that makes the Anki file?
+4. ~~OK to install a package for the Anki file?~~ Not needed: the website makes it by itself. **Does the first file open in your Anki?**
 
 **Before the second episode**
 
@@ -442,23 +458,26 @@ The clips are cut differently on purpose. In an episode, chunks play in context,
 6. **Clips where the host explains the word:** good cards, or only the word in use? Mextalki is full of them.
 7. **Which shows should feed your cards?** Radio Ambulante is narrated and mostly not Mexican. You once asked for more Mextalki.
 8. **Only episodes you've already heard,** or also as a warm-up?
-9. **How do audio and transcripts reach Claude?** Make cards on your Mac, where everything already is, or upload them each time?
-10. **Buy one No Hay Tos transcript,** to measure how often the transcription and meanings are wrong?
+9. **How do audio and transcripts reach Claude?** Make cards on your Mac, where everything already is, or upload them each time? A third way is transcribing in the cloud with your Mac off; tried on Dec 23, but the secure form for your key wasn't available. **And may your full known list be kept in the website's private storage,** so new episodes can be compared without you sending it each time?
+10. **Buy one No Hay Tos transcript,** to measure how often the transcription and meanings are wrong? Or have a Mexican tutor or friend look over the first 40 cards? Both are checks that aren't Claude.
 
 **Any time**
 
-11. **Fix the small bugs:** paying twice, credits not counted, levels overwriting each other, finished work deleted?
+11. **Fix the small bugs:** paying twice, credits not counted, levels overwriting each other, finished work deleted? **And the three things that make English lines wrong:** one sheet per episode, English for replies that mean something, more doubtful words marked. Before your next primed episode?
 12. **Where does a second copy of your audio go?**
 13. **Should these working rules go in a `CLAUDE.md`,** so every new session reads them by itself?
 14. **Explanations** in English only, or both languages with Spanish first once you know the words?
 15. **Pausing** by show, by episode, or both? The plan assumes both.
 16. **Are you still reviewing your old cards?** If not, should words you haven't seen for a year still count as known?
 17. **Why did you stop using your older card app?** The same thing could end this one.
+18. **Should buried cards also come back by themselves,** after about two months? (The older plan had 30 days.)
+19. **Should your other Anki decks count too?** About 435 learned cards weren't read.
 
 **Priming**
 
-18. **What did the two long episodes sound like to you?**
-19. **English first or Spanish first?** And should jokes and twists play Spanish first? Two versions of *La araña* exist to compare.
-20. **Slang:** match its tone only, or explain it? **Hints** ("he wants money" for a bribe): keep them as hints? **Repetition:** keep it?
-21. **One English voice for everyone, or one per speaker?** The voice is free, so trying costs nothing.
-22. **Should episodes change** as you learn, dropping English for parts you know?
+20. **What did the two long episodes sound like to you?**
+21. **English first or Spanish first?** And should jokes and twists play Spanish first? A review warned that switching for one line makes it unclear which Spanish the English belongs to. Listen to the two versions of *La araña* and judge.
+22. **How close should the English stay to the Spanish (D2)?** For *¿Qué me importa? Si total, yo solo soy una flor en el jardín*: close, "What do I care? I'm just a flower in the garden anyway", or looser, "Eh, whatever. I'm only a flower"?
+23. **Slang:** match its tone only, or explain it? **Hints** ("he wants money" for a bribe): keep them as hints? **Repetition:** keep it?
+24. **One English voice for everyone, or one per speaker?** The voice is free, so trying costs nothing.
+25. **Should episodes change** as you learn, dropping English for parts you know?

@@ -10,7 +10,7 @@ What Claude follows when it writes a card. A rule names where it came from.
 5. Choose a clip only for what can be heard inside it.
 
 **From the first 42 cards**
-6. If a card in your Anki looks similar, the card says so: "you have: y cachito" ([F1](../FEEDBACK.md)).
+6. A similar form is its own card: *y cacho* and *y cachito* stay separate. The card just notes "you have: y cachito" ([F1](../FEEDBACK.md), D44).
 7. Every card has a line on what they're talking about, unless the clip explains itself.
 8. Aim for one new thing. If a second one can't be avoided, the card explains it.
 9. If a word may be misheard, the card asks what you hear before anything else.

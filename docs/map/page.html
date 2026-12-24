@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>audioPrime plan map</title>
+<meta name="claude:search" content="A clickable map of the audioPrime plan: how a Spanish podcast becomes an episode you can follow and Anki cards. Click a step to open the smaller steps inside it, again and again, and read how it works, the decisions behind it, what was tested and what is still open. Drill-down flowchart, system diagram, plan explorer, with search and a list of open choices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1530,#e8ecf6);--soft:light-dark(#515c76,#a3aeca);--line:light-dark(#c9d0de,#2e3b61);--panel:light-dark(#f1f4fa,#0d1a3a);--blue:light-dark(#0b1f4b,#24407f);--blueink:light-dark(#0b1f4b,#cfe0ff);--tint:light-dark(#dbe4f5,#1b2b55);--acc:light-dark(#d10d55,#ff5c93);--band:#0b1f4b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.015em;line-height:1.12;margin:0}
+h1{font-size:clamp(30px,4.6vw,44px);text-wrap:balance}h2{font-size:26px}h3{font-size:23px}h4{font-size:16px;margin:22px 0 8px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding:clamp(22px,3vw,44px) max(4vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
+header.band{background:var(--band);color:#fff;padding-block:26px 22px}main>.band:first-child{padding-top:14px}
+header p{max-width:62ch;color:#d7def0;margin:10px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:18px}
+.find{position:relative;flex:1 1 260px;max-width:440px}
+.find input{width:100%;height:46px;border-radius:10px;border:1.5px solid #5a70a6;background:#13295c;color:#fff;padding:0 14px;font-size:16px}
+.find input::placeholder{color:#b9c5e2}
+.hits{position:absolute;z-index:5;left:0;right:0;top:50px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;max-height:60vh;overflow:auto;box-shadow:0 10px 30px #0005}
+.hits button{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;min-height:44px}
+.hits button:hover,.hits button:focus-visible{background:var(--panel)}
+.hits small{display:block;color:var(--soft)}.hits p{margin:0;padding:12px 14px;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#d7def0}
+.legend i{display:inline-block;width:15px;height:15px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1.5px solid #fff}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:15px}
+.crumbs button{background:none;border:0;color:var(--blueink);padding:8px 6px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.crumbs button[aria-current]{text-decoration:none;font-weight:700;color:var(--ink);cursor:default}
+.crumbs span{color:var(--soft)}
+.explore{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(20px,2.6vw,38px);align-items:start}
+.head{display:flex;justify-content:space-between;gap:4px 14px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
+.head p{margin:0;color:var(--soft);font-size:14px}
+.node{text-align:start;width:100%;min-height:60px;padding:11px 14px;border-radius:10px;border:1.5px solid var(--blueink);background:var(--bg);color:var(--ink);display:block;position:relative;transition:transform .15s}
+.node b{display:block;font:700 17px/1.2 "Red Hat Display",sans-serif}
+.node small{display:block;font-size:14px;line-height:1.35;color:var(--soft);margin-top:3px}
+.node em{font-style:normal;font-size:13px;color:var(--soft);display:block;margin-top:5px}
+.node:hover{transform:translateY(-1px)}
+.working{background:var(--blue);border-color:var(--blue);color:#fff}.working small,.working em{color:#d0daf2}
+.hand{background:linear-gradient(90deg,var(--tint) 50%,var(--bg) 50%)}
+.open{border-color:var(--acc)}
+.idea{border-style:dashed}
+.dropped{border-style:dashed;border-color:var(--line);background:none}.dropped b{text-decoration:line-through;text-decoration-thickness:1.5px;font-weight:500;color:var(--soft)}
+.node.sel{outline:3px solid var(--acc);outline-offset:2px}
+#flow{position:relative}
+#flow>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;color:var(--soft)}
+#flow text{font:500 13px "Red Hat Text",sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.steps{display:grid;gap:30px}
+.parts{display:grid;gap:12px}.parts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.also{margin:26px 0 10px;color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:54px 40px;align-items:stretch}
+.map .node{min-height:92px}
+.around{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+.around p{grid-column:1/-1;margin:0;font-size:14px;color:var(--soft)}
+.sheet{background:var(--panel);border-radius:14px;padding:clamp(18px,2.2vw,28px);position:sticky;top:12px;max-height:calc(100svh - 24px);overflow:auto}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;border:1.5px solid var(--blueink);color:var(--blueink);white-space:nowrap}
+.chip.working{background:var(--blue);color:#fff;border-color:var(--blue)}.chip.hand{background:linear-gradient(90deg,var(--tint) 50%,var(--bg) 50%)}.chip.open{border-color:var(--acc);color:var(--acc)}.chip.dropped{border-color:var(--soft);color:var(--soft)}
+.sheet .lead{font-size:17px;margin:12px 0 0}
+.sheet ul,.sheet ol{margin:0;padding-inline-start:1.25em}.sheet li{margin-bottom:6px}
+.eg{border-radius:10px;background:var(--bg);padding:12px 14px;margin:0}
+.inside{display:grid;gap:6px}
+.inside button{text-align:start;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px}
+.inside button:hover{border-color:var(--blueink)}.inside small{display:block;color:var(--soft)}
+details{background:var(--bg);border:1px solid var(--line);border-radius:8px;margin-bottom:6px}
+summary{padding:10px 12px;min-height:44px;cursor:pointer;font-weight:500}
+summary small{color:var(--soft);font-weight:400;margin-inline-start:4px}
+details dl{margin:0;padding:0 12px 12px;display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:6px 10px;font-size:15px}
+dt{color:var(--soft)}dd{margin:0}
+.need li::marker{color:var(--acc)}
+.files{font-size:14px;color:var(--soft);overflow-wrap:anywhere;margin:0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.list{list-style:none;margin:14px 0 0;padding:0}
+.list li{border-top:1px solid var(--line);padding:12px 0}
+.list p{margin:3px 0 0;color:var(--soft);font-size:15px}
+.list button{background:none;border:0;padding:4px 0;min-height:32px;color:var(--blueink);text-decoration:underline;text-underline-offset:3px;text-align:start}
+.more{border:1.5px solid var(--blueink);background:none;border-radius:8px;min-height:44px;padding:0 16px;margin-top:12px}
+@media(max-width:940px){.explore{grid-template-columns:minmax(0,1fr)}.sheet{position:static;max-height:none}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.parts.two{grid-template-columns:minmax(0,1fr)}.map{gap:48px 18px}.map .node{padding:9px 9px;min-height:76px}.map .node b{font-size:15px;overflow-wrap:break-word;hyphens:auto}.map .node small,.map .node em{display:none}#flow text{font-size:12px}.around{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.zoom{animation:z .28s ease-out}@keyframes z{from{opacity:.2;transform:scale(.94)}to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:reduce){.node{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>How a podcast becomes Spanish you understand</h1>
+<p>Click a step to see how it works and why. If it has smaller steps inside, it opens into its own map, and so do those.</p>
+<div class="tools">
+<div class="find"><input id="q" type="search" placeholder="Search steps and decisions" aria-label="Search steps and decisions" autocomplete="off"><div class="hits" id="hits" hidden></div></div>
+<div class="legend" id="legend"></div>
+</div></div></header>
+<main>
+<section class="band" aria-label="Map"><div class="wrap">
+<nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
+<div class="explore">
+<div><div class="head"><h2 id="title"></h2><p id="hint"></p></div><div id="flow"></div></div>
+<aside class="sheet" id="sheet" aria-live="polite"></aside>
+</div></div></section>
+<section class="band" style="background:var(--panel)"><div class="wrap cols">
+<div><h2>Waiting for you</h2><ul class="list" id="asks"></ul></div>
+<div><h2>Every decision</h2><ul class="list" id="decs"></ul><button class="more" id="more"></button></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap files">Made on 24 December 2026 from the plan, the decision log, the test reports and our conversations.</div></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),N={},$=i=>document.getElementById(i);
+const ST={working:'Working',hand:'Works by hand',planned:'Planned',open:'Still open',idea:'Idea',dropped:'Dropped'};
+D.nodes.forEach(n=>{N[n.id]=n;n.kids=[]});
+D.nodes.forEach(n=>{if(n.parent&&N[n.parent])N[n.parent].kids.push(n)});
+D.nodes.forEach(n=>n.kids.sort((a,b)=>(a.order||0)-(b.order||0)));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
+const count=n=>n.kids.reduce((a,k)=>a+1+count(k),0);
+const SHORT={say:'A podcast or a video, and what you want from it',source:'Clean audio, and every word with its time',prime:'A short English line, then the real Spanish',mine:'Anki cards from the real audio',known:'What you know already, from your Anki',publish:'Listen in Apple Podcasts',site:'Pick from the top 5 cards',learn:'Your reasons change the next cards',anki:'Study them there',proof:'Do you understand more than before?'};
+const box=(n,label,sel,top)=>`<button class="node ${n.status}${sel?' sel':''}" data-go="${n.id}"><b>${esc(label||n.title)}</b><small>${md(top&&SHORT[n.id]||n.say)}</small>${n.kids.length?`<em>${n.kids.length} ${n.kids.length>1?'parts':'part'} inside</em>`:''}</button>`;
+$('legend').innerHTML=Object.entries({working:'#fff',hand:'linear-gradient(90deg,#fff 50%,transparent 50%)',planned:'transparent',open:'#ff5c93',idea:'transparent'}).map(([k,c])=>`<span><i style="background:${c}${k=='idea'?';border-style:dashed':k=='open'?';border-color:#ff5c93':''}"></i>${ST[k]}</span>`).join('');
+
+// the top map: where each box sits (column, row, width) and the arrows between them
+const MAP={say:[1,1,3],source:[1,2,3],prime:[1,3],mine:[2,3],known:[3,3],publish:[1,4],site:[2,4],learn:[3,4],anki:[2,5],proof:[1,6,3]};
+const ARROWS=[['say','source','b','t','a link'],['source','prime','b','t','transcript'],['source','mine','b','t','same transcript'],['known','mine','l','r',''],['prime','publish','b','t','episode'],['mine','site','b','t','cards'],['site','learn','r','l',''],['site','anki','b','t','the ones you keep'],['anki','learn','r','b','words you learn'],['learn','known','t','b','now known'],['publish','proof','b','t',''],['anki','proof','b','t','']];
+let edges=[];
+function draw(){
+ const f=$('flow'),s=f.querySelector('svg');if(!s)return;const R=f.getBoundingClientRect();
+ const at=(id,side,to)=>{const e=f.querySelector(`[data-go="${id}"]`);if(!e)return null;const r=e.getBoundingClientRect();let x=r.left-R.left,y=r.top-R.top;
+  if(side=='t'||side=='b'){let cx=x+r.width/2;if(to){const q=f.querySelector(`[data-go="${to}"]`).getBoundingClientRect(),c=q.left-R.left+q.width/2;if(c>x+8&&c<x+r.width-8)cx=c}return[cx,side=='t'?y:y+r.height]}
+  return[side=='l'?x:x+r.width,y+r.height/2]};
+ s.innerHTML='<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>'+edges.map(([a,b,sa,sb,t])=>{const p=at(a,sa,b),q=at(b,sb,a);if(!p||!q)return'';
+  const elbow=sa=='r'&&sb=='b',d=elbow?`M${p}H${q[0]}V${q[1]+3}`:`M${p}L${sb=='t'?[q[0],q[1]-3]:sb=='b'?[q[0],q[1]+3]:sb=='l'?[q[0]-3,q[1]]:[q[0]+3,q[1]]}`;
+  const tx=elbow?q[0]:(p[0]+q[0])/2,ty=elbow?(p[1]+q[1])/2+14:(p[1]+q[1])/2+4;
+  return`<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>`+(t?`<text x="${tx}" y="${ty}" text-anchor="middle">${esc(t)}</text>`:'')}).join('');
+}
+const chain=id=>{const c=[];for(let n=N[id];n;n=N[n.parent])c.unshift(n);return c};
+let shown='';
+function show(id){
+ const n=N[id]||N.root,view=n.kids.length?n:N[n.parent],f=$('flow'),sel=n===view?'':n.id;
+ if(view.id=='root'){
+  f.innerHTML=`<svg aria-hidden="true"></svg><div class="map">${Object.entries(MAP).filter(([k])=>N[k]).map(([k,[c,r,w]])=>`<div style="grid-column:${c}/span ${w||1};grid-row:${r};display:grid">${box(N[k],k=='publish'?'Your podcast feed':'',k==sel,1)}</div>`).join('')}</div><div class="around"><p>Around it</p>${['connect','running'].filter(k=>N[k]).map(k=>box(N[k],'',k==sel)).join('')}</div>`;
+  edges=ARROWS;
+ }else{
+  const st=view.kids.filter(k=>k.step),rest=view.kids.filter(k=>!k.step),many=rest.length>5;f.innerHTML=`<svg aria-hidden="true"></svg>${st.length?`<div class="steps">${st.map(k=>box(k,'',k.id==sel)).join('')}</div>`:''}${st.length&&rest.length?'<p class="also">Also here</p>':''}${rest.length?`<div class="parts${many?' two':''}">${rest.map(k=>box(k,'',k.id==sel)).join('')}</div>`:''}`;
+  edges=st.slice(1).map((k,i)=>[st[i].id,k.id,'b','t','']);
+ }
+ if(shown!=view.id){f.classList.remove('zoom');void f.offsetWidth;f.classList.add('zoom');shown=view.id}
+ $('title').textContent=view.id=='root'?'The whole thing':'Inside: '+view.title;
+ $('hint').textContent=view.id=='root'?`${D.nodes.length-1} steps and parts to open`:view.steps?'Follow the arrows from top to bottom':'Separate parts, in no fixed order';
+ const c=chain(n.id);
+ $('crumbs').innerHTML=c.map((x,i)=>`${i?'<span aria-hidden="true">›</span>':''}<button data-go="${x.id}"${i==c.length-1?' aria-current="page"':''}>${esc(x.id=='root'?'Whole plan':x.title)}</button>`).join('');
+ $('sheet').innerHTML=sheet(n);$('sheet').scrollTop=0;
+ requestAnimationFrame(draw);setTimeout(draw,320);
+}
+const ul=(a,c='')=>`<ul class="${c}">${a.map(x=>`<li>${md(x)}</li>`).join('')}</ul>`;
+const dec=d=>`<details><summary>${md(d.chose)}${d.id||d.date?` <small>${esc([d.id,d.date].filter(Boolean).join(', '))}</small>`:''}</summary><dl>${d.why?`<dt>Why</dt><dd>${md(d.why)}</dd>`:''}${d.instead?`<dt>Instead of</dt><dd>${md(d.instead)}</dd>`:''}</dl></details>`;
+function sheet(n){
+ let h=`<h3>${esc(n.id=='root'?'Start here':n.title)}</h3>`;
+ if(n.id!='root')h+=`<p style="margin:10px 0 0"><span class="chip ${n.status}">${ST[n.status]}</span></p>`;
+ h+=`<p class="lead">${md(n.say)}</p>`;
+ if(n.how?.length)h+=`<h4>How it works</h4>${ul(n.how)}`;
+ if(n.example)h+=`<h4>Example</h4><p class="eg">${md(n.example)}</p>`;
+ if(n.kids.length&&n.id!='root')h+=`<h4>Go deeper</h4><div class="inside">${n.kids.map(k=>`<button data-go="${k.id}"><b>${esc(k.title)}</b><small>${md(k.say)}</small></button>`).join('')}</div>`;
+ if(n.decisions?.length)h+=`<h4>What we decided, and why</h4>${n.decisions.map(dec).join('')}`;
+ if(n.tried?.length)h+=`<h4>What we tested</h4>${ul(n.tried)}`;
+ if(n.open?.length)h+=`<h4>Still open</h4>${ul(n.open,'need')}`;
+ if(n.source?.length)h+=`<h4>Written down in</h4><p class="files">${n.source.map(esc).join('<br>')}</p>`;
+ return h;
+}
+const go=id=>{const t=id=='root'?'':id;if(location.hash.slice(1)!=t){location.hash=t;if(!t)show('root')}else show(id)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){$('hits').hidden=true;const deep=b.closest('.hits,.list');go(b.dataset.go);if(deep)$('crumbs').scrollIntoView();else if(innerWidth<=940&&b.closest('#flow')&&!N[b.dataset.go].kids.length)$('sheet').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}else if(!e.target.closest('.find'))$('hits').hidden=true});
+addEventListener('hashchange',()=>show(location.hash.slice(1)||'root'));
+const plain=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+D.nodes.forEach(n=>n.hay=plain([n.title,n.say,n.example,...(n.how||[]),...(n.tried||[]),...(n.open||[]),...(n.decisions||[]).flatMap(d=>[d.id,d.chose,d.why,d.instead])].join(' ')));
+$('q').addEventListener('input',()=>{const w=plain($('q').value.trim()).split(/\s+/).filter(Boolean),h=$('hits');if(!w.length){h.hidden=true;return}
+ const r=D.nodes.filter(n=>n.id!='root'&&w.every(x=>n.hay.includes(x))).sort((a,b)=>w.some(x=>plain(b.title).includes(x))-w.some(x=>plain(a.title).includes(x))).slice(0,14);
+ h.innerHTML=r.map(n=>`<button data-go="${n.id}">${esc(n.title)}<small>${esc(chain(n.id).slice(1,-1).map(x=>x.title).join(' › ')||'Top of the map')}</small></button>`).join('')||'<p>Nothing found. Try one word.</p>';h.hidden=false});
+$('q').addEventListener('keydown',e=>{if(e.key=='Escape')$('hits').hidden=true;if(e.key=='Enter')$('hits').querySelector('button')?.click()});
+$('asks').innerHTML=D.asks.map(a=>`<li><b>${md(a.q)}</b><p>${md(a.note)}</p>${N[a.at]?`<button data-go="${a.at}">Show on the map</button>`:''}</li>`).join('');
+let all=false;const decs=()=>{$('decs').innerHTML=D.decisions.slice(0,all?999:8).map(d=>`<li><b>${esc(d.id)}</b> ${md(d.t)}<p>${esc(d.date)}, ${md(d.st)}</p>${N[d.at]?`<button data-go="${d.at}">Show on the map</button>`:''}</li>`).join('');$('more').textContent=all?'Show the newest 8':`Show all ${D.decisions.length}`};
+$('more').addEventListener('click',()=>{all=!all;decs()});decs();
+const ro=new ResizeObserver(draw);ro.observe($('flow'));document.fonts?.ready.then(draw);
+show(location.hash.slice(1)||'root');
+}
+</script>
+</body>
+</html>

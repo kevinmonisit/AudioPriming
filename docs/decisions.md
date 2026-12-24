@@ -29,7 +29,8 @@ The whole plan for both projects: [PLAN.md](../PLAN.md).
 - Opus reads each episode once, listing every word and expression with its meaning in that line (D28, D35). Everything runs in Claude Code; no API (D29, D35).
 - What's new to you is decided by meaning, against a list made from your Anki cards (D37). Suspended cards are ignored (D27).
 - What to learn first: a four-level scale judged by Claude from written criteria, slang included (D34).
-- A private website shows the top 5 across your shows; you keep, bury or reject with a reason (D22, D36, D38). Kept cards reach Anki as a file.
+- A private website shows the top 5 across your shows; you keep, bury or reject with a reason (D22, D36, D38). First version up since Dec 24. Kept cards reach Anki as a file.
+- A similar form is its own item, never hidden: *y cacho* and *y cachito* are separate (D44).
 - One card type, with the audio on the front (D27).
 - Real cards come before better measuring (D39). No ready-made card apps (D42).
 
@@ -299,7 +300,7 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 
 ### D41 — The repo may be public, with some things always left out (Dec 23) · **current**
 - **Decided:** transcripts, primes, tests and the text of your Anki cards may be public.
-- **Never public:** keys, the feed address, your known list, audio.
+- **Never public:** keys, the feed address, your known list, audio (except the two short hand-made examples in `priming/examples/`, which have been in the repo since November).
 - **Why:** you wanted everything pushed so work could go on in the cloud with your Mac off.
 - **Changes:** revises the rule that Anki data is never sent anywhere. Claude still only reads copies of your collection.
 
@@ -309,6 +310,11 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **Changes:** the steps stay our own. Nobody should suggest it again unless you do.
 
 ### D43 — Which Anki cards count as known (Dec 24) · **current**
-- **Decided:** cards at 21 days or more between reviews, not suspended, without the conjugation deck. Only what a card teaches counts, not every word in its sentence.
+- **Decided:** cards at 21 days or more between reviews, not suspended, without the conjugation deck. So far three decks were read (3,255 cards); about 435 learned cards in other decks weren't. Only what a card teaches counts, not every word in its sentence.
 - **Why:** a wrong "known" hides a word from you for good.
 - **Changes:** settles a question left open in both older plans. Still open: whether cards you haven't reviewed for a year should count.
+
+### D44 — A similar form is its own item (Dec 24) · **current**
+- **Decided:** *y cacho* and *y cachito* stay separate. Being close to a card you have never hides a new one.
+- **Why (inferred):** you'd rather see one card too many than miss a form you hear.
+- **Changes:** replaces Claude's plan to treat near matches as known. The new card only notes "you have: y cachito". The list of what you know still files *abrazote* under *abrazo*, but that no longer decides what gets offered.

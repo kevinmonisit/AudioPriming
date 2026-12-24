@@ -19,16 +19,16 @@ Everything you say sounds or looks wrong, and what changed because of it. Newest
 
 ---
 
-### F1 — Offered a word you already have (2026-12-24)
+### F1 — Similar forms are separate items (2026-12-24)
 - **Card:** y cacho · ¿Un México Cashless?
-- **You said:** it's already in your Anki as *y cachito*.
-- **Problem:** items were compared by their exact form, so near matches slipped through. The same happened with *aprovecharse*, *neta*, *carecer de* and *el pedo de…*.
-- **Change:** a near-match check before cards are made, and a line on the card ("you have: y cachito"). In the plan and the card rules; **not built yet.**
+- **You said:** you want *y cacho* and *y cachito* separate; offering it was fine.
+- **Problem:** none with the card. Claude had read your first remark as a complaint and planned to treat near matches as known.
+- **Change:** a near match never hides or skips anything. The card only notes "you have: y cachito" (D44, card rule 6).
 - **Worked?** Not yet checked.
 
-### Grades so far (2026-12-24, 3 of 42)
+### Grades so far (2026-12-24, 3 of 42, all carried over to the website)
 | Card | Grade | Note |
 |---|---|---|
 | ¿qué dice la vida? | too easy | counts as known |
-| y cacho | keep | graded before we saw F1; ask again |
-| meter en pedos a alguien | too hard | no reason given. The blind check had already said to start this clip earlier, and that wasn't done |
+| y cacho | keep | carried over to the website, ready for Anki |
+| meter en pedos a alguien | too hard | no reason given. Starting it earlier would make it about 11 seconds, so the card's context line now says what came before |

@@ -126,8 +126,8 @@ npx wrangler login                   # once, for uploads to Cloudflare R2
 | `GLOSSARY.md` | The words we use: source, primed episode, feed, show, library, recipe, chunk, prime, chapter, credit ledger |
 | `priming/docs/pipeline.md` | Every step from a pasted link to a published episode, with all the rules |
 | `priming/docs/chunking.md` | The chunking algorithm in detail |
-| `docs/decisions.md` | Every preference you've stated, with the inferred why (D1 onward). **Read this first when shaping anything.** |
-| `priming/docs/plan.md` | The design (v3), which passed the 5-reviewer panel |
+| `docs/decisions.md` | The choices you've made and why, for both projects. Read after `PLAN.md`. |
+| `priming/docs/plan.md` | The November design. Its first table says what was built, replaced or never made |
 | `priming/docs/adr/` | Decision records for choices that are hard to undo (hosting, Spotify links) |
 | `priming/docs/history/` | Earlier plan versions |
 | `priming/prompts/primes.md` | The principles Claude follows to make the final cuts and write the primes |

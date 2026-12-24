@@ -60,6 +60,8 @@ transcribe.py refuses to run twice, so a re-run after a later failure doesn't pa
 
 This saves the chunker's cuts as a draft (`W/chunks.draft.json`) and writes `W/primes/in-01.md`, `in-02.md`, … (60 draft chunks each). The agents fix the draft's cuts where they're wrong, then write the primes.
 
+First read `mining/FEEDBACK.md` for complaints about primed episodes, and add any that apply to each agent's prompt.
+
 Spawn one Agent per batch with `model: "opus"`, up to 4 at a time. Each gets this prompt:
 
 > Read priming/prompts/primes.md, then W/primes/in-NN.md. Write W/primes/out-NN.json exactly as priming/prompts/primes.md says. Write the file and reply only "done" or the problem.
@@ -112,6 +114,10 @@ Tell the user:
 - if ads were removed: "Removed N ads (m:ss)" (from `W/ads.json`: the number of cuts and `removed_seconds`, plus any `transcript_cuts`)
 
 Don't print the feed URL or the library token unless they ask. Don't commit anything under `work/` or `library/`.
+
+## When a line or a cut sounds wrong
+
+Find it from where the user says it was. Fix that entry in its `W/primes/out-NN.json`, run `primes.py apply W` and `primes.py check W`, then step 6 again: only the changed line is voiced, and the new version replaces the old one. Write the complaint in `mining/FEEDBACK.md` (one log for both tools). The second time the same complaint comes up, propose a rule for `priming/prompts/primes.md`.
 
 ## When something fails
 
