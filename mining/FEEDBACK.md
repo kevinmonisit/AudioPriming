@@ -19,6 +19,13 @@ Everything you say sounds or looks wrong, and what changed because of it. Newest
 
 ---
 
+### F3 — i+1 counts words and expressions, no exceptions (2026-12-24)
+- **Card:** all of them.
+- **You said:** the cards should be i+1, and that includes both single words and multi-word expressions.
+- **Problem:** after F2, Claude still let a second new thing through if it "looked easy to guess", and only compared clips with the new-words list, not with everything in the clip. Two errors of its own: *caerse con* was on hold although *feria* = money is on a card, and the longer *clavarse* clip brought in *puro* = only.
+- **Change:** a check now goes through every word and every expression in each clip. Anything on the new-words list puts the card on hold. Basic words without a card (*medicina*, *flor*) and words your card teaches with another meaning (*agarrar*, *pues*) are shown on the card as assumptions; one tap says you don't know it, and the card goes on hold. Result: 24 ready, 12 on hold, 3 waiting for another card. *De morro* and *de cajón* were cut shorter, *clavarse* went back to its first clip.
+- **Worked?** Not yet checked. Count the taps on assumed words, and the cards still marked too hard.
+
 ### F2 — Two new things in one clip (2026-12-24)
 - **Card:** una madre · "jugando al abogado del diablo, por ejemplo, no sé si conozcas una madre que se llama Kigo o Parkimóvil" · ¿Un México Cashless?, 28:28
 - **You said:** too hard; you'd never heard *abogado del diablo*, so the clip has more than one new thing.

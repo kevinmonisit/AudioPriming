@@ -10,7 +10,7 @@ const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStor
 const set = () => ({ size: 5, goal: 15, deck: '1.2 Audio Sentence Mining::Podcast cards', listen: false, paused: {}, ...S.settings.main });
 const st = c => S.cards[c.id] || {}, lv = c => st(c).lv || c.lv, by = id => CARDS.find(c => c.id === id);
 const paused = c => set().paused[c.show] || set().paused[c.ep];
-const held = c => !st(c).v && (c.hold || (c.after && !st(by(c.after)).v && `it comes after \u201c${by(c.after).item}\u201d`));   // a second new thing in the clip
+const held = c => !st(c).v && (c.hold || (st(c).hard?.length && 'you don\u2019t know: ' + st(c).hard.join(', ')) || (c.after && !st(by(c.after)).v && `it comes after \u201c${by(c.after).item}\u201d`));   // a second new thing in the clip
 const ranked = l => l.slice().sort((a, b) => lv(a) - lv(b) || a.rank - b.rank);
 
 // ---- saving: kept in this browser at once, then in the page's database
@@ -40,10 +40,11 @@ function cardHTML(c, solo) {
   return `<div class="card"><button id="play" aria-label="Play the clip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg><span class="w">${AnkiFile.wave(c)}<i class="hd"></i></span><span class="lab" id="lab">Play the clip</span></button>
   <div class="under"><button id="near">Hear before and after</button>${hide ? '' : `<span class="soft small" style="align-self:center">${esc(e.show.name)}, ${esc(e.name)}, ${esc(c.t)}</span>`}</div>
   ${hide ? '<button id="hid">Show the text</button>' : `<div class="txt">${c.scene ? `<p class="soft">${esc(c.scene)}</p>` : ''}<p class="line" lang="es">${c.text.map(([w, h]) => h ? `<mark>${esc(w)}</mark>` : esc(w)).join(' ').replace(/<\/mark> <mark>/g, ' ')}</p>
-  <p class="mean"><b lang="es">${esc(c.item)}</b>: ${esc(c.mean)}</p><p class="soft">${esc(c.en)}</p>${c.note ? `<p class="nt">${esc(c.note)}</p>` : ''}${c.have ? `<p class="nt">You have: ${esc(c.have)}</p>` : ''}${c.also ? `<p class="soft">Also in this clip: ${esc(c.also)}</p>` : ''}</div>
+  <p class="mean"><b lang="es">${esc(c.item)}</b>: ${esc(c.mean)}</p><p class="soft">${esc(c.en)}</p>${c.note ? `<p class="nt">${esc(c.note)}</p>` : ''}${c.have ? `<p class="nt">You have: ${esc(c.have)}</p>` : ''}</div>
+  ${c.hold ? '' : `<p class="soft small as">${c.second?.length ? `Also new in this clip: ${esc(c.second.join(', '))}.` : c.assume?.length ? 'i+1: everything else is on your cards, or Claude assumed you know it. Tap any you don\u2019t:' : 'i+1: everything else in this clip is on your cards.'}</p>${c.second?.length ? '' : `<div class="seg" style="margin-top:6px">${(c.assume || []).map(([w, m]) => `<button class="mini" data-as="${esc(w)}" data-hm="${esc(m)}" aria-pressed="${!!s.hard?.includes(w)}"><span lang="es">${esc(w)}</span> <span class="soft">${esc(m)}</span></button>`).join('')}</div>`}`}
   ${c.ear.length ? `<div class="ask"><p>The transcript is unclear here. What do you hear?</p><div>${c.ear.map(x => `<button data-ear="${esc(x)}" aria-pressed="${s.heard === x}">${esc(x)}</button>`).join('')}</div></div>` : ''}
   <details><summary>Why is it ranked here? <span class="soft">Level ${lv(c)}, ${LEVEL[lv(c)]}</span></summary><p>${esc(c.why)}${c.sure || s.lv ? '' : ' <span class="soft">(Claude isn\u2019t sure.)</span>'}</p><p class="soft small">Level ${lv(c)} means ${OFTEN[lv(c)]}. Inside a level, expressions go before single words, and easier clips first.</p><div class="lv">${[1, 2, 3, 4].map(n => `<button data-lv="${n}" aria-pressed="${lv(c) === n}">${n} ${LEVEL[n]}</button>`).join('')}</div></details>`}
-  ${held(c) ? `<p class="ask">On hold: ${c.hold ? `there\u2019s a second thing here you may not know (${esc(c.hold)}). It comes back with a clearer clip, or once you know that.` : esc(held(c)) + '.'} You can still decide on it now.</p>` : ''}
+  ${held(c) ? `<p class="ask">On hold: ${c.hold ? `this clip has a second new thing (${esc(c.hold)}). It comes back with a clearer clip, or once you know that.` : esc(held(c)) + '.'} You can still decide on it now.</p>` : ''}
   ${s.filed ? '<p class="ask">This card is already in an Anki file. If you reject it here, delete it in Anki yourself as well.</p>' : ''}
   <div class="dec"><button class="main" data-v="keep" aria-pressed="${s.v === 'keep'}">Keep</button><button data-v="bury" aria-pressed="${s.v === 'bury'}" title="Good line, but the audio is too hard for now">Bury</button></div>
   <p class="why">Or reject it, because:</p><div class="rej">${WHY.map(w => `<button data-v="${w[0]}" aria-pressed="${s.v === w[0]}" title="${w[2]}">${w[1]}</button>`).join('')}</div>
@@ -165,6 +166,10 @@ $('view').addEventListener('click', e => {
   if (b.id === 'play') play(c); else if (b.id === 'near') play(c, 'ctx'); else if (b.id === 'hid') { revealed = true; const n = $('note').value; store('-n' + c.id, n || null); render() }
   else if (d.v) { choose(c, d.v) }
   else if (d.ear) { setCard(c, { heard: d.ear }); b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)) }
+  else if (d.as) {                         // "I don't know this": the clip isn't i+1 for you
+    const on = !st(c).hard?.includes(d.as), h = new Set(st(c).hard || []); on ? h.add(d.as) : h.delete(d.as); setCard(c, { hard: [...h] });
+    put('words', 'mine-' + slug(d.as), { item: d.as, mean: d.hm, line: c.text.map(x => x[0]).join(' '), from: c.id, do: on ? 'want' : '', at: new Date().toISOString() });
+    if (on && !st(c).v && page === 'send') { const i = at; batch = null; start(); const n = batch.findIndex((id, k) => k >= i && !st(by(id)).v); if (n >= 0) at = n; if (batch[at]) fresh(by(batch[at])); sendPage(); scrollTo(0, 0); say(`\u201c${d.as}\u201d joined your list, and that card is on hold. Here\u2019s another one.`) } else render() }
   else if (d.hw) { const on = b.getAttribute('aria-pressed') !== 'true', h = new Set(st(c).hard || []); on ? h.add(d.hw) : h.delete(d.hw); b.setAttribute('aria-pressed', on); setCard(c, { hard: [...h] }); put('words', 'mine-' + slug(d.hw), { item: d.hw, mean: d.hm || '', line: c.text.map(x => x[0]).join(' '), from: c.id, do: on ? 'want' : '', at: new Date().toISOString() }) }
   else if (d.lv) { setCard(c, { lv: +d.lv }); store('-n' + c.id, $('note').value || null); render(); const t = document.querySelector('details'); if (t) t.open = true }
   else if (d.at) move(+d.at); else if (b.id === 'back') move(at - 1); else if (b.id === 'skip') move(at + 1); else if (b.id === 'go') send();

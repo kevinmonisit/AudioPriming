@@ -140,7 +140,7 @@ Clear speech by one or two people works best. Many voices at once works worst.
 ## What makes a good card
 
 1. **One idea.** With its context line, it makes sense as a thought. A clip can be part of a sentence, a whole one, or run across several lines.
-2. **One new thing,** always (D45). A second one is only fine if it's a name, looks like English with the same meaning, or has its own card that comes first. Otherwise the clip is cut shorter, another line is used, or the card goes **on hold** until you know the other word.
+2. **i+1: one new thing, always** (D45). This counts single words **and** multi-word expressions. Everything else in the clip has to be on one of your cards, in that meaning. Otherwise the clip is cut shorter, another line is used, the other word's own card comes first, or this card goes **on hold**. Basic words without a card (*medicina*, *flor*) are shown on the card as assumptions; one tap says you don't know it.
 3. **It shows the meaning,** or the context line fills the gap.
 4. **It sounds clean:** starts and ends in real silence. One speaker is preferred.
 5. **One active card per meaning.** *Banda* = people and *banda* = stripe are different things.
@@ -186,7 +186,7 @@ Starts from the transcript in part 1. Scripts and instructions: [tools/episode](
 
 ### 4. Find the clip
 - Pauses are measured in the audio before anything is picked. In tests this doubled the usable clips (8 to 16, and 11 to 22, out of 40). The price: some good idioms have no clean clip.
-- Every stretch between two pauses around the new item is tried (2–24 words, 0.9–10 seconds) and scored: sentence-like start and end, 5–16 words, no other new item, one speaker, no broken-off words, no laughter. Claude may go a little longer when the explanation comes right after.
+- Every stretch between two pauses around the new item is tried (2–24 words, 0.9–10 seconds) and scored: sentence-like start and end, 5–16 words, no other new word or expression (a hard rule, checked for every word in the clip), one speaker, no broken-off words, no laughter. Claude may go a little longer when the explanation comes right after.
 - Claude picks the one that makes sense alone. **No good clip: the item goes on the waiting list,** with the reason. Eight are waiting from the first episode.
 - **Limits:** code can't hear people talking over each other, and 5 of the 42 clips have two speakers. It finds few pauses under music, and Radio Ambulante has music under 41% of its speech. It doesn't measure speed yet; it should, so that Bury can lead to slower clips.
 - Clean clips are easier than real speech. If you follow the cards but not the episodes, let faster ones in.

@@ -6093,30 +6093,30 @@
    "id": "write-one-new",
    "parent": "write-card",
    "order": 3,
-   "title": "One new thing per card",
+   "title": "i+1: one new thing",
    "status": "working",
-   "say": "A clip with a second word or phrase you don't know isn't offered.",
+   "say": "Every clip has exactly one thing you don't know, counting single words and expressions alike.",
    "how": [
-    "A second new thing is only fine if it's a name, looks like English with the same meaning, or has its own card that comes first.",
-    "Otherwise the clip is cut shorter, or another line is used.",
-    "If neither works, the card goes on hold until you know the other word."
+    "Every word and every expression in the clip is checked against your cards, by meaning.",
+    "If a second one is new, the clip is cut shorter, another line is used, or the other word's card comes first.",
+    "If none of that works, the card goes on hold and says why.",
+    "Basic words without a card, like *medicina*, are shown on the card as assumptions. One tap says you don't know it."
    ],
    "example": "*Una madre* first came with *jugando al abogado del diablo*, two new things at once. Its new clip is *que decía ado.com.mx, decía otra madre*.",
    "decisions": [
     {
      "id": "D45",
      "date": "Dec 24",
-     "chose": "One new thing per clip is a hard rule.",
-     "why": "You marked *una madre* too hard, because you'd never heard *abogado del diablo*.",
-     "instead": "Taking points off for a second new thing, and explaining it on the card."
+     "chose": "Every card is i+1, counting words and expressions, with no exceptions.",
+     "why": "You said so, after *abogado del diablo* made *una madre* too hard.",
+     "instead": "Taking points off for a second new thing, or letting it through because it looks easy to guess."
     }
    ],
    "tried": [
-    "About 20 of the first 42 cards contain another item from the same episode's new list.",
-    "The blind check noted a second hard word on about 16 cards. Some of those you do know, like *varo* and *feria*."
+    "Of the 39 cards you hadn't decided on, 24 passed, 12 went on hold and 3 wait for another card."
    ],
    "open": [
-    "It relies on the list of what you know. A word we wrongly think you know can still slip in, and Too hard is how you say so."
+    "It relies on the list of what you know. A word on a card you've forgotten can still slip in, and Too hard is how you say so."
    ],
    "source": [
     "PLAN.md",
@@ -7498,7 +7498,7 @@
  "decisions": [
   {
    "id": "D45",
-   "t": "One new thing per clip is a hard rule",
+   "t": "Every card is i+1, counting words and expressions",
    "date": "Dec 24",
    "st": "current",
    "at": "write-one-new"

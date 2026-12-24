@@ -12,7 +12,7 @@ What Claude follows when it writes a card. A rule names where it came from.
 **From the first 42 cards**
 6. A similar form is its own card: *y cacho* and *y cachito* stay separate. The card just notes "you have: y cachito" ([F1](../FEEDBACK.md), D44).
 7. Every card has a line on what they're talking about, unless the clip explains itself.
-8. **One new thing per clip, no exceptions** ([F2](../FEEDBACK.md), D45). Check every other word and phrase against the known list. A second new one is only fine if it's a name, looks like English with the same meaning, or has its own card that comes first. Otherwise: cut it shorter, find another line, or put the card on hold. Don't explain words you already have on a card.
+8. **i+1: one new thing per clip, counting single words and multi-word expressions alike** ([F3](../FEEDBACK.md), D45). Run `tools/episode/iplus1.py` before writing. Every other word and expression has to be on one of your cards, in that meaning. "Easy to guess" doesn't count. If one isn't: cut the clip shorter, find another line, let its own card come first, or put this card on hold. Basic words without a card are listed on the card as assumptions, never hidden.
 9. If a word may be misheard, the card asks what you hear before anything else.
 10. If Claude isn't sure of a slang meaning, it looks it up, or says it isn't sure.
 

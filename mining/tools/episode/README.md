@@ -14,6 +14,7 @@ Run everything from `work/<slug>/cards/`:
 | 4 | Choose and group what's new | Claude | `pick.py` (**this episode's list**; write a new one each time). Anything not placed lands in "probably know", so nothing disappears |
 | 5 | Measure the pauses | code | `silence.py` |
 | 6 | Find every clip that starts and ends at a pause, scored | code | `spans.py` |
+| 6b | **i+1 check:** every word and expression in the clip against the known list | code lists them, Claude judges the meanings | `iplus1.py`; `site_data.py` stops if a clip has a second new thing |
 | 7 | Pick clips, write the cards | Claude | `cards.py` (**this episode's cards**) |
 | 8 | Check the meanings blind | a fresh Opus | [blind_check.md](blind_check.md) |
 | 9 | Cut the audio | code | `cut.py` |

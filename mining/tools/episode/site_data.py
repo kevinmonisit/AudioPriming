@@ -7,9 +7,6 @@ C={c['id']:c for c in json.load(open('cards.json'))}; BL={}
 for l in open('blind_out.jsonl'):
     if l.strip(): r=json.loads(l); BL[r['id']]=r
 FIX={'Viene':'viene','Viene,':'viene,','Parquímovil.':'Parkimóvil.'}
-c=C['c39']; c['s']=5144; c['en']='...who are getting pure cash, and in the end they don\'t really know how much money they\'re pocketing.'
-T=[[IT[k]['text'].strip(),int(IT[k]['text'].strip()=='clavando.' or (IT[k]['text'].strip()=='se' and k>5155))] for k in range(c['s'],c['e']+1) if IT[k]['type']=='word']; c['text']=T
-c['before']=' '.join(IT[k]['text'].strip() for k in range(5130,5144) if IT[k]['type']=='word')
 # ---- Dec 24, after "makes this more than i+1" (feedback F2)
 def recut(i,s0,e0,en,hl):
     c=C[i]; c['s'],c['e'],c['en']=s0,e0,en; c['text']=[[FIX.get(x,x),int(k in hl)] for k in range(s0,e0+1) if IT[k]['type']=='word' for x in [IT[k]['text'].strip()]]
@@ -19,10 +16,15 @@ recut('c41',1279,1285,"...I was spaced out, I didn't even notice.",{1279,1280,12
 C['c43']=dict(C['c35'],id='c43'); recut('c43',1361,1366,"...that it said... not ado.com.mx, it said some other thing.",{1365,1366})
 C['c43'].update(mean='a thing, whatever thing',note='Vulgar, but heard all the time. Otra madre = some other thing.',scene='He bought a bus ticket on a fake website and didn\'t notice the address. ADO is a real bus company.',ear=[])
 END={'c43':531.845}            # no pause here, but the word fades out fully before the other host speaks
-RE={'c39','c14','c41','c43'}
+RE={'c14','c41','c43','c13','c12'}
+recut('c13',2310,2321,"As a kid I didn't like it, and now, as an adult, it's like...",{2310,2311})
+recut('c12',1712,1723,"I mean, there are already some events that are, like, a given.",{1722,1723})
+C['c12']['scene']='About Day of the Dead events that happen every year.'
+C['c12']['note']='It always happens; nobody has to ask.'
 # a second new thing that isn't a name, doesn't look like English and isn't on one of your cards
-HOLD={'c35':'jugar al abogado del diablo = to play devil\'s advocate','c08':'bienestar = welfare','c23':'un chingo de = a ton of (vulgar)','c27':'chingado (before a noun) = damn','c36':'ser un pedo = to be a hassle; ¡puta! = damn!','c38':'una feria = some money'}
-AFTER={'c37':'c22','c31':'c22','c21':'c22','c11':'c16'}   # the second new word has a card of its own, which comes first
+HOLD={'c35':"jugar al abogado del diablo = to play devil's advocate",'c08':'(pensión del) bienestar = welfare (pension)','c10':'aplicar una ley = to enforce a law','c17':'o bueno = or rather (correcting yourself)','c23':'un chingo de = a ton of (vulgar); billete = bill',
+'c27':'chingado (before a noun) = damn; el tag = toll tag','c29':'el tag = toll tag; reflejar = to show up','c30':'así como que = sort of like','c31':'ve y pídele = go and ask him','c32':'terminal = card reader; asegurarse de que = to make sure','c34':'qué va a pasar con = what will become of','c36':'ser un pedo = to be a hassle; ¡puta! = damn!','c42':'ahora sí que = well, as they say'}
+AFTER={'c37':'c22','c21':'c22','c11':'c16'}   # the second new word has a card of its own, which comes first
 C['c03']['scene']='One host asks what happens if he makes a meme making fun of a politician.'
 C['c07']['scene']='About online scams. "Se cae" here means people fall for it.'
 C['c21']['scene']='About Day of the Dead traditions, and one more that is disappearing: paying in cash.' if 'efectivo' in C['c21']['en'] else C['c21']['scene']
@@ -30,6 +32,26 @@ C['c25']['scene']='The friend who keeps all his money in cash, if cash disappear
 C['c34']['scene']='About the men who help you park for a tip. How would he get paid without cash?'
 C['c16']['scene']='About what the Day of the Dead altar is for.'
 out=[]; jobs=[]
+# ---- i+1: every other word AND expression in the clip, against your cards (feedback F3)
+import iplus1 as I
+NEW={I.canon(k) for _,rr in __import__('pick').GROUPS for x in rr for k in x['keys']}
+SMALL={'no','sí','si','y pues','pues sí','muy','otro','para + infinitivo'}; HAVE={'neta'}     # neta: on your cards as "la neta" and "es neta"
+# on a card of yours, but with another meaning than here: shown as assumed too
+OTHER={'c06':[['agarrar','to catch someone; your card: to grab']],'c13':[['ahorita','now; your card: in a little while']],'c15':[['ahí','just (softens it); your card: there']],'c28':[['traer','to have on you; your card: to bring'],['pues','well, so; your card: because']],
+'c12':[['pues','well, so; your card: because']],'c16':[['pues','well, so; your card: because']],'c19':[['pues','well, so; your card: because']]}
+BAD=[]; DECIDED={'c01','c02','c03'}    # you decided on these before the check existed
+AFTEROK={'c37':{'efectivo','en efectivo'},'c21':{'efectivo'},'c11':{'megaofrenda','ofrenda'}}
+def check(i,c):
+    word=[k for k in range(c['s'],c['e']+1) if IT[k]['type']=='word']; tg={k for k,(w,h) in zip(word,c['text']) if h}; assume=[]; second=[]
+    for (n,t),v in I.inside(c['s'],c['e']).items():
+        if t=='skip' or all(set(p)&tg for p in v) or I.known(n) or n in HAVE: continue
+        m=next(m for p,m in v.items() if not set(p)&tg)
+        if n in NEW: second.append(n)
+        elif n not in SMALL: assume.append([n,m.split(' (')[0][:50]])
+    # an expression made of listed words: show the expression, not both
+    assume=[a for a in assume if not any(a[0]!=b[0] and re.search(r'(^| )'+re.escape(a[0])+r'( |$)',b[0]) for b in assume)]
+    if second and i not in HOLD and i not in DECIDED: (BAD.append((i,c['item'],second)) if i not in AFTER or set(second)-AFTEROK[i] else None)
+    return dict(assume=assume+OTHER.get(i,[]),second=[] if i not in DECIDED else sorted(set(second)))
 ALL=json.load(open('items.json')); import cards as CC0
 ITEM={f'c{n:02d}':int(l.split('|')[0]) for n,l in enumerate(CC0.C.split('\n'),1)}; ITEM['c43']=ITEM['c35']
 def others(a,b,me): return list(dict.fromkeys((it['show'],it['mean']) for n,it in enumerate(ALL) if n!=me and it['show']!='otra madre' for w in it['occ'].values() if w and a<=min(w) and max(w)<=b))
@@ -46,7 +68,9 @@ for l in R.split('\n'):
     words=[t for t in IT[c['s']:c['e']+1] if t['type']=='word']; assert len(words)==len(c['text']),(i,len(words),len(c['text']))
     D=t1-t0; m=[[round(max(0,(t['start']-t0)/D),3),round(min(1,(t['end']-t0)/D),3)] for t,(w,h) in zip(words,c['text']) if h]
     broken=any('--' in w or w.endswith('-') for w,_ in c['text']); sp=len({t['speaker_id'] for t in words})
-    out.append(dict(id=i,item=c['item'],mean=c['mean'],en=c['en'],note=c['note'],scene=c['scene'],ear=c['ear'],text=c['text'],t=c['t'] if i not in RE else f'{int(t0)//60}:{int(t0)%60:02d}',d=round(D,1),lv=int(lv[0]),sure='?' not in lv,why=why,kind=kind,v=int(bool(v)),topic=topic,have='' if 'may be' in have else have,also=also,alone=BL.get(i,{}).get('clip_alone',''),easy=round((sp>1)*4+(D>6)*2+broken*1+bool(also)*1.5+D/10,2),sp=sp,wave=[int(round(float(p)*100)) for p in pk],mark=m,hold=HOLD.get(i,''),after=AFTER.get(i,''),more=[[n,m] for n,m in others(c['s'],c['e'],ITEM[i])],show='nht',ep='nht-cashless',from_=round(t0,3),to=round(t1,3)))
+    out.append(dict(id=i,item=c['item'],mean=c['mean'],en=c['en'],note=c['note'],scene=c['scene'],ear=c['ear'],text=c['text'],t=c['t'] if i not in RE else f'{int(t0)//60}:{int(t0)%60:02d}',d=round(D,1),lv=int(lv[0]),sure='?' not in lv,why=why,kind=kind,v=int(bool(v)),topic=topic,have='' if 'may be' in have else have,also=also,alone=BL.get(i,{}).get('clip_alone',''),easy=round((sp>1)*4+(D>6)*2+broken*1+bool(also)*1.5+D/10,2),sp=sp,wave=[int(round(float(p)*100)) for p in pk],mark=m,hold=HOLD.get(i,''),after=AFTER.get(i,''),more=[[n,m] for n,m in others(c['s'],c['e'],ITEM[i])],**check(i,c),show='nht',ep='nht-cashless',from_=round(t0,3),to=round(t1,3)))
+for b in BAD: print('NOT i+1:',b)
+if BAD: raise SystemExit(1)
 with cf.ThreadPoolExecutor(4) as ex: list(ex.map(lambda j:subprocess.run(j,check=True),jobs))
 # order: level, expression first, easier clip, then variety
 left=sorted(out,key=lambda c:(c['lv'],c['kind']!='e',c['easy'])); order=[]
