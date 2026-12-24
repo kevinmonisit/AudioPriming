@@ -27,3 +27,15 @@ Order cards with [prompts/ranking.md](../../prompts/ranking.md). After each batc
 **Written fresh for each episode:** the word list, the chosen clips and the cards themselves are typed into `pick.py`, `cards.py` and the fix maps in `cut.py`. That is what "works by hand" means.
 
 **Known limits of the clip finder:** it uses one fixed loudness limit, so it will find few pauses under music. It can't hear people talking over each other, and it only takes points off for a second speaker. Speed isn't used to pick a clip yet, only to sort the finished cards (`speed.py`).
+
+## From the second episode on (Dec 24: *Loco México Mágico*, Mextalki #192)
+
+The same steps, with less typed by hand. Each episode has a folder with its own `pick.py` (new items) and `mycards.py` (cards): `2026-12-24-loco`, `2026-12-24-mex`.
+
+1. `prep.py`, readers, `check.py`, `silence.py` as above.
+2. `compare.py` lists what's on a card and what isn't.
+3. `clips.py` finds clips for each item and shows every other new thing in them. `review.py` does the same for the finished cards.
+4. A blind check by a fresh Opus.
+5. `add_episode.py <folder>` cuts the clips; `merge_shows.py` puts all shows in one ranked line, with no more than two in a row from one show where a level allows it.
+
+**Audio for a YouTube show:** look for its podcast feed first. Mextalki's feed file matched the YouTube transcript to within 0.06 s.
