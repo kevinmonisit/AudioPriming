@@ -12,21 +12,21 @@ c10|3|The usual slang for jail, when jail comes up.|e||law||
 c11|2|A very common way to say "put effort in".|e|v|dead||megaofrenda = a giant altar
 c12|3|Heard now and then for "a given".|e||dead|cajón = drawer|
 c13|2|How people say "when I was a kid".|e||dead|morro = kid|
-c14|1|"Está padre" is heard every day.|w||dead||se difunde = it gets spread
+c14|1|"Está padre" is heard every day.|w||dead||
 c15|2|Friends say it a lot about food and drink.|w|v|dead|chingarse a alguien = to screw someone over|
-c16|3|Everyone knows it, but mostly around November.|w||dead||los difuntos = the dead
-c17|2|A common way to say someone went too far.|e||dead||la neta = the truth, honestly
+c16|3|Everyone knows it, but mostly around November.|w||dead||
+c17|2|A common way to say someone went too far.|e||dead||
 c18|2|Heard most weeks for taking something on.|w||dead|aventarse = to jump in|
 c19|4|One flower, one season.|w||dead||
-c20|3|Useful, not daily.|e||dead||mamadas = nonsense (vulgar)
+c20|3|Useful, not daily.|e||dead||
 c21|4|This pattern is hard to spot and not that frequent.|e||dead||
 c22|1|You need it every time you pay.|w||money||
 c23|4|Only when someone talks about piles of cash.|w||money||un chingo de = a ton of (vulgar)
-c24|1|Heard every day among friends.|e|v|money|pedo = problem|la neta = honestly
+c24|1|Heard every day among friends.|e|v|money|pedo = problem|
 c25|1|Said constantly when something goes wrong.|e|v|money|chingarse = to screw over|
-c26|1|Closes stories all the time.|e||money||varos = pesos
+c26|1|Closes stories all the time.|e||money||
 c27|3|Said now and then before a story.|e||toll||el tag = toll tag; chingado = damn
-c28|3|Heard now and then for sheer luck.|e|v|toll||varos = pesos; traía = I had on me
+c28|3|Heard now and then for sheer luck.|e|v|toll||traía = I had on me
 c29|2|Phones, cards and toll tags make it common.|e||toll||el tag = toll tag
 c30|2|Needed whenever someone is in the way.|w||toll|quitar = to remove|
 c31|2|The everyday short form of policía.|w||toll||
@@ -34,10 +34,11 @@ c32|3?|Common for some speakers. In Argentina it means "for nothing".|e|v|money|
 c33|1?|Heard all the time in No Hay Tos; not yet in another show.|w||money||
 c34|3|Any city driver knows it, but only when parking comes up.|e||parking||
 c35|1|The word for any "thing" you can't name.|e|v|parking||abogado del diablo = devil's advocate
+c43|1|The word for any "thing" you can't name.|e|v|scam|una madre así = something like that|
 c36|2|Everyday word for anyone with a car.|w||parking||es el pedo = it's a hassle (vulgar)
 c37|2|Said most weeks when there's no choice.|e||money|no quedarle de otra = to have no other choice|
 c38|4|Slang you'd rarely hear with this meaning.|e||money|caer = to fall|una feria = some money
 c39|3|Heard now and then, about money or food someone kept.|w||money||
-c40|2|A friendly "man" among some speakers.|w||bye||sale = OK, all right
-c41|3?|Unsure what they say here, so unsure how common.|e|v|scam||varos = pesos
+c40|2|A friendly "man" among some speakers.|w||bye||
+c41|3?|Unsure what they say here, so unsure how common.|e|v|scam||
 c42|3?|Unsure what they say here.|e|v|bye||'''

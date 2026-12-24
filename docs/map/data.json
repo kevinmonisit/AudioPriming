@@ -6094,22 +6094,29 @@
    "parent": "write-card",
    "order": 3,
    "title": "One new thing per card",
-   "status": "open",
-   "say": "A card should hold one thing you don't know, but real speech often has two.",
+   "status": "working",
+   "say": "A clip with a second word or phrase you don't know isn't offered.",
    "how": [
-    "The rule: one new thing, as far as possible.",
-    "If a second one can't be avoided, the card explains it.",
-    "\"Too hard\" will let you tap the words you didn't know, and they join the new items."
+    "A second new thing is only fine if it's a name, looks like English with the same meaning, or has its own card that comes first.",
+    "Otherwise the clip is cut shorter, or another line is used.",
+    "If neither works, the card goes on hold until you know the other word."
    ],
-   "example": "*Una madre* (a thing): *jugando al abogado del diablo, por ejemplo, no sé si conozcas una madre que se llama Kigo*. Playing devil's advocate is new too.",
-   "decisions": [],
+   "example": "*Una madre* first came with *jugando al abogado del diablo*, two new things at once. Its new clip is *que decía ado.com.mx, decía otra madre*.",
+   "decisions": [
+    {
+     "id": "D45",
+     "date": "Dec 24",
+     "chose": "One new thing per clip is a hard rule.",
+     "why": "You marked *una madre* too hard, because you'd never heard *abogado del diablo*.",
+     "instead": "Taking points off for a second new thing, and explaining it on the card."
+    }
+   ],
    "tried": [
     "About 20 of the first 42 cards contain another item from the same episode's new list.",
     "The blind check noted a second hard word on about 16 cards. Some of those you do know, like *varo* and *feria*."
    ],
    "open": [
-    "One reviewer found no research comparing one unknown with two, so nobody knows how strict to be.",
-    "Clips with hard verb forms aren't avoided. That comes back if \"Too hard\" keeps being about grammar."
+    "It relies on the list of what you know. A word we wrongly think you know can still slip in, and Too hard is how you say so."
    ],
    "source": [
     "PLAN.md",
@@ -7489,6 +7496,13 @@
   }
  ],
  "decisions": [
+  {
+   "id": "D45",
+   "t": "One new thing per clip is a hard rule",
+   "date": "Dec 24",
+   "st": "current",
+   "at": "write-one-new"
+  },
   {
    "id": "D44",
    "t": "A similar form is its own item",

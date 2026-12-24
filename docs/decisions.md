@@ -318,3 +318,8 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **Decided:** *y cacho* and *y cachito* stay separate. Being close to a card you have never hides a new one.
 - **Why (inferred):** you'd rather see one card too many than miss a form you hear.
 - **Changes:** replaces Claude's plan to treat near matches as known. The new card only notes "you have: y cachito". The list of what you know still files *abrazote* under *abrazo*, but that no longer decides what gets offered.
+
+### D45 — One new thing per clip is a hard rule (Dec 24) · **current**
+- **Decided:** a clip with a second word or phrase you don't know isn't offered.
+- **Why:** you marked *una madre* too hard because the clip also had *abogado del diablo*, which you'd never heard.
+- **Changes:** before, a second new thing only cost points and got a line of explanation. Now the clip is cut shorter, another line is used, or the card goes on hold. The price: fewer cards per episode.

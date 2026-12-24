@@ -140,7 +140,7 @@ Clear speech by one or two people works best. Many voices at once works worst.
 ## What makes a good card
 
 1. **One idea.** With its context line, it makes sense as a thought. A clip can be part of a sentence, a whole one, or run across several lines.
-2. **One new thing,** as far as possible. In the first 42, about 20 also contain another word from the new list. If a second one can't be avoided, the card explains it.
+2. **One new thing,** always (D45). A second one is only fine if it's a name, looks like English with the same meaning, or has its own card that comes first. Otherwise the clip is cut shorter, another line is used, or the card goes **on hold** until you know the other word.
 3. **It shows the meaning,** or the context line fills the gap.
 4. **It sounds clean:** starts and ends in real silence. One speaker is preferred.
 5. **One active card per meaning.** *Banda* = people and *banda* = stripe are different things.
@@ -210,7 +210,7 @@ That's the website, part 4.
 - **Where they come from:** each show and how many of the 5 it gave. Tap a show to see its own ranked list. Until more shows are mined, all of them come from No Hay Tos.
 - **Each card in full:** play the clip, **hear about 10 seconds before and after**, the line, meaning, English, context, note, level.
 - **Why is this ranked here?** The level and the reason.
-- **Decide on each card:** Keep, Bury, or reject with a reason: bad cut, makes no sense alone, wrong meaning, transcription error, too easy, too hard, boring. A note is optional. "Too hard" lets you tap the words you didn't know, and they join your list. Cards you skip stay in the list.
+- **Decide on each card:** Keep, Bury, or reject with a reason: bad cut, makes no sense alone, wrong meaning, transcription error, too easy, too hard, boring. A note is optional. "Too hard" lets you tap the words or whole phrases you didn't know, and they join your list. Cards you skip stay in the list.
 - **What do you hear?** A garbled line asks this first, with the likely versions as buttons.
 - **Listen first:** hides the text until you ask for it.
 - **At least as fast as the grading page:** the next clip plays by itself, one tap decides, Skip, Back, a key for each of the nine choices and space to replay, starts where you left off, says whether it saved, and lets you copy your grades if saving fails.
@@ -226,6 +226,7 @@ That's the website, part 4.
 
 ### Cards
 - Every card and what happened to it: waiting, sent, buried, rejected and why, known.
+- **On hold:** cards whose clip has a second new thing, and what it is.
 - Lists: **probably know**, **waiting for a better clip** (and why), **buried**. Bring anything back.
 - Search, play, change your mind. If the card is already in Anki, the page tells you what to do there.
 

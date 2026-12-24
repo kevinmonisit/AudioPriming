@@ -10,6 +10,19 @@ FIX={'Viene':'viene','Viene,':'viene,','Parquímovil.':'Parkimóvil.'}
 c=C['c39']; c['s']=5144; c['en']='...who are getting pure cash, and in the end they don\'t really know how much money they\'re pocketing.'
 T=[[IT[k]['text'].strip(),int(IT[k]['text'].strip()=='clavando.' or (IT[k]['text'].strip()=='se' and k>5155))] for k in range(c['s'],c['e']+1) if IT[k]['type']=='word']; c['text']=T
 c['before']=' '.join(IT[k]['text'].strip() for k in range(5130,5144) if IT[k]['type']=='word')
+# ---- Dec 24, after "makes this more than i+1" (feedback F2)
+def recut(i,s0,e0,en,hl):
+    c=C[i]; c['s'],c['e'],c['en']=s0,e0,en; c['text']=[[FIX.get(x,x),int(k in hl)] for k in range(s0,e0+1) if IT[k]['type']=='word' for x in [IT[k]['text'].strip()]]
+    c['before']=' '.join(IT[k]['text'].strip() for k in range(s0-14,s0) if IT[k]['type']=='word')
+recut('c14',2596,2610,"Exactly, really colorful. And so, I mean, that's cool, because it also...",{2606,2607})
+recut('c41',1279,1285,"...I was spaced out, I didn't even notice.",{1279,1280,1281})
+C['c43']=dict(C['c35'],id='c43'); recut('c43',1361,1366,"...that it said... not ado.com.mx, it said some other thing.",{1365,1366})
+C['c43'].update(mean='a thing, whatever thing',note='Vulgar, but heard all the time. Otra madre = some other thing.',scene='He bought a bus ticket on a fake website and didn\'t notice the address. ADO is a real bus company.',ear=[])
+END={'c43':531.845}            # no pause here, but the word fades out fully before the other host speaks
+RE={'c39','c14','c41','c43'}
+# a second new thing that isn't a name, doesn't look like English and isn't on one of your cards
+HOLD={'c35':'jugar al abogado del diablo = to play devil\'s advocate','c08':'bienestar = welfare','c23':'un chingo de = a ton of (vulgar)','c27':'chingado (before a noun) = damn','c36':'ser un pedo = to be a hassle; ¡puta! = damn!','c38':'una feria = some money'}
+AFTER={'c37':'c22','c31':'c22','c21':'c22','c11':'c16'}   # the second new word has a card of its own, which comes first
 C['c03']['scene']='One host asks what happens if he makes a meme making fun of a politician.'
 C['c07']['scene']='About online scams. "Se cae" here means people fall for it.'
 C['c21']['scene']='About Day of the Dead traditions, and one more that is disappearing: paying in cash.' if 'efectivo' in C['c21']['en'] else C['c21']['scene']
@@ -17,12 +30,15 @@ C['c25']['scene']='The friend who keeps all his money in cash, if cash disappear
 C['c34']['scene']='About the men who help you park for a tip. How would he get paid without cash?'
 C['c16']['scene']='About what the Day of the Dead altar is for.'
 out=[]; jobs=[]
+ALL=json.load(open('items.json')); import cards as CC0
+ITEM={f'c{n:02d}':int(l.split('|')[0]) for n,l in enumerate(CC0.C.split('\n'),1)}; ITEM['c43']=ITEM['c35']
+def others(a,b,me): return list(dict.fromkeys((it['show'],it['mean']) for n,it in enumerate(ALL) if n!=me and it['show']!='otra madre' for w in it['occ'].values() if w and a<=min(w) and max(w)<=b))
 def dec(f,sr=16000): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(sr),'-f','s16le','-'],capture_output=True).stdout,np.int16)/32768
 for l in R.split('\n'):
-    i,lv,why,kind,v,topic,have,also=(l.split('|')+['']*8)[:8]; c=C[i]; a,b=P[c['s']-1],P[c['e']]
+    i,lv,why,kind,v,topic,have,also=(l.split('|')+['']*8)[:8]; c=C[i]; a=P[c['s']-1]; b=P.get(c['e']) or dict(to=END[i],**{'from':END[i]-.18})
     t0=max(a['from'],a['to']-0.12); t1=min(b['to'],b['from']+0.18)
     f=O+f'audio/{i}.mp3'
-    if i=='c39': subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{t0:.3f}','-t',f'{t1-t0:.3f}','-i',W+'full.mp3','-ac','1','-af',f'loudnorm=I=-17:TP=-1.5,afade=t=in:d=0.02,afade=t=out:st={t1-t0-0.05:.3f}:d=0.05','-ar','44100','-b:a','96k',f],check=True)
+    if i in RE: subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{t0:.3f}','-t',f'{t1-t0:.3f}','-i',W+'full.mp3','-ac','1','-af',f'loudnorm=I=-17:TP=-1.5,afade=t=in:d=0.02,afade=t=out:st={t1-t0-0.05:.3f}:d=0.05','-ar','44100','-b:a','96k',f],check=True)
     else: shutil.copy(f'grade/audio/{i}.mp3',f)
     jobs.append(['ffmpeg','-v','error','-y','-ss',f'{max(0,t0-10):.3f}','-t',f'{t1-max(0,t0-10)+10:.3f}','-i',W+'full.mp3','-ac','1','-af','loudnorm=I=-17:TP=-1.5','-ar','44100','-b:a','64k',O+f'ctx/{i}.mp3'])
     x=dec(f); n=96; k=len(x)//n; pk=np.array([np.sqrt((x[j*k:(j+1)*k]**2).mean()) for j in range(n)]); pk=(pk/pk.max())**.7
@@ -30,7 +46,7 @@ for l in R.split('\n'):
     words=[t for t in IT[c['s']:c['e']+1] if t['type']=='word']; assert len(words)==len(c['text']),(i,len(words),len(c['text']))
     D=t1-t0; m=[[round(max(0,(t['start']-t0)/D),3),round(min(1,(t['end']-t0)/D),3)] for t,(w,h) in zip(words,c['text']) if h]
     broken=any('--' in w or w.endswith('-') for w,_ in c['text']); sp=len({t['speaker_id'] for t in words})
-    out.append(dict(id=i,item=c['item'],mean=c['mean'],en=c['en'],note=c['note'],scene=c['scene'],ear=c['ear'],text=c['text'],t=c['t'] if i!='c39' else f'{int(t0)//60}:{int(t0)%60:02d}',d=round(D,1),lv=int(lv[0]),sure='?' not in lv,why=why,kind=kind,v=int(bool(v)),topic=topic,have='' if 'may be' in have else have,also=also,alone=BL[i]['clip_alone'],easy=round((sp>1)*4+(D>6)*2+broken*1+bool(also)*1.5+D/10,2),sp=sp,wave=[int(round(float(p)*100)) for p in pk],mark=m,show='nht',ep='nht-cashless',from_=round(t0,3),to=round(t1,3)))
+    out.append(dict(id=i,item=c['item'],mean=c['mean'],en=c['en'],note=c['note'],scene=c['scene'],ear=c['ear'],text=c['text'],t=c['t'] if i not in RE else f'{int(t0)//60}:{int(t0)%60:02d}',d=round(D,1),lv=int(lv[0]),sure='?' not in lv,why=why,kind=kind,v=int(bool(v)),topic=topic,have='' if 'may be' in have else have,also=also,alone=BL.get(i,{}).get('clip_alone',''),easy=round((sp>1)*4+(D>6)*2+broken*1+bool(also)*1.5+D/10,2),sp=sp,wave=[int(round(float(p)*100)) for p in pk],mark=m,hold=HOLD.get(i,''),after=AFTER.get(i,''),more=[[n,m] for n,m in others(c['s'],c['e'],ITEM[i])],show='nht',ep='nht-cashless',from_=round(t0,3),to=round(t1,3)))
 with cf.ThreadPoolExecutor(4) as ex: list(ex.map(lambda j:subprocess.run(j,check=True),jobs))
 # order: level, expression first, easier clip, then variety
 left=sorted(out,key=lambda c:(c['lv'],c['kind']!='e',c['easy'])); order=[]

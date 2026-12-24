@@ -10,6 +10,7 @@ const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStor
 const set = () => ({ size: 5, goal: 15, deck: '1.2 Audio Sentence Mining::Podcast cards', listen: false, paused: {}, ...S.settings.main });
 const st = c => S.cards[c.id] || {}, lv = c => st(c).lv || c.lv, by = id => CARDS.find(c => c.id === id);
 const paused = c => set().paused[c.show] || set().paused[c.ep];
+const held = c => !st(c).v && (c.hold || (c.after && !st(by(c.after)).v && `it comes after \u201c${by(c.after).item}\u201d`));   // a second new thing in the clip
 const ranked = l => l.slice().sort((a, b) => lv(a) - lv(b) || a.rank - b.rank);
 
 // ---- saving: kept in this browser at once, then in the page's database
@@ -42,10 +43,11 @@ function cardHTML(c, solo) {
   <p class="mean"><b lang="es">${esc(c.item)}</b>: ${esc(c.mean)}</p><p class="soft">${esc(c.en)}</p>${c.note ? `<p class="nt">${esc(c.note)}</p>` : ''}${c.have ? `<p class="nt">You have: ${esc(c.have)}</p>` : ''}${c.also ? `<p class="soft">Also in this clip: ${esc(c.also)}</p>` : ''}</div>
   ${c.ear.length ? `<div class="ask"><p>The transcript is unclear here. What do you hear?</p><div>${c.ear.map(x => `<button data-ear="${esc(x)}" aria-pressed="${s.heard === x}">${esc(x)}</button>`).join('')}</div></div>` : ''}
   <details><summary>Why is it ranked here? <span class="soft">Level ${lv(c)}, ${LEVEL[lv(c)]}</span></summary><p>${esc(c.why)}${c.sure || s.lv ? '' : ' <span class="soft">(Claude isn\u2019t sure.)</span>'}</p><p class="soft small">Level ${lv(c)} means ${OFTEN[lv(c)]}. Inside a level, expressions go before single words, and easier clips first.</p><div class="lv">${[1, 2, 3, 4].map(n => `<button data-lv="${n}" aria-pressed="${lv(c) === n}">${n} ${LEVEL[n]}</button>`).join('')}</div></details>`}
+  ${held(c) ? `<p class="ask">On hold: ${c.hold ? `there\u2019s a second thing here you may not know (${esc(c.hold)}). It comes back with a clearer clip, or once you know that.` : esc(held(c)) + '.'} You can still decide on it now.</p>` : ''}
   ${s.filed ? '<p class="ask">This card is already in an Anki file. If you reject it here, delete it in Anki yourself as well.</p>' : ''}
   <div class="dec"><button class="main" data-v="keep" aria-pressed="${s.v === 'keep'}">Keep</button><button data-v="bury" aria-pressed="${s.v === 'bury'}" title="Good line, but the audio is too hard for now">Bury</button></div>
   <p class="why">Or reject it, because:</p><div class="rej">${WHY.map(w => `<button data-v="${w[0]}" aria-pressed="${s.v === w[0]}" title="${w[2]}">${w[1]}</button>`).join('')}</div>
-  <div class="ask" id="hard" ${s.v === 'hard' ? '' : 'hidden'}><p>Which words didn\u2019t you know? They join your list.</p><div>${c.text.map(([w], n) => ({ w: w.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, ''), n })).filter(x => x.w).map(x => `<button data-hw="${esc(x.w)}" aria-pressed="${!!s.hard?.includes(x.w)}" lang="es">${esc(x.w)}</button>`).join('')}</div></div>
+  <div class="ask" id="hard" ${s.v === 'hard' ? '' : 'hidden'}><p>What didn\u2019t you know? It joins your list.</p><div>${(c.more || []).map(([w, m]) => `<button data-hw="${esc(w)}" data-hm="${esc(m)}" aria-pressed="${!!s.hard?.includes(w)}"><span lang="es">${esc(w)}</span></button>`).join('')}${c.text.map(([w], n) => ({ w: w.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, ''), n })).filter(x => x.w).map(x => `<button data-hw="${esc(x.w)}" aria-pressed="${!!s.hard?.includes(x.w)}" lang="es">${esc(x.w)}</button>`).join('')}</div></div>
   <input id="note" placeholder="Add a note (optional)" aria-label="Add a note" maxlength="500" value="${esc(store('-n' + c.id) ?? s.note ?? '')}">
   <div class="nav">${solo ? '<button id="tolist">Back to the list</button>' : `<button id="back" ${at ? '' : 'disabled'}>Back</button><button id="skip">${s.v ? 'Next' : 'Skip'}</button>`}</div></div>`;
 }
@@ -58,7 +60,7 @@ function fresh(c) { revealed = !set().listen || !!st(c).v; plays = near = 0; t0 
 
 // ---- Send
 function start() {                         // decided but not sent yet, then the best of the rest
-  const left = CARDS.filter(c => !st(c).batch), done = left.filter(c => st(c).v), rest = ranked(left.filter(c => !st(c).v && !paused(c))).sort((a, b) => (st(a).skip || 0) - (st(b).skip || 0));
+  const left = CARDS.filter(c => !st(c).batch), done = left.filter(c => st(c).v), rest = ranked(left.filter(c => !st(c).v && !held(c) && !paused(c))).sort((a, b) => (st(a).skip || 0) - (st(b).skip || 0));
   batch = [...ranked(done), ...rest.slice(0, Math.max(0, set().size - done.length))].map(c => c.id); at = batch.findIndex(id => !st(by(id)).v); if (at < 0) at = batch.length;
 }
 const monday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime() };
@@ -70,9 +72,9 @@ function sendPage(sound) {
   const week = Object.values(S.batches).filter(b => new Date(b.at) >= monday()).reduce((n, b) => n + (b.kept?.length || 0), 0);
   let body;
   if (!B.length) {
-    const wait = CARDS.filter(c => !st(c).batch && !st(c).v), un = WORDS.unmade?.length || 0;
+    const wait = CARDS.filter(c => !st(c).batch && !st(c).v && !held(c)), on = CARDS.filter(held).length, un = WORDS.unmade?.length || 0;
     body = wait.length ? `<h2>Everything is paused</h2><p>${plural(wait.length, 'card')} left in shows you paused.</p><div class="seg">${Object.keys(s.paused).filter(k => s.paused[k]).map(k => `<button data-pause="${k}">Resume ${esc(SHOWS.find(x => x.id === k)?.name || EP[k]?.name)}</button>`).join('')}</div>`
-      : `<h2>You\u2019ve seen every card</h2><p>${un} more new words from \u201c¿Un México Cashless?\u201d have no card yet. Ask Claude for more, or pick the ones you want.</p><div class="seg"><a href="#cards-unmade"><button tabindex="-1">See those words</button></a></div>`;
+      : `<h2>You\u2019ve seen every card</h2><p>${un} more new words from \u201c¿Un México Cashless?\u201d have no card yet. Ask Claude for more, or pick the ones you want.${on ? ` ${plural(on, 'card')} ${on === 1 ? 'is' : 'are'} on hold.` : ''}</p><div class="seg"><a href="#cards-unmade"><button tabindex="-1">See those words</button></a></div>`;
   } else if (at >= B.length) {
     const n = v => B.filter(c => st(c).v === v).length, rej = dec - n('keep') - n('bury');
     body = `<h2>${plural(kept, 'card')} to keep</h2><p class="soft">${[n('bury') && `${n('bury')} buried`, rej && `${rej} rejected`, B.length - dec && `${B.length - dec} not decided, so still in your list`].filter(Boolean).join(', ') || 'Nothing rejected.'}</p>
@@ -109,35 +111,35 @@ async function file(cards, mark) {
 }
 
 // ---- Shows
-const count = (e, f) => CARDS.filter(c => c.ep === e && f(st(c))).length;
+const count = (e, f) => CARDS.filter(c => c.ep === e && f(st(c), c)).length;
 function showsPage(only) {
   const s = set();
   $('view').innerHTML = `<h2>Shows</h2><p class="soft">Pausing a show or an episode stops new cards from it. Cards already in Anki stay.</p>` + SHOWS.map(x => `<section class="show" id="show-${x.id}"><div class="t"><h3 style="font-size:22px">${esc(x.name)}</h3><button data-pause="${x.id}" aria-pressed="${!!s.paused[x.id]}">${s.paused[x.id] ? 'Paused. Resume' : 'Pause'}</button></div>
   ${x.eps.map(e => `<div class="ep"><div class="t" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><b>${esc(e.name)}</b>${e.mined ? `<button data-pause="${e.id}" aria-pressed="${!!s.paused[e.id]}">${s.paused[e.id] ? 'Paused. Resume' : 'Pause'}</button>` : ''}</div>${e.note ? `<p class="soft">${esc(e.note)}</p>` : ''}
-   ${e.mined ? `<div class="nums">${[[CARDS.filter(c => c.ep === e.id).length + WORDS.unmade.length + WORDS.waiting.length, 'new words and expressions found', ''], [count(e.id, z => !z.batch), 'cards waiting for you', 'waiting'], [count(e.id, z => z.v === 'keep' && z.batch), 'sent to Anki', 'keep'], [count(e.id, z => z.v === 'bury'), 'buried', 'bury'], [WORDS.unmade.length, 'no card yet', 'unmade'], [WORDS.waiting.length, 'waiting for a better clip', 'noclip'], [WORDS.skipped.length, 'skipped because you know them', 'skipped'], [WORDS.probably.length, 'you probably know', 'probably']].map(([n, t, g]) => `<button ${g ? `data-seg="${g}"` : 'disabled style="opacity:1"'}><b>${n}</b>${t}</button>`).join('')}</div>` : ''}</div>`).join('')}
+   ${e.mined ? `<div class="nums">${[[new Set(CARDS.filter(c => c.ep === e.id).map(c => c.item)).size + WORDS.unmade.length + WORDS.waiting.length, 'new words and expressions found', ''], [count(e.id, (z, c) => !z.batch && !held(c)), 'cards waiting for you', 'waiting'], [count(e.id, (z, c) => held(c)), 'on hold: a second new thing', 'held'], [count(e.id, z => z.v === 'keep' && z.batch), 'sent to Anki', 'keep'], [count(e.id, z => z.v === 'bury'), 'buried', 'bury'], [WORDS.unmade.length, 'no card yet', 'unmade'], [WORDS.waiting.length, 'waiting for a better clip', 'noclip'], [WORDS.skipped.length, 'skipped because you know them', 'skipped'], [WORDS.probably.length, 'you probably know', 'probably']].map(([n, t, g]) => `<button ${g ? `data-seg="${g}"` : 'disabled style="opacity:1"'}><b>${n}</b>${t}</button>`).join('')}</div>` : ''}</div>`).join('')}
   ${CARDS.some(c => c.show === x.id) ? `<details ${only === x.id ? 'open' : ''}><summary>Its own ranked list</summary><ul class="rows">${ranked(CARDS.filter(c => c.show === x.id)).map((c, i) => row(c, i + 1)).join('')}</ul></details>` : ''}</section>`).join('');
   if (only) $('show-' + only)?.scrollIntoView();
 }
-const row = (c, n) => `<li>${n ? `<span class="tag">${n}</span>` : ''}<button class="go" data-card="${c.id}"><span lang="es">${esc(c.item)}</span><small>${esc(c.mean)}</small></button><span class="tag">${LEVEL[lv(c)]}</span><span class="tag ${st(c).v === 'keep' ? 'keep' : ''}">${st(c).v === 'keep' && !st(c).batch ? 'Kept, not sent' : NAME[st(c).v] || 'Waiting'}</span></li>`;
+const row = (c, n) => `<li>${n ? `<span class="tag">${n}</span>` : ''}<button class="go" data-card="${c.id}"><span lang="es">${esc(c.item)}</span><small>${esc(c.mean)}</small></button><span class="tag">${LEVEL[lv(c)]}</span><span class="tag ${st(c).v === 'keep' ? 'keep' : ''}">${st(c).v === 'keep' && !st(c).batch ? 'Kept, not sent' : NAME[st(c).v] || (held(c) ? 'On hold' : 'Waiting')}</span></li>`;
 
 // ---- Cards and word lists
-const SEG = { all: ['All', () => 1], waiting: ['Waiting', s => !s.v], keep: ['Kept', s => s.v === 'keep'], bury: ['Buried', s => s.v === 'bury'], no: ['Rejected', s => s.v && !['keep', 'bury', 'easy'].includes(s.v)], easy: ['Known', s => s.v === 'easy'] };
+const SEG = { all: ['All', () => 1], waiting: ['Waiting', (s, c) => !s.v && !held(c)], held: ['On hold', (s, c) => held(c)], keep: ['Kept', s => s.v === 'keep'], bury: ['Buried', s => s.v === 'bury'], no: ['Rejected', s => s.v && !['keep', 'bury', 'easy'].includes(s.v)], easy: ['Known', s => s.v === 'easy'] };
 const LIST = { unmade: ['No card yet', 'New to you, with a usable clip, but no card has been made. Tap the ones you want next.', [['want', 'Make a card'], ['known', 'I know it']]], noclip: ['Waiting for a better clip', 'No clean clip in this episode. They come back when a later episode has one.', [['known', 'I know it']]], probably: ['Probably know', 'Words with no card in your Anki that look basic. Tap any you don\u2019t know.', [['want', 'I don\u2019t know it']]], skipped: ['Skipped as known', 'Left out because you have a card with this meaning. If a match is wrong, say so.', [['want', 'Wrong, I don\u2019t know it']]], mine: ['Words you asked for', 'Claude makes these next.', []] };
 const plain = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), slug = s => plain(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 const wid = (l, w) => `${l}-${slug(w.i)}-${slug(w.m).slice(0, 24)}`;
 function listOf(k) { return k === 'mine' ? Object.entries(S.words).filter(([, w]) => w.do === 'want').map(([id, w]) => ({ i: w.item, m: w.mean || '', l: w.line || '', id })) : WORDS[k === 'noclip' ? 'waiting' : k] }
 function cardsPage() {
-  if (openCard) { $('view').innerHTML = `<div style="max-width:700px;margin:0 auto"><p class="tag" style="margin-bottom:10px">${NAME[st(openCard).v] || 'Waiting'}</p>${cardHTML(openCard, 1)}</div>`; return }
+  if (openCard) { $('view').innerHTML = `<div style="max-width:700px;margin:0 auto"><p class="tag" style="margin-bottom:10px">${NAME[st(openCard).v] || (held(openCard) ? 'On hold' : 'Waiting')}</p>${cardHTML(openCard, 1)}</div>`; return }
   const f = plain(q), isW = LIST[seg]; let out;
   if (isW) {
     const a = listOf(seg).filter(w => !f || plain(w.i + ' ' + w.m + ' ' + w.l).includes(f));
     out = `<p class="soft">${isW[1]}</p><ul class="rows">${a.slice(0, more).map(w => { const id = w.id || wid(seg, w), d = S.words[id]?.do; return `<li><span class="g"><b lang="es">${esc(w.i)}</b>: ${esc(w.m)}${w.h ? `<small>Your card: ${esc(w.h)}</small>` : ''}<small lang="es">${esc(w.l)}</small></span>${seg === 'mine' ? `<button data-un="${esc(id)}">Remove</button>` : isW[2].map(([k, t]) => `<button data-w="${esc(id)}" data-do="${k}" aria-pressed="${d === k}">${t}</button>`).join('')}</li>` }).join('')}</ul>${a.length > more ? `<button id="more" style="margin-top:14px">Show ${Math.min(100, a.length - more)} more of ${a.length}</button>` : ''}${a.length ? '' : `<p style="padding:20px 0">${f ? 'Nothing matches that search.' : 'Nothing here yet.'}</p>`}`;
   } else {
-    const a = ranked(CARDS).filter(c => SEG[seg][1](st(c)) && (!f || plain(c.item + ' ' + c.mean + ' ' + c.en + ' ' + c.text.map(x => x[0]).join(' ')).includes(f)));
-    out = `<ul class="rows">${a.map(c => row(c)).join('')}</ul>${a.length ? '' : `<p style="padding:20px 0">${f ? 'Nothing matches that search.' : { bury: 'Nothing buried.', no: 'Nothing rejected.', keep: 'Nothing kept yet.', easy: 'Nothing marked as known yet.' }[seg] || 'No cards here.'}</p>`}`;
+    const a = ranked(CARDS).filter(c => SEG[seg][1](st(c), c) && (!f || plain(c.item + ' ' + c.mean + ' ' + c.en + ' ' + c.text.map(x => x[0]).join(' ')).includes(f)));
+    out = `<ul class="rows">${a.map(c => row(c)).join('')}</ul>${a.length ? '' : `<p style="padding:20px 0">${f ? 'Nothing matches that search.' : { bury: 'Nothing buried.', held: 'Nothing on hold.', no: 'Nothing rejected.', keep: 'Nothing kept yet.', easy: 'Nothing marked as known yet.' }[seg] || 'No cards here.'}</p>`}`;
   }
   const focus = document.activeElement?.id === 'q';
-  $('view').innerHTML = `<h2>Cards</h2><input id="q" type="search" placeholder="Search Spanish or English" aria-label="Search" value="${esc(q)}" style="max-width:460px"><div class="seg" role="group" aria-label="Cards">${Object.entries(SEG).map(([k, [t, g]]) => `<button data-seg="${k}" aria-pressed="${seg === k}">${t} ${CARDS.filter(c => g(st(c))).length}</button>`).join('')}</div><div class="seg" role="group" aria-label="Words without a card">${Object.entries(LIST).map(([k, [t]]) => `<button data-seg="${k}" aria-pressed="${seg === k}">${t} ${listOf(k).length}</button>`).join('')}</div>${out}`;
+  $('view').innerHTML = `<h2>Cards</h2><input id="q" type="search" placeholder="Search Spanish or English" aria-label="Search" value="${esc(q)}" style="max-width:460px"><div class="seg" role="group" aria-label="Cards">${Object.entries(SEG).map(([k, [t, g]]) => `<button data-seg="${k}" aria-pressed="${seg === k}">${t} ${CARDS.filter(c => g(st(c), c)).length}</button>`).join('')}</div><div class="seg" role="group" aria-label="Words without a card">${Object.entries(LIST).map(([k, [t]]) => `<button data-seg="${k}" aria-pressed="${seg === k}">${t} ${listOf(k).length}</button>`).join('')}</div>${out}`;
   if (focus) { const e = $('q'); e.focus(); e.setSelectionRange(q.length, q.length) }
 }
 
@@ -163,7 +165,7 @@ $('view').addEventListener('click', e => {
   if (b.id === 'play') play(c); else if (b.id === 'near') play(c, 'ctx'); else if (b.id === 'hid') { revealed = true; const n = $('note').value; store('-n' + c.id, n || null); render() }
   else if (d.v) { choose(c, d.v) }
   else if (d.ear) { setCard(c, { heard: d.ear }); b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)) }
-  else if (d.hw) { const on = b.getAttribute('aria-pressed') !== 'true', h = new Set(st(c).hard || []); on ? h.add(d.hw) : h.delete(d.hw); b.setAttribute('aria-pressed', on); setCard(c, { hard: [...h] }); put('words', 'mine-' + slug(d.hw), { item: d.hw, line: c.text.map(x => x[0]).join(' '), from: c.id, do: on ? 'want' : '', at: new Date().toISOString() }) }
+  else if (d.hw) { const on = b.getAttribute('aria-pressed') !== 'true', h = new Set(st(c).hard || []); on ? h.add(d.hw) : h.delete(d.hw); b.setAttribute('aria-pressed', on); setCard(c, { hard: [...h] }); put('words', 'mine-' + slug(d.hw), { item: d.hw, mean: d.hm || '', line: c.text.map(x => x[0]).join(' '), from: c.id, do: on ? 'want' : '', at: new Date().toISOString() }) }
   else if (d.lv) { setCard(c, { lv: +d.lv }); store('-n' + c.id, $('note').value || null); render(); const t = document.querySelector('details'); if (t) t.open = true }
   else if (d.at) move(+d.at); else if (b.id === 'back') move(at - 1); else if (b.id === 'skip') move(at + 1); else if (b.id === 'go') send();
   else if (b.id === 'file') file(ready(), 1); else if (d.file) file(S.batches[d.file].kept.map(by).filter(Boolean));

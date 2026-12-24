@@ -19,6 +19,13 @@ Everything you say sounds or looks wrong, and what changed because of it. Newest
 
 ---
 
+### F2 — Two new things in one clip (2026-12-24)
+- **Card:** una madre · "jugando al abogado del diablo, por ejemplo, no sé si conozcas una madre que se llama Kigo o Parkimóvil" · ¿Un México Cashless?, 28:28
+- **You said:** too hard; you'd never heard *abogado del diablo*, so the clip has more than one new thing.
+- **Problem:** the clip score only took points off for a second new thing, so it still got through. The card explained it, which isn't enough. *Meter en pedos* was also too hard, so this is the second time.
+- **Change:** now a hard rule (D45, card rule 8). *Una madre* has a new clip ("decía otra madre"). *Padre* and *estar en la pendeja* were cut shorter. Six cards are on hold because of a second new thing: this clip, *cobrar*, *el estacionamiento*, *si te contara*, *caerse con* and *un fajo*. Four wait until the card for their second word has been seen. "Too hard" now lets you tap a whole phrase, because you had to tap *abogado del diablo* word by word.
+- **Worked?** Not yet checked. Look at how many of the next two batches are "too hard".
+
 ### F1 — Similar forms are separate items (2026-12-24)
 - **Card:** y cacho · ¿Un México Cashless?
 - **You said:** you want *y cacho* and *y cachito* separate; offering it was fine.
@@ -26,7 +33,7 @@ Everything you say sounds or looks wrong, and what changed because of it. Newest
 - **Change:** a near match never hides or skips anything. The card only notes "you have: y cachito" (D44, card rule 6).
 - **Worked?** Not yet checked.
 
-### Grades so far (2026-12-24, 3 of 42, all carried over to the website)
+### First grades (2026-12-24, from the old grading page, carried over to the website)
 | Card | Grade | Note |
 |---|---|---|
 | ¿qué dice la vida? | too easy | counts as known |
