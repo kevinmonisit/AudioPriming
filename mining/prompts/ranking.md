@@ -41,8 +41,8 @@ Once about 10 episodes are in, real counts take over: the share of episodes a me
 
 ## From level to order
 
-1. **Level,** 1 first. Within a level, an expression goes before a single word (your wish from the first ranking design).
-2. **Easier clip first** within a level: one speaker, 6 seconds or less, no other new item, no broken-off words.
+1. **Level,** 1 first. Useful always beats slow.
+2. **Expressions before single words** within a level, then the easier clip: one speaker, 6 seconds or less, no broken-off words. How fast someone talks is measured (`tools/episode/speed.py`) but not used yet; the learner is deciding on a speed slider.
 3. **Variety:** no more than two vulgar cards in a row, and no three in a row on one topic.
 
 If you study about 15 new cards a week (suggested, not decided yet), this order decides what gets learned at all. So **every new item gets a level first**, and cards are written from the top of the list.
@@ -51,9 +51,16 @@ If you study about 15 new cards a week (suggested, not decided yet), this order 
 
 Claude's judgment, not counts. Least sure between 2 and 3.
 
+**First set**
 - **1:** padre · ¿qué pedo? · ya se chingó · el vato `?` · una madre · efectivo · y ya
 - **2:** no hay de otra · la banda · pasarse de lanza · aventarse algo · echarle huevos · quitarse · cobrar · caer (fall for it) · chingarse algo (eat up) · meter en pedos a alguien · de morro · y cacho · el estacionamiento · el poli · tener saldo · loco (man)
 - **3:** ¿qué dice la vida? · de cajón · clavarse · estar mal visto · de pura cagada · meter al bote · aprovecharse · pendejez · la ofrenda · si te contara · el viene viene · al pedo `?` · estar en la pendeja `?` · darle en la madre `?`
 - **4:** un fajo · el cempasúchil · caerse con · el castre `?` · írsele
+
+**Second set** (more; levels and reasons in `tools/episode/cards2.py`)
+- **1:** puro (+ noun)
+- **2:** igual · ser un pedo · tener pedos con algo · ándale · seguramente · la pareja · el cuñado · la tortillería · se vale · ya ahorita · según yo · no, claro · no me quejo · robarse · a finales de · el boleto
+- **3:** con la edad, con los años · sospechoso · castigar · el pozole · la catrina · el zócalo · sacar una cuenta · agarrarle hate a algo · quitarle seriedad a algo
+- **4:** la marina
 
 A quick look at the four transcripts on file helps a little: *una madre* (thing) is in three of them, from two shows. *Vato* comes up 15 times, but always in No Hay Tos, and by the rule above one show can just be how that host talks. So it stays at 1 with a `?`. Most of the others appear in only one episode, so four episodes can't confirm them yet.

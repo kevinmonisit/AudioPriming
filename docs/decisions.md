@@ -273,7 +273,7 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **Why:** you put accuracy first and do 1–3 episodes a week, so the allowance isn't a limit.
 - **Changes:** one reading pass per episode, because a second pass added 1 of 180 items on the first one (to be checked once more). Finished cards are checked blind by a fresh Opus. This also ends the back-and-forth over API or Claude Code for card writing.
 
-### D36 — The website is a private online page, and Anki gets a file (Dec 24) · **current; revises D22 and D24**
+### D36 — The website is a private online page, and Anki gets a file (Dec 24) · **current; revises D22 and D24; revised by D46**
 - **Decided:** build the planned website now and learn from how you use it. Home page: the top 5 cards across your shows.
 - **Why:** it has to work with your Mac off, so it can't be a program on your Mac.
 - **Changes:** no always-running process and no automatic top-up. Cards reach Anki as a file you open; sending through AnkiConnect from your Mac may come later. You turned down replacing parts of this with existing apps.
@@ -323,3 +323,27 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **Decided:** a clip has exactly one thing you don't know, whether that's a word or a multi-word expression. No exceptions for things that look easy to guess.
 - **Why:** you marked *una madre* too hard because of *abogado del diablo*, then said plainly that cards should be i+1 and that both words and expressions count.
 - **Changes:** every word and expression in a clip is checked against your cards, by meaning. Before, a second new thing only cost points and got a line of explanation. Now the clip is cut shorter, another line is used, the other word's card comes first, or the card goes on hold. Basic words without a card are shown as assumptions you can correct with one tap. The price: fewer cards per episode (24 of 39 passed).
+
+### D46 — Study first, judge afterwards, by number (Dec 24) · **current; revises D36**
+- **Decided:** you take 5, 10 or 20 cards at once without judging them, study them in Anki, suspend or delete the bad ones, then come back, find each by its number and pick one of the existing judgments, with a note if needed. Nothing said means it was fine.
+- **Why (inferred):** choosing on the website and again in Anki was double work.
+- **Changes:** every card has one running number, printed on its back with its show. Home shows the batch that's out. The 5 / 10 / 20 switch is at the top. A word you say you don't know holds every card it's in.
+
+### D47 — A fixed card comes back as a new card (Dec 24) · **Claude's choice; not discussed with you yet**
+- **Decided:** a card you rejected returns with a new number. The old one stays as you left it.
+- **Why:** Anki can't bring back a suspended card through an update, so you'd never see the fix.
+- **Changes:** replaces the plan's idea that a fix updates the old card.
+
+### D48 — A slider for slower speech (Dec 24) · **open; you asked to see it, not build it**
+- **Made:** an animated preview, not shown yet. Two reviewers advise waiting: nothing shows yet that speed made your cards hard.
+- **If built:** three stops, every fifth card ignores speed, and the measuring has to leave out laughter first.
+
+### D49 — Grading on the Anki card itself (Dec 24) · **open; explored only**
+- **Found:** probably possible without a server. The card remembers each grade, and one link at the end opens the website with them filled in. A card can't suspend itself. Whether an iPhone remembers from card to card needs a short test.
+
+### D50 — Dark website, with a Flow page (Dec 24) · **current**
+- **Decided:** dark in every setting, in turquoise, yellow and orange in place of pink (Claude picked the colors). The Flow page shows every card climbing from its show to Anki, in its show's color, and where cards get stuck.
+
+### D51 — Three more transcripts into the mix (Dec 24) · **current**
+- **Decided:** make cards from *Loco México Mágico* and Mextalki #192, then Radio Ambulante. This skips the optional listening check, which needed *Loco* unheard.
+- **Found:** Mextalki is also a podcast. Its feed's audio fits the paid YouTube transcript (0.06 s apart), so nothing has to come from the Mac.

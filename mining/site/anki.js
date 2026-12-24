@@ -88,36 +88,43 @@ function zip(files) {
 }
 
 // ---- the card
-const FIELDS = ['Word', 'Audio', 'Wave', 'Line', 'Meaning', 'English', 'Context', 'Note', 'Source'], MODEL = 1766534400123;
+// Set for good before the first import: once Anki has cards, a new field would stop it from updating them. "More" is kept free for later.
+const FIELDS = ['Label', 'ID', 'Key', 'Word', 'Audio', 'Wave', 'Line', 'Meaning', 'English', 'Context', 'Note', 'Source', 'More'], MODEL = 1766534400123;
 const FRONT = '<div class="ap"><div class="snd">{{Audio}}</div>{{Wave}}</div>';
-const BACK = '{{FrontSide}}<div class="ap back"><p class="line" lang="es">{{Line}}</p><p class="mean"><b lang="es">{{Word}}</b>: {{Meaning}}</p><p>{{English}}</p>{{#Context}}<p class="soft">{{Context}}</p>{{/Context}}{{#Note}}<p class="note">{{Note}}</p>{{/Note}}<p class="src">{{Source}}</p></div>';
-const CSS = '.card{font:18px/1.5 system-ui,sans-serif;color:#2a1020;background:#fff;text-align:center;padding:12px}.ap{max-width:620px;margin:0 auto}.ap p{margin:.55em 0}.wave{width:100%;height:72px;color:#c9a3b8}.wave .on{color:#d6177a}.back{border-top:1px solid #f0d5e3;margin-top:14px}.line{font-size:24px;font-weight:600;line-height:1.35}.line mark{background:#ffd23e;color:inherit;border-radius:4px;padding:0 3px}.soft,.src{color:#76566a;font-size:16px}.src{font-size:13px}.note{color:#b80f66;font-size:16px}.nightMode .card,.card.nightMode{color:#fbeaf3;background:#1c0d17}.nightMode .line mark{background:#8a5a00}.nightMode .soft,.nightMode .src{color:#c9a3b8}.nightMode .note{color:#ff8fc4}';
+const BACK = '{{FrontSide}}<div class="ap back"><p class="line" lang="es">{{Line}}</p><p class="mean"><b lang="es">{{Word}}</b>: {{Meaning}}</p><p>{{English}}</p>{{#Context}}<p class="soft">{{Context}}</p>{{/Context}}{{#Note}}<p class="note">{{Note}}</p>{{/Note}}{{#More}}<div class="soft">{{More}}</div>{{/More}}<p class="src">@ID@<span>{{Source}}</span></p></div>';
+const CSS = '.card{font:18px/1.5 system-ui,sans-serif;color:#12201f;background:#fff;text-align:center;padding:12px}.ap{max-width:620px;margin:0 auto}.ap p{margin:.55em 0}.wave{width:100%;height:72px;color:#a9c4c3}.wave .on{color:#097f7c}.back{border-top:1px solid #d5e5e4;margin-top:14px}.line{font-size:24px;font-weight:600;line-height:1.35}.line mark{background:#ffd23e;color:inherit;border-radius:4px;padding:0 3px}.soft,.src{color:#566c6d;font-size:16px}.src{font-size:13px;line-height:1.4;display:flex;justify-content:center;align-items:center;gap:12px;text-align:start}.id{flex:none;font-size:17px;font-weight:700;line-height:41px;color:#086e6b;text-decoration:none;border:1.5px solid;border-radius:22px;padding:0 14px}.note{color:#086e6b;font-size:16px}.nightMode .card,.card.nightMode{color:#ebf4f3;background:#101617}.nightMode .wave{color:#50686a}.nightMode .wave .on{color:#2ec4bb}.nightMode .line mark{background:#8a5a00}.nightMode .soft,.nightMode .src{color:#a6babb}.nightMode .note,.nightMode .id{color:#6fe0d6}.nightMode .back{border-color:#2d3e41}';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function wave(c) {
   const n = c.wave.length, on = i => c.mark.some(([a, b]) => (i + 1) / n > a && i / n < b);
   const bars = f => c.wave.map((h, i) => on(i) === f ? `M${i * 6 + 2} ${35 - Math.round(h * .33)}V${37 + Math.round(h * .33)}` : '').join('');
   return `<svg class="wave" viewBox="0 0 ${n * 6} 72" preserveAspectRatio="none"><path d="${bars(false)}" stroke="currentColor" stroke-width="3"/><g class="on"><path d="${bars(true)}" stroke="currentColor" stroke-width="3"/></g></svg>`;
 }
+// the line, with the new words marked, and a new line with a dash where the other person starts talking
+function line(c) {
+  const two = c.turns?.length, out = c.text.map(([w, h], i) => (two && c.turns.includes(i) ? '<br>\u2014' : '') + (h ? `<mark>${esc(w)}</mark>` : esc(w))).join(' ').replace(/<\/mark> <mark>/g, ' ');
+  return (two ? '\u2014' : '') + out;
+}
 async function checksum(s) { const h = new Uint8Array(await crypto.subtle.digest('SHA-1', enc.encode(s))); return h[0] * 2 ** 24 + h[1] * 65536 + h[2] * 256 + h[3] }
 
-// cards: the site's cards; sound: id -> Uint8Array; deck: full Anki deck name; now: Date
-async function apkg(cards, sound, deck, now) {
+// cards: the site's cards, each with its number (no) and batch; sound: id -> Uint8Array; deck: full Anki deck name; now: Date
+// o.link: address of the card website, for the number on the back; o.page: true for the .zip that a web page hands over
+async function apkg(cards, sound, deck, now, o = {}) {
   const ms = now.getTime(), s = Math.floor(ms / 1000), notes = [], rows = [], files = [], media = {};
   // the same deck name always gets the same number
   let did = 7; for (const ch of deck) did = (did * 31 + ch.codePointAt(0)) % 2 ** 31; did += 1700000000000;
   for (let i = 0; i < cards.length; i++) {
-    const c = cards[i], file = `audioprime_${c.ep}_${c.id}.mp3`, id = ms + i;
-    const line = c.text.map(([w, h]) => h ? `<mark>${esc(w)}</mark>` : esc(w)).join(' ').replace(/<\/mark> <mark>/g, ' ');
+    const c = cards[i], file = `audioprime_${c.ep}_${c.id}.mp3`, id = ms + c.no, label = `${String(c.no).padStart(3, '0')} ${c.item}`;
     const note = [c.note, c.have && 'You have: ' + c.have + '.', c.also && 'Also here: ' + c.also + '.'].filter(Boolean).map(esc).join('<br>');
-    const f = [esc(c.item), `[sound:${file}]`, wave(c), line, esc(c.mean), esc(c.en), esc(c.scene), note, esc(`${c.showName}, ${c.epName}, ${c.t}`)];
-    notes.push([id, [null, `ap-${c.ep}-${c.id}`, MODEL, s, -1, ' audioPrime ', f.join('\x1f'), c.item, await checksum(c.item), 0, '']]);
-    rows.push([id, [null, id, did, 0, s, -1, 0, 0, i + 1, 0, 0, 0, 0, 0, 0, 0, 0, '']]);
+    const f = [esc(label), String(c.no), c.id, esc(c.item), `[sound:${file}]`, wave(c), line(c), esc(c.mean), esc(c.en), esc(c.scene), note, `<b>${esc(c.showName)}</b><br>${esc(`${c.epName}, ${c.t}`)}`, ''];
+    notes.push([id, [null, `ap-${c.ep}-${c.id}`, MODEL, c.edited || s, -1, ` audioPrime::batch-${String(c.batch || 0).padStart(2, '0')} `, f.join('\x1f'), label, await checksum(label), 0, '']]);
+    rows.push([id, [null, id, did, 0, s, -1, 0, 0, c.no, 0, 0, 0, 0, 0, 0, 0, 0, '']]);
     media[i] = file; files.push([String(i), sound[c.id]]);
   }
-  const model = { id: MODEL, name: 'audioPrime listening', type: 0, mod: s, usn: -1, sortf: 0, did, tmpls: [{ name: 'Listen', ord: 0, qfmt: FRONT, afmt: BACK, did: null, bqfmt: '', bafmt: '' }], flds: FIELDS.map((name, ord) => ({ name, ord, sticky: false, rtl: false, font: 'Arial', size: 20, media: [] })), css: CSS, latexPre: '\\documentclass[12pt]{article}\n\\begin{document}\n', latexPost: '\\end{document}', tags: [], vers: [], req: [[0, 'any', [1, 2]]] };
+  const id = o.link ? `<a class="id" href="${esc(o.link)}#cards-{{text:Key}}">#{{ID}} \u2197</a>` : '<b class="id">#{{ID}}</b>';
+  const model = { id: MODEL, name: 'audioPrime listening', type: 0, mod: s, usn: -1, sortf: 0, did, tmpls: [{ name: 'Listen', ord: 0, qfmt: FRONT, afmt: BACK.replace('@ID@', id), did: null, bqfmt: '', bafmt: '' }], flds: FIELDS.map((name, ord) => ({ name, ord, sticky: false, rtl: false, font: 'Arial', size: 20, media: [], excludeFromSearch: name === 'Wave' })), css: CSS, latexPre: '\\documentclass[12pt]{article}\n\\begin{document}\n', latexPost: '\\end{document}', tags: [], vers: [], req: [[0, 'any', [4, 5]]] };
   const mk = (id, name) => ({ id, name, mod: s, usn: -1, desc: '', dyn: 0, collapsed: false, conf: 1, extendNew: 0, extendRev: 50, newToday: [0, 0], revToday: [0, 0], lrnToday: [0, 0], timeToday: [0, 0] });
   const dconf = { 1: { id: 1, name: 'Default', mod: 0, usn: 0, maxTaken: 60, autoplay: true, timer: 0, replayq: true, dyn: false, new: { bury: true, delays: [1, 10], initialFactor: 2500, ints: [1, 4, 7], order: 1, perDay: 20, separate: true }, rev: { bury: true, ease4: 1.3, fuzz: 0.05, ivlFct: 1, maxIvl: 36500, minSpace: 1, perDay: 100 }, lapse: { delays: [10], leechAction: 0, leechFails: 8, minInt: 1, mult: 0 } } };
-  const conf = { activeDecks: [1], addToCur: true, collapseTime: 1200, curDeck: 1, curModel: String(MODEL), dueCounts: true, estTimes: true, newBury: true, newSpread: 0, nextPos: rows.length + 1, sortBackwards: false, sortType: 'noteFld', timeLim: 0 };
+  const conf = { activeDecks: [1], addToCur: true, collapseTime: 1200, curDeck: 1, curModel: String(MODEL), dueCounts: true, estTimes: true, newBury: true, newSpread: 0, nextPos: Math.max(...cards.map(c => c.no)) + 1, sortBackwards: false, sortType: 'noteFld', timeLim: 0 };
   const col = [null, s, ms, ms, 11, 0, 0, 0, JSON.stringify(conf), JSON.stringify({ [MODEL]: model }), JSON.stringify({ 1: mk(1, 'Default'), [did]: mk(did, deck) }), JSON.stringify(dconf), '{}'];
   const db = sqlite([
     { name: 'col', rows: [[1, col]], sql: 'CREATE TABLE col (id integer primary key, crt integer not null, mod integer not null, scm integer not null, ver integer not null, dty integer not null, usn integer not null, ls integer not null, conf text not null, models text not null, decks text not null, dconf text not null, tags text not null)' },
@@ -134,8 +141,10 @@ async function apkg(cards, sound, deck, now) {
     { name: 'ix_revlog_cid', table: 'revlog', sql: 'CREATE INDEX ix_revlog_cid on revlog (cid)', keys: [] },
     { name: 'ix_notes_csum', table: 'notes', sql: 'CREATE INDEX ix_notes_csum on notes (csum)', keys: notes.map(([id, r]) => [r[8], id]) }
   ]);
-  return zip([['collection.anki2', db], ...files, ['media', enc.encode(JSON.stringify(media))]]);
+  const inside = [['collection.anki2', db], ...files, ['media', enc.encode(JSON.stringify(media))]], one = zip(inside);
+  // Safari unpacks a .zip by itself and throws it away; then the real deck file is there in the folder
+  return o.page ? zip([['OPEN THIS IN ANKI.apkg', one], ...inside]) : one;
 }
-root.AnkiFile = { apkg, wave };
+root.AnkiFile = { apkg, wave, line };
 if (typeof module !== 'undefined') module.exports = root.AnkiFile;
 })(typeof self !== 'undefined' ? self : globalThis);

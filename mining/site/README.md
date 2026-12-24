@@ -4,12 +4,14 @@ A private page for choosing which cards go to Anki. What it must do is in [PLAN.
 
 | File | What it does |
 |---|---|
-| `index.html`, `app.js` | The page: Send, Shows, Cards, History, Tell Claude |
+| `index.html`, `app.js` | The page: Send, Flow, Shows, Cards, History, Tell Claude |
 | `anki.js` | Makes the Anki file, with no extra software. The page and Claude both use it |
-| `make_apkg.js` | Claude makes a file by hand: `node make_apkg.js <site folder> "<deck>" out.apkg c02 c25` |
-| `test.js` | 52 checks: `node test.js <site folder> <screenshots folder> desk` (or `phone`) |
+| `make_apkg.js` | Claude makes a file by hand: `node make_apkg.js <site folder> "<deck>" out.apkg <batch> <first number> c02 c25` |
+| `test.js` | 81 checks in two parts: `node test.js <site folder> <screenshots folder> desk 1` (or `phone`, `2`) |
 | `shows.example.json` | What `data/shows.json` looks like |
 
 **To add an episode:** `../tools/episode/site_data.py` writes `data/cards.json`, `data/words.json` and the sound files. Card ids must stay unique across episodes (the first one uses c01 to c42), because your decisions are saved under them.
+
+**Numbers:** each batch is one saved record, with its cards in order and the number of its first card. It's saved online before the file is made, so a number never means two cards. A card that was ever in a batch stays in `cards.json`; a fixed card is a new card with a new id and number. `data/site.json` holds the page's own address, for the link on the Anki card (not in this repo).
 
 **Saved on the page:** `cards` (decision, note, words you didn't know, replays, time, level you set, batch, when it went into a file), `batches`, `words` (known or wanted), `feedback`, `settings`. Claude reads these when you say you're done.

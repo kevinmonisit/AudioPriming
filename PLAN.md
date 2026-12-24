@@ -206,17 +206,17 @@ That's the website, part 4.
 **The first version is up since Dec 24.** It's a private page only you can open, on your phone or Mac; ask Claude for the link. It replaces the program that plan v2 wanted running on your Mac. You give feedback by using it. The code is in [mining/site](mining/site), without your cards or audio.
 
 ### Send (the home page)
-- **The top 5 cards across all your shows,** best first. You can change 5 to another number.
-- **Where they come from:** each show and how many of the 5 it gave. Tap a show to see its own ranked list. Until more shows are mined, all of them come from No Hay Tos.
-- **Each card in full:** play the clip, **hear about 10 seconds before and after**, the line, meaning, English, context, note, level.
-- **Why is this ranked here?** The level and the reason.
-- **Decide on each card:** Keep, Bury, or reject with a reason: bad cut, makes no sense alone, wrong meaning, transcription error, too easy, too hard, boring. A note is optional. "Too hard" lets you tap the words or whole phrases you didn't know, and they join your list. Cards you skip stay in the list.
-- **What do you hear?** A garbled line asks this first, with the likely versions as buttons.
-- **Listen first:** hides the text until you ask for it.
-- **At least as fast as the grading page:** the next clip plays by itself, one tap decides, Skip, Back, a key for each of the nine choices and space to replay, starts where you left off, says whether it saved, and lets you copy your grades if saving fails.
-- **Send:** saves your decisions as a batch, and the next 5 appear, re-ranked. The same meaning never shows up twice, even from two shows.
-- **Get Anki file:** one file with every kept card since your last file, so eight Sends don't mean eight files. A card counts as sent once it's in a file; the page can't see whether you opened it.
+**The routine (D46):** take a batch, study it in Anki, come back and say what wasn't good, take the next one.
+- **Before:** a picture of which shows the batch comes from, a switch for **5, 10 or 20** at the top, and one button to get them. "Listen to them one by one first" opens the older way: judge each card before it goes.
+- **The numbers:** 1 to 20, then 21 to 40, never used twice. The number is on the card's back in Anki, with its show, and links back to the card here.
+- **After:** all numbers on one screen. Tap one to open the card, with the judgments right under the line: Keep, Bury, bad cut, makes no sense alone, wrong meaning, transcription error, too easy, too hard, boring, and a note. Nothing said means it was fine.
+- **Next batch** closes it, with Undo. Older batches can still be judged through History, by number, or by the link.
+- **What do you hear?** A garbled line stays out of batches until you've answered.
+- A word you asked for goes first.
 - **A counter** of new cards this week. It never stops you.
+
+### Flow
+Every card as a dot in its show's color, climbing from its show through the line and the next batch to Anki. It names the place where most are stuck, and can play a preview.
 
 ### Shows
 - Each show and its episodes: new items, cards ready, sent, buried, not made yet, no clean clip.
@@ -310,7 +310,7 @@ Ticked means tested on Dec 24, on a computer and at phone size, with a stand-in 
 
 1. **First: a file.** One tap on the website, or ask Claude for it in the chat. You open it, and Anki adds the cards with sound, best first, to the deck named in the file. A web page may only save it with the ending .zip, so in Anki choose File, Import. Claude's version ends in .apkg and opens with a double-click. Your other cards and card designs aren't touched.
    - Suggested: a subdeck "Podcast cards" inside 1.2 Audio Sentence Mining. You still study it with 1.2, it can have its own daily limit, and deleting it undoes everything. If the name is wrong, Anki quietly makes a new deck. You can change the name in the website's settings.
-   - A fixed card should update the old one, not make a second. To be tested first.
+   - A fixed card comes back as a new card with a new number (D47): an update can't bring back a card you suspended.
 2. **Later, if the file gets annoying: one command on your Mac** that sends the kept cards through AnkiConnect. It needs Anki open and the add-on installed.
 
 **When a card turns out bad while you study:** change it on the website's Cards page, or tell Claude "card X, bad cut". Later, when Claude reads your Anki on the Mac, it also looks at cards you suspend or keep failing. A card you fail 8 times gets a new clip from another moment.

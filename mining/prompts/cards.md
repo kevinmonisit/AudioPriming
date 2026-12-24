@@ -16,4 +16,9 @@ What Claude follows when it writes a card. A rule names where it came from.
 9. If a word may be misheard, the card asks what you hear before anything else.
 10. If Claude isn't sure of a slang meaning, it looks it up, or says it isn't sure.
 
+**From the blind check of the second set** (33 written, 5 dropped, 6 clips changed)
+11. **A cut may not turn the meaning around.** *"No puedes decir Rocío Nahle"* sounded like a real ban, but the speaker was saying there isn't one. Read the line before and the line after.
+12. **Drop a card whose meaning the checker calls uncertain** if the clip can't settle it (*de repente*: "suddenly", or "every so often"?).
+13. **No card for a filler inside another filler.** The clip has to show what the word does.
+
 **Length:** meaning in a few words; English for the whole clip; one short note only if it helps.
