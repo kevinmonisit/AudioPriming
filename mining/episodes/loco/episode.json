@@ -1,0 +1,9 @@
+{
+ "show": "nht",
+ "ep": "nht-loco",
+ "dropped": {
+  "c101": "starts and ends mid-phrase",
+  "c103": "no context",
+  "c108": "starts abruptly"
+ }
+}

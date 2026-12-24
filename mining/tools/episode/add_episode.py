@@ -1,15 +1,13 @@
-"""Adds Loco México Mágico and Mextalki to the website data: cuts clips, joins the cards into one ranked line, and adds both word lists."""
+"""WORKDIR=... python3 add_episode.py <episode folder>: cuts the clips of one episode and writes <episode>.json (its cards and word lists). merge_shows.py joins them."""
 import json,re,os,sys,subprocess,numpy as np,concurrent.futures as cf,importlib,io,contextlib
-S=os.environ['WORKDIR']+'/'   # holds new/<episode>/cards, base/ (the site data before) and site/
-EPS=dict(loco=('nht','nht-loco'),mex=('mex','mex-192'))
-HOLD={'c151':'operativo = police operation'}; AFTER={'c153':'c130','c164':'c130','c169':'c130'}; DROP=set(json.load(open(S+'new/drop.json'))) if os.path.exists(S+'new/drop.json') else set()
-which=sys.argv[1]; os.chdir(S+f'new/{which}/cards'); sys.path.insert(0,'.')
+S=os.environ['WORKDIR'].rstrip('/')+'/'; O=S+'site/'     # WORKDIR holds <episode>/ (audio, transcript, cards/), base/ and site/
+which=sys.argv[1]; os.makedirs(O+'audio',exist_ok=True); os.makedirs(O+'ctx',exist_ok=True); os.chdir(S+which+'/cards'); sys.path.insert(0,'.')
+EP=json.load(open('episode.json')); HOLD=EP.get('hold',{}); AFTER=EP.get('after',{}); DROP=set(EP.get('dropped',{}))
 with contextlib.redirect_stdout(io.StringIO()):
     import iplus1 as I; from speed import rate; from mycards import C; from pick import GROUPS; from group import *
-IT=I.IT; P={p['after']:p for p in json.load(open('pauses.json'))}; show,ep=EPS[which]; out=[]; jobs=[]
+IT=I.IT; P={p['after']:p for p in json.load(open('pauses.json'))}; show,ep=EP['show'],EP['ep']; out=[]; jobs=[]
 def dec(f): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar','16000','-f','s16le','-'],capture_output=True).stdout,np.int16)/32768
 SMALL={'no','sí','si','ah','muy','otro','bueno','okey','ok','ajá','y','ser de chocolate','eh'}
-LV=json.load(open(S+'new/x.json')) if 0 else {}
 for l in C.split('\n'):
     i,s,e,mk,item,mean,en,note,scene,lv,why,kind,v,topic,have=l.split('|'); s,e=int(s),int(e)
     if i in DROP: continue
@@ -51,4 +49,4 @@ for i,g in sorted(G.items()):
     if i in used: continue
     if known(i): sk.append(dict(i=i,m=m,h='; '.join(dict.fromkeys(q['meaning'] for q in T(i)))[:90],l=ln(min(l)),n=sum(map(len,g['m'].values())),ep=ep))
     else: pr.append(dict(i=i,m=m,l=ln(min(l)),ep=ep))
-json.dump(dict(cards=out,unmade=un,waiting=wait,skipped=sk,probably=pr),open(S+f'new/{which}.json','w'),ensure_ascii=False); print(which,len(out),'cards',len(un),'no card',len(wait),'waiting',len(sk),'skipped',len(pr),'probably')
+json.dump(dict(cards=out,unmade=un,waiting=wait,skipped=sk,probably=pr),open(S+f'{which}.json','w'),ensure_ascii=False); print(which,len(out),'cards',len(un),'no card',len(wait),'waiting',len(sk),'skipped',len(pr),'probably')

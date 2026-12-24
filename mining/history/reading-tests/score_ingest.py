@@ -1,7 +1,7 @@
 """Score ingest runs against a gold set.
 
 Usage (from the repo root):
-  python3 mining/tools/score_ingest.py work/ingest-gold <run name> ...
+  python3 mining/history/reading-tests/score_ingest.py work/ingest-gold <run name> ...
 Gold labels are in <dir>/gold/bNN.json, runs in <dir>/runs/<name>/bNN.json,
 batch word lists in <dir>/batches.json (from gold_batches.py).
 

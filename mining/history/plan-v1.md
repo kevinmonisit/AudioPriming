@@ -2,7 +2,7 @@
 
 Status: **brainstorm only.** Nothing is built and none of this is a decision yet. Once you've reacted, the choices go into `docs/decisions.md` as D18 onward.
 
-Background: [mwe-anki-generator.md](../mwe-anki-generator.md) analyzes the older MWE Anki Generator app, which this plan borrows ideas from.
+Background: [mwe-anki-generator.md](mwe-anki-generator.md) analyzes the older MWE Anki Generator app, which this plan borrows ideas from.
 
 ## What you said you want
 

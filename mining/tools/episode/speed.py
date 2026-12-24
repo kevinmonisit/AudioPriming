@@ -1,5 +1,5 @@
 """How fast is a clip? Syllables per second, leaving out pauses of 0.15 s or more. Less exact under 2 seconds.
-site_data.py puts it on every card as "spd" and sorts by it inside each level. Run alone: the episode's range, then its cards from slow to fast."""
+Every card gets it as "spd"; it isn't used for the order yet (docs/decisions.md, D48). Run alone: the episode's range, then its cards from slow to fast."""
 import json,re,statistics as st
 IT=[x for x in json.load(open('../scribe.json'))['words'] if x['type']!='spacing']; PZ=json.load(open('pauses.json'))
 DIG={'32':4,'25':4,'2026':8}
@@ -21,7 +21,7 @@ def rate(s,e):
     return sum(NUM.get(IT[k]['text'],syl(IT[k]['text'])) for k in w)/max(.3,b-a-gap)
 if __name__=='__main__':
     # the whole episode, in stretches of about 12 words by one speaker
-    W=[k for k in range(len(IT)) if IT[k]['type']=='word' and k<5420]; al=[]; by={}
+    W=[k for k in range(len(IT)) if IT[k]['type']=='word' and True]; al=[]; by={}
     for i in range(0,len(W)-12,12):
         g=W[i:i+12]
         if len({IT[k]['speaker_id'] for k in g})==1: r=rate(g[0],g[-1]); al.append(r); by.setdefault(IT[g[0]]['speaker_id'],[]).append(r)

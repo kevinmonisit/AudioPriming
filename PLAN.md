@@ -68,10 +68,10 @@ Clear speech by one or two people works best. Many voices at once works worst.
 | Cost check | **Half working.** It shows minutes, not credits (see part 1) |
 | Primed episodes, voice, private feed | **Working.** Built: a 30-second clip, 30 minutes of Mextalki #192, a full Radio Ambulante episode. Your reactions to the two long ones were never written down |
 | Known list from Anki | **Made, checked by Claude only.** 3,255 cards read; 2,829 different items count as known |
-| Reading an episode for cards | **Works by hand.** First: No Hay Tos, "¿Un México Cashless?", 181 new items |
-| Clips, cards, blind check | **Works by hand.** 42 cards. You've graded 3 |
-| Ranking | **Written down.** The 42 are rated; the other 139 aren't |
-| Website | **First version is up** (Dec 24): Send, Shows, Cards, History. The word list and the grading page are retired |
+| Reading an episode for cards | **Works by hand.** Three read: ¿Un México Cashless?, Loco México Mágico, Mextalki #192 (first 30 minutes) |
+| Clips, cards, blind check | **Works by hand.** 149 cards, 125 ready. You've judged 4 |
+| Ranking | **Every card is rated,** and all shows share one line. Words without a card aren't rated |
+| Website | **Up** (Dec 24): Send, Flow, Shows, Cards, History |
 | Anki file | **The website makes it.** The file is sound, but nobody has opened one in Anki yet |
 | Does it help you understand more? | **Not measured,** for either tool |
 
@@ -165,7 +165,7 @@ Starts from the transcript in part 1. Scripts and instructions: [tools/episode](
 - **Misheard?** The reader says what was probably said. That item only becomes a card if you confirm it by ear.
 - If the episode wasn't primed, Claude writes a short summary first, for the cards' context lines.
 - Leave out intros, sponsors and songs. A moment replayed at the start counts once.
-- One pass. In the first episode a second pass added 1 of 180 items, and you already had that one. **Second episode: read twice, one last time,** then one pass for good if it adds nothing.
+- One pass. In the first episode a second pass added 1 of 180 items, and you already had that one. The second and third episodes were read once; the planned last double reading wasn't done.
 - Before Mextalki: also mark where the hosts *explain* a word.
 
 ### 2. Compare with what you know
@@ -366,7 +366,7 @@ The clips are cut differently on purpose. In an episode, chunks play in context,
 
 | What | Where it's kept | Private? |
 |---|---|---|
-| Plan, rules, scripts | this repo, branch `main-3br4vi` | public |
+| Plan, rules, scripts | this repo, branch `main` | public |
 | Transcripts, primes, earlier tests, your card text | branch `gold-data` | public (D41) |
 | Primed episodes | `library/` on your Mac, copied to Cloudflare | yes, at an address only you have |
 | Keys, and the feed's address | `secrets.env` on your Mac | yes, never in the repo |
@@ -432,7 +432,7 @@ Only the rows with a D-number, the OpenAI row and the always-running program wer
 2. **The listening check,** if you want one. Before step 4.
 3. **You review on the website.** Say when you're done; Claude fixes the rejects and logs the reasons.
 4. **Study the first 20 cards** for a week.
-5. **Second episode** ("Loco México Mágico"): the 30 tricky pairs first, and two fixes to the reading rules (one clear definition of a word's ordinary meaning, and one spelling per word: *a huevo*, *güey*, *pues*). Then two reading passes one last time. If you want this episode for the listening check, that comes first.
+5. ~~Second episode.~~ **Done** (Dec 24), and Mextalki too. **Left out, against this plan:** the second reading pass, the 30 tricky pairs, and the two fixes to the reading rules. Still worth doing once.
 6. **Turn mining into a skill,** so "make cards from this" and "prime this and make cards" work the way "prime this" does. You asked for this on Dec 24.
 7. **More shows,** so the top 5 really comes from several. Needs their audio from your Mac. Radio Ambulante also needs a pause finder that copes with music.
 
@@ -448,7 +448,7 @@ Only the rows with a D-number, the OpenAI row and the always-running program wer
 - Delete the old OpenAI key on OpenAI's website if you haven't yet. Nothing uses it any more.
 
 **Before the first cards go to Anki**
-1. **Do you want the listening check first?** About 10 minutes, and it can't be done later. If yes, don't listen to "Loco México Mágico" before it.
+1. ~~Do you want the listening check first?~~ Skipped: the unheard episode was used for cards (D51).
 2. **How many new cards a week, and how many per episode?** Suggested: about 15 a week, and about 20 written per episode so you have some to reject. 15 a week is roughly 30–50 minutes of reviews a week. At 10 a day it could be 20–35 minutes every day within months. (A simulation that guessed your speed.)
 3. **The deck's exact name.** Is 1.2 Audio Sentence Mining inside another deck?
 4. ~~OK to install a package for the Anki file?~~ Not needed: the website makes it by itself. **Does the first file open in your Anki?**
@@ -466,7 +466,7 @@ Only the rows with a D-number, the OpenAI row and the always-running program wer
 
 11. **Fix the small bugs:** paying twice, credits not counted, levels overwriting each other, finished work deleted? **And the three things that make English lines wrong:** one sheet per episode, English for replies that mean something, more doubtful words marked. Before your next primed episode?
 12. **Where does a second copy of your audio go?**
-13. **Should these working rules go in a `CLAUDE.md`,** so every new session reads them by itself?
+13. ~~Should these working rules go in a `CLAUDE.md`?~~ **Done:** [CLAUDE.md](CLAUDE.md).
 14. **Explanations** in English only, or both languages with Spanish first once you know the words?
 15. **Pausing** by show, by episode, or both? The plan assumes both.
 16. **Are you still reviewing your old cards?** If not, should words you haven't seen for a year still count as known?

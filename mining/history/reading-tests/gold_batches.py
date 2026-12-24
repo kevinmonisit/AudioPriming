@@ -7,9 +7,9 @@ audio events (chunks.json i0..i1, both inclusive). Audio events are shown
 unnumbered and never annotated.
 
 Usage (from the repo root):
-  .venv/bin/python mining/tools/gold_batches.py <out dir> <work slug>:<first>-<last>:<label> ...
+  .venv/bin/python mining/history/reading-tests/gold_batches.py <out dir> <work slug>:<first>-<last>:<label> ...
 Example:
-  .venv/bin/python mining/tools/gold_batches.py work/ingest-gold \
+  .venv/bin/python mining/history/reading-tests/gold_batches.py work/ingest-gold \
       "pgHs7-tnTbI-000_3000:100-249:Casual chat, two Mexican hosts" \
       "pod-8d624124a2:20-169:Narrated documentary with interviews"
 """

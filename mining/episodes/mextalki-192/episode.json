@@ -1,0 +1,16 @@
+{
+ "show": "mex",
+ "ep": "mex-192",
+ "hold": {
+  "c151": "operativo = police operation"
+ },
+ "after": {
+  "c153": "c130",
+  "c164": "c130",
+  "c169": "c130"
+ },
+ "dropped": {
+  "c139": "breaks off before the word that matters",
+  "c156": "breaks off before the reason"
+ }
+}

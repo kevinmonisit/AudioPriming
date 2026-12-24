@@ -29,7 +29,7 @@ The whole plan for both projects: [PLAN.md](../PLAN.md).
 - Opus reads each episode once, listing every word and expression with its meaning in that line (D28, D35). Everything runs in Claude Code; no API (D29, D35).
 - What's new to you is decided by meaning, against a list made from your Anki cards (D37). Suspended cards are ignored (D27).
 - What to learn first: a four-level scale judged by Claude from written criteria, slang included (D34).
-- A private website shows the top 5 across your shows; you keep, bury or reject with a reason (D22, D36, D38). First version up since Dec 24. Kept cards reach Anki as a file.
+- A private website gives you 5, 10 or 20 cards as an Anki file. You study first, then judge by card number (D36, D46). Dark, with a Flow page (D50).
 - A similar form is its own item, never hidden: *y cacho* and *y cachito* are separate (D44).
 - One card type, with the audio on the front (D27).
 - Real cards come before better measuring (D39). No ready-made card apps (D42).
@@ -213,7 +213,7 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 ### D24 — Candidates up front, cards written to keep ~15 ready (Nov 29) · **current in idea; no top-up process for now (D36)**
 - **Decided:** accept the review panel's fixes, including this change to D23.
 - **Why:** writing every card up front took 45–90 minutes of Claude per episode, went stale after feedback, and let the first source claim an item a later source did better ([review](../mining/docs/reviews/2026-11-29-card-algorithm-panel.md) §3).
-- **Changes:** every i+1 span is kept as a scored candidate; the Send page re-ranks all of them against what you currently know, keeping the best per item-sense across sources; cards are written only to keep ~15 ready. The per-show view becomes a filter. Details: [card-algorithm.md](../mining/docs/card-algorithm.md).
+- **Changes:** every i+1 span is kept as a scored candidate; the Send page re-ranks all of them against what you currently know, keeping the best per item-sense across sources; cards are written only to keep ~15 ready. The per-show view becomes a filter. Details: [card-algorithm.md](../mining/history/card-algorithm.md).
 
 ### D25 — Haiku if good enough, else Sonnet; not Opus (Nov 29) · **replaced by D26**
 - **Decided:** ~3¢ a card is too much; test Haiku, fall back to Sonnet.
@@ -347,3 +347,7 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 ### D51 — Three more transcripts into the mix (Dec 24) · **current**
 - **Decided:** make cards from *Loco México Mágico* and Mextalki #192, then Radio Ambulante. This skips the optional listening check, which needed *Loco* unheard.
 - **Found:** Mextalki is also a podcast. Its feed's audio fits the paid YouTube transcript (0.06 s apart), so nothing has to come from the Mac.
+
+### D52 — One place to start: CLAUDE.md, and a tidier repo (Dec 24) · **current**
+- **Decided:** any agent without context starts at `CLAUDE.md`. The code goes to `main`.
+- **Changes:** each episode has its own folder in `mining/episodes/`, the tools work for any episode, and retired things are in `mining/history/`. The website's data came out identical after the move.

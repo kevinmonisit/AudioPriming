@@ -57,7 +57,7 @@ Claude's judgment, not counts. Least sure between 2 and 3.
 - **3:** ¿qué dice la vida? · de cajón · clavarse · estar mal visto · de pura cagada · meter al bote · aprovecharse · pendejez · la ofrenda · si te contara · el viene viene · al pedo `?` · estar en la pendeja `?` · darle en la madre `?`
 - **4:** un fajo · el cempasúchil · caerse con · el castre `?` · írsele
 
-**Second set** (more; levels and reasons in `tools/episode/cards2.py`)
+**Second set** (more; levels and reasons in `episodes/cashless/cards2.py`)
 - **1:** puro (+ noun)
 - **2:** igual · ser un pedo · tener pedos con algo · ándale · seguramente · la pareja · el cuñado · la tortillería · se vale · ya ahorita · según yo · no, claro · no me quejo · robarse · a finales de · el boleto
 - **3:** con la edad, con los años · sospechoso · castigar · el pozole · la catrina · el zócalo · sacar una cuenta · agarrarle hate a algo · quitarle seriedad a algo

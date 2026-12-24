@@ -6,7 +6,7 @@ Status: **brainstorm.** Nothing is built and none of this is decided. Choices go
 
 This version combines three inputs:
 - [history/plan-v1.md](plan-v1.md): the first mining plan (i+1, the known model, connections between cards and episodes).
-- [mwe-anki-generator.md](../mwe-anki-generator.md): your older app (MWEs with the PARSEME categories, explanations in context, the two card types).
+- [mwe-anki-generator.md](mwe-anki-generator.md): your older app (MWEs with the PARSEME categories, explanations in context, the two card types).
 - [the workshop notes](../../docs/workshop-2026-10-03-auto-mining.md): Matt's auto-mining setup for Chinese (Weekly Workshop, 2026-10-03).
 
 ## The short version
@@ -34,7 +34,7 @@ What this repo adds that he doesn't have:
 | Your own content is the frequency list | plan v1 idea 6, "learn next" | `unknown`: the most frequent unknown items across everything you've primed or ingested. Expressions count as items. |
 | Comprehension % and i+1 counts per piece of content | none | `stats <slug>`: "you know 91% of the tokens; 48 i+1 sentences". Can also show *before* you prime, to pick a level or decide whether a source is worth it. |
 | Agent harness: `i1`, `find`, numbered context, mine a word range | priming's harness: `primes.py export/apply`, chunks as `i0..i1` word indices | Same pattern. Scribe word indices are the numbering, and a mine command takes `slug w_from-w_to`. The span can cross chunk boundaries or trim a long chunk. |
-| Forced alignment for exact word timing | Scribe gives start/end per word, but **measured tight**: on 626 clean pauses, its word ends are a median ~130 ms early and its starts ~100 ms late (p90 ~450 ms), with sound still present just past its edge 91–95% of the time | Scribe says *which* word and roughly *where*; it is not cut-ready. Cut points are **measured from the waveform** and snapped to Scribe's gaps ([card-algorithm](../docs/card-algorithm.md) step 2). Add forced alignment only if that rejects too many good spans. |
+| Forced alignment for exact word timing | Scribe gives start/end per word, but **measured tight**: on 626 clean pauses, its word ends are a median ~130 ms early and its starts ~100 ms late (p90 ~450 ms), with sound still present just past its edge 91–95% of the time | Scribe says *which* word and roughly *where*; it is not cut-ready. Cut points are **measured from the waveform** and snapped to Scribe's gaps ([card-algorithm](card-algorithm.md) step 2). Add forced alignment only if that rejects too many good spans. |
 | Grow to silence; reject if under ~50 ms of silence | priming pads a fixed 100/70 ms, clamped to the gap's midpoint (`build_example.py`); `deads.py` snaps cuts to the quietest point | A cutter for mining (`mining/cut.py`, planned): cut points from measured quiet runs (with an absolute floor so a music bed isn't "silence"), zero-gap speaker changes treated as overlap, and a span with no clean cut point is never offered. Priming keeps its fixed pads: you listened and its cuts sound fine (D19). |
 | Episode summary for context | `episode.json` → `summary_en`, Spanish chapter titles | Reuse as-is for primed sources. For sources that were only ingested, Claude writes the summary while ingesting. |
 | Scene explanation on the card | the primes around the chunk say what's going on | The card gets the scene from the summary + chapter + neighboring primes, written when the card is written: through the API in the unattended top-up (D24), or in Claude Code when you're in a session. |
@@ -165,7 +165,7 @@ What you described: you send a link and say "prime this", "make cards from this"
 
 ### Two stages: candidates per source, then one ranking (D24, revising D23)
 
-1. **When a source comes in, every candidate it has is found, once.** "Make cards from this" ingests the source and finds **every unknown word or expression in a given meaning** (an *item-sense*, a *nugget*). For each place it occurs, it finds the best **span** of speech: one idea, exactly one unknown, clean audio measured from the waveform. A span can be a whole sentence, part of a long one, or two pieces of the same speaker's sentence joined, so half-sentences and run-ons are handled. Each span is stored as a scored **candidate**. That's code plus the Sonnet ingest: minutes and cents, no card writing. **How this works step by step: [docs/card-algorithm.md](../docs/card-algorithm.md).**
+1. **When a source comes in, every candidate it has is found, once.** "Make cards from this" ingests the source and finds **every unknown word or expression in a given meaning** (an *item-sense*, a *nugget*). For each place it occurs, it finds the best **span** of speech: one idea, exactly one unknown, clean audio measured from the waveform. A span can be a whole sentence, part of a long one, or two pieces of the same speaker's sentence joined, so half-sentences and run-ons are handled. Each span is stored as a scored **candidate**. That's code plus the Sonnet ingest: minutes and cents, no card writing. **How this works step by step: [docs/card-algorithm.md](card-algorithm.md).**
 2. **You send cards, five at a time, from the dashboard** (D22). When the Send page loads, every candidate from every show is re-checked against what you know *now*, the best candidate per item-sense is kept, whichever source it's from, and the list is sorted. Claude writes finished cards only for the top ~15 and tops up after each Send, so you can send 5 or 200 in a sitting. An automatic drip feed (keep N new cards waiting in Anki) stays possible as an option.
 
 **Why not make every card up front (as D23 said):** with 50–150 nuggets an episode, that's 45–90 minutes of Claude per episode. Cards already made keep the old rules after you give feedback. And whichever source is processed first claims a nugget, even when a later one has a better moment. Candidates keep everything D23 wanted (every i+1 moment found, as many as the source has), without those costs.
@@ -186,7 +186,7 @@ Your heap idea turned into one simpler thing: a few thousand candidates are re-s
   - **value** is how much the nugget is worth: how many of **your** sources it occurs in (your content is the frequency list), an expression bonus, level fit, and a recency bonus computed today;
   - **quality** is how good this span is: one idea, the meaning is guessable, brief, clear.
   
-  Formulas in [docs/card-algorithm.md](../docs/card-algorithm.md).
+  Formulas in [docs/card-algorithm.md](card-algorithm.md).
 - **Per show:** the Shows page filters the same ranking to one show, so you still see each show's own sorted list.
 - **Variety:** a plain ranking lets a strong show fill most batches. A small optional penalty for a show that just contributed several cards is a dashboard switch, off by default.
 - **Paused** shows and episodes drop out of the ranking. `park`ed items wait 30 days, and `known` items never come back.
@@ -267,7 +267,7 @@ The `mine` skill at the top level holds the workflow: "check `queue`; pick from 
 
 ## Card (one note type to start)
 
-Which span becomes a card, how it's cut and what goes on it: [docs/card-algorithm.md](../docs/card-algorithm.md).
+Which span becomes a card, how it's cut and what goes on it: [docs/card-algorithm.md](card-algorithm.md).
 
 - **Front:** the Spanish clip + waveform.
 - **Back:** the sentence with the target highlighted · explanation (Spanish if comprehensible, else English; the other one behind a toggle) · the prime as a gloss · scene note · source, chapter and timestamp · an AI-instructions field.

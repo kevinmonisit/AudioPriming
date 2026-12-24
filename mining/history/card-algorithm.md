@@ -2,7 +2,7 @@
 
 > **Dec 24:** the current method is in [PLAN.md](../../PLAN.md). This page is the older, more detailed design. Its notes on pauses, two speakers and interruptions are still useful; the known-word model, value formula, top-up process and API card writing are not used.
 
-Status: **design draft v2**, nothing built. Revised after [the adversarial panel review](reviews/2026-11-29-card-algorithm-panel.md); the "Panel" tags (§1–§8) point to its sections. Part of [the mining plan](../history/plan-v2.md). Priming's equivalent is [priming/docs/chunking.md](../../priming/docs/chunking.md).
+Status: **design draft v2**, nothing built. Revised after [the adversarial panel review](../docs/reviews/2026-11-29-card-algorithm-panel.md); the "Panel" tags (§1–§8) point to its sections. Part of [the mining plan](plan-v2.md). Priming's equivalent is [priming/docs/chunking.md](../../priming/docs/chunking.md).
 
 ## What a good card is
 
@@ -89,7 +89,7 @@ The one Sonnet pass from D21 does more than lemmas. For every word it returns:
 
 Transparent collocations (*tomar una decisión*) are recorded but never count as unknown. Split expressions (*echarle … ganas*) are stored as a set of word positions, not a range.
 
-Ingest **lists** every multiword expression, however basic (D28); this list of categories decides which can block i+1. The full ingest pipeline (review, ruling, sense check, rating) is in [PLAN.md](../history/plan-v2.md).
+Ingest **lists** every multiword expression, however basic (D28); this list of categories decides which can block i+1. The full ingest pipeline (review, ruling, sense check, rating) is in [PLAN.md](plan-v2.md).
 
 **Sense keys come from one list (D32).** An item is lemma + sense: `fresa` (strawberry) and `fresa/posh` are different items, so an old *fresa* = strawberry card doesn't make `fresa/posh` known. Keys are reused from a shared `senses` table, and merged keys become aliases, so the same meaning always gets the same key across episodes. Anki cards are matched to keys from the same table.
 
@@ -223,7 +223,7 @@ This catches clips like *"Mano, yo traigo el de Galatasaray, no son fachas tampo
 
 Claude writes the cards through the API, because the process runs unattended (D25, D26):
 
-- **Model:** **Sonnet 5.5**. It beat Haiku 5.5 in a blind test on 13 real nuggets (6–0, 7 ties), mainly on register and gloss fixes for crude Mexican slang ([write-up](reviews/2026-12-02-haiku-vs-sonnet.md)). Opus is used only to redo a card you flagged as a dud.
+- **Model:** **Sonnet 5.5**. It beat Haiku 5.5 in a blind test on 13 real nuggets (6–0, 7 ties), mainly on register and gloss fixes for crude Mexican slang ([write-up](../docs/reviews/2026-12-02-haiku-vs-sonnet.md)). Opus is used only to redo a card you flagged as a dud.
 - **Batched:** 5 nuggets per call (one top-up), so the instructions, rules and episode summary are sent once per call, and they're **prompt-cached** across calls.
 - **Reused, not rewritten:** for a primed source, the English gloss is the primes over the span and the scene note comes from the episode summary and chapter, so the model writes only the choice, the explanation and the register. For a source that was only ingested, it writes the gloss and scene note too.
 - **Lean input:** the best 1–2 candidates that passed the judge, not 3; only the candidates' own words are numbered.

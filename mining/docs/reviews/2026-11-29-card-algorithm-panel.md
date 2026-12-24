@@ -1,6 +1,6 @@
 # Adversarial review of the card algorithm (2026-11-29)
 
-Five reviewers attacked [card-algorithm.md](../card-algorithm.md), each from a different side:
+Five reviewers attacked [card-algorithm.md](../../history/card-algorithm.md), each from a different side:
 - **Linguist:** second-language acquisition and Spanish.
 - **Audio engineer:** ASR output and cutting, measured on the real Scribe data.
 - **Red team:** 18 nuggets walked by hand through the Lecumberri and Radio Ambulante transcripts.

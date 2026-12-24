@@ -1,7 +1,7 @@
 """Write a review sheet for the gold expressions: each one with how many runs
 found it, plus expressions two or more runs found that gold lacks.
 
-Usage: python3 mining/tools/gold_review.py work/ingest-gold <run> ...
+Usage: python3 mining/history/reading-tests/gold_review.py work/ingest-gold <run> ...
 """
 import json
 import sys

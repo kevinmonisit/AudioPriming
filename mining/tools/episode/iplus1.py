@@ -1,5 +1,5 @@
 """i+1 check: lists every word AND expression in a clip, next to what the learner's cards teach.
-Run it before writing cards: python3 iplus1.py [card ids]. site_data.py refuses a card whose clip has a second new thing."""
+Run it before writing cards: python3 iplus1.py [card ids]. review.py does the same check for the cards you wrote."""
 import json,re,io,contextlib,os,unicodedata,sys
 os.environ.setdefault('KNOWN','../../known_items.csv')
 with contextlib.redirect_stdout(io.StringIO()): from group import *

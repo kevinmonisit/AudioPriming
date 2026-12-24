@@ -1,0 +1,40 @@
+[
+ {
+  "id": "nht",
+  "name": "No Hay Tos",
+  "eps": [
+   {
+    "id": "nht-cashless",
+    "name": "¿Un México Cashless?",
+    "mined": 1
+   },
+   {
+    "id": "nht-loco",
+    "name": "Loco México Mágico",
+    "mined": 1
+   }
+  ]
+ },
+ {
+  "id": "mex",
+  "name": "Mextalki",
+  "eps": [
+   {
+    "id": "mex-192",
+    "name": "#192, La Prisión Lecumberri (first 30 minutes)",
+    "mined": 1
+   }
+  ]
+ },
+ {
+  "id": "ra",
+  "name": "Radio Ambulante",
+  "eps": [
+   {
+    "id": "ra-anto",
+    "name": "Antología centroamericana",
+    "note": "Transcribed, not read yet. It also needs its audio here."
+   }
+  ]
+ }
+]

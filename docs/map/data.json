@@ -2890,7 +2890,7 @@
    "source": [
     "PLAN.md",
     "mining/tools/episode/read_section.md",
-    "mining/tools/episode/cards.py",
+    "mining/episodes/cashless/cards.py",
     "mining/prompts/cards.md"
    ]
   },
@@ -2983,7 +2983,7 @@
    ],
    "source": [
     "PLAN.md",
-    "mining/docs/card-algorithm.md",
+    "mining/history/card-algorithm.md",
     "mining/docs/reviews/2026-12-23-architecture/3-simple.md",
     "mining/docs/reviews/2026-11-29-card-algorithm-panel.md"
    ]
@@ -3024,7 +3024,7 @@
     "PLAN.md",
     "mining/tools/episode/README.md",
     "mining/tools/episode/group.py",
-    "mining/tools/episode/pick.py",
+    "mining/episodes/cashless/pick.py",
     "docs/decisions.md"
    ],
    "step": 1
@@ -3047,7 +3047,7 @@
    "tried": [],
    "open": [],
    "source": [
-    "mining/tools/episode/pick.py"
+    "mining/episodes/cashless/pick.py"
    ]
   },
   {
@@ -3079,8 +3079,8 @@
    ],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/list_page.html",
-    "mining/tools/episode/build.py"
+    "mining/history/first-pages/list_page.html",
+    "mining/history/first-pages/build.py"
    ]
   },
   {
@@ -3105,7 +3105,7 @@
    ],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/build.py",
+    "mining/history/first-pages/build.py",
     "mining/docs/reviews/2026-12-09-adversarial-panel.md",
     "mining/docs/reviews/2026-12-23-architecture/8-premortem.md"
    ]
@@ -3222,7 +3222,7 @@
     "PLAN.md",
     "mining/tools/episode/README.md",
     "mining/tools/episode/silence.py",
-    "mining/tools/episode/spans.py",
+    "mining/episodes/cashless/spans.py",
     "mining/docs/reviews/2026-12-23-architecture/8-premortem.md"
    ],
    "step": 1,
@@ -3250,8 +3250,8 @@
    "open": [],
    "source": [
     "PLAN.md",
-    "mining/docs/card-algorithm.md",
-    "mining/tools/episode/cards.py"
+    "mining/history/card-algorithm.md",
+    "mining/episodes/cashless/cards.py"
    ]
   },
   {
@@ -3306,7 +3306,7 @@
    "open": [],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/spans.py"
+    "mining/episodes/cashless/spans.py"
    ],
    "step": 1
   },
@@ -3334,7 +3334,7 @@
     "The points are a first guess and haven't been tuned on your grades."
    ],
    "source": [
-    "mining/tools/episode/spans.py"
+    "mining/episodes/cashless/spans.py"
    ],
    "step": 1
   },
@@ -3357,7 +3357,7 @@
    ],
    "open": [],
    "source": [
-    "mining/tools/episode/cards.py"
+    "mining/episodes/cashless/cards.py"
    ],
    "step": 1
   },
@@ -3381,8 +3381,8 @@
    ],
    "source": [
     "PLAN.md",
-    "mining/docs/card-algorithm.md",
-    "mining/tools/episode/spans.py"
+    "mining/history/card-algorithm.md",
+    "mining/episodes/cashless/spans.py"
    ]
   },
   {
@@ -3409,8 +3409,8 @@
    ],
    "source": [
     "PLAN.md",
-    "mining/docs/card-algorithm.md",
-    "mining/tools/episode/spans.py"
+    "mining/history/card-algorithm.md",
+    "mining/episodes/cashless/spans.py"
    ]
   },
   {
@@ -3433,7 +3433,7 @@
     "Are short grey replies inside a clip fine with you? You were asked once, and no answer was written down."
    ],
    "source": [
-    "mining/docs/card-algorithm.md"
+    "mining/history/card-algorithm.md"
    ]
   },
   {
@@ -3455,8 +3455,8 @@
     "Never allowed, or only fewer points? Today it's fewer points, and nobody has decided."
    ],
    "source": [
-    "mining/docs/card-algorithm.md",
-    "mining/tools/episode/spans.py"
+    "mining/history/card-algorithm.md",
+    "mining/episodes/cashless/spans.py"
    ]
   },
   {
@@ -3477,7 +3477,7 @@
     "It comes back if good items keep landing on the waiting list for this reason."
    ],
    "source": [
-    "mining/docs/card-algorithm.md",
+    "mining/history/card-algorithm.md",
     "PLAN.md"
    ]
   },
@@ -3504,7 +3504,7 @@
    "open": [],
    "source": [
     "PLAN.md",
-    "mining/docs/card-algorithm.md"
+    "mining/history/card-algorithm.md"
    ]
   },
   {
@@ -3553,7 +3553,7 @@
    ],
    "open": [],
    "source": [
-    "mining/tools/episode/cut.py",
+    "mining/episodes/cashless/cut.py",
     "PLAN.md"
    ],
    "step": 1
@@ -3584,7 +3584,7 @@
    ],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/spans.py"
+    "mining/episodes/cashless/spans.py"
    ]
   },
   {
@@ -3629,7 +3629,7 @@
     "PLAN.md",
     "mining/prompts/cards.md",
     "mining/tools/episode/README.md",
-    "mining/tools/episode/cards.py",
+    "mining/episodes/cashless/cards.py",
     "docs/decisions.md"
    ],
    "step": 1
@@ -3665,7 +3665,7 @@
    "source": [
     "PLAN.md",
     "docs/workshop-2026-10-03-auto-mining.md",
-    "mining/tools/episode/grade_page.html"
+    "mining/history/first-pages/grade_page.html"
    ]
   },
   {
@@ -3689,7 +3689,7 @@
    "source": [
     "PLAN.md",
     "mining/prompts/cards.md",
-    "mining/tools/episode/cards.py"
+    "mining/episodes/cashless/cards.py"
    ]
   },
   {
@@ -3712,7 +3712,7 @@
    "open": [],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/cut.py"
+    "mining/episodes/cashless/cut.py"
    ]
   },
   {
@@ -3747,7 +3747,7 @@
    "source": [
     "PLAN.md",
     "mining/prompts/cards.md",
-    "mining/tools/episode/cards.py",
+    "mining/episodes/cashless/cards.py",
     "mining/docs/reviews/2026-12-02-haiku-vs-sonnet.md"
    ]
   },
@@ -3870,7 +3870,7 @@
    "source": [
     "PLAN.md",
     "mining/prompts/cards.md",
-    "mining/docs/card-algorithm.md"
+    "mining/history/card-algorithm.md"
    ]
   },
   {
@@ -4039,8 +4039,8 @@
    "source": [
     "PLAN.md",
     "mining/tools/episode/blind_check.md",
-    "mining/tools/episode/cards.py",
-    "mining/tools/episode/cut.py"
+    "mining/episodes/cashless/cards.py",
+    "mining/episodes/cashless/cut.py"
    ]
   },
   {
@@ -4202,7 +4202,7 @@
    ],
    "open": [],
    "source": [
-    "mining/docs/card-algorithm.md",
+    "mining/history/card-algorithm.md",
     "docs/decisions.md",
     "mining/docs/reviews/2026-12-23-architecture/5-learning.md",
     "mining/docs/reviews/2026-12-23-architecture/4-defence.md"
@@ -4363,7 +4363,7 @@
    "open": [],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/grade_page.html"
+    "mining/history/first-pages/grade_page.html"
    ],
    "step": 1
   },
@@ -4431,8 +4431,8 @@
    ],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/grade_page.html",
-    "mining/tools/episode/cards.py"
+    "mining/history/first-pages/grade_page.html",
+    "mining/episodes/cashless/cards.py"
    ]
   },
   {
@@ -4452,7 +4452,7 @@
    "open": [],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/grade_page.html"
+    "mining/history/first-pages/grade_page.html"
    ]
   },
   {
@@ -4474,7 +4474,7 @@
    "open": [],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/grade_page.html"
+    "mining/history/first-pages/grade_page.html"
    ],
    "step": 1
   },
@@ -4530,7 +4530,7 @@
    "source": [
     "PLAN.md",
     "docs/decisions.md",
-    "mining/tools/episode/grade_page.html"
+    "mining/history/first-pages/grade_page.html"
    ]
   },
   {
@@ -4562,7 +4562,7 @@
    "open": [],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/grade_page.html"
+    "mining/history/first-pages/grade_page.html"
    ]
   },
   {
@@ -4624,7 +4624,7 @@
    "open": [],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/grade_page.html"
+    "mining/history/first-pages/grade_page.html"
    ]
   },
   {
@@ -4834,7 +4834,7 @@
    ],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/grade_page.html",
+    "mining/history/first-pages/grade_page.html",
     "mining/FEEDBACK.md"
    ]
   },
@@ -4944,7 +4944,7 @@
    ],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/list_page.html"
+    "mining/history/first-pages/list_page.html"
    ]
   },
   {
@@ -4968,7 +4968,7 @@
    "open": [],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/grade_page.html"
+    "mining/history/first-pages/grade_page.html"
    ]
   },
   {
@@ -4998,7 +4998,7 @@
    ],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/grade_page.html"
+    "mining/history/first-pages/grade_page.html"
    ]
   },
   {
@@ -5051,7 +5051,7 @@
    ],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/grade_page.html",
+    "mining/history/first-pages/grade_page.html",
     "mining/FEEDBACK.md"
    ]
   },
@@ -5075,7 +5075,7 @@
    ],
    "source": [
     "PLAN.md",
-    "mining/tools/episode/list_page.html"
+    "mining/history/first-pages/list_page.html"
    ]
   },
   {
@@ -5250,7 +5250,7 @@
    "source": [
     "PLAN.md",
     "docs/decisions.md",
-    "mining/docs/card-algorithm.md"
+    "mining/history/card-algorithm.md"
    ]
   },
   {
@@ -5332,7 +5332,7 @@
    ],
    "source": [
     "PLAN.md",
-    "mining/docs/card-algorithm.md"
+    "mining/history/card-algorithm.md"
    ]
   },
   {
@@ -6037,7 +6037,7 @@
     "If Claude writes the usual meaning by mistake, the word is skipped and you never see it."
    ],
    "source": [
-    "mining/tools/episode/pick.py"
+    "mining/episodes/cashless/pick.py"
    ]
   },
   {
@@ -6121,7 +6121,7 @@
    "source": [
     "PLAN.md",
     "mining/prompts/cards.md",
-    "mining/tools/episode/cards.py",
+    "mining/episodes/cashless/cards.py",
     "mining/docs/reviews/2026-12-23-architecture/5-learning.md"
    ]
   },
@@ -6170,7 +6170,7 @@
    "open": [],
    "source": [
     "mining/tools/episode/blind_check.md",
-    "mining/tools/episode/cards.py"
+    "mining/episodes/cashless/cards.py"
    ]
   },
   {
@@ -6436,7 +6436,7 @@
    ],
    "source": [
     "PLAN.md",
-    "mining/docs/card-algorithm.md",
+    "mining/history/card-algorithm.md",
     "mining/docs/reviews/2026-12-09-adversarial-panel.md"
    ]
   },
@@ -6618,7 +6618,7 @@
    "source": [
     "PLAN.md",
     "mining/docs/reviews/2026-12-23-architecture/7-clean-slate.md",
-    "mining/tools/episode/grade_page.html"
+    "mining/history/first-pages/grade_page.html"
    ]
   },
   {
