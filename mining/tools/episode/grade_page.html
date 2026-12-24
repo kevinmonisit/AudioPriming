@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cashless episode cards</title>
+<meta name="claude:search" content="A card grader for a Mexican Spanish podcast episode. It shows one flashcard at a time with its audio clip, the line, the meaning and a translation, and you keep the card, bury it for later, or reject it with a reason: bad cut, wrong meaning, too easy, too hard or boring. It ends with a summary you can go back through. Pink cut-paper look. Also called a flashcard review or triage tool.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0d17);--ink:light-dark(#2a1020,#fbeaf3);--soft:light-dark(#76566a,#c9a3b8);--line:light-dark(#f0d5e3,#45243a);--pink:light-dark(#d6177a,#a8105e);--ptext:light-dark(#b80f66,#ff8fc4);--mark:light-dark(#ffd23e,#8a5a00);--tint:light-dark(#fbf1f6,#2a1522)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+.in{width:100%;max-width:720px;margin-inline:auto;padding-inline:max(16px,4vw)}
+header{background:var(--pink);color:#fff;padding-top:14px}
+header .in{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;margin:0;flex:1 1 auto;font-weight:700}
+header svg{display:block;width:100%;height:30px;margin-top:10px;color:var(--bg)}
+button{font:500 16px Rubik,system-ui,sans-serif;min-height:46px;border-radius:23px;border:1.5px solid var(--ptext);background:none;color:var(--ptext);padding:0 16px;cursor:pointer}
+header button{border-color:#fff;color:#fff;min-height:44px}
+button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+header button[aria-pressed=true]{background:#fff;color:#b80f66}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+main{flex:1;padding-block:14px 40px}
+#bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}#bar i{display:block;height:100%;background:var(--pink)}
+#stat{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:14px;margin:0 0 18px}
+#play{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:76px;border-radius:14px;background:var(--pink);border:0;color:#fff;font-size:19px}
+#play svg{width:26px;height:26px;fill:currentColor}
+#line{font-size:clamp(21px,4.6vw,27px);line-height:1.35;margin:22px 0 14px;font-weight:500}
+mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 3px}
+#scene{margin:18px 0 -14px;color:var(--soft);font-size:15px}#item{font-size:19px;margin:0}#item b{font-weight:700}
+#en{margin:6px 0;color:var(--soft)}#note{margin:6px 0;font-size:15px;color:var(--ptext)}
+#hid{margin:22px 0;width:100%;min-height:64px;border-style:dashed}
+#ear{background:var(--tint);border-radius:12px;padding:14px;margin:16px 0}#ear p{margin:0 0 10px;font-weight:500}#ear div{display:flex;flex-wrap:wrap;gap:8px}
+#grades{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:22px 0 12px}
+#grades button{grid-column:span 2;border-radius:12px;padding:6px 8px;line-height:1.25;min-height:56px}#grades button:first-child{grid-column:1/-1;background:var(--mark);border-color:var(--mark);color:var(--ink);font-weight:700}
+#grades button:first-child[aria-pressed=true]{outline:3px solid var(--pink)}
+#grades small{display:block;font-size:13px;font-weight:400;opacity:.8}
+input{font:16px Rubik,system-ui,sans-serif;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:10px;padding:11px 12px;width:100%}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+#keys{color:var(--soft);font-size:14px;margin-top:18px}
+@media(hover:none){#keys,#grades small{display:none}}
+#end h2{font-size:32px;line-height:1.05;margin:10px 0}
+#end ul{list-style:none;margin:18px 0;padding:0}#end li button{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;display:flex;justify-content:space-between;gap:14px;text-align:left;color:var(--ink);padding:10px 2px}
+#end li span:last-child{color:var(--soft);flex:none}#end li .y{color:var(--ptext)!important;font-weight:700}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div class="in"><h1>Cashless episode cards</h1><button id="mode" aria-pressed="false">Listen first</button></div>
+<svg aria-hidden="true" preserveAspectRatio="xMidYMax slice" viewBox="0 0 900 30"><defs><pattern id="p" width="60" height="30" patternUnits="userSpaceOnUse"><path fill="currentColor" d="M0 30V22a6 6 0 0 1 12 0 6 6 0 0 1 12 0 6 6 0 0 1 12 0 6 6 0 0 1 12 0 6 6 0 0 1 12 0V30ZM30 2l4 5-4 5-4-5ZM12 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM48 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></pattern></defs><rect width="900" height="30" fill="url(#p)"/></svg></header>
+<main class="in"><section id="card"><div id="bar"><i></i></div><p id="stat"><span id="pos"></span><span id="save" aria-live="polite"></span></p>
+<button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg><span>Play clip</span></button>
+<button id="hid" hidden>Show the text</button>
+<div id="text"><p id="scene"></p><p id="line" lang="es"></p><p id="item"></p><p id="en"></p><p id="note"></p>
+<div id="ear" hidden><p>The transcript is unclear here. What do you hear?</p><div></div></div></div>
+<div id="grades"></div>
+<input id="more" placeholder="Add a note (optional)" aria-label="Add a note" maxlength="400">
+<div class="nav"><button id="back">Back</button><button id="skip">Skip</button></div>
+<p id="keys">Keys: space plays, 1 to 7 grade, left arrow goes back.</p></section>
+<section id="end" hidden><h2 id="sum"></h2><p id="tell"></p><ul id="all"></ul><button id="copy">Copy my grades</button> <span id="msg" aria-live="polite"></span></section></main>
+<script>
+{
+const D=/*DATA*/;
+const G=[['keep','Keep it','make this a card'],['cut','Bad cut','audio starts or ends wrong'],['meaning','Wrong meaning','or wrong text'],['easy','Too easy','I know it'],['hard','Too hard','too much I don\u2019t know'],['boring','Boring','not worth a card'],['bury','Bury','good line, audio too hard for now']];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),KEY='cashless-cards-v1';
+let S={},i=0,db=null,shown=true,listen=false;const wait={},busy={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}');listen=localStorage.getItem(KEY+'m')==='1'}catch{}
+const au=new Audio();au.preload='auto';const pre=new Audio();pre.preload='auto';
+const label=t=>$('play').querySelector('span').textContent=t;
+au.onplay=()=>label('Playing');au.onended=()=>label('Play again');au.onerror=()=>label('This clip did not load');
+const play=()=>{au.currentTime=0;au.play().catch(()=>label('Play clip'))};
+$('grades').innerHTML=G.map((g,n)=>`<button data-g="${g[0]}">${g[1]}<small>${n+1}. ${g[2]}</small></button>`).join('');
+const name=v=>v==='bury'?'Buried':(G.find(g=>g[0]===v)||[,'Not graded'])[1];
+const send=async id=>{
+  if(!db)return;if(busy[id]){wait[id]=1;return}busy[id]=1;$('save').textContent='Saving';
+  try{const c=D.find(d=>d.id===id);await db.doc('grades/'+id).set({item:c.item,verdict:S[id].v||'',note:S[id].n||'',heard:S[id].h||'',at:new Date().toISOString()});$('save').textContent='Saved'}
+  catch{$('save').textContent='Not saved. Use Copy my grades at the end.'}
+  busy[id]=0;if(wait[id]){wait[id]=0;send(id)}
+};
+const put=(id,o)=>{S[id]={...S[id],...o};try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}send(id)};
+const reveal=()=>{shown=true;$('text').hidden=false;$('hid').hidden=true};
+const show=(n,sound)=>{
+  i=Math.max(0,Math.min(n,D.length));const end=i===D.length;$('card').hidden=end;$('end').hidden=!end;au.pause();
+  const done=D.filter(d=>S[d.id]?.v).length;
+  if(end){
+    const k=D.filter(d=>S[d.id]?.v==='keep').length;
+    const z=D.filter(d=>S[d.id]?.v==='bury').length;$('sum').textContent=`${k} cards kept${z?`, ${z} buried`:''}`;$('tell').textContent=done<D.length?`${D.length-done} not graded yet. Tap any card to go back to it.`:'All graded. Tell Claude you\u2019re done. Tap any card to change it.';
+    $('all').innerHTML=D.map((d,n)=>`<li><button data-n="${n}"><span lang="es">${esc(d.item)}</span><span class="${S[d.id]?.v==='keep'?'y':''}">${name(S[d.id]?.v)}</span></button></li>`).join('');scrollTo(0,0);return;
+  }
+  const c=D[i],s=S[c.id]||{};
+  $('bar').firstChild.style.width=done/D.length*100+'%';$('pos').textContent=`Card ${i+1} of ${D.length}, ${done} graded`;
+  $('scene').textContent=c.scene;$('scene').hidden=!c.scene;$('line').innerHTML=c.text.map(([w,h])=>h?`<mark>${esc(w)}</mark>`:esc(w)).join(' ');
+  $('item').innerHTML=`<b lang="es">${esc(c.item)}</b>: ${esc(c.mean)}`;$('en').textContent=c.en;$('note').textContent=c.note;$('note').hidden=!c.note;
+  $('ear').hidden=!c.ear.length;$('ear').lastChild.innerHTML=c.ear.map(e=>`<button data-h="${esc(e)}" aria-pressed="${s.h===e}">${esc(e)}</button>`).join('');
+  $('grades').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===s.v));$('more').value=s.n||'';
+  shown=!listen||!!s.v;$('text').hidden=!shown;$('hid').hidden=shown;$('back').disabled=!i;
+  label('Play clip');au.src='audio/'+c.id+'.mp3';if(D[i+1])pre.src='audio/'+D[i+1].id+'.mp3';if(sound)play();scrollTo(0,0);
+};
+const next=()=>{let n=i+1;show(n,true)};
+const grade=v=>{const n=$('more').value.trim();put(D[i].id,{v,n});next()};
+$('play').onclick=play;$('hid').onclick=reveal;$('back').onclick=()=>show(i-1,true);$('skip').onclick=next;
+$('grades').onclick=e=>{const b=e.target.closest('button');if(b)grade(b.dataset.g)};
+$('ear').onclick=e=>{const b=e.target.closest('button');if(!b)return;put(D[i].id,{h:b.dataset.h});$('ear').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('more').onchange=()=>put(D[i].id,{n:$('more').value.trim()});
+$('mode').onclick=()=>{listen=!listen;$('mode').setAttribute('aria-pressed',listen);try{localStorage.setItem(KEY+'m',listen?'1':'0')}catch{}if(i<D.length)show(i)};
+$('all').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.n,true)};
+$('copy').onclick=async()=>{const t=D.map(d=>`${d.item}: ${name(S[d.id]?.v)}${S[d.id]?.h?' (heard: '+S[d.id].h+')':''}${S[d.id]?.n?' - '+S[d.id].n:''}`).join('\n');try{await navigator.clipboard.writeText(t);$('msg').textContent='Copied. Paste it to Claude.'}catch{$('msg').textContent='Copying was blocked in this view.'}};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey||i>=D.length)return;
+  if(e.key===' '){e.preventDefault();if(!shown&&!au.paused)return;play()}else if(e.key==='Enter'&&!shown){e.preventDefault();reveal()}else if(e.key>='1'&&e.key<='7'){e.preventDefault();grade(G[e.key-1][0])}else if(e.key==='ArrowLeft'&&i)show(i-1,true);else if(e.key==='ArrowRight')next()});
+$('mode').setAttribute('aria-pressed',listen);
+const first=()=>{const n=D.findIndex(d=>!S[d.id]?.v);return n<0?D.length:n};
+show(first());
+const start=async()=>{const c=self.claude;if(!c?.use)return;
+  try{db=await c.use('db');if(!db)return;const q=await db.collection('grades').get(),was=Object.keys(S).length,at=i;
+    q.docs.forEach(d=>{const x=d.data();if(!S[d.id]?.v)S[d.id]={v:x.verdict,n:x.note,h:x.heard}});
+    const have=new Set(q.docs.map(d=>d.id));Object.keys(S).forEach(k=>{if(!have.has(k)&&S[k].v)send(k)});
+    if(!was&&q.docs.length&&i===at)show(first());
+  }catch{$('save').textContent='Not saved. Use Copy my grades at the end.'}};
+start();
+}
+</script></body></html>
