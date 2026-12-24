@@ -22,13 +22,13 @@ A living record of the choices you've made across both projects, and my best gue
 - One private podcast feed with chapters (D9, D13). The library is managed by asking Claude; no website (D15).
 - Podcast ads removed by comparing two downloads, plus the transcript for what's left (D17).
 
-**Mining**
+**Mining** (full plan: [mining/PLAN.md](../mining/PLAN.md))
 - Lives in `mining/`, sharing intake and transcription with priming through `shared/` (D18).
-- Ingest: one Claude pass per batch, no spaCy (D21), run in Claude Code on the Pro plan, not the API (D29). It lists every expression, however basic (D28). Sonnet or Opus for it is still open. Proposed and not yet tested: a second model reviews and Claude rules (D30), a 1–5 usefulness rating (D31), one shared list of sense keys (D32). No OpenAI Decisions API in the pipeline (D33).
-- Every i+1 span is kept as a scored candidate; cards are written only to keep ~15 ready (D24), by Sonnet (D26).
-- You send cards in batches of 5 from a dashboard, and every dud feeds back into the card rules (D22).
-- One card type, the audio-front listening card; suspended Anki cards are ignored (D27).
+- Opus reads each episode once, listing every word and expression with its meaning in that line (D28, D35). Everything runs in Claude Code; no API (D29, D35).
+- What's new to you is decided by meaning, against a list made from your Anki cards (D37). Suspended cards are ignored (D27).
 - What to learn first: a four-level scale judged by Claude from written criteria, slang included (D34).
+- A private website shows the top 5 across your shows; you keep, bury or reject with a reason (D22, D36, D38). Kept cards reach Anki as a file.
+- One card type, with the audio on the front (D27).
 
 **Across both**
 - Plan before building (D6). Each project stays isolated from the rest of the app (D5).
@@ -40,7 +40,7 @@ A living record of the choices you've made across both projects, and my best gue
 Contradictions and reversals, newest first. Each says what moved and what seems to have driven it.
 
 **Who writes things: Claude Code or the API? (D7 → D20, D21, D24–D26 → D29) — swinging back to Claude Code; card writing unresolved**
-D7 said primes are written in Claude Code, not through the API, to avoid per-token bills. Mining then moved ingest (D21) and card writing (D24–D26) to the API, and added OpenAI for quick checks (D20). On Dec 5 you moved ingest back to Claude Code on the Pro plan (D29), once a real measurement showed an hour-long episode would cost several dollars at API prices. So the principle seems to be "subscription over per-token bills, unless a step really needs to run unattended". Still open: card writing (D26) and its unattended top-up rely on the API. Do they move too, and if so, how does the top-up run when you're not in a session? Using the OpenAI Decisions API for review, sense checks and ratings (D30–D32) adds a non-Claude bill back in, though a very small one.
+D7 said primes are written in Claude Code, not through the API, to avoid per-token bills. Mining then moved ingest (D21) and card writing (D24–D26) to the API, and added OpenAI for quick checks (D20). On Dec 5 you moved ingest back to Claude Code on the Pro plan (D29), once a real measurement showed an hour-long episode would cost several dollars at API prices. So the principle seems to be "subscription over per-token bills, unless a step really needs to run unattended". **Settled on Dec 24 (D33, D35, D36):** everything is in Claude Code, the Decisions API is out, and there is no unattended top-up; you ask for the next batch.
 
 **Card models (D24 → D25 → D26)**
 Opus at ~3¢ a card felt too expensive; Haiku was to be used if good enough; a blind test showed it missed the warnings that matter most (vulgarity, regional meanings), so Sonnet. Cheaper won until quality on the important cases was at stake.
@@ -176,12 +176,12 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **Why (inferred):** available now, gives probabilities (a dial for what goes to a bigger model), batches hundreds of questions per call, costs a fraction of a cent.
 - **Changes:** needs `OPENAI_API_KEY`. An exception to D7 for quick decisions only, kept behind a small interface so others can be compared later. D21 moved it from ingest to mining time.
 
-### D21 — No spaCy: one Sonnet pass parses each source, via the API (Nov 28) · **current; "via the API" revised by D29**
+### D21 — No spaCy: one Sonnet pass parses each source, via the API (Nov 28) · **current; "via the API" revised by D29, model by D35**
 - **Decided:** the simpler, more practical route: drop spaCy and the layered ingest.
 - **Why (inferred):** a few cents per episode is worth one step that runs by itself; spaCy handled casual Mexican speech poorly.
 - **Changes:** Sonnet through the API returns every lemma and expression per batch as fixed JSON (~20–30¢ per 30 minutes). Decisions API moves to mining time.
 
-### D22 — Send cards in batches from a dashboard; duds improve the next ones (Nov 28) · **current; buffer part replaced by D23/D24**
+### D22 — Send cards in batches from a dashboard; duds improve the next ones (Nov 28) · **current; buffer part replaced by D23/D24, where it runs by D36**
 - **Decided:** see the top 5 cards, uncheck any, send to Anki, repeat as often as you like; see which shows they come from; explain duds and have card-making learn from them.
 - **Why (inferred):** you want to see each card before it reaches Anki and set your own pace, and you expect the system to learn from corrections.
 - **Changes:** a **Send** page with a show funnel, one-click removal reasons, and a Send button. All dud feedback goes into [FEEDBACK.md](../mining/FEEDBACK.md); patterns become rules in `mining/prompts/cards.md`; dud rate tracked per batch. A website for mining, despite D15.
@@ -191,7 +191,7 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **Why (inferred):** a buffer is bookkeeping; a source has its own natural number of good cards.
 - **Changes:** per-show heaps with a k-way merge, each card re-checked before showing.
 
-### D24 — Candidates up front, cards written to keep ~15 ready (Nov 29) · **current; cost and model revised by D25/D26**
+### D24 — Candidates up front, cards written to keep ~15 ready (Nov 29) · **current in idea; no top-up process for now (D36)**
 - **Decided:** accept the review panel's fixes, including this change to D23.
 - **Why:** writing every card up front took 45–90 minutes of Claude per episode, went stale after feedback, and let the first source claim an item a later source did better ([review](../mining/docs/reviews/2026-11-29-card-algorithm-panel.md) §3).
 - **Changes:** every i+1 span is kept as a scored candidate; the Send page re-ranks all of them against what you currently know, keeping the best per item-sense across sources; cards are written only to keep ~15 ready. The per-show view becomes a filter. Details: [card-algorithm.md](../mining/docs/card-algorithm.md).
@@ -201,7 +201,7 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **Why:** card writing is short and grounded; Opus mostly paid for re-sending the same instructions.
 - **Changes:** 5 cards per call with cached instructions; primes reused for primed sources; a blind Haiku-vs-Sonnet test; Opus only redoes flagged duds.
 
-### D26 — Sonnet writes the cards (Dec 2) · **current**
+### D26 — Sonnet writes the cards (Dec 2) · **replaced by D35**
 - **Decided:** Sonnet, after the blind test.
 - **Why:** Sonnet won 6 of 13, Haiku none, 7 ties. Haiku's misses were the ones that matter most (vulgarity, a meaning-changing gloss, regional meanings). The cost difference is about $2 a month. ([write-up](../mining/docs/reviews/2026-12-02-haiku-vs-sonnet.md))
 - **Changes:** Sonnet via the API (~0.6¢ a card), batched and cached. Opus only for flagged duds. Haiku may be re-tested once writers get dictionary entries.
@@ -216,12 +216,12 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **Why:** the old rule ("a meaning you couldn't predict from its parts") was a judgment call. Opus and Sonnet split on basic items like *por qué*, and real ones got dropped along with them. You sided with listing everything.
 - **Changes:** `mining/prompts/ingest.md` rewritten to match. The gold set's expressions, which Opus labelled inclusively, stay the reference.
 
-### D29 — Ingest runs in Claude Code on the Pro plan, not through the API (Dec 5) · **current; revises D21**
+### D29 — Ingest runs in Claude Code on the Pro plan, not through the API (Dec 5) · **current; revises D21; model settled by D35**
 - **Decided:** ingest runs as headless `claude -p` calls under your subscription. The answer key and the model being tested always get exactly the same prompt.
 - **Why:** measured per batch, an hour-long episode is ~$8.5 at Opus API prices and ~$2–4 at Sonnet's. On Pro there's no bill, only usage allowance. You also caught that the first answer key had an extra instruction Sonnet never saw, which made the comparison unfair.
 - **Changes:** one lean call per batch (~16k tokens, against ~64k for a subagent). Still open: Sonnet (F1 86 vs Opus, about a third of the allowance) or Opus (more thorough). Also open: what share of a 5-hour window one episode takes.
 
-### D30 — A second model reviews ingest, Claude rules, one round (Dec 7) · **open; Decisions API part replaced by D33**
+### D30 — A second model reviews ingest, Claude rules, one round (Dec 7) · **replaced by D35 (one pass, blind check of finished cards)**
 - **Proposed:** your idea. A second opinion from the OpenAI Decisions API (which you call Jev). It answers typed questions with probabilities and can't write a free list. So code proposes possible missed expressions (pieces of known expressions close together, unlisted word groups), and the API answers "is this an expression here?" for each. Claude then accepts or rejects each flag against the prompt's rules. Anything still disputed after one round goes to you.
 - **Why:** every score so far is Opus graded by Opus, and only a different model or a human can find its blind spots. One round, because a back-and-forth costs each time and may never settle.
 - **Changes:** none yet. Test it on the 10 gold batches first. Unknowns:
@@ -234,7 +234,7 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **Why (inferred):** while the library is small, recurrence across your sources can't rank anything. Frequency lists don't cover expressions or slang.
 - **Changes:** none yet. Its weight in the nugget value is still to be set. Test it by having two models rate the same ~200 items.
 
-### D32 — One shared list of sense keys; merge only when sure (Dec 7) · **open; checker changed by D33**
+### D32 — One shared list of sense keys; merge only when sure (Dec 7) · **replaced by D37**
 - **Proposed:** sense keys (`fresa/posh`) come from a `senses` table that ingest is shown and must reuse. The Decisions API checks any new key (Haiku as fallback) for a word that already has senses, by comparing example sentences, and a merge happens only above a high probability threshold. Merged keys become aliases.
 - **Why:** free-written keys would split one meaning into several (`fresa/posh` vs `fresa/snobby`), so learning one wouldn't count for the other. A wrong merge is worse than a wrong split, because it hides a meaning you don't know.
 - **Changes:** none yet. Test the check on ~50 same/different sentence pairs from the gold set.
@@ -248,3 +248,23 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **Decided:** use CEFR's idea (some things come first) without its word lists. Every new word or expression, slang included, gets a level from 1 (Core, heard every day) to 4 (Rare), for its meaning in casual Mexican Spanish. Claude rates it, following a written set of criteria.
 - **Why:** you pointed out that slang like *güey* matters even though no official list ranks it. Counting across your episodes can't rank anything yet, with so few of them.
 - **Changes:** criteria, anchors and first ratings in [mining/prompts/ranking.md](../mining/prompts/ranking.md). Order is level, then easier clip, then variety. Real counts take over after about 10 episodes. The old value formula (recurrence 55%, expression 20%, level 15%, recency 10%) is not used.
+
+### D35 — Opus does all the reading and card writing, inside Claude Code, in one pass (Dec 24) · **current; replaces D26 and D30, settles D29**
+- **Decided:** Opus for parsing your Anki cards, reading episodes and writing cards. Nothing goes through the API; only transcription is paid.
+- **Why:** you put accuracy first and do 1–3 episodes a week, so the allowance isn't a limit.
+- **Changes:** one reading pass per episode, because a second pass added 1 of 180 items on the first one (to be checked once more). Finished cards are checked blind by a fresh Opus. This also ends the back-and-forth over API or Claude Code for card writing.
+
+### D36 — The website is a private online page, and Anki gets a file (Dec 24) · **current; revises D22 and D24**
+- **Decided:** build the planned website now and learn from how you use it. Home page: the top 5 cards across your shows.
+- **Why:** it has to work with your Mac off, so it can't be a program on your Mac.
+- **Changes:** no always-running process and no automatic top-up. Cards reach Anki as a file you open; sending through AnkiConnect from your Mac may come later. You turned down replacing parts of this with existing apps.
+
+### D37 — Meanings are written out and compared, with no fixed sense labels (Dec 24) · **current; replaces D32**
+- **Decided:** each item is stored as root form + plain meaning + example line, and compared by meaning. Unsure counts as new.
+- **Why:** labels drifted (*mano/bro*, *mano/buddy*) and only matter if you match on them. Hiding a meaning you don't know is worse than showing one you do.
+- **Changes:** your known list has one row per meaning. The shared label list comes back only if duplicates or wrongly skipped meanings show up.
+
+### D38 — Bury: a good line whose audio is too hard for now (Dec 24) · **current**
+- **Decided:** a third choice between keeping and rejecting. No card is made, and the word isn't marked known.
+- **Why (inferred):** a line can be worth learning before your ear is ready for it, and rejecting it would lose it.
+- **Changes:** buried items return when a clearer clip turns up or when you ask. Many buried cards are a sign that the clips are too fast.

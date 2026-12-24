@@ -1,5 +1,7 @@
 # How a card is chosen and made
 
+> **Dec 24:** the current method is in [PLAN.md](../PLAN.md). This page is the older, more detailed design. Its notes on pauses, two speakers and interruptions are still useful; the known-word model, value formula, top-up process and API card writing are not used.
+
 Status: **design draft v2**, nothing built. Revised after [the adversarial panel review](reviews/2026-11-29-card-algorithm-panel.md); the "Panel" tags (§1–§8) point to its sections. Part of [the mining plan](../PLAN.md). Priming's equivalent is [priming/docs/chunking.md](../../priming/docs/chunking.md).
 
 ## What a good card is
@@ -87,7 +89,7 @@ The one Sonnet pass from D21 does more than lemmas. For every word it returns:
 
 Transparent collocations (*tomar una decisión*) are recorded but never count as unknown. Split expressions (*echarle … ganas*) are stored as a set of word positions, not a range.
 
-Ingest **lists** every multiword expression, however basic (D28); this list of categories decides which can block i+1. The full ingest pipeline (review, ruling, sense check, rating) is in [PLAN.md](../PLAN.md#the-ingest-pipeline-per-batch-designed-dec-57).
+Ingest **lists** every multiword expression, however basic (D28); this list of categories decides which can block i+1. The full ingest pipeline (review, ruling, sense check, rating) is in [PLAN.md](../history/plan-v2.md).
 
 **Sense keys come from one list (D32).** An item is lemma + sense: `fresa` (strawberry) and `fresa/posh` are different items, so an old *fresa* = strawberry card doesn't make `fresa/posh` known. Keys are reused from a shared `senses` table, and merged keys become aliases, so the same meaning always gets the same key across episodes. Anki cards are matched to keys from the same table.
 

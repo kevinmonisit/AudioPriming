@@ -32,9 +32,10 @@ Compare with the anchors, not only with the descriptions. Ask: is it heard more 
 |---|---|
 | Same meaning turns up in episodes from **two different shows** | up 1, once. Two episodes of one show can just be how that host talks |
 | The learner says they missed it while listening | up 1 |
-| Graded **Boring** | not offered again. If it comes up in a later episode, it starts 1 level lower |
+| Graded **Boring** | the card is dropped; the word goes back in the list 1 level lower |
 | Graded **Too easy** | known, so it leaves the list |
-| Graded **Bury** or **Too hard** | no change: the word still matters, only the clip was wrong |
+| Graded **Bury** | no change: the word still matters, only the audio was too hard |
+| Graded **Too hard** | the word goes back in the list, below the others at its level, until there is a simpler clip |
 
 Once about 10 episodes are in, real counts take over: the share of episodes a meaning appears in replaces the guess, and the level is only used for new words.
 
