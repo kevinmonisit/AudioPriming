@@ -1,0 +1,49 @@
+{
+ "source_url": "https://www.youtube.com/watch?v=pgHs7-tnTbI",
+ "level": "intermediate",
+ "clip": "0:00–30:00",
+ "prime_writer": "Claude Opus 5.5 (Claude Code)",
+ "summary_en": "Over beers, Efra tells Diego how he and his fiancée Isa tried to register their marriage at a Mexican civil-registry court, and the paperwork runaround that followed. Along the way: Mexican slang like \"ciscado\", \"de chocolate\" and \"en fachas\", a rant about tipping, and a thank-you to a listener. Strong language throughout.",
+ "chapters": [
+  {
+   "chunk": 1,
+   "title": "Unas chelas y el gobierno"
+  },
+  {
+   "chunk": 24,
+   "title": "Los papeles para casarnos"
+  },
+  {
+   "chunk": 61,
+   "title": "El acta bilingüe de Arizona"
+  },
+  {
+   "chunk": 123,
+   "title": "El número de referencia"
+  },
+  {
+   "chunk": 174,
+   "title": "No hay citas hasta el próximo año"
+  },
+  {
+   "chunk": 204,
+   "title": "¿Bodas de chocolate en Las Vegas?"
+  },
+  {
+   "chunk": 263,
+   "title": "Propinas: 10 contra 15 por ciento"
+  },
+  {
+   "chunk": 326,
+   "title": "Gracias, Miguel"
+  },
+  {
+   "chunk": 360,
+   "title": "El otro juzgado"
+  },
+  {
+   "chunk": 408,
+   "title": "Lo que dijo la jueza"
+  }
+ ]
+}

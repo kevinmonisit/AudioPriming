@@ -367,7 +367,7 @@ The clips are cut differently on purpose. In an episode, chunks play in context,
 | What | Where it's kept | Private? |
 |---|---|---|
 | Plan, rules, scripts | this repo, branch `main` | public |
-| Transcripts, primes, earlier tests, your card text | branch `gold-data` | public (D41) |
+| Transcripts, primes, earlier tests, your card text | `work/` in this repo | public (D41) |
 | Primed episodes | `library/` on your Mac, copied to Cloudflare | yes, at an address only you have |
 | Keys, and the feed's address | `secrets.env` on your Mac | yes, never in the repo |
 | Known list | `known_items.csv`, sent to you. Suggested home: the website's private storage; you decide (question 9) | yes |
@@ -376,7 +376,7 @@ The clips are cut differently on purpose. In an episode, chunks play in context,
 | Episode audio | your Mac. Both No Hay Tos files are also in the current cloud session | yes |
 | Working files of the first mined episode | the current cloud session only; they can be remade | yes |
 
-**Four things can't be recreated:** paid transcripts, your reasons for rejecting cards, the exact audio that goes with a transcript (a second download can have different ads, and the times no longer match), and a listening check from before the first cards. **No second copy yet:** the episode audio on your Mac, `secrets.env`, and any new transcript until it's pushed. After each new episode, Claude pushes its transcript and primes to `gold-data`. Lose `secrets.env` and the feed starts again at a new address.
+**Four things can't be recreated:** paid transcripts, your reasons for rejecting cards, the exact audio that goes with a transcript (a second download can have different ads, and the times no longer match), and a listening check from before the first cards. **No second copy yet:** the episode audio on your Mac, `secrets.env`, and any new transcript until it's pushed. After each new episode, Claude adds its transcript and primes to `work/`. Lose `secrets.env` and the feed starts again at a new address.
 
 ## How Claude works with you
 

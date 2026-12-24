@@ -1,0 +1,331 @@
+id: b01:785
+sentence: "Sí, ajá. No, no lo puedo recibir". **Bueno,** va, okey.
+special meanings of bueno: S49 = hello phone; S50 = well
+
+id: b01:790
+sentence: Tú dices: **"Bueno,** okey, es un trámite, ya ni modo".
+special meanings of bueno: S49 = hello phone; S50 = well
+
+id: b01:802
+sentence: Sabíamos que tal vez **iba** a pasar.
+special meanings of ir: S195 = ok deal
+
+id: b01:816
+sentence: "Esto no lo tienes, **esta** forma no la tienes, esta otra no la tienes".
+special meanings of este: S51 = um
+
+id: b01:821
+sentence: "Esto no lo tienes, esta forma no la tienes, **esta** otra no la tienes".
+special meanings of este: S51 = um
+
+id: b01:872
+sentence: No mames. Me **da-**
+special meanings of dar: S227 = go ahead
+
+id: b01:904
+sentence: Ajá, pero ves que tienes, tienes como que **darle** un documento
+special meanings of dar: S227 = go ahead
+
+id: b01:910
+sentence: y Script te **da** el documento a cambio, ¿no?
+special meanings of dar: S227 = go ahead
+
+id: b01:922
+sentence: **Bueno,** yo lo encontré ahí,
+special meanings of bueno: S49 = hello phone; S50 = well
+
+id: b01:941
+sentence: Pero dices: **"Bueno,** va".
+special meanings of bueno: S49 = hello phone; S50 = well
+
+id: b01:963
+sentence: Hoy **fuimos** de regreso al juzgado
+special meanings of ir: S195 = ok deal
+
+id: b01:1008
+sentence: porque sí estoy **seguro** de que sí necesitaba la traducción
+special meanings of seguro: S254 = public clinic
+
+id: b01:1016
+sentence: para **hacerlo** oficial y eso, ¿no?
+special meanings of hacer: S258 = pretend
+
+id: b01:1026
+sentence: Y me dijo mi papá: **"Bueno,** tú piénsalo, pero la siguiente que vayas...".
+special meanings of bueno: S49 = hello phone; S50 = well
+
+id: b01:1033
+sentence: Y me dijo mi papá: "Bueno, tú piénsalo, pero la siguiente que **vayas...".**
+special meanings of ir: S195 = ok deal
+
+id: b02:1048
+sentence: Igual y tu papá lo **hizo,** mano, ¿sabes? O sea...
+special meanings of hacer: S258 = pretend
+
+id: b02:1093
+sentence: Y mi papá tenía razón, te **voy** a decir por qué.
+special meanings of ir: S195 = ok deal
+
+id: b02:1100
+sentence: Ya casi **llego** al clímax de esta historia.
+special meanings of llegar: S201 = hit on
+
+id: b02:1104
+sentence: Ya casi llego al clímax de **esta** historia.
+special meanings of este: S51 = um
+
+id: b02:1112
+sentence: Hoy regresamos. Yo tenía todos los **papeles.**
+special meanings of papel: S115 = legal status
+
+id: b02:1113
+sentence: **Llego** y me dice: "Necesito el folio de tu cita".
+special meanings of llegar: S201 = hit on
+
+id: b02:1124
+sentence: A **huevo.** Yo sabía que la tenía que imprimir.
+special meanings of huevo: S68 = nerve
+
+id: b02:1147
+sentence: No lo **van** a usar. No lo van a usar, pero te lo piden.
+special meanings of ir: S195 = ok deal
+
+id: b02:1152
+sentence: No lo van a usar. No lo **van** a usar, pero te lo piden.
+special meanings of ir: S195 = ok deal
+
+id: b02:1162
+sentence: Y también te **van** a pedir los números
+special meanings of ir: S195 = ok deal
+
+id: b02:1169
+sentence: de cuando **haces** tu registro online,
+special meanings of hacer: S258 = pretend
+
+id: b02:1186
+sentence: No mames. No lo **van** a usar.
+special meanings of ir: S195 = ok deal
+
+id: b02:1191
+sentence: No lo **van** a usar. Es pa' chingar, güey. Pero te lo piden.
+special meanings of ir: S195 = ok deal
+
+id: b02:1273
+sentence: Sí, o sea, porque quizás **hiciste** ahí,
+special meanings of hacer: S258 = pretend
+
+id: b03:1293
+sentence: que estaban ahí simplemente y, **este,** y pues ya, ¿no?
+special meanings of este: S51 = um
+
+id: b03:1295
+sentence: que estaban ahí simplemente y, este, y **pues** ya, ¿no?
+special meanings of pues: S228 = well
+
+id: b03:1303
+sentence: Te, te detuvieron. Ajá, ¿y **luego?**
+special meanings of luego: S46 = immediately
+
+id: b03:1305
+sentence: Exacto. **Bueno,** le dije a Isa: "Mira, espérate aquí,
+special meanings of bueno: S49 = hello phone; S50 = well
+
+id: b03:1310
+sentence: Exacto. Bueno, le dije a Isa: **"Mira,** espérate aquí,
+special meanings of mirar: S224 = listen; S265 = see, realize; S277 = consider, look at (a matter)
+
+id: b03:1311
+sentence: Exacto. Bueno, le dije a Isa: "Mira, **espérate** aquí,
+special meanings of esperar: S275 = hope
+
+id: b03:1313
+sentence: **voy** a ir y voy a imprimir ese pinche numerito,
+special meanings of ir: S195 = ok deal
+
+id: b03:1315
+sentence: voy a **ir** y voy a imprimir ese pinche numerito,
+special meanings of ir: S195 = ok deal
+
+id: b03:1317
+sentence: voy a ir y **voy** a imprimir ese pinche numerito,
+special meanings of ir: S195 = ok deal
+
+id: b03:1323
+sentence: **voy** a imprimirlo. No, no, no le hace. Voy y vengo".
+special meanings of ir: S195 = ok deal
+
+id: b03:1330
+sentence: voy a imprimirlo. No, no, no le **hace.** Voy y vengo".
+special meanings of hacer: S258 = pretend
+
+id: b03:1331
+sentence: voy a imprimirlo. No, no, no le hace. **Voy** y vengo".
+special meanings of ir: S195 = ok deal
+
+id: b03:1344
+sentence: Ya es el último paso, ya no nos pueden poner **más** peros
+special meanings of más: S279 = rather, instead
+
+id: b03:1359
+sentence: **bueno,** la mujer oficial de este lugar, me dijo, ehm:
+special meanings of bueno: S49 = hello phone; S50 = well
+
+id: b03:1364
+sentence: bueno, la mujer oficial de **este** lugar, me dijo, ehm:
+special meanings of este: S51 = um
+
+id: b03:1379
+sentence: **Fui,** lo saqué, 30 minutos, regresé.
+special meanings of ir: S195 = ok deal
+
+id: b03:1381
+sentence: Fui, lo **saqué,** 30 minutos, regresé.
+special meanings of sacar: S260 = get out of
+
+id: b03:1390
+sentence: Yo ya dije: "Ahora sí, **esta** es la buena". ¿Qué pasa?
+special meanings of este: S51 = um
+
+id: b03:1393
+sentence: Yo ya dije: "Ahora sí, esta es la **buena".** ¿Qué pasa?
+special meanings of bueno: S49 = hello phone; S50 = well
+
+id: b03:1396
+sentence: **Llegué** Y me dijo su amiga,
+special meanings of llegar: S201 = hit on
+
+id: b03:1402
+sentence: **bueno,** su, la otra oficial me dijo: "A ver, ven".
+special meanings of bueno: S49 = hello phone; S50 = well
+
+id: b03:1450
+sentence: copia de tu acta de nacimiento oficial, también de **esta.**
+special meanings of este: S51 = um
+
+id: b03:1461
+sentence: Muy **bien.** Y el pasaporte original lo tienes,
+special meanings of bien: S232 = very
+
+id: b04:1521
+sentence: Y me dijo: **"Mira,** aquí está la dirección de otro
+special meanings of mirar: S224 = listen; S265 = see, realize; S277 = consider, look at (a matter)
+
+id: b04:1536
+sentence: juzgado, o sea, de otro lugar para casarte. **Toma".**
+special meanings of tomar: S37 = drink alcohol
+
+id: b04:1540
+sentence: Y así se **quedó.**
+special meanings of quedar: S199 = agree; S200 = fit
+
+id: b04:1547
+sentence: Y le dije a Isa: "Vente, **vámonos",** ¿no?
+special meanings of ir: S195 = ok deal
+
+id: b04:1554
+sentence: Y ella no entendió muy **bien** qué estaba pasando.
+special meanings of bien: S232 = very
+
+id: b04:1580
+sentence: No nos **vamos** a casar .
+special meanings of ir: S195 = ok deal
+
+id: b04:1587
+sentence: No nos **vamos** a casar.
+special meanings of ir: S195 = ok deal
+
+id: b04:1594
+sentence: Sí, ella estaba como **bien** feliz
+special meanings of bien: S232 = very
+
+id: b04:1603
+sentence: y, y la vi y ya estaba **bien** cagada, mano.
+special meanings of bien: S232 = very
+
+id: b04:1612
+sentence: Cuando entendió lo que pasó, estaba **bien** cagada.
+special meanings of bien: S232 = very
+
+id: b04:1630
+sentence: así de: "Güey, en las pinches Vegas nos **vamos**
+special meanings of ir: S195 = ok deal
+
+id: b04:1642
+sentence: **Vámonos** ya de este país".
+special meanings of ir: S195 = ok deal
+
+id: b04:1645
+sentence: Vámonos ya de **este** país".
+special meanings of este: S51 = um
+
+id: b04:1649
+sentence: Ya estaba **bien** cagada, mano.
+special meanings of bien: S232 = very
+
+id: b04:1654
+sentence: Ya estaba **bien,** bien cagada.
+special meanings of bien: S232 = very
+
+id: b04:1655
+sentence: Ya estaba bien, **bien** cagada.
+special meanings of bien: S232 = very
+
+id: b04:1678
+sentence: Solo q-- solo que **mira,** yo no sé, güey, yo desconozco, güey,
+special meanings of mirar: S224 = listen; S265 = see, realize; S277 = consider, look at (a matter)
+
+id: b05:1772
+sentence: o sea, tú puedes **ir,** güey, y decir: "Mira, yo me casé en Las Vegas, güey,
+special meanings of ir: S195 = ok deal
+
+id: b05:1776
+sentence: o sea, tú puedes ir, güey, y decir: **"Mira,** yo me casé en Las Vegas, güey,
+special meanings of mirar: S224 = listen; S265 = see, realize; S277 = consider, look at (a matter)
+
+id: b05:1787
+sentence: y a, en **este** pinche casino o al lado", ¿no, güey?
+special meanings of este: S51 = um
+
+id: b05:1792
+sentence: y a, en este pinche casino o al **lado",** ¿no, güey?
+special meanings of lado: S120 = the us
+
+id: b05:1829
+sentence: o si también son como de **puro,** de, de chocolate, mano.
+special meanings of puro: S233 = only
+
+id: b05:1859
+sentence: De hecho, creo que, por ejemplo, **esta** es una boda simbólica.
+special meanings of este: S51 = um
+
+id: b05:1865
+sentence: Suena **bien** español formal y estándar.
+special meanings of bien: S232 = very
+
+id: b05:1874
+sentence: Ajá. Un mexicano diría: **"Esta** es una boda de chocolate".
+special meanings of este: S51 = um
+
+id: b05:1912
+sentence: O sea, pero ¿tú crees, mano, que en **este** juzgado,
+special meanings of este: S51 = um
+
+id: b05:1925
+sentence: Ahuevo ...ahí te **va** un, un, no sé, güey, no sé cuánto varo, güey,
+special meanings of ir: S195 = ok deal
+
+id: b05:1974
+sentence: Ah, **bueno,** si, si lo consideramos así, mano.
+special meanings of bueno: S49 = hello phone; S50 = well
+
+id: b05:1989
+sentence: **Igual** y, igual te hubieran dicho: "¿Sabes qué? De hecho,
+special meanings of igual: S229 = maybe
+
+id: b05:2005
+sentence: pero **mira,** si deseas antes, pues no sé,
+special meanings of mirar: S224 = listen; S265 = see, realize; S277 = consider, look at (a matter)
+
+id: b05:2009
+sentence: pero mira, si deseas antes, **pues** no sé,
+special meanings of pues: S228 = well

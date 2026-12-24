@@ -27,7 +27,7 @@ One learner's tools for understanding casual Mexican Spanish from real podcasts 
 | The website and the Anki file | [mining/site/](mining/site/README.md) |
 | Reviews and tests that led here | `mining/docs/reviews/`, `docs/reviews/` |
 | Retired things. Don't build from these | `mining/history/`, `priming/docs/history/` |
-| Transcripts, English lines, older test data | branch `gold-data`, under `work/` |
+| Transcripts, English lines, older test data | `work/<slug>/` (`work/` is git-ignored: add new transcripts with `git add -f`, by name, never audio) |
 
 ## The website
 A **private claude.ai artifact called "audioPrime cards"**. Find it by that title with the artifact tools. Never write its address in this repo.
@@ -47,7 +47,7 @@ A second private artifact, **"audioPrime plan map"**, draws the plan (`docs/map/
 - Transcribing costs ElevenLabs credits. Show the cost and wait for a yes. Never transcribe the same thing twice.
 - Everything else runs in Claude Code, with Opus for reading and writing. No other paid API without a yes.
 - Read the Anki collection only from copies. Never write to it.
-- Explain a design before building it. Commit when asked.
+- Explain a design before building it. Commit when asked. Work from `main`; branch only when it's needed (D53).
 - Suggestions from reviewers or sub-agents are listed for the learner first. They enter the plan after a choice.
 - Log every complaint about a card or line in `mining/FEEDBACK.md`. The same one twice becomes a rule.
 - Don't suggest ready-made card apps (D42).

@@ -1,0 +1,105 @@
+# Questions to label
+
+The learner is at about B1 in Spanish and listens mainly to Mexican and Latin American podcasts and conversation.
+
+- Yield (y…): usefulness 1–5: 1 = rare or tied to this one topic, 2 = occasional, 3 = useful, comes up regularly, 4 = common in everyday speech, 5 = you hear it all the time.
+- Guess (g…): would a learner who hears only the clip be able to guess the meaning? Give a probability 0–1.
+
+- **y1**: How useful is it for this learner to learn «güey» (meaning here: dude, man (address term))? Example from a podcast: «Ah, ¿sí? O sea, ya están en, en, en los dos, güey.»
+- **y2**: How useful is it for this learner to learn «no mames» (meaning here: no way! / you're kidding (vulgar))? Example from a podcast: «No mames. Oye, pero no la estaba agitando, ¿no?»
+- **y3**: How useful is it for this learner to learn «la neta» (meaning here: honestly / the truth)? Example from a podcast: «La neta, estoy pinche decepcionado del gobierno mexicano.»
+- **y4**: How useful is it for this learner to learn «a huevo» (meaning here: of course / damn right (vulgar))? Example from a podcast: «A huevo. Yo sabía que la tenía que imprimir.»
+- **y5**: How useful is it for this learner to learn «o sea» (meaning here: I mean / that is)? Example from a podcast: «Ah, ¿sí? O sea, ya están en, en, en los dos, güey.»
+- **y6**: How useful is it for this learner to learn «mano» (meaning here: bro (address term))? Example from a podcast: «A veces así vienen, mano. A veces…»
+- **y7**: How useful is it for this learner to learn «ándale» (meaning here: right / exactly / go on)? Example from a podcast: «Ándale. Mhm.»
+- **y8**: How useful is it for this learner to learn «chido» (meaning here: cool)? Example from a podcast: «Qué chido, mano.»
+- **y9**: How useful is it for this learner to learn «ahorita» (meaning here: right now / in a bit)? Example from a podcast: «No, mano. No, mano. Aunque ahorita estoy, estoy-»
+- **y10**: How useful is it for this learner to learn «ni modo» (meaning here: oh well, nothing to be done)? Example from a podcast: «Tú dices: "Bueno, okey, es un trámite, ya ni modo".»
+- **y11**: How useful is it for this learner to learn «igual y» (meaning here: maybe)? Example from a podcast: «Igual y tu papá lo hizo, mano, ¿sabes? O sea...»
+- **y12**: How useful is it for this learner to learn «pinche» (meaning here: damn, lousy (vulgar intensifier))? Example from a podcast: «La neta, estoy pinche decepcionado del gobierno mexicano.»
+- **y13**: How useful is it for this learner to learn «estar cagado» (meaning here: to be fed up / pissed off (vulgar))? Example from a podcast: «Estoy cagado con el sistema, ¿no?»
+- **y14**: How useful is it for this learner to learn «ciscado» (meaning here: jumpy, wary after a bad experience)? Example from a podcast: «Ah, está ciscado, ¿verdad?»
+- **y15**: How useful is it for this learner to learn «apendejarse» (meaning here: to act stupidly, get flustered (vulgar))? Example from a podcast: «No, me-- la neta me apendejé y estoy cagado, mano.»
+- **y16**: How useful is it for this learner to learn «de chocolate» (meaning here: fake, not real)? Example from a podcast: «Son falsas, son, eh, son simbólicas, son de chocolate.»
+- **y17**: How useful is it for this learner to learn «en fachas» (meaning here: sloppily dressed)? Example from a podcast: «Y tú así de: "Y yo en estas fachas, güey", ¿no? [risa]»
+- **y18**: How useful is it for this learner to learn «juzgado» (meaning here: court (here: the civil-registry court))? Example from a podcast: «mi novia, mi prometida, fuimos a, al juzgado.»
+- **y19**: How useful is it for this learner to learn «folio» (meaning here: reference number on a form)? Example from a podcast: «Llego y me dice: "Necesito el folio de tu cita".»
+- **y20**: How useful is it for this learner to learn «registro civil» (meaning here: civil registry office)? Example from a podcast: «Dirección General Registro Civil,»
+- **y21**: How useful is it for this learner to learn «acta de nacimiento» (meaning here: birth certificate)? Example from a podcast: «“Esta acta de nacimiento necesita estar traducida al español”.»
+- **y22**: How useful is it for this learner to learn «cita» (meaning here: appointment)? Example from a podcast: «pero ya no tengo citas hasta el siguiente año".»
+- **y23**: How useful is it for this learner to learn «trámite» (meaning here: bureaucratic procedure)? Example from a podcast: «Tú dices: "Bueno, okey, es un trámite, ya ni modo".»
+- **y24**: How useful is it for this learner to learn «propina» (meaning here: tip (gratuity))? Example from a podcast: «pero el hecho de pagar una propina de 15%, güey,»
+- **y25**: How useful is it for this learner to learn «hacer falta» (meaning here: to be needed)? Example from a podcast: «ni siquiera le hizo falta-»
+- **y26**: How useful is it for this learner to learn «de hecho» (meaning here: in fact)? Example from a podcast: «Igual y, igual te hubieran dicho: "¿Sabes qué? De hecho,»
+- **y27**: How useful is it for this learner to learn «morra» (meaning here: girl, young woman (slang))? Example from a podcast: «Total, le, le pagamos a una morra»
+- **y28**: How useful is it for this learner to learn «esas madres» (meaning here: those things/that crap (vulgar 'madre'))? Example from a podcast: «eh, digan si esas madres, esos matrimonios tienen validez»
+- **y29**: How useful is it for this learner to learn «varo» (meaning here: money (slang; also a peso))? Example from a podcast: «Ahuevo ...ahí te va un, un, no sé, güey, no sé cuánto varo, güey,»
+- **y30**: How useful is it for this learner to learn «gringo» (meaning here: American (person from the US))? Example from a podcast: «Equis. Salí con él y con sus otros dos amigos gringos»
+- **y31**: How useful is it for this learner to learn «chela» (meaning here: beer (slang))? Example from a podcast: «Ojalá se compren una chela artesanal.»
+- **y32**: How useful is it for this learner to learn «atorar» (meaning here: to catch/nab someone (e.g. police))? Example from a podcast: «Como: "Ah, fue en esa avenida donde me atoró un policía".»
+- **y33**: How useful is it for this learner to learn «periplo» (meaning here: long journey with stops)? Example from a podcast: «Y este periplo que describe es su ruta de trabajo.»
+- **y34**: How useful is it for this learner to learn «desgarbado» (meaning here: lanky, ungainly)? Example from a podcast: «Era un hombre desgarbado,»
+- **y35**: How useful is it for this learner to learn «coyote» (meaning here: people smuggler)? Example from a podcast: «pero no tanto del guía al que se le conoce como coyote,»
+- **y36**: How useful is it for this learner to learn «la bestia» (meaning here: the freight train migrants ride)? Example from a podcast: «Más le toca ir guindado en la bestia»
+- **y37**: How useful is it for this learner to learn «guindado» (meaning here: hanging on, clinging)? Example from a podcast: «aguantando sueño, guindado en un tren, caminando días y noches.»
+- **y38**: How useful is it for this learner to learn «dizque» (meaning here: supposedly)? Example from a podcast: «Las mismas autoridades dizque te siguen porque eres coyote,»
+- **y39**: How useful is it for this learner to learn «lo de menos» (meaning here: the least important thing)? Example from a podcast: «Para ellos es lo de menos.»
+- **y40**: How useful is it for this learner to learn «sin escrúpulos» (meaning here: unscrupulous)? Example from a podcast: «Por manos de personas sin escrúpulos, que son coyotes,»
+- **y41**: How useful is it for this learner to learn «tráiler» (meaning here: semi-trailer truck)? Example from a podcast: «que llegan a Tapachula, contratan un tráiler,»
+- **y42**: How useful is it for this learner to learn «agotar (un recurso)» (meaning here: to use up, exhaust)? Example from a podcast: «El último recurso que agota el inmigrante ya es el tren,»
+- **y43**: How useful is it for this learner to learn «forjarse» (meaning here: to forge/build for oneself)? Example from a podcast: «En este trabajo, tú mismo te forjas tu currículo,»
+- **y44**: How useful is it for this learner to learn «darse cuenta» (meaning here: to realize)? Example from a podcast: «Pero lamentablemente yo me di cuenta después,»
+- **y45**: How useful is it for this learner to learn «con ganas de» (meaning here: eager to, in the mood to)? Example from a podcast: «con ganas de hablar, de hacer chistes, de disfrutar del paisaje.»
+- **y46**: How useful is it for this learner to learn «camión de bomberos» (meaning here: fire truck)? Example from a podcast: «Nos chocamos violentamente con un camión de bomberos»
+- **y47**: How useful is it for this learner to learn «sin embargo» (meaning here: however)? Example from a podcast: «Describe la noche más aterradora de su vida y, sin embargo,»
+- **y48**: How useful is it for this learner to learn «en vez de» (meaning here: instead of)? Example from a podcast: «y maletines en vez de capas y poderes especiales.»
+- **y49**: How useful is it for this learner to learn «tumbar (del poder)» (meaning here: to topple, overthrow)? Example from a podcast: «El nuevo gobierno, el que lo tumbó del poder, está furioso»
+- **y50**: How useful is it for this learner to learn «sobornar» (meaning here: to bribe)? Example from a podcast: «Tienes que sobornar policías, federales, migración,»
+- **y51**: How useful is it for this learner to learn «deportado» (meaning here: deported)? Example from a podcast: «Gente que viene deportada nuevamente»
+- **y52**: How useful is it for this learner to learn «migratorio» (meaning here: related to migration)? Example from a podcast: «Para nosotros en Radio Ambulante, el tema migratorio es central,»
+- **y53**: How useful is it for this learner to learn «de indocumentado» (meaning here: as an undocumented migrant)? Example from a podcast: «yo viajé para Estados Unidos de indocumentado.»
+- **y54**: How useful is it for this learner to learn «frontera» (meaning here: border)? Example from a podcast: «Y Monterrey, la frontera.»
+- **y55**: How useful is it for this learner to learn «quedar (lo que te va a quedar)» (meaning here: to be left over)? Example from a podcast: «Si tú cobras siete mil dólares, lo que te van a quedar,»
+- **y56**: How useful is it for this learner to learn «o sea que» (meaning here: so (consequence))? Example from a podcast: «O sea que automáticamente hay un cambio en tu vida.»
+- **g1**: A learner hears only this clip, with no story around it: «y antes de esto mi papá me dijo: "La neta, yo creo que quiere dinero.». Could they guess what «la neta» means here? (It means: honestly.)
+- **g2**: A learner hears only this clip, with no story around it: «La neta, estoy pinche decepcionado del gobierno mexicano.». Could they guess what «la neta» means here? (It means: honestly.)
+- **g3**: A learner hears only this clip, with no story around it: «Estoy muy molesto con esas personas. Estoy cagado con el sistema, ¿no?». Could they guess what «estar cagado» means here? (It means: fed up.)
+- **g4**: A learner hears only this clip, with no story around it: «Estoy cagado con el sistema, ¿no?». Could they guess what «estar cagado» means here? (It means: fed up.)
+- **g5**: A learner hears only this clip, with no story around it: «A huevo. Yo sabía que la tenía que imprimir.». Could they guess what «a huevo» means here? (It means: of course.)
+- **g6**: A learner hears only this clip, with no story around it: «Como: "Ah, fue en esa avenida donde me atoró un policía".». Could they guess what «atorar» means here? (It means: catch/nab.)
+- **g7**: A learner hears only this clip, with no story around it: «Ahí- Ándale ...encontraron mi punto débil, ahí me atoraron.». Could they guess what «atorar» means here? (It means: catch/nab.)
+- **g8**: A learner hears only this clip, with no story around it: «Son falsas, son, eh, son simbólicas, son de chocolate.». Could they guess what «de chocolate» means here? (It means: fake.)
+- **g9**: A learner hears only this clip, with no story around it: «Ajá. Un mexicano diría: "Esta es una boda de chocolate".». Could they guess what «de chocolate» means here? (It means: fake.)
+- **g10**: A learner hears only this clip, with no story around it: «Ah, está ciscado, ¿verdad?». Could they guess what «ciscado» means here? (It means: wary/jumpy.)
+- **g11**: A learner hears only this clip, with no story around it: «ya estamos, ya estamos ciscados, mano. Ciscados.». Could they guess what «ciscado» means here? (It means: wary/jumpy.)
+- **g12**: A learner hears only this clip, with no story around it: «Y tú así de: "Y yo en estas fachas, güey", ¿no? [risa]». Could they guess what «en fachas» means here? (It means: sloppily dressed.)
+- **g13**: A learner hears only this clip, with no story around it: «Mano, yo traigo el de Galatasaray, no son fachas tampoco". [risa]». Could they guess what «fachas» means here? (It means: sloppy clothes.)
+- **g14**: A learner hears only this clip, with no story around it: «Tú dices: "Bueno, okey, es un trámite, ya ni modo".». Could they guess what «ni modo» means here? (It means: oh well.)
+- **g15**: A learner hears only this clip, with no story around it: «Igual y tu papá lo hizo, mano, ¿sabes? O sea...». Could they guess what «igual y» means here? (It means: maybe.)
+- **g16**: A learner hears only this clip, with no story around it: «Qué chido, mano.». Could they guess what «chido» means here? (It means: cool.)
+- **g17**: A learner hears only this clip, with no story around it: «Llego y me dice: "Necesito el folio de tu cita".». Could they guess what «folio» means here? (It means: reference number.)
+- **g18**: A learner hears only this clip, with no story around it: «"Sí, solo, creo que solo necesitas ese folio, ese número".». Could they guess what «folio» means here? (It means: reference number.)
+- **g19**: A learner hears only this clip, with no story around it: «pero el hecho de pagar una propina de 15%, güey,». Could they guess what «propina» means here? (It means: tip.)
+- **g20**: A learner hears only this clip, with no story around it: «Ojalá se compren una chela artesanal.». Could they guess what «chela» means here? (It means: beer.)
+- **g21**: A learner hears only this clip, with no story around it: «Total, le, le pagamos a una morra». Could they guess what «morra» means here? (It means: girl.)
+- **g22**: A learner hears only this clip, with no story around it: «Ahuevo ...ahí te va un, un, no sé, güey, no sé cuánto varo, güey,». Could they guess what «varo» means here? (It means: money.)
+- **g23**: A learner hears only this clip, with no story around it: «No, mano. No, mano. Aunque ahorita estoy, estoy-». Could they guess what «ahorita» means here? (It means: right now.)
+- **g24**: A learner hears only this clip, with no story around it: «ni siquiera le hizo falta-». Could they guess what «hacer falta» means here? (It means: be needed.)
+- **g25**: A learner hears only this clip, with no story around it: «voy a ir y voy a imprimir ese pinche numerito,». Could they guess what «pinche» means here? (It means: damn (intensifier).)
+- **g26**: A learner hears only this clip, with no story around it: «mi novia, mi prometida, fuimos a, al juzgado.». Could they guess what «juzgado» means here? (It means: court.)
+- **g27**: A learner hears only this clip, with no story around it: «Y este periplo que describe es su ruta de trabajo.». Could they guess what «periplo» means here? (It means: long journey.)
+- **g28**: A learner hears only this clip, with no story around it: «pero no tanto del guía al que se le conoce como coyote, el que vive de cruzar inmigrantes por las fronteras». Could they guess what «coyote» means here? (It means: people smuggler.)
+- **g29**: A learner hears only this clip, with no story around it: «Las mismas autoridades dizque te siguen porque eres coyote,». Could they guess what «dizque» means here? (It means: supposedly.)
+- **g30**: A learner hears only this clip, with no story around it: «aguantando sueño, guindado en un tren, caminando días y noches.». Could they guess what «guindado» means here? (It means: hanging on.)
+- **g31**: A learner hears only this clip, with no story around it: «Más le toca ir guindado en la bestia aguantando frío, sol, hambre, sueño.». Could they guess what «guindado» means here? (It means: hanging on.)
+- **g32**: A learner hears only this clip, with no story around it: «Para ellos es lo de menos.». Could they guess what «lo de menos» means here? (It means: least important.)
+- **g33**: A learner hears only this clip, with no story around it: «te meten en un tráiler cuarenta, cincuenta, sesenta. Para ellos es lo de menos.». Could they guess what «lo de menos» means here? (It means: least important.)
+- **g34**: A learner hears only this clip, with no story around it: «Era un hombre desgarbado,». Could they guess what «desgarbado» means here? (It means: lanky, ungainly.)
+- **g35**: A learner hears only this clip, with no story around it: «Era un hombre desgarbado, además con un atractivo impresionante». Could they guess what «desgarbado» means here? (It means: lanky, ungainly.)
+- **g36**: A learner hears only this clip, with no story around it: «Por manos de personas sin escrúpulos, que son coyotes,». Could they guess what «sin escrúpulos» means here? (It means: unscrupulous.)
+- **g37**: A learner hears only this clip, with no story around it: «El último recurso que agota el inmigrante ya es el tren,». Could they guess what «agotar» means here? (It means: exhaust/use up.)
+- **g38**: A learner hears only this clip, with no story around it: «En este trabajo, tú mismo te forjas tu currículo, tú mismo te forjas tu destino.». Could they guess what «forjarse» means here? (It means: forge for oneself.)
+- **g39**: A learner hears only this clip, with no story around it: «Tienes que sobornar policías, federales, migración,». Could they guess what «sobornar» means here? (It means: to bribe.)
+- **g40**: A learner hears only this clip, with no story around it: «El nuevo gobierno, el que lo tumbó del poder, está furioso». Could they guess what «tumbar» means here? (It means: topple.)
+- **g41**: A learner hears only this clip, with no story around it: «Pero lamentablemente yo me di cuenta después,». Could they guess what «darse cuenta» means here? (It means: realize.)
+- **g42**: A learner hears only this clip, with no story around it: «Nos chocamos violentamente con un camión de bomberos». Could they guess what «camión de bomberos» means here? (It means: fire truck.)

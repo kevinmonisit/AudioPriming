@@ -1,0 +1,278 @@
+# Disagreements: med-1 vs gold
+
+- b01 #786 `va,`: lemma gold **va**, run **ir**
+- b01 #793 `un`: lemma gold **uno**, run **un**
+- b01 #817 `forma`: sense gold forma/paperwork form, run None
+- b01 #837 `formas`: sense gold forma/paperwork form, run None
+- b01 #839 `ni`: sense gold ni/not even, run None
+- b01 #854 `las`: lemma gold **las**, run **la**
+- b01 #859 `un`: lemma gold **uno**, run **un**
+- b01 #886 `che,`: lemma gold **pinche**, run **che**
+- b01 #886 `che,`: sense gold pinche/damn, run None
+- b01 #889 `bien`: sense gold bien/very, run None
+- b01 #902 `como`: sense gold como/kind of (hedge), run None
+- b01 #905 `un`: lemma gold **uno**, run **un**
+- b01 #919 `va,`: lemma gold **va**, run **ir**
+- b01 #942 `va".`: lemma gold **va**, run **ir**
+- b01 #948 `una`: lemma gold **uno**, run **un**
+- b01 #977 `neta,`: sense gold None, run neta/truth
+- b01 #984 `Oye,`: sense gold oír/hey (attention-getter), run None
+- b01 #1006 `sí`: sense gold sí/indeed (emphatic), run None
+- b01 #1011 `sí`: sense gold sí/indeed (emphatic), run None
+- b01 MISSED marcador_discursivo **y eso** (and all that; and stuff) `y eso,`
+- b01 MISSED locucion **la siguiente que** (next time (that)) `la siguiente que`
+- b02 #1043 `Igual`: sense gold None, run igual/maybe
+- b02 #1056 `neta`: sense gold None, run neta/truth
+- b02 #1058 `apendejé`: sense gold None, run apendejar/act dumb
+- b02 #1124 `huevo.`: sense gold None, run huevo/of course
+- b02 #1144 `numerito.`: lemma gold **numerito**, run **número**
+- b02 #1183 `mames.`: sense gold None, run mamar/mess around
+- b02 #1257 `Como:`: sense gold como/like (quoting), run None
+- b02 #1266 `un`: lemma gold **un**, run **uno**
+- b02 #1276 `un`: lemma gold **un**, run **uno**
+- b02 form: gold **la voz de la experiencia**, run **escuchar la voz de la experiencia**
+- b02 form: gold **para chingar**, run **ser para chingar**
+- b02 MISSED locucion **por qué** (why) `por qué.`
+- b02 MISSED colocacion **agendar una cita** (to book an appointment) `agendas cita,`
+- b02 MISSED colocacion **hacer un registro** (to register; sign up) `haces registro`
+- b02 MISSED colocacion **número de registro** (registration number) `número de registro.`
+- b02 MISSED expresion_fija **qué es eso de** (what's this about; what does ... mean) `¿Qué es eso de`
+- b02 EXTRA mexicanismo **atorar a alguien** (to get someone stuck or caught out) `me atoraron.`
+- b02 EXTRA mexicanismo **atorar a alguien** (to get someone stuck or caught out) `me atoraron`
+- b02 EXTRA mexicanismo **atorar a alguien** (to get someone stuck or caught out) `me atoraron?`
+- b02 EXTRA mexicanismo **atorar a alguien** (to get someone stuck or caught out) `me atoraron.`
+- b02 EXTRA mexicanismo **atorar a alguien** (to get someone stuck or caught out) `me atoró`
+- b03 #1281 `retén`: sense gold retén/police checkpoint, run None
+- b03 #1285 `operativo`: sense gold operativo/police operation, run None
+- b03 #1297 `¿no?`: sense gold no/right? (tag), run None
+- b03 #1305 `Bueno,`: sense gold bueno/well, run None
+- b03 #1310 `"Mira,`: sense gold mirar/look (attention-getter), run None
+- b03 #1321 `pinche`: sense gold pinche/damn, run None
+- b03 #1322 `numerito,`: lemma gold **número**, run **numerito**
+- b03 #1322 `numerito,`: sense gold None, run numerito/ticket number
+- b03 #1345 `peros`: sense gold pero/objection, run None
+- b03 #1359 `bueno,`: sense gold bueno/well, run None
+- b03 #1402 `bueno,`: sense gold bueno/well, run None
+- b03 #1422 `acta`: sense gold acta/certificate, run None
+- b03 #1423 `traducida.`: lemma gold **traducir**, run **traducido**
+- b03 #1440 `INE,`: sense gold ine/voter ID card, run None
+- b03 #1444 `acta`: sense gold acta/certificate, run None
+- b03 #1455 `firmado,`: lemma gold **firmar**, run **firmado**
+- b03 #1472 `citas`: sense gold None, run cita/appointment
+- b03 #1479 `güey`: sense gold None, run güey/dude
+- b03 #1490 `güey.`: sense gold None, run güey/dude
+- b03 form: gold **ponerle peros**, run **poner peros**
+- b03 MISSED marcador_discursivo **y pues ya** (and that's it; and so) `y pues ya,`
+- b03 MISSED locucion **ya no** (no longer; not anymore) `ya no`
+- b03 MISSED MVC **poder + infinitivo** (can, be able to) `pueden poner`
+- b03 MISSED expresion_fija **ser la buena** (be the time it works) `es la buena".`
+- b03 MISSED locucion **ya no** (no longer; not anymore) `ya no`
+- b03 MISSED colocacion **tener cita** (have appointments (available)) `tengo citas`
+- b03 MISSED locucion **ya no** (no longer; not anymore) `Ya no`
+- b03 MISSED MVC **poder + infinitivo** (can, be able to) `puedo casar`
+- b03 MISSED MVC **poder + infinitivo** (can, be able to) `puedo casar`
+- b03 MISSED locucion **por qué** (why) `¿por qué?"`
+- b04 #1525 `dirección`: sense gold dirección/address, run None
+- b04 #1548 `¿no?`: sense gold no/right? (tag question), run None
+- b04 #1558 `Como`: sense gold como/like (quoting), run None
+- b04 #1593 `como`: sense gold como/like, kind of (hedge), run None
+- b04 #1594 `bien`: sense gold bien/very, run None
+- b04 #1603 `bien`: sense gold bien/very, run None
+- b04 #1612 `bien`: sense gold bien/very, run None
+- b04 #1614 `Güey,`: sense gold None, run güey/dude
+- b04 #1622 `así`: sense gold así/like (quoting), run None
+- b04 #1624 `"Güey,`: sense gold None, run güey/dude
+- b04 #1649 `bien`: sense gold bien/very, run None
+- b04 #1654 `bien,`: sense gold bien/very, run None
+- b04 #1655 `bien`: sense gold bien/very, run None
+- b04 #1662 `un`: lemma gold **uno**, run **un**
+- b04 #1663 `punto,`: sense gold None, run punto/valid point
+- b04 #1672 `un`: lemma gold **uno**, run **un**
+- b04 #1673 `punto.`: sense gold None, run punto/valid point
+- b04 #1682 `güey,`: sense gold None, run güey/dude
+- b04 #1685 `güey,`: sense gold None, run güey/dude
+- b04 #1693 `pendejo`: sense gold pendejo/stupid, run None
+- b04 #1699 `güey,`: sense gold None, run güey/dude
+- b04 #1728 `kermés,`: sense gold None, run kermés/school fair
+- b04 #1729 `güey,`: sense gold None, run güey/dude
+- b04 #1739 `como`: sense gold como/like, kind of (hedge), run None
+- b04 #1742 `kermés`: sense gold None, run kermés/school fair
+- b04 #1746 `¿sabes?`: sense gold saber/you know? (tag), run None
+- b04 #1747 `Como`: sense gold como/like, kind of (hedge), run None
+- b04 #1760 `güey,`: sense gold None, run güey/dude
+- b04 MISSED IRV **irse** (go off; leave) `nos vamos`
+- b04 MISSED LVC **tener X años** (be X years old) `tenemos 15 años`
+- b04 EXTRA mexicanismo **estar cagado** (to be furious or upset) `estaba bien cagada,`
+- b04 EXTRA mexicanismo **estar cagado** (to be furious or upset) `estaba bien cagada.`
+- b04 EXTRA mexicanismo **estar cagado** (to be furious or upset) `estaba bien cagada,`
+- b04 EXTRA mexicanismo **estar cagado** (to be furious or upset) `estaba bien, bien cagada.`
+- b05 #1773 `güey,`: sense gold None, run güey/dude
+- b05 #1783 `güey,`: sense gold None, run güey/dude
+- b05 #1787 `este`: sense gold None, run este/filler
+- b05 #1788 `pinche`: sense gold pinche/damn, run None
+- b05 #1794 `güey?`: sense gold None, run güey/dude
+- b05 #1832 `chocolate,`: sense gold None, run chocolate/fake
+- b05 #1840 `güey?`: sense gold None, run güey/dude
+- b05 #1843 `chocolate.`: sense gold None, run chocolate/fake
+- b05 #1852 `chocolate.`: sense gold None, run chocolate/fake
+- b05 #1879 `chocolate".`: sense gold None, run chocolate/fake
+- b05 #1881 `chocolate,`: sense gold None, run chocolate/fake
+- b05 #1913 `juzgado,`: sense gold None, run juzgado/court
+- b05 #1915 `les`: lemma gold **les**, run **le**
+- b05 #1930 `güey,`: sense gold None, run güey/dude
+- b05 #1935 `güey,`: sense gold None, run güey/dude
+- b05 #1939 `güey,`: sense gold None, run güey/dude
+- b05 #1945 `güey-`: sense gold None, run güey/dude
+- b05 #1953 `güey,`: sense gold None, run güey/dude
+- b05 #1963 `güey?`: sense gold None, run güey/dude
+- b05 #1989 `Igual`: sense gold None, run igual/maybe
+- b05 #2003 `este,`: sense gold None, run este/filler
+- b05 form: gold **no sé**, run **pues no sé**
+- b05 MISSED MVC **poder + infinitivo** (can go (and say)) `puedes ir,`
+- b05 MISSED colocacion **sonar bien** (sound right) `Suena bien`
+- b05 MISSED marcador_discursivo **no sé** (I dunno; like (hedge)) `no sé,`
+- b05 MISSED marcador_discursivo **ah, bueno** (oh, okay then) `Ah, bueno,`
+- b05 MISSED colocacion **tener la posibilidad** (have the chance) `tienes la posibilidad",`
+- b06 #318 `para`: sense gold para/to (destination), run None
+- b06 #326 `para`: sense gold para/to (destination), run None
+- b06 #333 `juego.`: sense gold None, run juego/the game
+- b06 #337 `para`: sense gold para/to (destination), run None
+- b06 #360 `juego,`: sense gold None, run juego/the game
+- b06 #418 `cruzar`: sense gold cruzar/take across, run None
+- b06 #447 `un`: lemma gold **uno**, run **un**
+- b06 #450 `un`: lemma gold **uno**, run **un**
+- b06 #456 `una`: lemma gold **uno**, run **un**
+- b06 #457 `sola`: sense gold solo/single, run None
+- b06 #461 `mismo`: sense gold mismo/himself (emphatic), run None
+- b06 #487 `unos`: sense gold uno/about (approximate), run None
+- b06 #491 `fui`: lemma gold **ser**, run **ir**
+- b06 #495 `para`: sense gold para/to (destination), run None
+- b06 form: gold **vivir de**, run **vivir de + infinitivo**
+- b06 MISSED colocacion **esperar su turno** (wait one's turn) `Esperar tu turno`
+- b06 MISSED locucion **hasta que** (until) `hasta que`
+- b06 MISSED colocacion **llegar el momento** (the time comes) `llegue el momento.`
+- b06 MISSED colocacion **tema migratorio** (immigration issue) `tema migratorio`
+- b06 MISSED locucion **no tanto** (not so much) `no tanto`
+- b06 MISSED locucion **desde ... hasta** (from ... to) `desde hasta`
+- b06 MISSED locucion **de indocumentado** (as an undocumented migrant) `de indocumentado.`
+- b06 EXTRA locucion **ahí es donde** (that is where) `Ahí es donde`
+- b06 EXTRA colocacion **este** (this) `este periplo`
+- b06 EXTRA locucion **unos** (about, approximately) `unos quince`
+- b07 #552 `radico`: sense gold radicar/reside, run None
+- b07 #590 `bien`: sense gold bien/very, run None
+- b07 #592 `bien`: sense gold bien/very, run None
+- b07 #593 `sudados`: sense gold sudar/earn by hard work, run None
+- b07 #597 `ya`: sense gold ya/now, run None
+- b07 #600 `ya`: sense gold ya/now, run None
+- b07 #628 `bien`: sense gold bien/very, run None
+- b07 form: gold **una moneda en el aire**, run **moneda en el aire**
+- b07 form: gold **el sueño americano**, run **sueño americano**
+- b07 MISSED locucion **de ilegal** (as an illegal immigrant) `de ilegal,`
+- b07 MISSED locucion **de una forma** (in a ... way) `de una forma`
+- b07 MISSED locucion **más de** (more than) `más de`
+- b07 MISSED locucion **un tiempo** (for a while) `un tiempo`
+- b07 MISSED marcador_discursivo **como decimos** (as we say) `como nosotros decimos,`
+- b07 MISSED VPC **trabajar de** (work as) `trabajando de`
+- b07 MISSED colocacion **dinero rápido** (quick money) `dinero rápido,`
+- b07 MISSED expresion_fija **así fue como** (that's how) `Así fue como`
+- b07 EXTRA mexicanismo **de coyote** (working as a people smuggler) `de coyote.`
+- b08 #741 `un`: lemma gold **uno**, run **un**
+- b08 #771 `deportada`: lemma gold **deportar**, run **deportado**
+- b08 #774 `pues`: sense gold pues/well, run None
+- b08 #783 `pues`: sense gold pues/well, run None
+- b08 #787 `mismas`: sense gold mismo/-self (emphatic), run None
+- b08 #789 `dizque`: sense gold None, run dizque/supposedly
+- b08 #808 `pastel`: sense gold pastel/pie (share of profits), run None
+- b08 #815 `migración,`: sense gold migración/immigration authorities, run None
+- b08 #819 `un`: lemma gold **uno**, run **un**
+- b08 #828 `un`: lemma gold **uno**, run **un**
+- b08 #876 `mismo`: sense gold mismo/-self (emphatic), run None
+- b08 #878 `forjas`: sense gold forjar/build, shape (figurative), run None
+- b08 #880 `currículo,`: sense gold currículo/track record, résumé, run None
+- b08 #882 `mismo`: sense gold mismo/-self (emphatic), run None
+- b08 #884 `forjas`: sense gold forjar/build, shape (figurative), run None
+- b08 #889 `un`: lemma gold **uno**, run **un**
+- b08 #899 `sueño,`: sense gold sueño/sleepiness, run None
+- b08 #900 `guindado`: lemma gold **guindar**, run **guindado**
+- b08 #902 `un`: lemma gold **uno**, run **un**
+- b08 #908 `Cuestión`: sense gold cuestión/the thing (is), run None
+- b08 #914 `pasan`: sense gold pasar/go through, run None
+- b08 #925 `expuestos`: sense gold expuesto/willing (for dispuesto), run None
+- b08 #936 `aseguras`: sense gold asegurar/guarantee, run None
+- b08 #941 `un`: lemma gold **uno**, run **un**
+- b08 #946 `Siento`: sense gold sentir/think, feel (that), run None
+- b08 form: gold **parte del pastel**, run **recibir una parte del pastel**
+- b08 MISSED colocacion **negocio lucrativo** (lucrative business) `negocio lucrativo.`
+- b08 MISSED locucion **de ambas partes** (on both sides) `De ambas partes`
+- b08 MISSED locucion **por ciento** (percent) `por ciento.`
+- b08 MISSED locucion **día y noche** (day and night, nonstop) `días y noches.`
+- b08 MISSED colocacion **estar expuesto a** (be willing to (for estar dispuesto a)) `están expuestos a`
+- b08 EXTRA marcador_discursivo **es que** (the thing is) `es que`
+- b08 EXTRA MVC **llevar + gerundio** (have been doing) `llevas aguantando`
+- b09 #981 `agarrado`: sense gold agarrar/catch (detain), run None
+- b09 #984 `pues`: sense gold pues/well (discourse filler), run None
+- b09 #997 `espero`: sense gold esperar/hope, run None
+- b09 #1004 `pasar`: sense gold pasar/happen, run None
+- b09 #1008 `pasado`: sense gold pasar/happen, run None
+- b09 #1012 `¿verdad?`: sense gold verdad/right? (tag question), run None
+- b09 #1026 `contratan`: sense gold contratar/hire, run None
+- b09 #1027 `un`: lemma gold **uno**, run **un**
+- b09 #1028 `tráiler,`: sense gold tráiler/semi-truck, run None
+- b09 #1032 `un`: lemma gold **uno**, run **un**
+- b09 #1033 `tráiler`: sense gold tráiler/semi-truck, run None
+- b09 #1045 `parar`: sense gold parar/end up, run None
+- b09 #1054 `pasando`: sense gold pasar/happen, run None
+- b09 #1058 `tráiler,`: sense gold tráiler/semi-truck, run None
+- b09 #1065 `pues.`: sense gold pues/then (sentence-final emphasis), run None
+- b09 #1069 `gente,`: sense gold gente/one's people (group in one's care), run None
+- b09 #1075 `pasar`: sense gold pasar/happen, run None
+- b09 #1080 `tratar`: sense gold tratar/try, run None
+- b09 #1097 `un`: lemma gold **uno**, run **un**
+- b09 #1100 `una`: lemma gold **uno**, run **un**
+- b09 #1105 `lleve`: sense gold llevar/take (time), run None
+- b09 #1111 `un`: lemma gold **uno**, run **un**
+- b09 #1125 `seguridad.`: sense gold seguridad/safety, run None
+- b09 #1130 `una`: lemma gold **uno**, run **un**
+- b09 #1157 `lleva`: sense gold llevar/carry (have on one), run None
+- b09 #1158 `un`: lemma gold **uno**, run **un**
+- b09 #1162 `Más`: sense gold más/rather, instead, run None
+- b09 #1164 `toca`: sense gold tocar/have to (fall to one), run None
+- b09 #1181 `un`: lemma gold **uno**, run **un**
+- b09 #1215 `una`: lemma gold **uno**, run **un**
+- b09 form: gold **no ser lo mismo**, run **no es lo mismo**
+- b09 form: gold **tocarle**, run **tocarle + infinitivo**
+- b09 form: gold **en pleno**, run **en plena explotación**
+- b09 MISSED MVC **poder + infinitivo** (can) `puedo decir`
+- b09 MISSED locucion **todavía no** (not yet) `Todavía no,`
+- b09 MISSED colocacion **pasarle** (happen to someone) `me pasar`
+- b09 MISSED locucion **dentro de** (inside) `dentro de`
+- b09 MISSED locucion **del lado** (from the ... side, from a ... point of view) `del lado`
+- b09 MISSED colocacion **tratar bien** (treat well) `Trata bien`
+- b09 MISSED colocacion **pasarle** (happen to someone) `te pasar`
+- b09 MISSED locucion **algo así** (something like that) `algo así.`
+- b09 MISSED colocacion **último recurso** (last resort) `último recurso`
+- b09 MISSED locucion **ya no** (no longer) `ya no`
+- b09 MISSED expresion_fija **no llevar un peso** (not have a cent on one) `no lleva un peso`
+- b09 MISSED colocacion **aguantar frío** (endure the cold) `aguantando frío,`
+- b09 MISSED colocacion **aguantar hambre** (go hungry) `aguantando hambre,`
+- b09 MISSED colocacion **aguantar sueño** (fight off sleep) `aguantando sueño.`
+- b09 MISSED locucion **de un ... a otro** (from one ... to another) `de una a otra`
+- b09 EXTRA IRV **cortarse** (to cut oneself) `te cortes`
+- b10 #1291 `Agarraba`: sense gold agarrar/take, run None
+- b10 #1310 `extender`: sense gold extender/issue, run None
+- b10 #1378 `cualquier`: lemma gold **cualquiera**, run **cualquier**
+- b10 #1378 `cualquier`: sense gold cualquiera/a whole lot of, run None
+- b10 #1425 `morbo`: sense gold None, run morbo/morbid curiosity
+- b10 #1436 `morbo`: sense gold None, run morbo/morbid curiosity
+- b10 #1459 `sobresalido`: sense gold sobresalir/get ahead, run None
+- b10 form: gold **padre de familia**, run **padres de familia**
+- b10 form: gold **ser mal visto**, run **mal visto**
+- b10 MISSED locucion **después que** (after) `Después que`
+- b10 MISSED locucion **en el camino** (on the way; on the road) `en el camino`
+- b10 MISSED colocacion **confiar en** (trust) `confiando en`
+- b10 MISSED colocacion **ganar dinero** (earn money) `ganando dinero`
+- b10 MISSED colocacion **huir de** (flee from) `huyendo de`
+- b10 MISSED colocacion **extender un documento** (issue a document) `extender documento,`
+- b10 MISSED colocacion **huir de** (flee from) `huyendo de`
+- b10 MISSED locucion **con morbo** (with morbid curiosity; cynically) `con morbo`
+- b10 MISSED locucion **del lado** (from the (humanitarian) side; from that angle) `del lado`

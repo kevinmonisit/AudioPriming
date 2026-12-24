@@ -1,0 +1,4127 @@
+{
+ "level": "intermediate",
+ "chunks": [
+  {
+   "i0": 1,
+   "i1": 3,
+   "mode": "P",
+   "text": "¡Uy!",
+   "syllables": 1,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 4,
+   "i1": 11,
+   "mode": "P",
+   "text": "Y bienvenidos a ¡Eso! Chelendo con Mextalki,",
+   "syllables": 15,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 12,
+   "i1": 22,
+   "mode": "P",
+   "text": "el único podcast de español mexicano que te enseña sin censura,",
+   "syllables": 23,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 23,
+   "i1": 26,
+   "mode": "P",
+   "text": "sin tapujos, sin limitaciones,",
+   "syllables": 10,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 27,
+   "i1": 36,
+   "mode": "P",
+   "text": "todo lo que necesitas saber sobre el español de México,",
+   "syllables": 20,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 37,
+   "i1": 40,
+   "mode": "P",
+   "text": "incluyendo sus expresiones, coloquialismo",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 41,
+   "i1": 49,
+   "mode": "P",
+   "text": "y también, por qué no, un poquito de cultura.",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 50,
+   "i1": 60,
+   "mode": "P",
+   "text": "¿Cómo estás, manito? Se te, se te derramó la chela, ¿va?",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 61,
+   "i1": 69,
+   "mode": "P",
+   "text": "No mames. Oye, pero no la estaba agitando, ¿no?",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 70,
+   "i1": 76,
+   "mode": "N",
+   "text": "A veces así vienen, mano. A veces…",
+   "syllables": 12,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 77,
+   "i1": 78,
+   "mode": "N",
+   "text": "No mames",
+   "syllables": 3,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 79,
+   "i1": 88,
+   "mode": "P",
+   "text": "A veces ni la agitas, la destapas y sale como…",
+   "syllables": 17,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 89,
+   "i1": 95,
+   "mode": "P",
+   "text": "Sí, mano, sí, sale toda la espuma.",
+   "syllables": 12,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 96,
+   "i1": 105,
+   "mode": "P",
+   "text": "Pero bueno, ¿cómo estás, manito? ¿Todo bien? Ah, no mames.",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 106,
+   "i1": 111,
+   "mode": "P",
+   "text": "¿Tienes alguna anécdota interesante esta vez?",
+   "syllables": 17,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 112,
+   "i1": 119,
+   "mode": "P",
+   "text": "La neta, estoy pinche decepcionado del gobierno mexicano.",
+   "syllables": 20,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 120,
+   "i1": 130,
+   "mode": "P",
+   "text": "Ah, cabrón. No mames. Y ahora- Tarde ¿Ahora por qué?",
+   "syllables": 17,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 131,
+   "i1": 143,
+   "mode": "P",
+   "text": "O bueno, no el gobierno, no es como todo el gobierno, es, ahm,",
+   "syllables": 20,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 144,
+   "i1": 148,
+   "mode": "P",
+   "text": "son los servicios gubernamentales, ¿no?",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 149,
+   "i1": 151,
+   "mode": "P",
+   "text": "Los servicios gubernamentales.",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 152,
+   "i1": 166,
+   "mode": "P",
+   "text": "Mira, es que me suena que tuviste ahí un roce, eh, un, un, un encuentro,",
+   "syllables": 23,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 167,
+   "i1": 174,
+   "mode": "P",
+   "text": "un roce con alguna dependencia gubernamental recientemente, mano.",
+   "syllables": 23,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 175,
+   "i1": 180,
+   "mode": "P",
+   "text": "Sí, es que mira, mira, mano.",
+   "syllables": 9,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 181,
+   "i1": 187,
+   "mode": "P",
+   "text": "A, hace tres semanas fui con Isa,",
+   "syllables": 11,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 188,
+   "i1": 195,
+   "mode": "P",
+   "text": "mi novia, mi prometida, fuimos a, al juzgado.",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 196,
+   "i1": 201,
+   "mode": "P",
+   "text": "Eh, este juzgado es el lugar",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 202,
+   "i1": 206,
+   "mode": "P",
+   "text": "donde registras oficialmente tu matrimonio",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 207,
+   "i1": 216,
+   "mode": "P",
+   "text": "y el gobierno reconoce tu matrimonio, ¿no? En este lugar.",
+   "syllables": 20,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 217,
+   "i1": 225,
+   "mode": "P",
+   "text": "Fuimos, mano, con nuestros papeles, todo lo que pedían.",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 226,
+   "i1": 237,
+   "mode": "P",
+   "text": "El sitio, te voy a decir algo, el sitio oficial no marca,",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 238,
+   "i1": 243,
+   "mode": "P",
+   "text": "no marca copias de ningún tipo,",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 244,
+   "i1": 255,
+   "mode": "P",
+   "text": "no te pide copias de acta de nacimiento, copias de tu INE,",
+   "syllables": 20,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 256,
+   "i1": 259,
+   "mode": "P",
+   "text": "de tu identificación oficial.",
+   "syllables": 11,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 260,
+   "i1": 268,
+   "mode": "P",
+   "text": "No te pide nada, te dice: “Lleva los originales”.",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 269,
+   "i1": 274,
+   "mode": "P",
+   "text": "Listo. Okey, vamos bien. Tú dices:",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 275,
+   "i1": 283,
+   "mode": "P",
+   "text": "“Bueno, los mexicanos ya sabemos que no está escrito,",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 284,
+   "i1": 291,
+   "mode": "P",
+   "text": "pero por ley siempre llevas una copia”, ¿sabes?",
+   "syllables": 14,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 292,
+   "i1": 303,
+   "mode": "P",
+   "text": "Sí, sí, sí, sí. Por cualquier cosa, sí, ya estamos, ya estamos",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 304,
+   "i1": 306,
+   "mode": "P",
+   "text": "ciscados, mano. Ciscados.",
+   "syllables": 8,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 307,
+   "i1": 308,
+   "mode": "N",
+   "text": "Ándale. Mhm.",
+   "syllables": 4,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 309,
+   "i1": 316,
+   "mode": "P",
+   "text": "Ciscados. Estamos, eh, como, ¿cómo podrías definir ciscado?",
+   "syllables": 20,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 317,
+   "i1": 320,
+   "mode": "P",
+   "text": "Es como: estoy prevenido",
+   "syllables": 9,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 321,
+   "i1": 332,
+   "mode": "P",
+   "text": "porque alguna vez me, tuve una mala situación y por eso ahora",
+   "syllables": 23,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 333,
+   "i1": 339,
+   "mode": "P",
+   "text": "prevengo las cosas, ¿no? Es: estoy ciscado.",
+   "syllables": 13,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 340,
+   "i1": 346,
+   "mode": "P",
+   "text": "Creo que también es un sinónimo mexicano",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 347,
+   "i1": 355,
+   "mode": "P",
+   "text": "para decir traumado. Traumado, sí, exacto. Entonces, por eso",
+   "syllables": 20,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 356,
+   "i1": 367,
+   "mode": "P",
+   "text": "el, el decir estoy ciscado es como prevengo, prevengo una situación. Mhm.",
+   "syllables": 24,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 368,
+   "i1": 372,
+   "mode": "P",
+   "text": "Pero también cuando alguien, eh,",
+   "syllables": 9,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 373,
+   "i1": 385,
+   "mode": "P",
+   "text": "pretende o finge dar un golpe y el otro como: “No, no, no”.",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 386,
+   "i1": 389,
+   "mode": "P",
+   "text": "Ah, está ciscado, ¿verdad?",
+   "syllables": 8,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 390,
+   "i1": 398,
+   "mode": "P",
+   "text": "Ah, okey, exacto, exacto. Estás como traumado, ¿no? Sí.",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 399,
+   "i1": 407,
+   "mode": "P",
+   "text": "Como traumado. Bueno, nosotros llevamos nuestros papeles para esto.",
+   "syllables": 22,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 408,
+   "i1": 416,
+   "mode": "P",
+   "text": "Antes de ir al juzgado hicimos todo un proceso,",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 417,
+   "i1": 426,
+   "mode": "P",
+   "text": "todo un proceso del curso prenupcial, enviamos todos nuestros papeles",
+   "syllables": 22,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 427,
+   "i1": 438,
+   "mode": "P",
+   "text": "en, en virtual para saber que estaban bien y no necesitaban cambios,",
+   "syllables": 22,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 439,
+   "i1": 450,
+   "mode": "P",
+   "text": "¿okey? No es que nosotros fuimos con los papeles por primera vez,",
+   "syllables": 20,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 451,
+   "i1": 457,
+   "mode": "P",
+   "text": "no, ya habían sido revisados, pero virtualmente.",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 458,
+   "i1": 464,
+   "mode": "P",
+   "text": "Ahora era el turno de revisarlos físicamente",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 465,
+   "i1": 475,
+   "mode": "P",
+   "text": "para saber que eran los mismos que estaban en línea, ¿no?",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 476,
+   "i1": 483,
+   "mode": "P",
+   "text": "Mhm. Okey, entonces llegamos, la señora nos dijo,",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 484,
+   "i1": 490,
+   "mode": "P",
+   "text": "bueno, no la señora, la, la oficial,",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 491,
+   "i1": 499,
+   "mode": "P",
+   "text": "la, la persona que revisa tus documentos nos dijo:",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 500,
+   "i1": 508,
+   "mode": "P",
+   "text": "“Esta acta de nacimiento necesita estar traducida al español”.",
+   "syllables": 23,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 509,
+   "i1": 512,
+   "mode": "P",
+   "text": "Pero ya estaba traducida.",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 513,
+   "i1": 519,
+   "mode": "P",
+   "text": "Tiene todo en inglés con español, ¿sabes?",
+   "syllables": 13,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 520,
+   "i1": 521,
+   "mode": "N",
+   "text": "Okey, mhm.",
+   "syllables": 3,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 522,
+   "i1": 527,
+   "mode": "P",
+   "text": "Todo ya, del acta de Isa.",
+   "syllables": 9,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 528,
+   "i1": 535,
+   "mode": "P",
+   "text": "Porque ya, porque es del estado de Arizona",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 536,
+   "i1": 542,
+   "mode": "P",
+   "text": "y allá todo es mitad y mitad,",
+   "syllables": 11,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 543,
+   "i1": 549,
+   "mode": "P",
+   "text": "todos los documentos, mitad inglés, mitad español.",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 550,
+   "i1": 561,
+   "mode": "P",
+   "text": "Ah, ¿sí? O sea, ya están en, en, en los dos, güey.",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 562,
+   "i1": 565,
+   "mode": "N",
+   "text": "Sí. Te lo enseñaría.",
+   "syllables": 8,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 566,
+   "i1": 568,
+   "mode": "N",
+   "text": "Qué chido, mano.",
+   "syllables": 5,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 569,
+   "i1": 577,
+   "mode": "P",
+   "text": "Sí, te lo enseñaría, pero es información muy sensible.",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 578,
+   "i1": 585,
+   "mode": "P",
+   "text": "Pero sí está como de literal inglés, español.",
+   "syllables": 16,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 586,
+   "i1": 590,
+   "mode": "P",
+   "text": "Literal, age, edad Name, nombre.",
+   "syllables": 11,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 591,
+   "i1": 595,
+   "mode": "N",
+   "text": "Así. Ah, está chido, mano",
+   "syllables": 9,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 596,
+   "i1": 600,
+   "mode": "N",
+   "text": "O sea, mano, ni necesitas-",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 601,
+   "i1": 612,
+   "mode": "P",
+   "text": "Yo no sé si es lo mismo en, en otros estados, mano,",
+   "syllables": 17,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 613,
+   "i1": 622,
+   "mode": "P",
+   "text": "pero, pero, o sea, me, me, me gusta esa inclusión.",
+   "syllables": 17,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 623,
+   "i1": 633,
+   "mode": "P",
+   "text": "Ojalá y sea lo mismo en, no sé, güey, en otros,",
+   "syllables": 16,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 634,
+   "i1": 643,
+   "mode": "P",
+   "text": "en otros estados vecinos como Texas, güey, como Nuevo México,",
+   "syllables": 21,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 644,
+   "i1": 645,
+   "mode": "P",
+   "text": "como California.",
+   "syllables": 6,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 646,
+   "i1": 652,
+   "mode": "N",
+   "text": "Yo creo Florida es lo mismo. Florida.",
+   "syllables": 13,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 653,
+   "i1": 660,
+   "mode": "P",
+   "text": "No sé, mano, al chile nunca he visto",
+   "syllables": 12,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 661,
+   "i1": 668,
+   "mode": "P",
+   "text": "el acta de nacimiento de alguien de allá,",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 669,
+   "i1": 674,
+   "mode": "P",
+   "text": "pero si alguien de la audiencia,",
+   "syllables": 10,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 675,
+   "i1": 684,
+   "mode": "P",
+   "text": "pues es de alguno de estos estados vecinos de México",
+   "syllables": 19,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 685,
+   "i1": 696,
+   "mode": "P",
+   "text": "y nos confirma que está también en español, güey, qué, qué chido.",
+   "syllables": 19,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 697,
+   "i1": 706,
+   "mode": "P",
+   "text": "O sea, aún, aún si eres-- porque, por ejemplo, Isa",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 707,
+   "i1": 717,
+   "mode": "P",
+   "text": "no tiene ningún, ningún, ningún vínculo con nadie que hable español,",
+   "syllables": 21,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 718,
+   "i1": 729,
+   "mode": "P",
+   "text": "entonces su acta es como muy legítima del estado de Arizona, ¿no?",
+   "syllables": 24,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 730,
+   "i1": 741,
+   "mode": "P",
+   "text": "Sí, y su acta tiene eso, tiene la traducción al español, todo.",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 742,
+   "i1": 743,
+   "mode": "N",
+   "text": "Mhm, mhm.",
+   "syllables": 2,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 744,
+   "i1": 748,
+   "mode": "P",
+   "text": "Y la señora nos dijo:",
+   "syllables": 8,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 749,
+   "i1": 758,
+   "mode": "P",
+   "text": "\"No, esto no lo puedo recibir porque no está traducido\".",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 759,
+   "i1": 767,
+   "mode": "P",
+   "text": "Y yo le dije: \"Ah, pues con muchísimo respeto,",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 768,
+   "i1": 777,
+   "mode": "P",
+   "text": "si usted ve acá los títulos, todo está en español\".",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 778,
+   "i1": 787,
+   "mode": "P",
+   "text": "\"Sí, ajá. No, no lo puedo recibir\". Bueno, va, okey.",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 788,
+   "i1": 797,
+   "mode": "P",
+   "text": "Tú dices: \"Bueno, okey, es un trámite, ya ni modo\".",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 798,
+   "i1": 804,
+   "mode": "P",
+   "text": "Sabíamos que tal vez iba a pasar.",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 805,
+   "i1": 811,
+   "mode": "P",
+   "text": "Pero me negó, o sea, me dijo:",
+   "syllables": 11,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 812,
+   "i1": 825,
+   "mode": "P",
+   "text": "\"Esto no lo tienes, esta forma no la tienes, esta otra no la tienes\".",
+   "syllables": 22,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 826,
+   "i1": 835,
+   "mode": "P",
+   "text": "Y te lo digo porque cuando tú te cases, mano,",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 836,
+   "i1": 846,
+   "mode": "P",
+   "text": "hay formas que ni están en la página y tú necesitas",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 847,
+   "i1": 852,
+   "mode": "P",
+   "text": "investigarlas. Encontrarlas, mano. Sí, mano.",
+   "syllables": 14,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 853,
+   "i1": 862,
+   "mode": "P",
+   "text": "Yo las tuve que pedir a un güey en Facebook",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 863,
+   "i1": 867,
+   "mode": "P",
+   "text": "porque la encontré en es-",
+   "syllables": 8,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 868,
+   "i1": 872,
+   "mode": "N",
+   "text": "No mames. Me da-",
+   "syllables": 5,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 873,
+   "i1": 883,
+   "mode": "P",
+   "text": "La encontré en es-- ajá, la encontré en Script. ¿Conoces Script?",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 884,
+   "i1": 895,
+   "mode": "P",
+   "text": "Sí, ese, che, ya página bien del 2005, güey. Sí, güey.",
+   "syllables": 21,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 896,
+   "i1": 910,
+   "mode": "P",
+   "text": "Ajá, pero ves que tienes, tienes como que darle un documento y Script te da",
+   "syllables": 24,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 911,
+   "i1": 915,
+   "mode": "P",
+   "text": "el documento a cambio, ¿no?",
+   "syllables": 9,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 916,
+   "i1": 921,
+   "mode": "N",
+   "text": "Ajá. Sí, sí, va, no sé.",
+   "syllables": 7,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 922,
+   "i1": 926,
+   "mode": "P",
+   "text": "Bueno, yo lo encontré ahí,",
+   "syllables": 9,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 927,
+   "i1": 938,
+   "mode": "P",
+   "text": "no lo encontré en la página oficial de bla, bla, bla, bla.",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 939,
+   "i1": 949,
+   "mode": "P",
+   "text": "Pero dices: \"Bueno, va\". Total, le, le pagamos a una morra",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 950,
+   "i1": 954,
+   "mode": "P",
+   "text": "para traducir oficialmente el documento.",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 955,
+   "i1": 961,
+   "mode": "P",
+   "text": "Lo selló, lo firmó, todo. Lo llevamos.",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 962,
+   "i1": 967,
+   "mode": "P",
+   "text": "Hoy fuimos de regreso al juzgado",
+   "syllables": 11,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 968,
+   "i1": 977,
+   "mode": "P",
+   "text": "y antes de esto mi papá me dijo: \"La neta,",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 978,
+   "i1": 982,
+   "mode": "P",
+   "text": "yo creo que quiere dinero.",
+   "syllables": 9,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 983,
+   "i1": 994,
+   "mode": "P",
+   "text": "Dile: Oye, y para ya la cita, ya para casarnos, ¿cuánto quieres?\".",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 995,
+   "i1": 1004,
+   "mode": "P",
+   "text": "Y yo le dije a mi papá: \"No, no creo\",",
+   "syllables": 13,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1005,
+   "i1": 1014,
+   "mode": "P",
+   "text": "porque sí estoy seguro de que sí necesitaba la traducción",
+   "syllables": 20,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1015,
+   "i1": 1020,
+   "mode": "P",
+   "text": "para hacerlo oficial y eso, ¿no?",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1021,
+   "i1": 1033,
+   "mode": "P",
+   "text": "Y me dijo mi papá: \"Bueno, tú piénsalo, pero la siguiente que vayas...\".",
+   "syllables": 22,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1034,
+   "i1": 1042,
+   "mode": "P",
+   "text": "Güey, escucha la voz de la experiencia, güey. Sí.",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1043,
+   "i1": 1052,
+   "mode": "P",
+   "text": "Igual y tu papá lo hizo, mano, ¿sabes? O sea...",
+   "syllables": 16,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1053,
+   "i1": 1062,
+   "mode": "P",
+   "text": "No, me-- la neta me apendejé y estoy cagado, mano.",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1063,
+   "i1": 1069,
+   "mode": "P",
+   "text": "Estoy cagado con esas personas. ¿Entiendes cagado?",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1070,
+   "i1": 1074,
+   "mode": "N",
+   "text": "Eh, muy molesto. Muy molesto.",
+   "syllables": 9,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1075,
+   "i1": 1080,
+   "mode": "P",
+   "text": "Estoy muy molesto con esas personas.",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1081,
+   "i1": 1086,
+   "mode": "P",
+   "text": "Estoy cagado con el sistema, ¿no?",
+   "syllables": 11,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1087,
+   "i1": 1097,
+   "mode": "P",
+   "text": "Y mi papá tenía razón, te voy a decir por qué.",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1098,
+   "i1": 1105,
+   "mode": "P",
+   "text": "Ya casi llego al clímax de esta historia.",
+   "syllables": 14,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1106,
+   "i1": 1112,
+   "mode": "P",
+   "text": "Hoy regresamos. Yo tenía todos los papeles.",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1113,
+   "i1": 1122,
+   "mode": "P",
+   "text": "Llego y me dice: \"Necesito el folio de tu cita\".",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1123,
+   "i1": 1131,
+   "mode": "P",
+   "text": "A huevo. Yo sabía que la tenía que imprimir.",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1132,
+   "i1": 1139,
+   "mode": "P",
+   "text": "Hasta que cuando agendas tu cita, imprímela, mano,",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1140,
+   "i1": 1149,
+   "mode": "P",
+   "text": "porque te piden ese numerito. No lo van a usar.",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1150,
+   "i1": 1158,
+   "mode": "P",
+   "text": "No lo van a usar, pero te lo piden.",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1159,
+   "i1": 1166,
+   "mode": "P",
+   "text": "Y también te van a pedir los números",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1167,
+   "i1": 1172,
+   "mode": "P",
+   "text": "de cuando haces tu registro online,",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1173,
+   "i1": 1181,
+   "mode": "P",
+   "text": "te piden esos números de tu número de registro.",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1182,
+   "i1": 1188,
+   "mode": "P",
+   "text": "No mames. No lo van a usar.",
+   "syllables": 9,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1189,
+   "i1": 1197,
+   "mode": "P",
+   "text": "No lo van a usar. Es pa' chingar, güey.",
+   "syllables": 11,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1198,
+   "i1": 1204,
+   "mode": "P",
+   "text": "Pero te lo piden. Ahí me atoraron.",
+   "syllables": 13,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1205,
+   "i1": 1214,
+   "mode": "P",
+   "text": "Ahí me atoraron porque yo no sabía que lo necesitaba,",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1215,
+   "i1": 1222,
+   "mode": "P",
+   "text": "¿sabes? ¿Qué es eso de ahí me atoraron?",
+   "syllables": 14,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1223,
+   "i1": 1228,
+   "mode": "P",
+   "text": "Eh... Ahí me atra-- me atraparon.",
+   "syllables": 11,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1229,
+   "i1": 1237,
+   "mode": "P",
+   "text": "Ahí me atraparon, ahí encontraron mi punto débil, ¿no?",
+   "syllables": 19,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1238,
+   "i1": 1246,
+   "mode": "P",
+   "text": "Ahí- Ándale ...encontraron mi punto débil, ahí me atoraron.",
+   "syllables": 21,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1247,
+   "i1": 1256,
+   "mode": "P",
+   "text": "Sí. Mhm. Y se usa mucho con los policías, ¿no?",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1257,
+   "i1": 1267,
+   "mode": "P",
+   "text": "Como: \"Ah, fue en esa avenida donde me atoró un policía\".",
+   "syllables": 22,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1268,
+   "i1": 1279,
+   "mode": "P",
+   "text": "Sí, o sea, porque quizás hiciste ahí, había un retén o había--",
+   "syllables": 23,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1280,
+   "i1": 1291,
+   "mode": "P",
+   "text": "un retén es como un operativo de policías que estaban ahí simplemente",
+   "syllables": 27,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1292,
+   "i1": 1303,
+   "mode": "P",
+   "text": "y, este, y pues ya, ¿no? Te, te detuvieron. Ajá, ¿y luego?",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1304,
+   "i1": 1312,
+   "mode": "P",
+   "text": "Exacto. Bueno, le dije a Isa: \"Mira, espérate aquí,",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1313,
+   "i1": 1322,
+   "mode": "P",
+   "text": "voy a ir y voy a imprimir ese pinche numerito,",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1323,
+   "i1": 1333,
+   "mode": "P",
+   "text": "voy a imprimirlo. No, no, no le hace. Voy y vengo\".",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1334,
+   "i1": 1345,
+   "mode": "P",
+   "text": "Ya es el último paso, ya no nos pueden poner más peros",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1346,
+   "i1": 1349,
+   "mode": "P",
+   "text": "porque ya tenemos todo.",
+   "syllables": 8,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1350,
+   "i1": 1358,
+   "mode": "P",
+   "text": "Ya teníamos todo, mano. Y me dijo la señora,",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1359,
+   "i1": 1368,
+   "mode": "P",
+   "text": "bueno, la mujer oficial de este lugar, me dijo, ehm:",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1369,
+   "i1": 1378,
+   "mode": "P",
+   "text": "\"Sí, solo, creo que solo necesitas ese folio, ese número\".",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1379,
+   "i1": 1384,
+   "mode": "P",
+   "text": "Fui, lo saqué, 30 minutos, regresé.",
+   "syllables": 14,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1385,
+   "i1": 1395,
+   "mode": "P",
+   "text": "Yo ya dije: \"Ahora sí, esta es la buena\". ¿Qué pasa?",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1396,
+   "i1": 1401,
+   "mode": "P",
+   "text": "Llegué Y me dijo su amiga,",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1402,
+   "i1": 1411,
+   "mode": "P",
+   "text": "bueno, su, la otra oficial me dijo: \"A ver, ven\".",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1412,
+   "i1": 1418,
+   "mode": "P",
+   "text": "Y me dijo: \"Sí, tienes el número.",
+   "syllables": 11,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1419,
+   "i1": 1423,
+   "mode": "P",
+   "text": "Sí, tienes el acta traducida.",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1424,
+   "i1": 1431,
+   "mode": "P",
+   "text": "Sí, tienes esto, tienes el comprobante de domicilio.",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1432,
+   "i1": 1440,
+   "mode": "P",
+   "text": "Sí, tienes también, eh, copia de tu INE,",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1441,
+   "i1": 1450,
+   "mode": "P",
+   "text": "copia de tu acta de nacimiento oficial, también de esta.",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1451,
+   "i1": 1459,
+   "mode": "P",
+   "text": "Sí, también el pasaporte firmado, eh, con copia oficial.",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1460,
+   "i1": 1467,
+   "mode": "P",
+   "text": "Muy bien. Y el pasaporte original lo tienes,",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1468,
+   "i1": 1476,
+   "mode": "P",
+   "text": "pero ya no tengo citas hasta el siguiente año\".",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1477,
+   "i1": 1481,
+   "mode": "N",
+   "text": "No mames, güey.",
+   "syllables": 4,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1482,
+   "i1": 1487,
+   "mode": "N",
+   "text": "Ya no puedo casar a nadie.",
+   "syllables": 9,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1488,
+   "i1": 1490,
+   "mode": "N",
+   "text": "No mames, güey.",
+   "syllables": 4,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1491,
+   "i1": 1499,
+   "mode": "P",
+   "text": "No puedo casar a nadie hasta el siguiente año.",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1500,
+   "i1": 1501,
+   "mode": "N",
+   "text": "No mames.",
+   "syllables": 3,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1502,
+   "i1": 1508,
+   "mode": "P",
+   "text": "Y yo: \"No mames, pero ¿por qué?\"",
+   "syllables": 9,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1509,
+   "i1": 1517,
+   "mode": "P",
+   "text": "\"Sí, es que ya, ya, ya estamos muy ocupados\".",
+   "syllables": 14,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1518,
+   "i1": 1527,
+   "mode": "P",
+   "text": "Y me dijo: \"Mira, aquí está la dirección de otro",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1528,
+   "i1": 1536,
+   "mode": "P",
+   "text": "juzgado, o sea, de otro lugar para casarte. Toma\".",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1537,
+   "i1": 1548,
+   "mode": "P",
+   "text": "Y así se quedó. Y le dije a Isa: \"Vente, vámonos\", ¿no?",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1549,
+   "i1": 1557,
+   "mode": "P",
+   "text": "Y ella no entendió muy bien qué estaba pasando.",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1558,
+   "i1": 1568,
+   "mode": "P",
+   "text": "Como de: \"Ah, entonces, ¿cuándo es la cita? ¿Cuándo nos casamos?\"",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1569,
+   "i1": 1577,
+   "mode": "P",
+   "text": "Y le dije: \"No, o sea, no hay cita\".",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1578,
+   "i1": 1584,
+   "mode": "N",
+   "text": "No nos vamos a casar.",
+   "syllables": 7,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1585,
+   "i1": 1595,
+   "mode": "P",
+   "text": "No nos vamos a casar. Sí, ella estaba como bien feliz",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1596,
+   "i1": 1605,
+   "mode": "P",
+   "text": "y, y la vi y ya estaba bien cagada, mano.",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1606,
+   "i1": 1613,
+   "mode": "P",
+   "text": "Cuando entendió lo que pasó, estaba bien cagada.",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1614,
+   "i1": 1616,
+   "mode": "N",
+   "text": "Güey, no mames.",
+   "syllables": 4,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1617,
+   "i1": 1621,
+   "mode": "P",
+   "text": "Y ya estaba de pinche,",
+   "syllables": 8,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1622,
+   "i1": 1630,
+   "mode": "P",
+   "text": "así de: \"Güey, en las pinches Vegas nos vamos",
+   "syllables": 13,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1631,
+   "i1": 1641,
+   "mode": "P",
+   "text": "y ahí nos casamos en menos de dos horas. No mames.",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1642,
+   "i1": 1651,
+   "mode": "P",
+   "text": "Vámonos ya de este país\". Ya estaba bien cagada, mano.",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1652,
+   "i1": 1656,
+   "mode": "P",
+   "text": "Ya estaba bien, bien cagada.",
+   "syllables": 9,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1657,
+   "i1": 1664,
+   "mode": "N",
+   "text": "Pero o sea, tiene, tiene un punto, mano.",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1665,
+   "i1": 1673,
+   "mode": "P",
+   "text": "O sea- Oh, pero, sí ...tiene, tiene un punto.",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1674,
+   "i1": 1685,
+   "mode": "P",
+   "text": "Solo q-- solo que mira, yo no sé, güey, yo desconozco, güey,",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1686,
+   "i1": 1699,
+   "mode": "P",
+   "text": "y aquí, este, no me quiero ver pendejo frente a toda la audiencia, güey,",
+   "syllables": 23,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1700,
+   "i1": 1713,
+   "mode": "P",
+   "text": "pero yo no sé qué tan oficiales sean las bodas de Las Vegas, mano.",
+   "syllables": 22,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1714,
+   "i1": 1728,
+   "mode": "P",
+   "text": "O sea, yo no sé si inc-- si son como esas bodas de la kermés,",
+   "syllables": 20,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1729,
+   "i1": 1735,
+   "mode": "P",
+   "text": "güey, que tenemos cuando tenemos 15 años",
+   "syllables": 16,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1736,
+   "i1": 1745,
+   "mode": "P",
+   "text": "y ahí estamos como en la kermés de la secundaria,",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1746,
+   "i1": 1753,
+   "mode": "P",
+   "text": "¿sabes? Como casándose todo mundo. Sí, sí, sí.",
+   "syllables": 15,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1754,
+   "i1": 1767,
+   "mode": "P",
+   "text": "No sé si son así, simbólicas, güey, las de Las Vegas o si realmente,",
+   "syllables": 22,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1768,
+   "i1": 1783,
+   "mode": "P",
+   "text": "o sea, tú puedes ir, güey, y decir: \"Mira, yo me casé en Las Vegas, güey,",
+   "syllables": 22,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1784,
+   "i1": 1794,
+   "mode": "P",
+   "text": "y a, en este pinche casino o al lado\", ¿no, güey?",
+   "syllables": 16,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1795,
+   "i1": 1808,
+   "mode": "P",
+   "text": "Yo no sé, mano. Yo no sé. O sea, pero- Pero ella me dijo-",
+   "syllables": 20,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1809,
+   "i1": 1813,
+   "mode": "P",
+   "text": "Yo desconozco. Audiencia, por favor,",
+   "syllables": 11,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1814,
+   "i1": 1822,
+   "mode": "P",
+   "text": "eh, digan si esas madres, esos matrimonios tienen validez",
+   "syllables": 19,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1823,
+   "i1": 1833,
+   "mode": "P",
+   "text": "o si también son como de puro, de, de chocolate, mano.",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1834,
+   "i1": 1843,
+   "mode": "P",
+   "text": "¿A qué se refiere esa expresión, güey? Son de chocolate.",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1844,
+   "i1": 1852,
+   "mode": "P",
+   "text": "Son falsas, son, eh, son simbólicas, son de chocolate.",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1853,
+   "i1": 1863,
+   "mode": "P",
+   "text": "De hecho, creo que, por ejemplo, esta es una boda simbólica.",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1864,
+   "i1": 1869,
+   "mode": "P",
+   "text": "Suena bien español formal y estándar.",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1870,
+   "i1": 1879,
+   "mode": "P",
+   "text": "Ajá. Un mexicano diría: \"Esta es una boda de chocolate\".",
+   "syllables": 22,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1880,
+   "i1": 1885,
+   "mode": "N",
+   "text": "De chocolate, mano, sí, sí, sí.",
+   "syllables": 10,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1886,
+   "i1": 1889,
+   "mode": "N",
+   "text": "O sea, no, ni-",
+   "syllables": 5,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1890,
+   "i1": 1898,
+   "mode": "N",
+   "text": "No tiene validez, mano. Sí, falsas, sí, sí, sí.",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1899,
+   "i1": 1903,
+   "mode": "N",
+   "text": "No, es, es, o sea-",
+   "syllables": 6,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1904,
+   "i1": 1913,
+   "mode": "P",
+   "text": "O sea, pero ¿tú crees, mano, que en este juzgado,",
+   "syllables": 17,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1914,
+   "i1": 1921,
+   "mode": "P",
+   "text": "si les hubieras ofrecido así como: \"A ver-",
+   "syllables": 15,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1922,
+   "i1": 1935,
+   "mode": "P",
+   "text": "Ahuevo ...ahí te va un, un, no sé, güey, no sé cuánto varo, güey,",
+   "syllables": 19,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1936,
+   "i1": 1945,
+   "mode": "P",
+   "text": "pero, no sé, güey, por decir, por decir algo, güey-",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1946,
+   "i1": 1963,
+   "mode": "P",
+   "text": "Un Benito ...un, un, un, un, no, güey, con un, con un Benito ni las gracias, ¿no, güey?",
+   "syllables": 23,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1964,
+   "i1": 1972,
+   "mode": "P",
+   "text": "Mano, un Benito hoy en día son 500 pesos.",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 1973,
+   "i1": 1980,
+   "mode": "P",
+   "text": "Ah, bueno, si, si lo consideramos así, mano.",
+   "syllables": 15,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1981,
+   "i1": 1988,
+   "mode": "P",
+   "text": "Sí, mano. Hoy en día. Hoy en día.",
+   "syllables": 11,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1989,
+   "i1": 1998,
+   "mode": "P",
+   "text": "Igual y, igual te hubieran dicho: \"¿Sabes qué? De hecho,",
+   "syllables": 17,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 1999,
+   "i1": 2003,
+   "mode": "P",
+   "text": "el 27 de diciembre, este,",
+   "syllables": 11,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2004,
+   "i1": 2011,
+   "mode": "P",
+   "text": "pero mira, si deseas antes, pues no sé,",
+   "syllables": 13,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2012,
+   "i1": 2017,
+   "mode": "P",
+   "text": "si tienes la posibilidad\", ¿sabes?",
+   "syllables": 11,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2018,
+   "i1": 2026,
+   "mode": "P",
+   "text": "Quizás me la quisieron incrustar. Es decir, me quisieron-",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2027,
+   "i1": 2037,
+   "mode": "P",
+   "text": "Te la quisieron meter, te quisieron, eh, hacer una tranza, joder.",
+   "syllables": 20,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2038,
+   "i1": 2049,
+   "mode": "P",
+   "text": "Ajá, querían, eh, aprovecharse de nosotros porque Isa es gringa, ¿sabes, mano?",
+   "syllables": 26,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2050,
+   "i1": 2055,
+   "mode": "P",
+   "text": "Mira, es, es, es probable, mano.",
+   "syllables": 10,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2056,
+   "i1": 2064,
+   "mode": "P",
+   "text": "Y, y te voy a decir algo. O sea,",
+   "syllables": 12,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2065,
+   "i1": 2076,
+   "mode": "P",
+   "text": "ese es el enorme pedo que a veces hay en-- a ver,",
+   "syllables": 17,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2077,
+   "i1": 2086,
+   "mode": "P",
+   "text": "güey, voy a decir algo bien cancelable, cabrón, pero va.",
+   "syllables": 17,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2087,
+   "i1": 2097,
+   "mode": "P",
+   "text": "Pero está bien, está bien. Yo, yo prometí siempre ser auténtico",
+   "syllables": 20,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2098,
+   "i1": 2108,
+   "mode": "P",
+   "text": "en, en estos pódcast y, y lo voy a ser, mano.",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2109,
+   "i1": 2121,
+   "mode": "P",
+   "text": "Muchos se quejan, güey, de que en México se las incrustan, güey, este-",
+   "syllables": 20,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2122,
+   "i1": 2124,
+   "mode": "N",
+   "text": "Se las meten",
+   "syllables": 4,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2125,
+   "i1": 2144,
+   "mode": "P",
+   "text": "...que se las meten, que, que hacen- Se las chingan ...tranzas, güey, se las chingan y lo que quieras, mano.",
+   "syllables": 27,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2145,
+   "i1": 2150,
+   "mode": "P",
+   "text": "Eh, y es ilegal. Totalmente, mano.",
+   "syllables": 12,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2151,
+   "i1": 2157,
+   "mode": "P",
+   "text": "Totalmente, es, el 100% es ilegal.",
+   "syllables": 16,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2158,
+   "i1": 2160,
+   "mode": "N",
+   "text": "Sí, sí, sí.",
+   "syllables": 3,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2161,
+   "i1": 2167,
+   "mode": "P",
+   "text": "Pero te voy a decir algo, mano.",
+   "syllables": 11,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2168,
+   "i1": 2179,
+   "mode": "P",
+   "text": "Muchas veces en Estados Unidos se los chingan de la misma forma,",
+   "syllables": 21,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2180,
+   "i1": 2182,
+   "mode": "P",
+   "text": "pero legalmente, mano.",
+   "syllables": 8,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2183,
+   "i1": 2184,
+   "mode": "N",
+   "text": "¿Ahora?",
+   "syllables": 3,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2185,
+   "i1": 2194,
+   "mode": "P",
+   "text": "No. A ver, a ver, mano, a ver, a ver.",
+   "syllables": 11,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2195,
+   "i1": 2201,
+   "mode": "P",
+   "text": "Eh, ya lo platicamos la vez pasada,",
+   "syllables": 12,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2202,
+   "i1": 2211,
+   "mode": "P",
+   "text": "pero el hecho de pagar una propina de 15%, güey,",
+   "syllables": 19,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2212,
+   "i1": 2223,
+   "mode": "P",
+   "text": "cuando en México es un 10% y eso ya es la norma,",
+   "syllables": 20,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2224,
+   "i1": 2237,
+   "mode": "P",
+   "text": "es como, güey, te están chingando un 5% y lo aceptas tú feliz, güey.",
+   "syllables": 22,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2238,
+   "i1": 2243,
+   "mode": "P",
+   "text": "Hasta te sientes más, o sea,",
+   "syllables": 9,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2244,
+   "i1": 2256,
+   "mode": "P",
+   "text": "te sientes bien, güey, si pagas eso en lugar de dar menos, güey.",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2257,
+   "i1": 2267,
+   "mode": "P",
+   "text": "Pero eso sí, en México igual y no tienen tanto pedo",
+   "syllables": 19,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2268,
+   "i1": 2280,
+   "mode": "P",
+   "text": "en dejar un 10%, lo que es normal, güey. Güey, pero a ver,",
+   "syllables": 19,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2281,
+   "i1": 2287,
+   "mode": "P",
+   "text": "yo salí el martes con mi amigo,",
+   "syllables": 11,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2288,
+   "i1": 2302,
+   "mode": "P",
+   "text": "el Brian, el que me, el que me consiguió esos boletos para Ghost, el concierto.",
+   "syllables": 23,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2303,
+   "i1": 2317,
+   "mode": "P",
+   "text": "Equis. Salí con él y con sus otros dos amigos gringos Pagué la cuenta yo.",
+   "syllables": 23,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2318,
+   "i1": 2324,
+   "mode": "P",
+   "text": "Esta vez se dijo algo del Efra.",
+   "syllables": 11,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2325,
+   "i1": 2328,
+   "mode": "P",
+   "text": "Finalmente, mano, finalmente.",
+   "syllables": 10,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2329,
+   "i1": 2340,
+   "mode": "P",
+   "text": "Que se diga algo del Efra, que se diga algo del Efra.",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2341,
+   "i1": 2345,
+   "mode": "P",
+   "text": "Que se diga algo. Eh,",
+   "syllables": 7,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2346,
+   "i1": 2357,
+   "mode": "P",
+   "text": "hay otra expresión como que corta, corta unas flores de tu jardín,",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2358,
+   "i1": 2363,
+   "mode": "P",
+   "text": "algo así hay un dicho, güey.",
+   "syllables": 9,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2364,
+   "i1": 2369,
+   "mode": "P",
+   "text": "A ver, creo que sí, creo",
+   "syllables": 8,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2370,
+   "i1": 2382,
+   "mode": "P",
+   "text": "que, que corte unas flores de su jardín, mano. Sí, que es decir-",
+   "syllables": 19,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2383,
+   "i1": 2385,
+   "mode": "N",
+   "text": "Sí, en Guadalajara-",
+   "syllables": 7,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2386,
+   "i1": 2391,
+   "mode": "N",
+   "text": "Que comparta, que comparta, que comparta.",
+   "syllables": 12,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2392,
+   "i1": 2403,
+   "mode": "P",
+   "text": "Que comparta, que se diga algo del Efra, es decir, que comparta.",
+   "syllables": 20,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2404,
+   "i1": 2413,
+   "mode": "P",
+   "text": "Que compre algo para el grupo. Mhm. Eso es básicamente.",
+   "syllables": 19,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2414,
+   "i1": 2423,
+   "mode": "P",
+   "text": "Bueno, yo les pagué y, mano, la, la mesera estaba",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2424,
+   "i1": 2430,
+   "mode": "P",
+   "text": "cagada de que yo le di 10%.",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2431,
+   "i1": 2436,
+   "mode": "P",
+   "text": "Estaba cagada. Mano, pero- Ah, sí",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2437,
+   "i1": 2445,
+   "mode": "P",
+   "text": "...eso yo creo eso, eso es porque, eh, eh,",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2446,
+   "i1": 2455,
+   "mode": "P",
+   "text": "sus amigos, a ver, con, con todo el respeto, mano,",
+   "syllables": 16,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2456,
+   "i1": 2461,
+   "mode": "P",
+   "text": "pero ¿todos sus amigos eran gringos?",
+   "syllables": 12,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2462,
+   "i1": 2466,
+   "mode": "N",
+   "text": "Sí, sí, sí, sí, sí.",
+   "syllables": 5,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2467,
+   "i1": 2480,
+   "mode": "P",
+   "text": "Es que es eso, mano. O sea, el, ese ya, ya es una normalización",
+   "syllables": 23,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2481,
+   "i1": 2493,
+   "mode": "P",
+   "text": "y son las cosas que me superhipermegacagan y yo ya lo he dicho",
+   "syllables": 22,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2494,
+   "i1": 2497,
+   "mode": "P",
+   "text": "en varios episodios, mano.",
+   "syllables": 9,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2498,
+   "i1": 2507,
+   "mode": "P",
+   "text": "Pero si hubieras ido con tus amigos cristianos, güey, mexicanos,",
+   "syllables": 21,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2508,
+   "i1": 2515,
+   "mode": "P",
+   "text": "no te la hacen de a pedo, mano.",
+   "syllables": 11,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2516,
+   "i1": 2523,
+   "mode": "P",
+   "text": "No, mano. No, mano. Aunque ahorita estoy, estoy-",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2524,
+   "i1": 2535,
+   "mode": "P",
+   "text": "La neta, sin duda no te lo hubieran hecho de a pedo,",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2536,
+   "i1": 2544,
+   "mode": "P",
+   "text": "pero nada más porque fuiste con este grupo, mano,",
+   "syllables": 16,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2545,
+   "i1": 2552,
+   "mode": "P",
+   "text": "es como 15%, ¿no? Y, y- Bueno, mira.",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2553,
+   "i1": 2557,
+   "mode": "P",
+   "text": "Ajá, a ver, continúa, mano,",
+   "syllables": 10,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2558,
+   "i1": 2569,
+   "mode": "P",
+   "text": "porque yo aquí me puedo extender la hora completa, mano. Yo sé.",
+   "syllables": 21,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2570,
+   "i1": 2577,
+   "mode": "P",
+   "text": "A mí me, me prende este tema, güey.",
+   "syllables": 11,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2578,
+   "i1": 2581,
+   "mode": "P",
+   "text": "Tres cosas, mano. Uno,",
+   "syllables": 7,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2582,
+   "i1": 2589,
+   "mode": "P",
+   "text": "estoy excomulgado ahorita mismo, no hay amigos cristianos.",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2590,
+   "i1": 2596,
+   "mode": "P",
+   "text": "Ih. Ojalá en el futuro ya regresemos,",
+   "syllables": 14,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2597,
+   "i1": 2603,
+   "mode": "P",
+   "text": "pero ese es chisme de unos años.",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2604,
+   "i1": 2609,
+   "mode": "N",
+   "text": "De otro episodio, de otra emisión.",
+   "syllables": 13,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2610,
+   "i1": 2614,
+   "mode": "P",
+   "text": "Lo cuento en otro episodio.",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2615,
+   "i1": 2625,
+   "mode": "P",
+   "text": "Número dos, hoy queremos agradecer mucho a la persona a-",
+   "syllables": 20,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2626,
+   "i1": 2632,
+   "mode": "P",
+   "text": "Güey, no mames, después de 20 minutos.",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2633,
+   "i1": 2637,
+   "mode": "P",
+   "text": "Bueno, a ver, échale, güey.",
+   "syllables": 8,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2638,
+   "i1": 2649,
+   "mode": "P",
+   "text": "Este, este episodio va con todo nuestro cariño a... A Miguel Climbs.",
+   "syllables": 22,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2650,
+   "i1": 2662,
+   "mode": "P",
+   "text": "Miguel Climbs. A Miguel Escala. Bueno, es que a ver, en, en, eh,",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2663,
+   "i1": 2671,
+   "mode": "P",
+   "text": "en el otro, antes solo está como Miguel Escala.",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2672,
+   "i1": 2680,
+   "mode": "P",
+   "text": "No sé, Miguel. A Miguel. Esto es para Miguel.",
+   "syllables": 14,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2681,
+   "i1": 2684,
+   "mode": "N",
+   "text": "Okey, ajá, para Miguel.",
+   "syllables": 8,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2685,
+   "i1": 2688,
+   "mode": "P",
+   "text": "Que dice: \"20 varos",
+   "syllables": 9,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2689,
+   "i1": 2699,
+   "mode": "P",
+   "text": "para que puedan continuar diciendo groserías y mamadas en el pódcast\".",
+   "syllables": 23,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2700,
+   "i1": 2706,
+   "mode": "N",
+   "text": "Te lo estamos cumpliendo, Miguel. Aquí está.",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2707,
+   "i1": 2710,
+   "mode": "N",
+   "text": "Te lo estamos cumpliendo.",
+   "syllables": 8,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2711,
+   "i1": 2722,
+   "mode": "P",
+   "text": "\"Eso es, eso es lo que los distingue de los otros pódcast.",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2723,
+   "i1": 2732,
+   "mode": "P",
+   "text": "Ojalá se compren una chela artesanal. Los quiero mucho, cabrones\".",
+   "syllables": 22,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2733,
+   "i1": 2739,
+   "mode": "P",
+   "text": "Mano, es que- Miguel, nosotros te queremos,",
+   "syllables": 13,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2740,
+   "i1": 2744,
+   "mode": "P",
+   "text": "pero no es artesanal, perdónanos.",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2745,
+   "i1": 2757,
+   "mode": "P",
+   "text": "Esta, esta vez sí, ¿no? Pero, pero en mi defensa no me dijo:",
+   "syllables": 20,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2758,
+   "i1": 2769,
+   "mode": "P",
+   "text": "\"Efra\", antes, si no, mira, me hubiera comprado una pinche artesanal bien",
+   "syllables": 24,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2770,
+   "i1": 2781,
+   "mode": "P",
+   "text": "vergas de aquí de Quebec, pero no, no sabía. A la otra.",
+   "syllables": 19,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2782,
+   "i1": 2792,
+   "mode": "P",
+   "text": "Pero a la siguiente, Miguel, eh, nada más voy a decir:",
+   "syllables": 17,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2793,
+   "i1": 2802,
+   "mode": "P",
+   "text": "\"Miguel, aquí está la artesanal\". Yo, yo cumplo, yo cumplo.",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2803,
+   "i1": 2812,
+   "mode": "P",
+   "text": "Okey, gracias, Miguel. Okey. Número tres. Eh, a ver, mano.",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2813,
+   "i1": 2819,
+   "mode": "P",
+   "text": "Número tres, no he acabado la historia.",
+   "syllables": 14,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2820,
+   "i1": 2827,
+   "mode": "P",
+   "text": "Mira. Es que yo estoy bien prendido, güey.",
+   "syllables": 12,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2828,
+   "i1": 2844,
+   "mode": "P",
+   "text": "Yo estoy bien prendido con ese tema de, de, de, o sea, de que te piden, güey,",
+   "syllables": 24,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2845,
+   "i1": 2853,
+   "mode": "P",
+   "text": "y quizás alguien en la audiencia te podría decir:",
+   "syllables": 16,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2854,
+   "i1": 2868,
+   "mode": "P",
+   "text": "\"Güey, ¿pero cómo es que tienes que pagar para casarte?\" Y es como de: \"Güey\".",
+   "syllables": 23,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2869,
+   "i1": 2882,
+   "mode": "P",
+   "text": "No voy a decir nada. Ya, ya, a ver, sigue, sigue, sigue, sigue, mano.",
+   "syllables": 21,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 2883,
+   "i1": 2892,
+   "mode": "P",
+   "text": "Bueno, número tres. Le, le expliqué todo a esta Isabel.",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2893,
+   "i1": 2906,
+   "mode": "P",
+   "text": "Estaba bien cagada y dijo eso, como: \"Ya me quiero ir de este país\".",
+   "syllables": 24,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2907,
+   "i1": 2917,
+   "mode": "P",
+   "text": "O sea, todo es más caro y todo tienes que pagarles.",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2918,
+   "i1": 2925,
+   "mode": "P",
+   "text": "O sea, hasta las copias en mi país,",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2926,
+   "i1": 2931,
+   "mode": "P",
+   "text": "si ellos necesitan una copia, van",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2932,
+   "i1": 2945,
+   "mode": "P",
+   "text": "y toma-- y hacen la copia ellos mismos y ya, ¿no? Yo le dije:",
+   "syllables": 20,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2946,
+   "i1": 2957,
+   "mode": "P",
+   "text": "\"A ver, vamos a calmarnos y vamos a este juzgado ahora mismo\".",
+   "syllables": 22,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2958,
+   "i1": 2963,
+   "mode": "P",
+   "text": "Okey, llegamos a ese juzgado, ¿okey?",
+   "syllables": 13,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2964,
+   "i1": 2968,
+   "mode": "P",
+   "text": "Al otro lugar para casarnos.",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2969,
+   "i1": 2975,
+   "mode": "P",
+   "text": "Ahí, cuando tú te vas a casar,",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2976,
+   "i1": 2984,
+   "mode": "P",
+   "text": "hay dos personas que están siempre revisando los papeles",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 2985,
+   "i1": 3000,
+   "mode": "P",
+   "text": "antes de que tú veas al juez. O sea, al juez solo lo ves para algo,",
+   "syllables": 22,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3001,
+   "i1": 3016,
+   "mode": "P",
+   "text": "para algo importante, o que ya te va, ya te vas a casar, él te casa,",
+   "syllables": 23,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3017,
+   "i1": 3024,
+   "mode": "P",
+   "text": "o que tienes un tema importante con algo,",
+   "syllables": 14,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3025,
+   "i1": 3040,
+   "mode": "P",
+   "text": "pero al juez, al juez tú no lo ves solo porque lo ves, ¿sabes? O sea-",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3041,
+   "i1": 3046,
+   "mode": "N",
+   "text": "Sí, sí, sí, mano. Sí, sí.",
+   "syllables": 7,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3047,
+   "i1": 3054,
+   "mode": "P",
+   "text": "No ves a un juez solo porque, eh,",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3055,
+   "i1": 3064,
+   "mode": "P",
+   "text": "llegas ahí y dices: \"Ah, quiero ver al juez porque-",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3065,
+   "i1": 3071,
+   "mode": "N",
+   "text": "\"Quiero ver al juez\". Sí, exacto, mano.",
+   "syllables": 11,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3072,
+   "i1": 3089,
+   "mode": "P",
+   "text": "A ver si me cae bien, a ver si me cae bien porque me quiero casar, ¿no? No.",
+   "syllables": 23,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3090,
+   "i1": 3099,
+   "mode": "P",
+   "text": "Pero me dijo la señora: \"A ver, déjame un momento\".",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3100,
+   "i1": 3108,
+   "mode": "P",
+   "text": "Empezó a revisar nuestros papeles y yo le dije:",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3109,
+   "i1": 3115,
+   "mode": "P",
+   "text": "\"Mire, traigo todo, de verdad traigo todo,",
+   "syllables": 13,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3116,
+   "i1": 3122,
+   "mode": "P",
+   "text": "porque venimos del juzgado uno ahora mismo",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3123,
+   "i1": 3136,
+   "mode": "P",
+   "text": "y nos dijeron que no hay citas hasta el otro año y nosotros, eh,",
+   "syllables": 22,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3137,
+   "i1": 3144,
+   "mode": "P",
+   "text": "necesitamos, eh, casarnos. O sea, nos gustaría casarnos\".",
+   "syllables": 20,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3145,
+   "i1": 3154,
+   "mode": "P",
+   "text": "Y ya, pues me dijo: \"A ver, espérame un momento\".",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3155,
+   "i1": 3164,
+   "mode": "P",
+   "text": "Regresó y dijo: \"La juez quiere verlos\". Y yo dije:",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3165,
+   "i1": 3182,
+   "mode": "P",
+   "text": "\"Ah, no ma'. Ah, ¿nos va a casar de una vez o qué, qué, qué es esto?\", ¿no?",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3183,
+   "i1": 3194,
+   "mode": "N",
+   "text": "Y tú así de: \"Y yo en estas fachas, güey\", ¿no?",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3195,
+   "i1": 3199,
+   "mode": "P",
+   "text": "Y yo así con: \"Bueno,",
+   "syllables": 7,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3200,
+   "i1": 3211,
+   "mode": "P",
+   "text": "mano. Mano, yo traigo el de Galatasaray, no son fachas tampoco\".",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3212,
+   "i1": 3226,
+   "mode": "P",
+   "text": "Mano, ¿a qué, a qué, a qué se refiere esa palabra, mano? Fachas, en fachas",
+   "syllables": 24,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3227,
+   "i1": 3233,
+   "mode": "P",
+   "text": "Ahm, fachas es como sloppy clothing.",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3234,
+   "i1": 3241,
+   "mode": "P",
+   "text": "Como algo sin esfuerzo, como ropa sin esfuerzo.",
+   "syllables": 16,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3242,
+   "i1": 3244,
+   "mode": "P",
+   "text": "Algo sin esfuerzo.",
+   "syllables": 6,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3245,
+   "i1": 3255,
+   "mode": "P",
+   "text": "Es, le decimos también a veces como la ropa dominguera, ¿no?",
+   "syllables": 20,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3256,
+   "i1": 3265,
+   "mode": "P",
+   "text": "Es decir, como esa ropa que no te da estilo,",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3266,
+   "i1": 3276,
+   "mode": "P",
+   "text": "sólo te sientes cómodo y ya es una playera muy vieja.",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3277,
+   "i1": 3283,
+   "mode": "P",
+   "text": "No, no te importa tu imagen, ¿no?",
+   "syllables": 11,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3284,
+   "i1": 3290,
+   "mode": "P",
+   "text": "O fachoso. Estás: “Te ves muy fachoso”.",
+   "syllables": 12,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3291,
+   "i1": 3292,
+   "mode": "N",
+   "text": "Exacto, exacto.",
+   "syllables": 6,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3293,
+   "i1": 3299,
+   "mode": "P",
+   "text": "Te ves muy sin esfuerzo, sin arreglarte.",
+   "syllables": 12,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3300,
+   "i1": 3309,
+   "mode": "P",
+   "text": "Mano, mira, la juez nos, nos recibió y nos dijo:",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3310,
+   "i1": 3315,
+   "mode": "P",
+   "text": "“Ahm, vienen del Juzgado Uno, ¿verdad?”",
+   "syllables": 11,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3316,
+   "i1": 3322,
+   "mode": "P",
+   "text": "“Sí, venimos del Juzgado Uno”. “Estoy cagada.",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3323,
+   "i1": 3333,
+   "mode": "P",
+   "text": "Ustedes son la, la quinta pareja que entra a esta oficina",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3334,
+   "i1": 3343,
+   "mode": "P",
+   "text": "porque allá les dijeron que no hay citas este año.",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3344,
+   "i1": 3353,
+   "mode": "P",
+   "text": "¿Quieren saber qué pasa? Sí hay citas. Sí hay citas.",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3354,
+   "i1": 3361,
+   "mode": "P",
+   "text": "Dime tú”. Me, y me dijo a mí:",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3362,
+   "i1": 3367,
+   "mode": "P",
+   "text": "“Dime, ¿había personas en el juzgado?”.",
+   "syllables": 13,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3368,
+   "i1": 3377,
+   "mode": "P",
+   "text": "Y yo me quedé como de huevos. No había nadie.",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3378,
+   "i1": 3385,
+   "mode": "P",
+   "text": "Diego, éramos los únicos en el edificio, mano.",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3386,
+   "i1": 3395,
+   "mode": "P",
+   "text": "O sea, los, las únicas personas para recibir servicio, ¿no?",
+   "syllables": 20,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3396,
+   "i1": 3401,
+   "mode": "P",
+   "text": "Te juro, Diego, éramos los únicos.",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3402,
+   "i1": 3413,
+   "mode": "P",
+   "text": "Y, y le dije: “Sí, ahora que lo pienso, éramos los únicos”.",
+   "syllables": 20,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3414,
+   "i1": 3421,
+   "mode": "P",
+   "text": "Estoy cagadísima porque esa juez-- y me dijo:",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3422,
+   "i1": 3429,
+   "mode": "P",
+   "text": "“Si tú tienes un micrófono, di su nombre”.",
+   "syllables": 13,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3430,
+   "i1": 3439,
+   "mode": "P",
+   "text": "Pero ay, no sé, se me hace chiquitos, mano.",
+   "syllables": 14,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3440,
+   "i1": 3447,
+   "mode": "P",
+   "text": "¿Qué es eso de se me hacen chiquitos?",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3448,
+   "i1": 3453,
+   "mode": "N",
+   "text": "Me da miedo. Me da miedo.",
+   "syllables": 8,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3454,
+   "i1": 3464,
+   "mode": "P",
+   "text": "Me da miedo. Mis, mis bolas, mis huevos se hacen chiquitos.",
+   "syllables": 17,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3465,
+   "i1": 3477,
+   "mode": "P",
+   "text": "Ajá. Es, yo creo que es más bien el, el ano, ¿no, güey?",
+   "syllables": 16,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3478,
+   "i1": 3488,
+   "mode": "P",
+   "text": "Porque es como de: “Uy, uy, uy, se me aprieta, güey”.",
+   "syllables": 15,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3489,
+   "i1": 3496,
+   "mode": "P",
+   "text": "Ah, bueno, también. Se me hace chiquito, güey.",
+   "syllables": 13,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3497,
+   "i1": 3502,
+   "mode": "P",
+   "text": "Se me aprieta el ano. Sí.",
+   "syllables": 9,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3503,
+   "i1": 3513,
+   "mode": "P",
+   "text": "Pero güey, pinches, se enojó, escribió el nombre de la juez,",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3514,
+   "i1": 3517,
+   "mode": "P",
+   "text": "arrancó la hoja enojada",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3518,
+   "i1": 3530,
+   "mode": "P",
+   "text": "y me dijo: “Toma el nombre. Si tú tienes un Facebook, ponlo ahí”.",
+   "syllables": 22,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3531,
+   "i1": 3536,
+   "mode": "P",
+   "text": "Y aquí me lo dio, mano.",
+   "syllables": 8,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3537,
+   "i1": 3540,
+   "mode": "P",
+   "text": "Mira, vamos a decirlo.",
+   "syllables": 8,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3541,
+   "i1": 3547,
+   "mode": "P",
+   "text": "Juez Dora Estela Sánchez García, Juzgado Uno,",
+   "syllables": 16,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3548,
+   "i1": 3551,
+   "mode": "P",
+   "text": "Dirección General Registro Civil,",
+   "syllables": 11,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3552,
+   "i1": 3558,
+   "mode": "P",
+   "text": "Quejas, Consejería Jurídica y de Servicios Legales.",
+   "syllables": 19,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3559,
+   "i1": 3566,
+   "mode": "N",
+   "text": "Eso es. Ajá, eso es a donde quejarse.",
+   "syllables": 14,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3567,
+   "i1": 3576,
+   "mode": "P",
+   "text": "Ahí tenemos el nombre de esta, de esta pinche juez.",
+   "syllables": 17,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3577,
+   "i1": 3590,
+   "mode": "P",
+   "text": "Ah, mira, a mí me- No ...no, a mí me, a mí, a mí,",
+   "syllables": 15,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3591,
+   "i1": 3602,
+   "mode": "P",
+   "text": "yo n-- yo lo digo en mi nombre, en mi nombre, ¿okey?",
+   "syllables": 16,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3603,
+   "i1": 3617,
+   "mode": "P",
+   "text": "Pero esta pinche juez que vaya y chingue a su madre, güey, porque a ver,",
+   "syllables": 22,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3618,
+   "i1": 3629,
+   "mode": "P",
+   "text": "esas cosas no se hacen, güey. Sí. Mira, a mí me vale",
+   "syllables": 17,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3630,
+   "i1": 3639,
+   "mode": "P",
+   "text": "porque en poquito tiempo voy a tener otra nacionalidad también",
+   "syllables": 21,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3640,
+   "i1": 3650,
+   "mode": "P",
+   "text": "y yo legalmente aquí también me voy a poder casar, güey.",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3651,
+   "i1": 3665,
+   "mode": "P",
+   "text": "Entonces esta que chingue a su madre, güey, con-- no, ni, ni, sin respeto, güey,",
+   "syllables": 22,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3666,
+   "i1": 3673,
+   "mode": "P",
+   "text": "solo que chingue su madre, güey. O sea,",
+   "syllables": 12,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3674,
+   "i1": 3683,
+   "mode": "P",
+   "text": "porque- Sí ...lo más, lo más seguro es que quería,",
+   "syllables": 15,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3684,
+   "i1": 3697,
+   "mode": "P",
+   "text": "mira, mira- Quería dinero ...mira, mira nada más como por unos pinches pesos, güey.",
+   "syllables": 27,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3698,
+   "i1": 3706,
+   "mode": "P",
+   "text": "Manchas. Por unos pinches pesos manchas tu nombre, güey.",
+   "syllables": 15,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3707,
+   "i1": 3717,
+   "mode": "P",
+   "text": "Qué, qué asco, güey. Güey, qué asco que tu nombre, güey.",
+   "syllables": 14,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3718,
+   "i1": 3730,
+   "mode": "P",
+   "text": "Y él, y ella me dijo, la, la juez respetable del otro juzgado,",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3731,
+   "i1": 3740,
+   "mode": "P",
+   "text": "me dijo: “Son la quinta pareja y ya estoy cagadísima”.",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3741,
+   "i1": 3750,
+   "mode": "P",
+   "text": "Mira, si tú te hubieras quedado, ella te hubiera dicho:",
+   "syllables": 19,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3751,
+   "i1": 3756,
+   "mode": "P",
+   "text": "“Sábados sí tengo citas”. ¿Por qué?",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3757,
+   "i1": 3769,
+   "mode": "P",
+   "text": "Porque los sábados cuesta el doble y ella se queda con un dinero",
+   "syllables": 22,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3770,
+   "i1": 3774,
+   "mode": "P",
+   "text": "para casar gente los sábados.",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3775,
+   "i1": 3782,
+   "mode": "N",
+   "text": "O sea, ya este, e-ella lo sabe, mano.",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3783,
+   "i1": 3797,
+   "mode": "P",
+   "text": "Y te, y también me dijo: “O te va a decir no tengo citas aquí,",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3798,
+   "i1": 3804,
+   "mode": "P",
+   "text": "pero sí puedo casarte fuera del juzgado”.",
+   "syllables": 14,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3805,
+   "i1": 3811,
+   "mode": "P",
+   "text": "Porque si te casan fuera del juzgado,",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3812,
+   "i1": 3826,
+   "mode": "P",
+   "text": "pues ella tiene que salir y cobrar dinero y pa, pa, pa, pa, pa, pa.",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3827,
+   "i1": 3837,
+   "mode": "N",
+   "text": "No mames, güey, que chingue su madre, güey. Al chile, güey.",
+   "syllables": 15,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3838,
+   "i1": 3850,
+   "mode": "P",
+   "text": "Mano- Mande el doble, güey. El triple, güey. El triple, papá. O sea,",
+   "syllables": 20,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3851,
+   "i1": 3861,
+   "mode": "P",
+   "text": "pero tenía razón tu papá, güey. En ese sentido tenía razón.",
+   "syllables": 22,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3862,
+   "i1": 3869,
+   "mode": "N",
+   "text": "Mi papá tenía razón, sí, sí querían dinero.",
+   "syllables": 16,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3870,
+   "i1": 3877,
+   "mode": "P",
+   "text": "Oye, ¿y qué pasó entonces con esta juez?",
+   "syllables": 13,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3878,
+   "i1": 3890,
+   "mode": "P",
+   "text": "O sea, al menos te, fuera de todo el sermón que te dio,",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3891,
+   "i1": 3902,
+   "mode": "P",
+   "text": "o sea, ¿te aceptó casar en un, en otro punto o qué?",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3903,
+   "i1": 3910,
+   "mode": "P",
+   "text": "Sí, no mames. O sea, vio nuestros documentos,",
+   "syllables": 14,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3911,
+   "i1": 3915,
+   "mode": "P",
+   "text": "ni siquiera le hizo falta-",
+   "syllables": 9,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3916,
+   "i1": 3918,
+   "mode": "N",
+   "text": "Revisar así bien",
+   "syllables": 6,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3919,
+   "i1": 3921,
+   "mode": "P",
+   "text": "...revisar. O sea,",
+   "syllables": 6,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3922,
+   "i1": 3931,
+   "mode": "P",
+   "text": "ni nos pidió la traducción de $700 pesos que hicimos.",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3932,
+   "i1": 3944,
+   "mode": "P",
+   "text": "Nos dij-- la vio, dijo: “Ah, ¿en inglés, español?” “Eh, traemos la traducción”.",
+   "syllables": 21,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3945,
+   "i1": 3950,
+   "mode": "P",
+   "text": "“Ah, ¿la traen? Bueno, pero okey”.",
+   "syllables": 10,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3951,
+   "i1": 3954,
+   "mode": "N",
+   "text": "Está en español.",
+   "syllables": 6,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 3955,
+   "i1": 3962,
+   "mode": "P",
+   "text": "Okey, ajá. Sí, ella estaba como de: “Okey,",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3963,
+   "i1": 3969,
+   "mode": "P",
+   "text": "mmm, mira, ven mañana o el viernes",
+   "syllables": 11,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3970,
+   "i1": 3979,
+   "mode": "P",
+   "text": "para agendar tu cita y la siguiente semana lo hacemos”.",
+   "syllables": 20,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3980,
+   "i1": 3988,
+   "mode": "P",
+   "text": "Y ya. Sí, mano. Se acabó, mano. Se acabó.",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 3989,
+   "i1": 3999,
+   "mode": "P",
+   "text": "A ver, chicos, nada más aquí un, un hincapié, una nota",
+   "syllables": 18,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 4000,
+   "i1": 4008,
+   "mode": "P",
+   "text": "y ya antes de pasar al artículo de hoy,",
+   "syllables": 14,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 4009,
+   "i1": 4020,
+   "mode": "P",
+   "text": "pero este tipo de situaciones es muy común en muchas secretarías, chicos.",
+   "syllables": 25,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 4021,
+   "i1": 4030,
+   "mode": "P",
+   "text": "El, las secretarías como tal están, eh, sí están centralizadas.",
+   "syllables": 21,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 4031,
+   "i1": 4039,
+   "mode": "P",
+   "text": "Es decir, pues sí tienen una cabeza como tal,",
+   "syllables": 15,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 4040,
+   "i1": 4044,
+   "mode": "P",
+   "text": "pero cada secretaría se rige",
+   "syllables": 12,
+   "speaker": "speaker_0",
+   "prime": null
+  }
+ ]
+}

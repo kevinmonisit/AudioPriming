@@ -1,0 +1,2672 @@
+{
+ "A": [
+  {
+   "id": "b01:785",
+   "word": "Bueno,",
+   "lemma": "bueno",
+   "sentence": "\"Sí, ajá. No, no lo puedo recibir\". **Bueno,** va, okey.",
+   "options": [
+    [
+     "S49",
+     "hello phone"
+    ],
+    [
+     "S50",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b01:790",
+   "word": "\"Bueno,",
+   "lemma": "bueno",
+   "sentence": "Tú dices: **\"Bueno,** okey, es un trámite, ya ni modo\".",
+   "options": [
+    [
+     "S49",
+     "hello phone"
+    ],
+    [
+     "S50",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b01:802",
+   "word": "iba",
+   "lemma": "ir",
+   "sentence": "Sabíamos que tal vez **iba** a pasar.",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b01:816",
+   "word": "esta",
+   "lemma": "este",
+   "sentence": "\"Esto no lo tienes, **esta** forma no la tienes, esta otra no la tienes\".",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b01:821",
+   "word": "esta",
+   "lemma": "este",
+   "sentence": "\"Esto no lo tienes, esta forma no la tienes, **esta** otra no la tienes\".",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b01:872",
+   "word": "da-",
+   "lemma": "dar",
+   "sentence": "No mames. Me **da-**",
+   "options": [
+    [
+     "S227",
+     "go ahead"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b01:904",
+   "word": "darle",
+   "lemma": "dar",
+   "sentence": "Ajá, pero ves que tienes, tienes como que **darle** un documento",
+   "options": [
+    [
+     "S227",
+     "go ahead"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b01:910",
+   "word": "da",
+   "lemma": "dar",
+   "sentence": "y Script te **da** el documento a cambio, ¿no?",
+   "options": [
+    [
+     "S227",
+     "go ahead"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b01:922",
+   "word": "Bueno,",
+   "lemma": "bueno",
+   "sentence": "**Bueno,** yo lo encontré ahí,",
+   "options": [
+    [
+     "S49",
+     "hello phone"
+    ],
+    [
+     "S50",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b01:941",
+   "word": "\"Bueno,",
+   "lemma": "bueno",
+   "sentence": "Pero dices: **\"Bueno,** va\".",
+   "options": [
+    [
+     "S49",
+     "hello phone"
+    ],
+    [
+     "S50",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b01:963",
+   "word": "fuimos",
+   "lemma": "ir",
+   "sentence": "Hoy **fuimos** de regreso al juzgado",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b01:1008",
+   "word": "seguro",
+   "lemma": "seguro",
+   "sentence": "porque sí estoy **seguro** de que sí necesitaba la traducción",
+   "options": [
+    [
+     "S254",
+     "public clinic"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b01:1016",
+   "word": "hacerlo",
+   "lemma": "hacer",
+   "sentence": "para **hacerlo** oficial y eso, ¿no?",
+   "options": [
+    [
+     "S258",
+     "pretend"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b01:1026",
+   "word": "\"Bueno,",
+   "lemma": "bueno",
+   "sentence": "Y me dijo mi papá: **\"Bueno,** tú piénsalo, pero la siguiente que vayas...\".",
+   "options": [
+    [
+     "S49",
+     "hello phone"
+    ],
+    [
+     "S50",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b01:1033",
+   "word": "vayas...\".",
+   "lemma": "ir",
+   "sentence": "Y me dijo mi papá: \"Bueno, tú piénsalo, pero la siguiente que **vayas...\".**",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b02:1048",
+   "word": "hizo,",
+   "lemma": "hacer",
+   "sentence": "Igual y tu papá lo **hizo,** mano, ¿sabes? O sea...",
+   "options": [
+    [
+     "S258",
+     "pretend"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b02:1093",
+   "word": "voy",
+   "lemma": "ir",
+   "sentence": "Y mi papá tenía razón, te **voy** a decir por qué.",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b02:1100",
+   "word": "llego",
+   "lemma": "llegar",
+   "sentence": "Ya casi **llego** al clímax de esta historia.",
+   "options": [
+    [
+     "S201",
+     "hit on"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b02:1104",
+   "word": "esta",
+   "lemma": "este",
+   "sentence": "Ya casi llego al clímax de **esta** historia.",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b02:1112",
+   "word": "papeles.",
+   "lemma": "papel",
+   "sentence": "Hoy regresamos. Yo tenía todos los **papeles.**",
+   "options": [
+    [
+     "S115",
+     "legal status"
+    ]
+   ],
+   "gold": "papel/documents, paperwork"
+  },
+  {
+   "id": "b02:1113",
+   "word": "Llego",
+   "lemma": "llegar",
+   "sentence": "**Llego** y me dice: \"Necesito el folio de tu cita\".",
+   "options": [
+    [
+     "S201",
+     "hit on"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b02:1124",
+   "word": "huevo.",
+   "lemma": "huevo",
+   "sentence": "A **huevo.** Yo sabía que la tenía que imprimir.",
+   "options": [
+    [
+     "S68",
+     "nerve"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b02:1147",
+   "word": "van",
+   "lemma": "ir",
+   "sentence": "No lo **van** a usar. No lo van a usar, pero te lo piden.",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b02:1152",
+   "word": "van",
+   "lemma": "ir",
+   "sentence": "No lo van a usar. No lo **van** a usar, pero te lo piden.",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b02:1162",
+   "word": "van",
+   "lemma": "ir",
+   "sentence": "Y también te **van** a pedir los números",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b02:1169",
+   "word": "haces",
+   "lemma": "hacer",
+   "sentence": "de cuando **haces** tu registro online,",
+   "options": [
+    [
+     "S258",
+     "pretend"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b02:1186",
+   "word": "van",
+   "lemma": "ir",
+   "sentence": "No mames. No lo **van** a usar.",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b02:1191",
+   "word": "van",
+   "lemma": "ir",
+   "sentence": "No lo **van** a usar. Es pa' chingar, güey. Pero te lo piden.",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b02:1273",
+   "word": "hiciste",
+   "lemma": "hacer",
+   "sentence": "Sí, o sea, porque quizás **hiciste** ahí,",
+   "options": [
+    [
+     "S258",
+     "pretend"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1293",
+   "word": "este,",
+   "lemma": "este",
+   "sentence": "que estaban ahí simplemente y, **este,** y pues ya, ¿no?",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1295",
+   "word": "pues",
+   "lemma": "pues",
+   "sentence": "que estaban ahí simplemente y, este, y **pues** ya, ¿no?",
+   "options": [
+    [
+     "S228",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1303",
+   "word": "luego?",
+   "lemma": "luego",
+   "sentence": "Te, te detuvieron. Ajá, ¿y **luego?**",
+   "options": [
+    [
+     "S46",
+     "immediately"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1305",
+   "word": "Bueno,",
+   "lemma": "bueno",
+   "sentence": "Exacto. **Bueno,** le dije a Isa: \"Mira, espérate aquí,",
+   "options": [
+    [
+     "S49",
+     "hello phone"
+    ],
+    [
+     "S50",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1310",
+   "word": "\"Mira,",
+   "lemma": "mirar",
+   "sentence": "Exacto. Bueno, le dije a Isa: **\"Mira,** espérate aquí,",
+   "options": [
+    [
+     "S224",
+     "listen"
+    ],
+    [
+     "S265",
+     "see, realize"
+    ],
+    [
+     "S277",
+     "consider, look at (a matter)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1311",
+   "word": "espérate",
+   "lemma": "esperar",
+   "sentence": "Exacto. Bueno, le dije a Isa: \"Mira, **espérate** aquí,",
+   "options": [
+    [
+     "S275",
+     "hope"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1313",
+   "word": "voy",
+   "lemma": "ir",
+   "sentence": "**voy** a ir y voy a imprimir ese pinche numerito,",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1315",
+   "word": "ir",
+   "lemma": "ir",
+   "sentence": "voy a **ir** y voy a imprimir ese pinche numerito,",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1317",
+   "word": "voy",
+   "lemma": "ir",
+   "sentence": "voy a ir y **voy** a imprimir ese pinche numerito,",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1323",
+   "word": "voy",
+   "lemma": "ir",
+   "sentence": "**voy** a imprimirlo. No, no, no le hace. Voy y vengo\".",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1330",
+   "word": "hace.",
+   "lemma": "hacer",
+   "sentence": "voy a imprimirlo. No, no, no le **hace.** Voy y vengo\".",
+   "options": [
+    [
+     "S258",
+     "pretend"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1331",
+   "word": "Voy",
+   "lemma": "ir",
+   "sentence": "voy a imprimirlo. No, no, no le hace. **Voy** y vengo\".",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1344",
+   "word": "más",
+   "lemma": "más",
+   "sentence": "Ya es el último paso, ya no nos pueden poner **más** peros",
+   "options": [
+    [
+     "S279",
+     "rather, instead"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1359",
+   "word": "bueno,",
+   "lemma": "bueno",
+   "sentence": "**bueno,** la mujer oficial de este lugar, me dijo, ehm:",
+   "options": [
+    [
+     "S49",
+     "hello phone"
+    ],
+    [
+     "S50",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1364",
+   "word": "este",
+   "lemma": "este",
+   "sentence": "bueno, la mujer oficial de **este** lugar, me dijo, ehm:",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1379",
+   "word": "Fui,",
+   "lemma": "ir",
+   "sentence": "**Fui,** lo saqué, 30 minutos, regresé.",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1381",
+   "word": "saqué,",
+   "lemma": "sacar",
+   "sentence": "Fui, lo **saqué,** 30 minutos, regresé.",
+   "options": [
+    [
+     "S260",
+     "get out of"
+    ]
+   ],
+   "gold": "sacar/obtain (a document)"
+  },
+  {
+   "id": "b03:1390",
+   "word": "esta",
+   "lemma": "este",
+   "sentence": "Yo ya dije: \"Ahora sí, **esta** es la buena\". ¿Qué pasa?",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1393",
+   "word": "buena\".",
+   "lemma": "bueno",
+   "sentence": "Yo ya dije: \"Ahora sí, esta es la **buena\".** ¿Qué pasa?",
+   "options": [
+    [
+     "S49",
+     "hello phone"
+    ],
+    [
+     "S50",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1396",
+   "word": "Llegué",
+   "lemma": "llegar",
+   "sentence": "**Llegué** Y me dijo su amiga,",
+   "options": [
+    [
+     "S201",
+     "hit on"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1402",
+   "word": "bueno,",
+   "lemma": "bueno",
+   "sentence": "**bueno,** su, la otra oficial me dijo: \"A ver, ven\".",
+   "options": [
+    [
+     "S49",
+     "hello phone"
+    ],
+    [
+     "S50",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1450",
+   "word": "esta.",
+   "lemma": "este",
+   "sentence": "copia de tu acta de nacimiento oficial, también de **esta.**",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b03:1461",
+   "word": "bien.",
+   "lemma": "bien",
+   "sentence": "Muy **bien.** Y el pasaporte original lo tienes,",
+   "options": [
+    [
+     "S232",
+     "very"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1521",
+   "word": "\"Mira,",
+   "lemma": "mirar",
+   "sentence": "Y me dijo: **\"Mira,** aquí está la dirección de otro",
+   "options": [
+    [
+     "S224",
+     "listen"
+    ],
+    [
+     "S265",
+     "see, realize"
+    ],
+    [
+     "S277",
+     "consider, look at (a matter)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1536",
+   "word": "Toma\".",
+   "lemma": "tomar",
+   "sentence": "juzgado, o sea, de otro lugar para casarte. **Toma\".**",
+   "options": [
+    [
+     "S37",
+     "drink alcohol"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1540",
+   "word": "quedó.",
+   "lemma": "quedar",
+   "sentence": "Y así se **quedó.**",
+   "options": [
+    [
+     "S199",
+     "agree"
+    ],
+    [
+     "S200",
+     "fit"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1547",
+   "word": "vámonos\",",
+   "lemma": "ir",
+   "sentence": "Y le dije a Isa: \"Vente, **vámonos\",** ¿no?",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1554",
+   "word": "bien",
+   "lemma": "bien",
+   "sentence": "Y ella no entendió muy **bien** qué estaba pasando.",
+   "options": [
+    [
+     "S232",
+     "very"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1580",
+   "word": "vamos",
+   "lemma": "ir",
+   "sentence": "No nos **vamos** a casar .",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1587",
+   "word": "vamos",
+   "lemma": "ir",
+   "sentence": "No nos **vamos** a casar.",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1594",
+   "word": "bien",
+   "lemma": "bien",
+   "sentence": "Sí, ella estaba como **bien** feliz",
+   "options": [
+    [
+     "S232",
+     "very"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1603",
+   "word": "bien",
+   "lemma": "bien",
+   "sentence": "y, y la vi y ya estaba **bien** cagada, mano.",
+   "options": [
+    [
+     "S232",
+     "very"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1612",
+   "word": "bien",
+   "lemma": "bien",
+   "sentence": "Cuando entendió lo que pasó, estaba **bien** cagada.",
+   "options": [
+    [
+     "S232",
+     "very"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1630",
+   "word": "vamos",
+   "lemma": "ir",
+   "sentence": "así de: \"Güey, en las pinches Vegas nos **vamos**",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1642",
+   "word": "Vámonos",
+   "lemma": "ir",
+   "sentence": "**Vámonos** ya de este país\".",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1645",
+   "word": "este",
+   "lemma": "este",
+   "sentence": "Vámonos ya de **este** país\".",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1649",
+   "word": "bien",
+   "lemma": "bien",
+   "sentence": "Ya estaba **bien** cagada, mano.",
+   "options": [
+    [
+     "S232",
+     "very"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1654",
+   "word": "bien,",
+   "lemma": "bien",
+   "sentence": "Ya estaba **bien,** bien cagada.",
+   "options": [
+    [
+     "S232",
+     "very"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1655",
+   "word": "bien",
+   "lemma": "bien",
+   "sentence": "Ya estaba bien, **bien** cagada.",
+   "options": [
+    [
+     "S232",
+     "very"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b04:1678",
+   "word": "mira,",
+   "lemma": "mirar",
+   "sentence": "Solo q-- solo que **mira,** yo no sé, güey, yo desconozco, güey,",
+   "options": [
+    [
+     "S224",
+     "listen"
+    ],
+    [
+     "S265",
+     "see, realize"
+    ],
+    [
+     "S277",
+     "consider, look at (a matter)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b05:1772",
+   "word": "ir,",
+   "lemma": "ir",
+   "sentence": "o sea, tú puedes **ir,** güey, y decir: \"Mira, yo me casé en Las Vegas, güey,",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b05:1776",
+   "word": "\"Mira,",
+   "lemma": "mirar",
+   "sentence": "o sea, tú puedes ir, güey, y decir: **\"Mira,** yo me casé en Las Vegas, güey,",
+   "options": [
+    [
+     "S224",
+     "listen"
+    ],
+    [
+     "S265",
+     "see, realize"
+    ],
+    [
+     "S277",
+     "consider, look at (a matter)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b05:1787",
+   "word": "este",
+   "lemma": "este",
+   "sentence": "y a, en **este** pinche casino o al lado\", ¿no, güey?",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b05:1792",
+   "word": "lado\",",
+   "lemma": "lado",
+   "sentence": "y a, en este pinche casino o al **lado\",** ¿no, güey?",
+   "options": [
+    [
+     "S120",
+     "the us"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b05:1829",
+   "word": "puro,",
+   "lemma": "puro",
+   "sentence": "o si también son como de **puro,** de, de chocolate, mano.",
+   "options": [
+    [
+     "S233",
+     "only"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b05:1859",
+   "word": "esta",
+   "lemma": "este",
+   "sentence": "De hecho, creo que, por ejemplo, **esta** es una boda simbólica.",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b05:1865",
+   "word": "bien",
+   "lemma": "bien",
+   "sentence": "Suena **bien** español formal y estándar.",
+   "options": [
+    [
+     "S232",
+     "very"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b05:1874",
+   "word": "\"Esta",
+   "lemma": "este",
+   "sentence": "Ajá. Un mexicano diría: **\"Esta** es una boda de chocolate\".",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b05:1912",
+   "word": "este",
+   "lemma": "este",
+   "sentence": "O sea, pero ¿tú crees, mano, que en **este** juzgado,",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b05:1925",
+   "word": "va",
+   "lemma": "ir",
+   "sentence": "Ahuevo ...ahí te **va** un, un, no sé, güey, no sé cuánto varo, güey,",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b05:1974",
+   "word": "bueno,",
+   "lemma": "bueno",
+   "sentence": "Ah, **bueno,** si, si lo consideramos así, mano.",
+   "options": [
+    [
+     "S49",
+     "hello phone"
+    ],
+    [
+     "S50",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b05:1989",
+   "word": "Igual",
+   "lemma": "igual",
+   "sentence": "**Igual** y, igual te hubieran dicho: \"¿Sabes qué? De hecho,",
+   "options": [
+    [
+     "S229",
+     "maybe"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b05:2005",
+   "word": "mira,",
+   "lemma": "mirar",
+   "sentence": "pero **mira,** si deseas antes, pues no sé,",
+   "options": [
+    [
+     "S224",
+     "listen"
+    ],
+    [
+     "S265",
+     "see, realize"
+    ],
+    [
+     "S277",
+     "consider, look at (a matter)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b05:2009",
+   "word": "pues",
+   "lemma": "pues",
+   "sentence": "pero mira, si deseas antes, **pues** no sé,",
+   "options": [
+    [
+     "S228",
+     "well"
+    ]
+   ],
+   "gold": null
+  }
+ ],
+ "B": [
+  {
+   "id": "b06:324",
+   "word": "Luego",
+   "lemma": "luego",
+   "sentence": "**Luego** brincas para México.",
+   "options": [
+    [
+     "S46",
+     "immediately"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b06:340",
+   "word": "este",
+   "lemma": "este",
+   "sentence": "Y **este** periplo que describe es su ruta de trabajo.",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b06:354",
+   "word": "luego",
+   "lemma": "luego",
+   "sentence": "Ya **luego** empieza la otra parte del juego,",
+   "options": [
+    [
+     "S46",
+     "immediately"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b06:376",
+   "word": "llegue",
+   "lemma": "llegar",
+   "sentence": "pacientemente hasta que **llegue** el momento.",
+   "options": [
+    [
+     "S201",
+     "hit on"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b06:402",
+   "word": "pero",
+   "lemma": "pero",
+   "sentence": "**pero** no tanto del guía al que se le conoce como coyote,",
+   "options": [
+    [
+     "S271",
+     "objection"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b06:434",
+   "word": "este",
+   "lemma": "este",
+   "sentence": "Hombres como Carlos, que en **este** caso trabaja la ruta",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b06:444",
+   "word": "este",
+   "lemma": "este",
+   "sentence": "Para **este** episodio usamos",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b06:451",
+   "word": "poco",
+   "lemma": "poco",
+   "sentence": "un estilo narrativo un **poco** distinto.",
+   "options": [
+    [
+     "S53",
+     "really"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b06:453",
+   "word": "Van",
+   "lemma": "ir",
+   "sentence": "**Van** a escuchar una sola voz, la del mismo coyote.",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b06:464",
+   "word": "es",
+   "lemma": "este",
+   "sentence": "Este **es** su testimonio.",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b06:483",
+   "word": "negocio",
+   "lemma": "este",
+   "sentence": "En este **negocio** inicié",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b06:492",
+   "word": "inmigrante,",
+   "lemma": "ir",
+   "sentence": "Yo fui **inmigrante,**",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:501",
+   "word": "tomo",
+   "lemma": "tomar",
+   "sentence": "Cuando **tomo** la decisión de irme de ilegal,",
+   "options": [
+    [
+     "S37",
+     "drink alcohol"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:505",
+   "word": "irme",
+   "lemma": "ir",
+   "sentence": "Cuando tomo la decisión de **irme** de ilegal,",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:513",
+   "word": "voy",
+   "lemma": "ir",
+   "sentence": "Yo me **voy** de una forma inocente con unos amigos,",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:516",
+   "word": "forma",
+   "lemma": "forma",
+   "sentence": "Yo me voy de una **forma** inocente con unos amigos,",
+   "options": [
+    [
+     "S262",
+     "form (document)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:546",
+   "word": "Llego",
+   "lemma": "llegar",
+   "sentence": "**Llego** a los Estados Unidos",
+   "options": [
+    [
+     "S201",
+     "hit on"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:565",
+   "word": "luego,",
+   "lemma": "luego",
+   "sentence": "trabajando honestamente un tiempo y **luego,**",
+   "options": [
+    [
+     "S46",
+     "immediately"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:566",
+   "word": "pues",
+   "lemma": "pues",
+   "sentence": "**pues** como nosotros decimos, de coyote.",
+   "options": [
+    [
+     "S228",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:579",
+   "word": "va",
+   "lemma": "ir",
+   "sentence": "uno **va** por un sueldo de cuatrocientos, quinientos, seiscientos dólares",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:598",
+   "word": "jalando",
+   "lemma": "jalar",
+   "sentence": "ya **jalando** indocumentados, ya migrantes, ya eran diez mil dólares.",
+   "options": [
+    [
+     "S25",
+     "work"
+    ],
+    [
+     "S26",
+     "go along"
+    ]
+   ],
+   "gold": "jalar/transport, smuggle (people)"
+  },
+  {
+   "id": "b07:618",
+   "word": "miras",
+   "lemma": "mirar",
+   "sentence": "Tú **miras** que es un dinero rápido,",
+   "options": [
+    [
+     "S224",
+     "listen"
+    ]
+   ],
+   "gold": "mirar/see, realize"
+  },
+  {
+   "id": "b07:624",
+   "word": "pero",
+   "lemma": "pero",
+   "sentence": "**pero** es un dinero bien arriesgado.",
+   "options": [
+    [
+     "S271",
+     "objection"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:643",
+   "word": "hacían",
+   "lemma": "hacer",
+   "sentence": "a través de unos amigos que ellos ya **hacían** esto.",
+   "options": [
+    [
+     "S258",
+     "pretend"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:650",
+   "word": "ir",
+   "lemma": "ir",
+   "sentence": "Me dicen que si quiero **ir** a traer gente",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:661",
+   "word": "tomo",
+   "lemma": "tomar",
+   "sentence": "Inocentemente **tomo** aquella camioneta",
+   "options": [
+    [
+     "S37",
+     "drink alcohol"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:665",
+   "word": "llego",
+   "lemma": "llegar",
+   "sentence": "y **llego** a la orilla del río Bravo a traer gente",
+   "options": [
+    [
+     "S201",
+     "hit on"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:671",
+   "word": "Bravo",
+   "lemma": "Bravo",
+   "sentence": "y llego a la orilla del río **Bravo** a traer gente",
+   "options": [
+    [
+     "S180",
+     "angry"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:689",
+   "word": "fui",
+   "lemma": "ir",
+   "sentence": "Así fue como me **fui** involucrando poco a poco en esto.",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:691",
+   "word": "poco",
+   "lemma": "poco",
+   "sentence": "Así fue como me fui involucrando **poco** a poco en esto.",
+   "options": [
+    [
+     "S53",
+     "really"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:693",
+   "word": "poco",
+   "lemma": "poco",
+   "sentence": "Así fue como me fui involucrando poco a **poco** en esto.",
+   "options": [
+    [
+     "S53",
+     "really"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:701",
+   "word": "hago",
+   "lemma": "hacer",
+   "sentence": "Lo único que ahora lo **hago** de Centroamérica a Houston,",
+   "options": [
+    [
+     "S258",
+     "pretend"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:706",
+   "word": "pero",
+   "lemma": "pero",
+   "sentence": "**pero** el comienzo mío así fue.",
+   "options": [
+    [
+     "S271",
+     "objection"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:712",
+   "word": "Pues",
+   "lemma": "pues",
+   "sentence": "**Pues** es arriesgado, es una moneda en el aire",
+   "options": [
+    [
+     "S228",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:726",
+   "word": "va",
+   "lemma": "ir",
+   "sentence": "que uno no sabe qué **va** a pasar.",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b07:728",
+   "word": "pasar.",
+   "lemma": "pasar",
+   "sentence": "que uno no sabe qué va a **pasar.**",
+   "options": [
+    [
+     "S38",
+     "go too far"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:729",
+   "word": "Pasan",
+   "lemma": "pasar",
+   "sentence": "**Pasan** momentos bonitos y momentos feos,",
+   "options": [
+    [
+     "S38",
+     "go too far"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:740",
+   "word": "para",
+   "lemma": "parar",
+   "sentence": "momentos en que te, te **para** un sheriff.",
+   "options": [
+    [
+     "S41",
+     "stand up"
+    ]
+   ],
+   "gold": "parar/pull over"
+  },
+  {
+   "id": "b08:745",
+   "word": "chocar",
+   "lemma": "chocar",
+   "sentence": "Tienes que **chocar** esa camioneta y salir corriendo,",
+   "options": [
+    [
+     "S19",
+     "annoy"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:749",
+   "word": "salir",
+   "lemma": "salir",
+   "sentence": "Tienes que chocar esa camioneta y **salir** corriendo,",
+   "options": [
+    [
+     "S17",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:762",
+   "word": "paran",
+   "lemma": "parar",
+   "sentence": "Nos **paran** y te quitan la gente.",
+   "options": [
+    [
+     "S41",
+     "stand up"
+    ]
+   ],
+   "gold": "parar/pull over"
+  },
+  {
+   "id": "b08:774",
+   "word": "pues",
+   "lemma": "pues",
+   "sentence": "y **pues** hay que volverla a llevar.",
+   "options": [
+    [
+     "S228",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:783",
+   "word": "pues",
+   "lemma": "pues",
+   "sentence": "O mucha gente, **pues** no llega.",
+   "options": [
+    [
+     "S228",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:785",
+   "word": "llega.",
+   "lemma": "llegar",
+   "sentence": "O mucha gente, pues no **llega.**",
+   "options": [
+    [
+     "S201",
+     "hit on"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:795",
+   "word": "pero",
+   "lemma": "pero",
+   "sentence": "**pero** la realidad de las cosas",
+   "options": [
+    [
+     "S271",
+     "objection"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:817",
+   "word": "llegar",
+   "lemma": "llegar",
+   "sentence": "hasta **llegar** a un cártel que quiere también su parte.",
+   "options": [
+    [
+     "S201",
+     "hit on"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:826",
+   "word": "Este",
+   "lemma": "este",
+   "sentence": "**Este** es un negocio lucrativo.",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:838",
+   "word": "pero",
+   "lemma": "pero",
+   "sentence": "**pero** del cien por ciento de lo que tú cobras como coyote,",
+   "options": [
+    [
+     "S271",
+     "objection"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:852",
+   "word": "queda",
+   "lemma": "quedar",
+   "sentence": "solo te **queda** el veinticinco por ciento.",
+   "options": [
+    [
+     "S199",
+     "agree"
+    ],
+    [
+     "S200",
+     "fit"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:866",
+   "word": "van",
+   "lemma": "ir",
+   "sentence": "Si tú cobras siete mil dólares, lo que te **van** a quedar,",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:868",
+   "word": "quedar,",
+   "lemma": "quedar",
+   "sentence": "Si tú cobras siete mil dólares, lo que te van a **quedar,**",
+   "options": [
+    [
+     "S199",
+     "agree"
+    ],
+    [
+     "S200",
+     "fit"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:873",
+   "word": "este",
+   "lemma": "este",
+   "sentence": "En **este** trabajo, tú mismo te forjas tu currículo,",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:893",
+   "word": "aguantando",
+   "lemma": "aguantar",
+   "sentence": "Si eres un mal coyote, llevas **aguantando** hambre a la gente,",
+   "options": [
+    [
+     "S198",
+     "wait"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:898",
+   "word": "aguantando",
+   "lemma": "aguantar",
+   "sentence": "**aguantando** sueño, guindado en un tren, caminando días y noches.",
+   "options": [
+    [
+     "S198",
+     "wait"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:910",
+   "word": "pasan",
+   "lemma": "pasar",
+   "sentence": "Cuestión que **pasan** coyotes.",
+   "options": [
+    [
+     "S38",
+     "go too far"
+    ]
+   ],
+   "gold": "pasar/go through"
+  },
+  {
+   "id": "b08:914",
+   "word": "pasan",
+   "lemma": "pasar",
+   "sentence": "Muchos coyotes **pasan** eso.",
+   "options": [
+    [
+     "S38",
+     "go too far"
+    ]
+   ],
+   "gold": "pasar/go through"
+  },
+  {
+   "id": "b08:918",
+   "word": "van",
+   "lemma": "ir",
+   "sentence": "Menos te **van** a ir recomendando,",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:920",
+   "word": "ir",
+   "lemma": "ir",
+   "sentence": "Menos te van a **ir** recomendando,",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:933",
+   "word": "pero",
+   "lemma": "pero",
+   "sentence": "**pero** tú les aseguras seguridad a ellos y un bienestar.",
+   "options": [
+    [
+     "S271",
+     "objection"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:944",
+   "word": "queda",
+   "lemma": "quedar",
+   "sentence": "Te **queda** dinero.",
+   "options": [
+    [
+     "S199",
+     "agree"
+    ],
+    [
+     "S200",
+     "fit"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:948",
+   "word": "vale",
+   "lemma": "valer",
+   "sentence": "Siento que **vale** la pena el riesgo.",
+   "options": [
+    [
+     "S225",
+     "ok"
+    ],
+    [
+     "S226",
+     "not care"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b08:950",
+   "word": "pena",
+   "lemma": "pena",
+   "sentence": "Siento que vale la **pena** el riesgo.",
+   "options": [
+    [
+     "S184",
+     "embarrassment"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:983",
+   "word": "pero",
+   "lemma": "pero",
+   "sentence": "**pero** pues gracias a Dios nunca se me ha muerto gente.",
+   "options": [
+    [
+     "S271",
+     "objection"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:984",
+   "word": "pues",
+   "lemma": "pues",
+   "sentence": "pero **pues** gracias a Dios nunca se me ha muerto gente.",
+   "options": [
+    [
+     "S228",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1002",
+   "word": "vaya",
+   "lemma": "ir",
+   "sentence": "Todavía no, y espero que, que no me **vaya** a pasar eso,",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1004",
+   "word": "pasar",
+   "lemma": "pasar",
+   "sentence": "Todavía no, y espero que, que no me vaya a **pasar** eso,",
+   "options": [
+    [
+     "S38",
+     "go too far"
+    ]
+   ],
+   "gold": "pasar/happen"
+  },
+  {
+   "id": "b09:1008",
+   "word": "pasado",
+   "lemma": "pasar",
+   "sentence": "porque ha **pasado** en muchos casos, ¿verdad?",
+   "options": [
+    [
+     "S38",
+     "go too far"
+    ]
+   ],
+   "gold": "pasar/happen"
+  },
+  {
+   "id": "b09:1014",
+   "word": "manos",
+   "lemma": "mano",
+   "sentence": "Por **manos** de personas sin escrúpulos, que son coyotes,",
+   "options": [
+    [
+     "S263",
+     "bro"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1023",
+   "word": "llegan",
+   "lemma": "llegar",
+   "sentence": "que **llegan** a Tapachula, contratan un tráiler,",
+   "options": [
+    [
+     "S201",
+     "hit on"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1045",
+   "word": "parar",
+   "lemma": "parar",
+   "sentence": "Y a **parar** a la frontera.",
+   "options": [
+    [
+     "S41",
+     "stand up"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1053",
+   "word": "va",
+   "lemma": "ir",
+   "sentence": "Ellos no saben qué **va** pasando dentro de ese tráiler,",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1054",
+   "word": "pasando",
+   "lemma": "pasar",
+   "sentence": "Ellos no saben qué va **pasando** dentro de ese tráiler,",
+   "options": [
+    [
+     "S38",
+     "go too far"
+    ]
+   ],
+   "gold": "pasar/happen"
+  },
+  {
+   "id": "b09:1059",
+   "word": "pero",
+   "lemma": "pero",
+   "sentence": "**pero** siempre míralo del lado m-humano, pues.",
+   "options": [
+    [
+     "S271",
+     "objection"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1061",
+   "word": "míralo",
+   "lemma": "mirar",
+   "sentence": "pero siempre **míralo** del lado m-humano, pues.",
+   "options": [
+    [
+     "S224",
+     "listen"
+    ]
+   ],
+   "gold": "mirar/consider, look at (a matter)"
+  },
+  {
+   "id": "b09:1063",
+   "word": "lado",
+   "lemma": "lado",
+   "sentence": "pero siempre míralo del **lado** m-humano, pues.",
+   "options": [
+    [
+     "S120",
+     "the us"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1065",
+   "word": "pues.",
+   "lemma": "pues",
+   "sentence": "pero siempre míralo del lado m-humano, **pues.**",
+   "options": [
+    [
+     "S228",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1067",
+   "word": "bien",
+   "lemma": "bien",
+   "sentence": "Trata **bien** tu gente, que no te vaya a pasar algo así.",
+   "options": [
+    [
+     "S232",
+     "very"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1073",
+   "word": "vaya",
+   "lemma": "ir",
+   "sentence": "Trata bien tu gente, que no te **vaya** a pasar algo así.",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1075",
+   "word": "pasar",
+   "lemma": "pasar",
+   "sentence": "Trata bien tu gente, que no te vaya a **pasar** algo así.",
+   "options": [
+    [
+     "S38",
+     "go too far"
+    ]
+   ],
+   "gold": "pasar/happen"
+  },
+  {
+   "id": "b09:1082",
+   "word": "hacerlo",
+   "lemma": "hacer",
+   "sentence": "Tienes que tratar de **hacerlo** con, con más corazón.",
+   "options": [
+    [
+     "S258",
+     "pretend"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1093",
+   "word": "va",
+   "lemma": "ir",
+   "sentence": "No es lo mismo decirle que **va** a salir",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1095",
+   "word": "salir",
+   "lemma": "salir",
+   "sentence": "No es lo mismo decirle que va a **salir**",
+   "options": [
+    [
+     "S17",
+     "ok deal"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1127",
+   "word": "Este",
+   "lemma": "este",
+   "sentence": "**Este** negocio es una mina en plena explotación.",
+   "options": [
+    [
+     "S51",
+     "um"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1131",
+   "word": "mina",
+   "lemma": "mina",
+   "sentence": "Este negocio es una **mina** en plena explotación.",
+   "options": [
+    [
+     "S173",
+     "girl"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1165",
+   "word": "ir",
+   "lemma": "ir",
+   "sentence": "Más le toca **ir** guindado en la bestia",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1170",
+   "word": "aguantando",
+   "lemma": "aguantar",
+   "sentence": "**aguantando** frío, sol, hambre, sueño.",
+   "options": [
+    [
+     "S198",
+     "wait"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1185",
+   "word": "caigas",
+   "lemma": "caer",
+   "sentence": "Corres el riesgo que te cortes un pie, que te **caigas** del tren,",
+   "options": [
+    [
+     "S20",
+     "like someone"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b09:1204",
+   "word": "medio",
+   "lemma": "medio",
+   "sentence": "porque ya es el último **medio** que hay.",
+   "options": [
+    [
+     "S231",
+     "kind of"
+    ]
+   ],
+   "gold": "medio/means"
+  },
+  {
+   "id": "b10:1228",
+   "word": "quedas",
+   "lemma": "quedar",
+   "sentence": "te **quedas** con el sentimiento de que hiciste buenos amigos,",
+   "options": [
+    [
+     "S199",
+     "agree"
+    ],
+    [
+     "S200",
+     "fit"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1234",
+   "word": "hiciste",
+   "lemma": "hacer",
+   "sentence": "te quedas con el sentimiento de que **hiciste** buenos amigos,",
+   "options": [
+    [
+     "S258",
+     "pretend"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1235",
+   "word": "buenos",
+   "lemma": "bueno",
+   "sentence": "te quedas con el sentimiento de que hiciste **buenos** amigos,",
+   "options": [
+    [
+     "S49",
+     "hello phone"
+    ],
+    [
+     "S50",
+     "well"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1238",
+   "word": "vas",
+   "lemma": "ir",
+   "sentence": "porque **vas** en el camino",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1246",
+   "word": "tomar",
+   "lemma": "tomar",
+   "sentence": "y les empiezas a **tomar** afecto a aquellas personas.",
+   "options": [
+    [
+     "S37",
+     "drink alcohol"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1251",
+   "word": "Van",
+   "lemma": "ir",
+   "sentence": "**Van** buscando el sueño americano, van confiando en ti,",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1256",
+   "word": "van",
+   "lemma": "ir",
+   "sentence": "Van buscando el sueño americano, **van** confiando en ti,",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1260",
+   "word": "vas",
+   "lemma": "ir",
+   "sentence": "**vas** ganando dinero y se siente bien.",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1266",
+   "word": "bien.",
+   "lemma": "bien",
+   "sentence": "vas ganando dinero y se siente **bien.**",
+   "options": [
+    [
+     "S232",
+     "very"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1300",
+   "word": "Bravo",
+   "lemma": "bravo",
+   "sentence": "los cruzabas el río **Bravo** y que los agarrara Migración.",
+   "options": [
+    [
+     "S180",
+     "angry"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1333",
+   "word": "pero",
+   "lemma": "pero",
+   "sentence": "Es menos dinero, **pero** es un dinero seguro,",
+   "options": [
+    [
+     "S271",
+     "objection"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1337",
+   "word": "seguro,",
+   "lemma": "seguro",
+   "sentence": "Es menos dinero, pero es un dinero **seguro,**",
+   "options": [
+    [
+     "S254",
+     "public clinic"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1340",
+   "word": "padre",
+   "lemma": "padre",
+   "sentence": "porque el **padre** quiere que se lo entregues a Migración el niño.",
+   "options": [
+    [
+     "S2",
+     "cool"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1353",
+   "word": "vas",
+   "lemma": "ir",
+   "sentence": "O sea que **vas** a lo seguro.",
+   "options": [
+    [
+     "S195",
+     "ok deal"
+    ],
+    [
+     "S261",
+     "okay (agreement)"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1356",
+   "word": "seguro.",
+   "lemma": "seguro",
+   "sentence": "O sea que vas a lo **seguro.**",
+   "options": [
+    [
+     "S254",
+     "public clinic"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1360",
+   "word": "hacen",
+   "lemma": "hacer",
+   "sentence": "Ahora pregúntame qué **hacen** los gobiernos",
+   "options": [
+    [
+     "S258",
+     "pretend"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1407",
+   "word": "pero",
+   "lemma": "pero",
+   "sentence": "Es mal visto ante los ojos del hombre, **pero** no ante los ojos de Dios.",
+   "options": [
+    [
+     "S271",
+     "objection"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1443",
+   "word": "lado",
+   "lemma": "lado",
+   "sentence": "si lo quiero ver con morbo y si lo quiere ver del **lado** humanitario.",
+   "options": [
+    [
+     "S120",
+     "the us"
+    ]
+   ],
+   "gold": null
+  },
+  {
+   "id": "b10:1468",
+   "word": "padres",
+   "lemma": "padre",
+   "sentence": "cuando están uno o dos **padres** de familia",
+   "options": [
+    [
+     "S2",
+     "cool"
+    ]
+   ],
+   "gold": null
+  }
+ ]
+}

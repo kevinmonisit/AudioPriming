@@ -1,0 +1,2339 @@
+[0:00] What's up guys?
+[0:00] Yo yo yo.
+[0:00] In the darkness.
+[0:00] Yeah, that's how it is.
+[0:00] Because I have one light back here, but if I turn it on it's gonna like, it's just gonna be annoyingly bright, so.
+[0:00] No, I think the Sith Lord looks- Wait.
+[0:00] Seeds you very well.
+[0:00] Oh, there you go.
+[0:00] What's up Eric?
+[0:00] What's up, Eric? Good to see you, man.
+[0:00] I haven't seen you in a while, man.
+[0:00] Yeah, it's been a minute. It's been real busy.
+[0:00] But it's good to be back.
+[0:00] How's the job, man?
+[0:00] How's the job you've been going?
+[0:00] Well, I mean, I think in some ways it's been all right
+[0:00] because I haven't been tracking.
+[0:00] But I've had good days.
+[0:00] I've also had not-so-good days.
+[0:00] but Ignatius
+[0:00] just gotta keep going
+[0:01] keep getting back on the horse
+[0:01] keep having good days
+[0:01] exactly
+[0:01] good to see you Matt and everyone
+[0:01] yeah I'm also
+[0:01] about to get back
+[0:01] into Chinese for real this time
+[0:01] I swear
+[0:01] I have more updates to share
+[0:01] yeah I'm pretty sure you said that last week
+[0:01] yeah that's what I was gonna say
+[0:01] let me show you what I
+[0:01] built this week instead of actually doing Chinese
+[0:01] because it's really cool
+[0:01] no but I'm closer than ever
+[0:01] now because I finally
+[0:01] built my
+[0:01] auto mining system
+[0:01] basically for Chinese
+[0:01] I mean
+[0:01] well okay
+[0:01] let's just go into it
+[0:01] Okay, so last week I talked about the parser that I was building for Chinese and how it uses the new JEV model.
+[0:02] And so I pretty much finished creating that.
+[0:02] I mean, it's probably like 98%, 99% accuracy on most content that I watch.
+[0:02] I could get it even more accurate, but it's really just for me.
+[0:02] And so it's already good enough.
+[0:02] And so, you know, I don't want to spend more time on that.
+[0:02] So, yeah, once it was good enough, I kind of moved on and then basically started working on a system that's basically like my own version of what Ray's skill does, where it's just a process where an agent can go through content that you've seen and mine cards from you completely autonomously.
+[0:02] And one of the main reasons why I want to do this is because basically this is what the app that I'm working on.
+[0:02] that will like eventually be the immersion dojo website all-in-one app migaku competitor
+[0:02] project and so i want to be experiencing basically the same thing myself so that i can uh
+[0:03] a package just arrived but i think my girlfriend can get it yeah so that basically i i can
+[0:03] experience the exact same thing that everyone who uses the apple experience so that i can have
+[0:03] kind of do that dog feeding process and know like what where there's friction and and get new ideas
+[0:03] and things like that so but i can't really build my whole app for chinese so i kind of built a
+[0:03] janky version of it just for myself so basically yeah the the way that my system works is it's
+[0:03] built around a database that's just like a sqlite database on my computer instead of it being like
+[0:03] literally inside of Anki. Yeah, let me know if my audio is glitching out for anyone other than
+[0:03] Addy. It looks like it might just be Addy. So yeah, basically, I process content. Actually,
+[0:03] should I just show this? Oh, yeah. So basically, here's like the website for it. And so I process
+[0:04] pieces of content and it puts them through my parser and then basically saves all the sentences
+[0:04] in a database along with like every word that's in every sentence so you know i parse it once this
+[0:04] is kind of like the difference what i realize is like a lot of what we're trying to do someone
+[0:04] drawing on this board uh someone put it in like whiteboard mode i don't know how to get out of
+[0:04] this although it doesn't really matter uh yeah i thought you drew for a second i was like what
+[0:04] maybe i did it was not intentional anyway so yeah like when you think about the way that
+[0:04] onkymorphs works it's basically what it's trying to do is you know you have a bunch of content
+[0:04] it parses the content so it can find i plus one sentences for you right i mean basically what it
+[0:04] yeah it parses content creates a database of what words you know and then uses that to find i plus
+[0:05] one sentences but there's not really a good reason for it to be inside of onky when you think about
+[0:05] it like it's it will work much better as just a separate database uh and so yeah basically
+[0:05] um yeah because when you with the thing with onky morphs is every time you recalc it literally
+[0:05] reprocesses every single sentence from scratch, which is just a complete waste of compute.
+[0:05] And especially now, I'm using an AI model to have higher quality parsing.
+[0:05] Obviously, I don't want to process everything more than once if I don't have to.
+[0:05] So it parses all the content, saves all the sentences in a database along with the actual
+[0:05] parse.
+[0:05] So it knows inside of the database, for every sentence, what word is inside of those sentences.
+[0:05] and I basically had it go through my original Chinese Anki deck that I did for a year before
+[0:05] I kind of fell off and so yeah it turns it's according to my new parsing system I know pretty
+[0:05] much exactly 3,000 words although of course there's probably some that I know that are not
+[0:06] represented in my Anki deck and it's cool now because then here you know I can get like migaku
+[0:06] like statistics stuff like I can see how much I understand of content and how much I post on
+[0:06] sentences there are. And this is a kind of just a nice visualization I made. Although day to day,
+[0:06] I'm not going to be using this browser. It's kind of just for fun. So basically, yeah, the way that
+[0:06] I did it is I basically made a agentic harness to allow an AI agent to be able to send its mind for
+[0:06] me. And so this is kind of like a general principle in, you know, having AI do things for you is like
+[0:06] In AI, like modern frontier models, like ChatGPT or the Codex models or Cloud models, if you put them in an agentic harness and you give them access to the terminal, like the command line, then they can pretty much do anything, right?
+[0:06] Because you can pretty much do anything through the terminal if you know how to do it.
+[0:06] And agents are very good at this.
+[0:07] And so, like, I haven't actually looked in a lot of detail about how exactly raise skills work.
+[0:07] But if you wanted to, you could basically just tell it like, okay, go into this subtitle file, find sentences that you want to mine and make Anki cards for them.
+[0:07] And it could do it all pretty much from scratch every time.
+[0:07] But it's a lot of work for the AI and it's probably not going to do it in the exact same way every time.
+[0:07] And it's going to use a lot more tokens.
+[0:07] and so basically it's ideal to make something like a what some people call an AI harness but
+[0:07] all that really means is you're making a program so that like you're basically making like your own
+[0:07] command line program that the agent can use so that basically it has to do less work
+[0:07] and so
+[0:07] did it
+[0:07] put the
+[0:07] I had like a picture that I told it to add
+[0:07] I don't know if it added it
+[0:07] the picture is missing
+[0:07] I have a
+[0:08] I don't know why the picture
+[0:08] is missing here
+[0:08] but
+[0:08] here
+[0:08] I'll just show this.
+[0:08] So basically, there are these commands right here that an agent can run.
+[0:08] And then it will allow it to, in very few tokens, do an exact mining process that I want it to go through.
+[0:08] So these are what the command looks like.
+[0:08] So basically, I could do this myself as well as the way that this works.
+[0:08] Like if I wanted to, if I wanted to go and type in, you know, basically the way it works is if I go into, if you type in ZH I1, it will in the terminal pull up a list of I plus one sentences.
+[0:08] And then if you do like ZH find and then a certain word, it will in the terminal pull up all of the sentences that are I plus one that use that word.
+[0:09] and so yeah basically uh so these are kind of like the commands that i have so yeah there's
+[0:09] basically one command that you that you use and it just shows you all the most common words in my
+[0:09] collection that i don't know so that's how the ai is going to choose what word to teach me right
+[0:09] and i could add another frequency list but right now you know i'll probably just parse lots of
+[0:09] content and let the content itself be the frequency list, you know. And so then from that, it will pick
+[0:09] the most common word on the list. Then there's another command like I just showed you where it
+[0:09] will just pull up all the I plus one sentences that teach that word. And the way that it works
+[0:09] is it shows the subtitle line, but it also shows the line before it and after it. So it basically
+[0:09] shows three lines for every sentence. And then when it actually wants to make a card, see what
+[0:09] it does is like the sentences are already pre-parsed into words like I said and so the way that the
+[0:10] command that the the command works is it shows a number next to each word for the previous line
+[0:10] the current line and the next line so then what the AI does is just with numbers it will basically
+[0:10] say mine the sentence that goes from 2 to 15 and then it will take basically like naturally it will
+[0:10] take this chunk because there's a lot of times where the ideal sentence is not just the subtitle
+[0:10] line, right? Sometimes the subtitle line is too long. Sometimes you want, you know, sometimes the
+[0:10] subtitle line would cut in a weird place and you want a little bit of the previous line, a little
+[0:10] bit of that line. Or sometimes you want like the second half of one line and then the first half
+[0:10] of the next line. And so in this way, it shows like the main line, the one before it, the one
+[0:10] after it. And then all the words are numbered so that very easily the agent can just be like, okay,
+[0:10] give me the cut that's from like three to 14 or whatever. And then what it will do is, and this
+[0:10] the part that I thought was really cool is so it has the rough timings from the subtitles right
+[0:10] and what a lot of tools did traditionally is they'll just go to the subtitles and they'll
+[0:11] take whatever like the timing from the subtitle file was but when you just do that like when you
+[0:11] get a giant subs to srs deck right where all the sentences are just cut from the subtitle timings
+[0:11] with plus a little padding it's like sometimes it's too long and you get a little padding sometimes
+[0:11] it's it's not enough and you have sentences that end too early or sentences that end too late
+[0:11] And so what this does is once it uses the subtitle timing for the rough cut,
+[0:11] but then it uses what's called a forced aligning model, which is basically a transcription model
+[0:11] that's optimized for finding the exact timings of when a word is spoken in an audio. And it's used
+[0:11] when you already have the text. So you already have the text, you have audio, and this is a model
+[0:11] that just says exactly what the like millisecond timing is for each word that is spoken.
+[0:11] And so what it does is, when the agent says, mine this sentence, then automatically the agent doesn't even really have to do this.
+[0:11] It's just a Python script that will run this forced aligner model to find for the exact words that it chose exactly where the start time is.
+[0:12] And then what it does is it actually, what the Python file does is it uses ffmpeg to read the audio file.
+[0:12] And it will extend the audio on both ends until it finds, when it actually becomes silence.
+[0:12] and then it cuts it there naturally.
+[0:12] And it has some heuristics so that
+[0:12] if basically there's no silence after the word
+[0:12] and someone like immediately goes on to the next sentence
+[0:12] or it's like an awkward cut,
+[0:12] then it just rejects it basically
+[0:12] and tells the agent to choose a different sentence.
+[0:12] So basically when the agent does this,
+[0:12] the result is that the audio files are perfectly cut.
+[0:12] Like it will basically only allow it to make a cut
+[0:12] if when the agent said,
+[0:12] get me from this word to this word,
+[0:12] basically there was a little bit of silence before that word
+[0:12] in a little bit of silence after that word.
+[0:12] And it will go until there's silence
+[0:12] and it will make sure that it's not getting
+[0:12] any of the next word that comes after it, basically.
+[0:12] And so you don't get that thing where like,
+[0:12] you hear like just the first syllable of the next sentence,
+[0:12] which is really annoying, right?
+[0:12] Or you hear like the syllable of the last sentence
+[0:12] or it gets cuts off.
+[0:12] Basically so far, when I look at the sentences
+[0:13] that it mined for me, like literally,
+[0:13] it sounds like I manually cut the audio
+[0:13] at the perfect place while looking at the waveform.
+[0:13] So that's what I think is really cool
+[0:13] because that was one of the biggest things
+[0:13] that I knew would have bothered me with auto mining.
+[0:13] is like if the audio wasn't perfect,
+[0:13] I would have felt the need to go
+[0:13] and like manually cut it perfectly.
+[0:13] But this basically allows an agent to just do this.
+[0:13] So this is another thing where it's like,
+[0:13] I don't think I explained this very well,
+[0:13] but basically the difference between like having an agent
+[0:13] just raw dog everything from scratch in the terminal
+[0:13] versus making like what people call a harness
+[0:13] is basically the agent could do all this from scratch, right?
+[0:13] The agent could like run an FFmpeg command,
+[0:13] see the like information about the audio file,
+[0:13] manually make the decision of where to cut it.
+[0:13] but you know agents are really smart but they're not super consistent like if it does it 10 times
+[0:13] one of them is going to be messed up whereas i like have dialed in this process programmatically
+[0:13] through a python script so all the agent has to do is say mine sentence that goes from word 2 to
+[0:13] word 12 and then the command the python script that's deterministic does all the rest so it's
+[0:14] completely consistent every time and it's also just less work for the agent and easier to have
+[0:14] it do the same thing I want every time. And so, yeah, basically that's how it gets the audio for
+[0:14] the sentence. And then after that, there's another command where whenever it processes content, it
+[0:14] runs a cheap model to create summaries of every episode. So there's another command it runs for a
+[0:14] given sentence because every sentence has a sentence ID. So it will say like run a command and then it
+[0:14] will get a summary of that sentence along with the nearby or sorry, a summary of that episode
+[0:14] with the nearby sentences.
+[0:14] And it will use that to make a definition.
+[0:14] Because, you know, sometimes it's hard to understand the sentence
+[0:14] if you don't know, like, what was going on in the show.
+[0:14] And so, yeah, what it will do is,
+[0:14] then it has another command that will give,
+[0:14] bring up the definitions of that word from a Chinese dictionary.
+[0:14] So we can kind of be inspired by a true monolingual dictionary.
+[0:14] And then it will use that to write a Japanese definition
+[0:14] and a Chinese definition.
+[0:14] And then automatically, this is all done by, you know, programmatically.
+[0:15] If I know all the words in the Chinese definition,
+[0:15] it will show definition, it will show me that one.
+[0:15] And if there's words I don't know in it,
+[0:15] then it will show me the Japanese definition.
+[0:15] And there's like a sync command I can run
+[0:15] while it will unlock all the definitions
+[0:15] as soon as they become comprehensible.
+[0:15] And the way that I've been doing it here,
+[0:15] I'll show you what some of the cards look like.
+[0:15] I made like real quick,
+[0:15] I threw together like a new note type for this basically.
+[0:15] Do I have to show my entire, no.
+[0:15] Okay.
+[0:15] So these are some of the cards it made.
+[0:15] The front is just audio, of course.
+[0:15] And then the way that I did it is the first,
+[0:15] it kind of adds two things here to the card.
+[0:15] this one right here is just a definition of what the target word means and then this one is
+[0:15] basically just an explanation of the scene it's saying like in this scene what was happening is
+[0:16] they're at a go tournament and the guy was like what if you what if you made this move here and
+[0:16] then he's doing that so it's basically like sit this auto mining it might mine a sentence for me
+[0:16] that is from a show i haven't seen yet i mean i i can control whether what shows it will use and
+[0:16] not but let's say there's a show i want to watch soon so i processed it and i want to learn words
+[0:16] from it before I watch it, or it's just something I watched a long time ago, so I don't remember.
+[0:16] It uses the context that it can pull up to write an explanation of what's happening in the scene,
+[0:16] just so that you kind of get that extra context. And then this is what it, you know, has the
+[0:16] Chinese version here. And so I made this hotkey. I can flip between the Japanese version and the
+[0:16] Chinese version. And like I said, whatever, it'll show the Chinese one by default if I
+[0:16] know all the words in it and also i i just had the idea of like i always kind of wanted to do
+[0:16] this but i assumed it wouldn't really be plausible but i was like what if there was a sound form on
+[0:16] the front of the audio card like this and i asked fable basically and it came up with a really easy
+[0:17] way to do it, which is cool.
+[0:17] Like basically, I think, do this.
+[0:17] So inside of the field, there are these,
+[0:17] inside of the audio fields, there are these numbers here
+[0:17] of basically where all of the peaks should be in the waveform.
+[0:17] And part of the command line program I made
+[0:17] is whenever it makes the card, a Python script
+[0:17] automatically uses FFmpeg,
+[0:17] which is a program that analyzes audio,
+[0:17] to find all the peaks in the audio
+[0:17] and transform them into this series of numbers.
+[0:17] And then the note type,
+[0:17] like deterministically reconstructs from scratch
+[0:17] the waveform based on just these series of numbers right here.
+[0:17] So that's how it gets that little waveform,
+[0:17] which I thought was pretty cool.
+[0:17] And again, this works because, yeah, it's using,
+[0:17] I mean, you could build an add-on
+[0:18] that did this really easily, actually, if you wanted to.
+[0:18] If you could make an add-on that just,
+[0:18] you press the button and it generates these numbers
+[0:18] so that you can have the waveform on the card.
+[0:18] But yeah, so far I've been liking this idea of...
+[0:18] Yeah, Ray says, can you do this with pitch accent?
+[0:18] Like get Cloud Code to analyze the spectrum of a sentence
+[0:18] and show all the pitch drops.
+[0:18] I mean, you could get Claude code to generate a spectrogram,
+[0:18] but spectrogram does not really correspond with pitch accent.
+[0:18] Because if you just take the...
+[0:18] When you just listen to the rises and falls of pitch in Japanese,
+[0:18] you're hearing intonation combined with pitch accent.
+[0:18] And in fact, intonation is the one that's going to show up
+[0:18] with a stronger presence on the surface.
+[0:18] And so a lot of times, actually, the pitch accent pattern,
+[0:18] like if you drew a pitch accent graph, like the Dobin style graph,
+[0:19] it will be moving completely differently than the actual spectrogram.
+[0:19] And also, like the waveform that I'm showing is just the audio levels.
+[0:19] That's very easy to derive with code.
+[0:19] But spectrograms are actually a lot harder
+[0:19] because there's a whole range of frequencies, right?
+[0:19] There's high frequencies and low frequencies and all these other ones.
+[0:19] And so it takes a lot more like quote unquote interpretation to turn that into a single squiggly line because there's actually going to be some frequencies going up and some going down.
+[0:19] They don't all correspond with each other.
+[0:19] And so, yeah, I think it would be a lot harder to get something that was actually helpful.
+[0:19] Plus, yeah, I don't actually think I mean, yeah, like I said, I actually think with pitch accent in particular, it's more helpful to have an abstracted graph than a literal graph.
+[0:19] because what you're trying to teach your brain
+[0:19] is to basically notice the abstract pitch accent pattern
+[0:19] inside of the messy reality
+[0:19] that has a mix of intonation and pitch accent.
+[0:19] But, yeah.
+[0:20] So, yeah, the other thing
+[0:20] is, so I created this system
+[0:20] where I can add tags to my card
+[0:20] in order to communicate with the agent.
+[0:20] So if I add the redo tag on a card,
+[0:20] then next time the agent runs,
+[0:20] it's gonna basically remake,
+[0:20] it's gonna keep that card,
+[0:20] but make a new sentence for the card.
+[0:20] If I'm just like, I wanna learn this word,
+[0:20] but I don't like this sentence.
+[0:20] If I do, if I add this tag park,
+[0:20] then it basically is just like,
+[0:20] this word is too hard for me right now,
+[0:20] or I don't feel like learning it right now.
+[0:20] And it will basically delete the card
+[0:20] and then take the word that was being taught
+[0:20] and hold it for 30 days,
+[0:20] and then it will show back up in 30 days.
+[0:20] It'll try to make a new card for it.
+[0:20] And then if I write new, like I already knew it,
+[0:20] then it deletes the card,
+[0:20] but marks the word known in my database.
+[0:20] So, yeah.
+[0:21] Nick says,
+[0:21] will this pipeline be available in your Japanese app?
+[0:21] I mean, yeah, like basically all this will be
+[0:21] in the final app in a way better version, you know?
+[0:21] Like there'll be buttons for these things.
+[0:21] Like in my app, it won't be an Anki app.
+[0:21] It'll just be an all-in-one app.
+[0:21] So there'll just be buttons for these things.
+[0:21] You won't have to like go and add a card
+[0:21] or add a tag to an Anki card and stuff like that.
+[0:21] Yeah, so basically what I'm going to do now is,
+[0:21] like I talked a few weeks ago
+[0:21] about how I made this pipeline
+[0:21] where YouTube videos in Chinese
+[0:21] are automatically downloaded onto my server.
+[0:21] And then they're hosted as a Jellyfin server.
+[0:21] and I can like use the app on my phone or my computer
+[0:21] to like watch my own personal YouTube basically.
+[0:21] And then all the information related
+[0:21] to how many hours I spend watching
+[0:21] is saved in my database automatically.
+[0:21] And I can pull up like at any time,
+[0:21] I can tell the agent to tell me like how much,
+[0:21] how many minutes of immersion in Chinese
+[0:22] did I do from this day to this day?
+[0:22] And it can just do a query on the database
+[0:22] and tell me that.
+[0:22] And so since all of that watch information is there,
+[0:22] basically all I have to do now is set up a,
+[0:22] basically like a recurring
+[0:22] like cron job on my computer
+[0:22] where every night it will
+[0:22] like run this agent
+[0:22] with a workflow prompt
+[0:22] that tells it how to use this harness that I made
+[0:22] and it can see
+[0:22] what videos did I watch in the last 24
+[0:22] hours, parse them, like
+[0:22] put them into my database and process them
+[0:22] and then run this to just mine new
+[0:22] cards until I have 30 new cards. That's probably what
+[0:22] I'm going to do. So if I don't have time
+[0:22] to do Anki, I don't learn any new cards, I won't keep making them
+[0:22] forever it'll just add new cards until i have 30 new cards that's what i'm thinking and this way
+[0:22] basically yeah i'll have i mean it's kind of like what race skill was right it's just my own personal
+[0:22] version where it will have uh yeah completely automatically i can just watch content on my phone
+[0:22] wake up and there will be new cards in my anki and yeah i think it pretty much gives you the
+[0:23] same thing that race skill does but i think um i mean yeah i have to i have to see a like i think
+[0:23] maybe the addition is that, yeah, well, I think really turning into a more formal harness like
+[0:23] this, I think has some benefits, like I said, because then things like the agents, you know,
+[0:23] like making the audio have perfect cuts and it having like an actual human-made dictionary that
+[0:23] it can reference and things like that. Yeah, that's a good idea. Ray said, I added a new
+[0:23] field to my note type called AI instructions that does that, but more freeform. Yeah, that's a good
+[0:23] idea. Maybe I should have just done that.
+[0:23] Luca says, how do you deal with transcription errors from the YouTube videos?
+[0:23] I mean, yeah, there will always be transcription errors, obviously.
+[0:23] So I mean, one benefit of this is like the person that's actually doing the mining and making the
+[0:24] decisions is in, you know, is like basically a frontier LLM.
+[0:24] So if there's an error that's like noticeable,
+[0:24] the model will notice that
+[0:24] and the model can just make corrections at any time, right?
+[0:24] So if it's like, okay, I'm pretty sure that this is this,
+[0:24] it just looks like a transcription mistake,
+[0:24] the model will probably just fix it.
+[0:24] Or also basically the mindset that I have in my prompt
+[0:24] is like have an abundance mindset.
+[0:24] So we're gonna be processing like,
+[0:24] you know, millions of sentences.
+[0:24] So if there's a sentence that's even kind of iffy,
+[0:24] like, okay, this maybe it's probably correct,
+[0:24] but this might be an error,
+[0:24] then just throw it out and get a different sentence because we have so many sentences
+[0:24] there's no reason to go with with like a borderline one just go to one that's like clearly a good
+[0:24] sentence so that's what i told it to do same thing with the audio it's like if it cuts the audio and
+[0:24] it's not able to like make a cut where it's clearly like silent like there's at least like 50
+[0:24] milliseconds of silence after the the cut then i'm like just just reject the sentence and have it
+[0:24] do a different one like it programmatically rejects the sentence so yeah i think that's
+[0:25] kind of my mindset is like like when i when you have to do this inside of onky morphs it was like
+[0:25] it was so much overhead right it's like first of all you have to like to take a whole show and run
+[0:25] it through subs to srs and create the subs to srs deck it like you have to go and actually cut up
+[0:25] all the audios ahead of time even though you're never going to even need most of those audio files
+[0:25] and the cuts are not even going to be perfect anyway and then you have inside of onky you have
+[0:25] hundreds of thousands of cards which like bloats up your onky and we had to create like i had to
+[0:25] create so many strategies just to make this viable, right?
+[0:25] Like I had to do the whole thing of like,
+[0:25] whether the Anki cards are like,
+[0:25] like which media files are gonna sync
+[0:25] and which are not gonna sync.
+[0:25] Are they in the real media folder
+[0:25] or the different media folder?
+[0:25] And then later when I added the context field,
+[0:25] then that started to just make the data
+[0:25] of cards alone too big.
+[0:25] So now I have to store the context in a separate database.
+[0:25] And it was like all these hoops I was jumping through
+[0:25] where it's like, it's all just solved.
+[0:25] If you just like, just have a SQLite database,
+[0:25] have all the information there
+[0:25] and then only pull the audio
+[0:26] when you actually decide you're gonna make a card for it.
+[0:26] And then it, yeah,
+[0:26] it basically just makes everything way more streamlined
+[0:26] and helps you go at bigger scale.
+[0:26] Yeah, Lucas said,
+[0:26] I was having a model go through the whole transcript
+[0:26] and fix it.
+[0:26] It worked, but used a lot of tokens.
+[0:26] I mean, yeah, in my system, that shouldn't really be necessary because, like I said,
+[0:26] every episode is getting saved with a summary of it, which does use a lot of tokens, but
+[0:26] not as many because it's...
+[0:26] Well, honestly, I don't know.
+[0:26] I guess it depends for the output tokens how much mistakes it's fixing.
+[0:26] But you can use a pretty dumb model for summarization and creating summaries.
+[0:26] And, yeah, so it should just pull up a sentence.
+[0:27] And it pulls up the sentence before and after.
+[0:27] And like I said, at any time, it can pull up the summary.
+[0:27] So it should have enough context to make the decision.
+[0:27] Like, is this a transcription error or not?
+[0:27] And then it will only fix it
+[0:27] if it's actually gonna get mined for that sentence.
+[0:27] That's how I'm thinking about it.
+[0:27] Ray?
+[0:27] Yeah, so I have two questions.
+[0:27] One on the spectrogram thing
+[0:27] and another one on that jelly thing.
+[0:27] So for the spectrogram, if you were to ground it in some kind of resource,
+[0:27] for example, let's say the NHK Pitch Action Dictionary,
+[0:27] would you be able to do things such as if you're shadowing,
+[0:27] then it's actually able to analyze in detail,
+[0:27] like, hey, you got this part wrong over here?
+[0:27] Or do you feel like...
+[0:27] Because I haven't tried this process of a spectrogram too much
+[0:27] when it comes to pitch action.
+[0:27] I'm not sure if the model would be able to give feedback on that thing in particular.
+[0:27] What I have tried to do before is, at least in my pronunciation lessons,
+[0:28] I had Claude go through all the recordings and try to isolate the correct pronunciations for me
+[0:28] of when I get it correct, and then try and build up a library.
+[0:28] But I found that at least with the text-to-speech,
+[0:28] because I'm saying a lot of more is in isolation,
+[0:28] it's like pretty hard to like for claude to be able to cut those particular parts out
+[0:28] um and also for the jellyfin server is claude able to see like what you watched that particular
+[0:28] date because i'm still yet to set it up and if it's able to do that then i can just set up a
+[0:28] cron to like have regular cards made if it can like actually see hey you're like 70 80 percent
+[0:28] done with this particular episode let's make like up until 80 percent uh of the episode in terms of
+[0:28] Collins?
+[0:28] Yeah, well, so yeah, with the spectrogram stuff,
+[0:28] like I mean, in my experience, like spectrograms
+[0:28] are inherently really messy.
+[0:28] Like if you actually look at a spectrogram,
+[0:28] actually, I should pull up like what it looks like.
+[0:29] Like on Audacity, it's not on by default,
+[0:29] but you can turn it on.
+[0:29] But yeah, this is basically what it looks like.
+[0:29] So you can see like there's not one frequency.
+[0:29] Like there's, I mean, yeah, basically there's all these different frequencies here.
+[0:29] And then there's each one of these is like, this is the wave of where it was at at this frequency.
+[0:29] So there's not like one single line that you can draw, you know?
+[0:29] And so there are programs and like probably like libraries that try to take this whole thing right here and abstract a single line.
+[0:29] But it's a pretty rough approximation because there is no one true line.
+[0:29] You know, it actually is.
+[0:29] At this frequency, it was this line.
+[0:29] at this frequency was this line at this frequency was this line you know so yeah i guess like my my
+[0:29] kind of thinking here was that claude would be understanding this in a different way of like
+[0:29] people pass medical images to ai all the time and like you look at the image your doctors look at it
+[0:29] and they can't see the cancer but the ai can see it yeah yeah i mean i do think the ai would be able
+[0:30] to make a lot more sense of this than a human looking at it but i mean like what was your
+[0:30] question like exactly like what what exactly are you hoping that Claude would be able to do?
+[0:30] I'm hoping that like if I'm shadowing then it would be able to like give me more
+[0:30] detailed feedback about like hey at this particular time you said like this thing
+[0:30] slightly differently to the like person you're shadowing. I mean that's an
+[0:30] interesting question I mean you'd have to experiment with it I mean my
+[0:30] intuition is that it would be hard to make that work in a useful way because
+[0:30] I mean, if it took a spectrogram of you speaking and a spectrogram of like a native speaker,
+[0:30] and let's say you were trying to, you know, copy them.
+[0:30] I mean, it would be able to look at the differences, right?
+[0:30] Like it could basically diff the two and then tell you what was different.
+[0:30] But I don't know if you'd be able to do that in like a way that would be really helpful, you know,
+[0:31] because like, I feel like even if there's something that to a native speaker ear was like,
+[0:31] oh yeah, you sound perfect.
+[0:31] Even if you have one native speaker
+[0:31] say the same thing two times in a row,
+[0:31] there's going to be differences,
+[0:31] even if they try to do their best to say it the same way.
+[0:31] So yeah, I mean,
+[0:31] I think it sounds interesting to experiment with.
+[0:31] And I think it definitely is worth experimenting.
+[0:31] But I have no idea what would come out of it.
+[0:31] It would probably take,
+[0:31] like maybe you could get something interesting.
+[0:31] But another thing is that
+[0:31] the most useful thing with pronunciation
+[0:31] is to know your like tendencies rather than like what happened in one single time because there's
+[0:31] always going to be you know you're always going to say it a little tiny bit differently every time
+[0:31] so when you have kind of like the you know the the kind of like average way you do it out of if
+[0:31] you did it like you know you said the same thing like 10 times and then it took the kind of average
+[0:31] way and then it found the part of it that was the most off or something that's what would be the most
+[0:31] useful but yeah i think it's worth experimenting with i've never really i've really tried it so
+[0:32] yeah it's i'd have to kind of see what happens but i do know that you know opus 5.5 seems to be
+[0:32] pretty good at um i saw people on twitter talking about having like feeding it spectrographs and
+[0:32] sometimes they can even like figure out what syllable someone was saying not like perfectly
+[0:32] but to a degree so yeah let us know if you experiment with it basically yeah i don't know
+[0:32] if my like underlying understanding would be good enough to get to know whether the result or that
+[0:32] is good enough uh but i'll try it well show it to me and i can tell you what i think
+[0:32] yeah but i was thinking of like having it doing more real-time feedback in the sense that
+[0:32] at least what a lot of ai companies are doing these days is that if you like get interviewed
+[0:32] that then they like have claude or like codex or listening to conversation real time and then
+[0:32] it's done all the like research about you uh like looked at all your github like your social
+[0:33] profiles your research papers and then it's the one asking questions and essentially the human is
+[0:33] being like the meat proxy of like they're just there for the vibes but claude is like asking
+[0:33] questions and judging your answers and i was like oh that's pretty interesting so like if
+[0:33] it's able to understand that and it's able to like understand my tendencies and it has like a
+[0:33] uh like the top 10 mistakes that i can most commonly make then it could always look for
+[0:33] that in some kind of way yeah yeah i mean i i do think that you could do that for usage
+[0:33] like i think you could have an ai in like real time monitor your usage and then like correct you
+[0:33] like basically give you like almost instant recasts on like grammar mistakes or usage mistakes
+[0:33] but I don't think it's at the point you could do that with pronunciation I don't think it's really
+[0:33] hearing pronunciation in the way that humans do and I think it just understands I don't think it
+[0:33] can say like oh that was a weird pronunciation you know I see because I don't think they've
+[0:34] trained it to do that you know yeah well fable 5.5 is coming out soon it seems so
+[0:34] we'll have to see there as well yeah I mean I think this is something that's totally
+[0:34] like you could train an ai model to do this but i don't i don't think it it they'd have to
+[0:34] get i'll think further to closer to agi for that ability to do that to just come along for free
+[0:34] even though they didn't like do some kind of special training for it
+[0:34] i mean it would probably have to be like a truly like multimodal model too where it can like
+[0:34] actually hear the sound like well i mean even then like like i i was actually uh
+[0:34] a while ago i looked up like have you ever wondered like how does shazam work like you
+[0:34] know how shazam there's this app shazam where if a song is playing in your room you can use you can
+[0:34] turn on this app and then within a few seconds it can tell you what the song is and when you uh
+[0:35] I looked it up randomly a couple months ago.
+[0:35] How does it actually work?
+[0:35] But basically what it does is it turns the audio into a picture.
+[0:35] And it basically understands it as...
+[0:35] The way it's processing is more like an image than sound.
+[0:35] Although...
+[0:35] Can I move in on this?
+[0:35] Yeah, yeah.
+[0:35] Actually, wait.
+[0:35] I might be remembering wrong.
+[0:35] I think it's more like it finds basically certain peaks in the audio.
+[0:35] Do you know about this?
+[0:35] Okay, well, I don't know specifically about the Shazam stuff,
+[0:35] but I do know how it's processed.
+[0:35] It's called a Fourier transform
+[0:35] is how they probably process it, if it is.
+[0:35] And it's very, very complex math
+[0:35] that basically all computers use
+[0:35] to compress images and open files, all that stuff.
+[0:35] That's probably what it's doing.
+[0:35] It was creating an image.
+[0:35] It's probably getting some sort of data
+[0:35] using a Fourier transform,
+[0:35] which again, it's just a very complicated function.
+[0:36] and then using that to analyze the audio and get the correct audio yeah i just realized that i think
+[0:36] i was uh i was remembering wrong i think shazam i think you're correct it's basically just using
+[0:36] pure math on like it's like taking the the audio and then viewing it as like basically just turning
+[0:36] it into numbers about different things related to probably like volume and frequency and things like
+[0:36] that and then yeah it's finding certain like peaks and then when you these peaks are like very
+[0:36] robust apparently so when you when you even if you're in a loud environment or there's like it's
+[0:36] like a slight remix or something sometimes that or like you change the pitch or the speed it will
+[0:36] still like the shape will stay the same the overall shape and then it can compare this to its library
+[0:36] of like the shape of every song and then i think what i was remembering was ai music so yeah like
+[0:36] you know how right now there's like models that can create music and they've gotten really good
+[0:36] right like if you weren't listening really carefully or you're not like a musician now
+[0:37] nowadays you probably wouldn't be able to tell when an ai song was made by ai you know it sounds
+[0:37] pretty much just like a like an actual human musician made it and apparently the way that
+[0:37] they trained those was entirely through images like basically they because you know like image
+[0:37] technology is really good with ai right like neural nets that can understand what images are
+[0:37] and stuff. So they basically turn every, they take basically like a spectrogram, like they turn every
+[0:37] song into an image, and then they feed the AI all these images and train it on the images that were
+[0:37] created from the sounds. And then the AI outputs an image, and then they transfer, then they,
+[0:37] they translate that back into actual sound. So like AI, when AI is making music, it's actually
+[0:37] making images that can be translated like into audio, I think that's what I heard.
+[0:37] so that's pretty interesting when you think about it
+[0:37] so yeah
+[0:37] hearing that it seems like maybe an AI could do
+[0:37] something similar where it could
+[0:37] find a way to you know
+[0:37] if we have the right spectrogram of your own voice
+[0:38] then maybe it could understand something
+[0:38] about your pronunciation through that
+[0:38] I think it's worth
+[0:38] I'd have to look into it more and think about it more
+[0:38] but it is definitely really interesting
+[0:38] anyway the other part of your question Ray about
+[0:38] Jellyfin so like Jellyfin
+[0:38] out of the box doesn't give
+[0:38] you very detailed watch time information. Basically, Jellyfin just remembers like, where were you in a
+[0:38] video? So if you watched like the first half of a video and exited out, it would remember like, okay,
+[0:38] he's halfway through the video. And that way, when you restart watching it, it knows where to restart
+[0:38] from. But I basically built a layer on top of that just with a bunch of Python code, where basically
+[0:38] every 20 seconds, it like sends a heartbeat that's basically like, I'm still watching, I'm still
+[0:38] watching, I'm still watching. And then it it just saves those in the database. And so the layer that
+[0:38] knows like exactly like, you know, did you like, did you actually watch 50% of the video? Or did
+[0:38] you just skip to 50% of the video and exit out? Jellyfin can't tell the difference between those
+[0:39] things. But the layer that I have is actually looking at like, which 20 minute segments of the
+[0:39] video did you watch. And so that way, I have like exact watch information. Like if I watch the same
+[0:39] video twice, it knows I watched it twice. If I watched the first half twice and the second half
+[0:39] three times, it knows exactly that I watched that much. So yeah, you can very quickly, you know,
+[0:39] build a layer like that on top of it and then get whatever you want.
+[0:39] So yeah, that was a... Now I have no excuse to not actually start learning Chinese, basically,
+[0:39] because I have the ultimate setup now.
+[0:39] I have a, like, basically what in my mind is,
+[0:39] it's basically a janky home-built version
+[0:39] of the old world's holy grail, basically, right?
+[0:39] Because I just open my phone, I have content to watch,
+[0:39] I watch it, then I open Anki, and I have cards to learn.
+[0:39] And if, with a little tweaking,
+[0:40] it should be, it should just all work, right?
+[0:40] I don't even have to time, I don't have to, you know,
+[0:40] track my hours,
+[0:40] I don't have to make my own cards
+[0:40] everything should just work
+[0:40] so I have literally no excuse now to not do it
+[0:40] and the only
+[0:40] the reason why I say this is the
+[0:40] holy grail of the old world is because the
+[0:40] holy grail of the new world is going to be like
+[0:40] something like comprehensible slop
+[0:40] or something right like an AI bot
+[0:40] actually
+[0:40] I just saw this the other day
+[0:40] I don't know the details of this Ray probably can tell you more
+[0:40] about this than me but
+[0:40] let me just show this
+[0:40] because it's not going to do it justice
+[0:40] if I try to explain it myself.
+[0:40] Wait, while you're showing this,
+[0:40] can I just ask a brief question?
+[0:40] When is this coming out for the general public?
+[0:40] Okay, let me talk about that in a second.
+[0:40] Yeah, yeah, because this sounds hype.
+[0:40] I'm hearing you talk about this,
+[0:41] and I'm getting excited,
+[0:41] but I'm not getting excited.
+[0:41] If I had to do work, you know what I mean?
+[0:41] So, yeah, when does the app come out?
+[0:41] Why can I just download it?
+[0:41] You know, I will talk about that.
+[0:41] And the other question is what's the migration path from the current
+[0:41] Anki automating setup?
+[0:41] Yeah, well, I mean, in the in the app, there's going to be a like
+[0:41] you can just import your Anki deck and it will.
+[0:41] Oh, nice.
+[0:41] And I mean, yeah, I don't think we're we weren't planning on basically
+[0:41] converting the Anki cards, but we are planning on basically like building up
+[0:41] your known word database like based on that.
+[0:41] So yeah, there'll definitely be a migration path.
+[0:41] Sweet.
+[0:41] Okay, let me know if this audio works.
+[0:41] Have you thought any more about how we're introducing Griff?
+[0:41] Can you hear this?
+[0:41] Okay.
+[0:41] I don't know.
+[0:41] What are your ideas?
+[0:41] I mean, I think we should stop trying to explain it and just, you know, show them what it looks like.
+[0:41] Do you think that we should just show a recording of us talking or something?
+[0:42] I think a video of just us like this would be the best way to actually prove it.
+[0:42] Do you think they'll believe that you're AI?
+[0:42] I think that's the whole point, isn't it?
+[0:42] If it's good enough, they won't even have to think about it.
+[0:42] Now how about just a thumbs up?
+[0:42] Sure, one thumbs up coming right up.
+[0:42] Hell yeah!
+[0:42] That was awesome.
+[0:42] I would say you're my favorite coworker.
+[0:42] It's been really great to work on this with you.
+[0:42] You're making me blush.
+[0:42] Ah, who's that with the ugly sweater?
+[0:42] I thrifted this.
+[0:42] Yeah, it definitely looks like it.
+[0:42] Oh my gosh, okay.
+[0:42] 1%, you're living on the edge, Hasan.
+[0:42] Truly, I'll keep my breathing steady
+[0:42] so I don't drain your CPU any faster.
+[0:42] Wow, you actually did slow down your breathing.
+[0:42] Yeah, I mean, this is a demo,
+[0:42] so obviously they probably chose like the best moments of it.
+[0:43] Here's the actual video.
+[0:43] But I mean, yeah, it's not perfect by any means,
+[0:43] but it's really good basically.
+[0:43] And this is, and it's only gonna get better really
+[0:43] like wave at like a super fast rate, right?
+[0:43] I mean, this is the type of thing of like,
+[0:43] when you read the comments, they're all like,
+[0:43] oh, sometimes the breathing is weird.
+[0:43] Like, oh yeah, she blinked weird.
+[0:43] Like, oh, the mouth's not always perfectly synced up.
+[0:43] Can you imagine if like five years ago, someone saw this, we'd be completely mind blown, you know,
+[0:43] and no, and probably if shown out of context, almost nobody would notice probably, right?
+[0:43] Because it's already on a Zoom call.
+[0:43] The quality is not great anyway, right?
+[0:43] It already, you're dropping frames and stuff like that.
+[0:43] And so, yeah, it's the worst it'll ever be.
+[0:43] So, of course, when I saw this, what I thought is language learning, right?
+[0:43] Like imagine if you had a tutor like this that you could just talk to and they're just going to talk to you
+[0:43] and kind of like in whatever, you know, they're going to adjust their speech until it's comprehensible
+[0:43] to you. They can give you feedback in real time. Like the future of language learning obviously
+[0:44] is going to be something like this, right? Where you're just, I mean, and it doesn't have to just
+[0:44] be a person, right? Like eventually they're just going to be able to make content. Like you could
+[0:44] have like a faked react stream where you have like your agent tutor and they're making up like a
+[0:44] YouTube video in real time, like just generating it from thin air that's comprehensible. And then
+[0:44] she's like telling you about it in real time
+[0:44] and you're like talking about this YouTube video in real time
+[0:44] and it's all just being generated from scratch.
+[0:44] Like, probably in 2030, that's like
+[0:44] what language learning will look like. And there'll be zero reason
+[0:44] to have flashcards or anything
+[0:44] because it will just, you know, all be integrated
+[0:44] into some seamless, engaging experience.
+[0:44] It'll probably be in like
+[0:44] 3D and shit too.
+[0:44] Ray?
+[0:44] Yeah, so
+[0:44] wait, can you hear me?
+[0:44] Yeah, so
+[0:44] when it comes to the conference full slop,
+[0:44] uh i've been doing something kind of similar recently but for english because
+[0:44] there are some youtubers who like make some good points but they make like a they turn like a two
+[0:45] minute tweet into like a 50 minute video and i'm like that's that's some gems inside of this video
+[0:45] but i don't have time to watch entire thing but i still prefer watching videos so i give it to claude
+[0:45] and it turns it into like uh one with html and css so it like has moving animations and stuff like
+[0:45] that or when it comes to research paper it also like makes visuals for that research paper and
+[0:45] it's just text-to-speech explaining it to me and when i was watching it kind of reminded me of the
+[0:45] early uh comprehensible input japanese videos whereby she was basically just getting like a
+[0:45] snowman like some like cartoon characters basically and then telling a story based on that
+[0:45] and essentially i think that form of media for comprehensible japanese at least is now like
+[0:45] available on demand because if you give claude access to the relevant assets online images and
+[0:45] stuff like that and like 3.8 TTS then it's able to generate like not visually rich but like uh
+[0:45] animated comprehensible content if that's something that's actually a really interesting idea because
+[0:46] I was thinking I've been thinking a lot about this because yeah like when opus 5.5 came out
+[0:46] like two weeks ago whatever it seemed like there was kind of like a leap in its ability to to make
+[0:46] video and the interesting thing with opus 5.5 I know you know this right but like
+[0:46] people have been using Opus 5.5 to create videos
+[0:46] that actually have very impressive and engaging visuals,
+[0:46] but it's not generating them in the way that you'd normally,
+[0:46] that video is generated with AI or images are generated with AI.
+[0:46] It's doing it purely through code.
+[0:46] Basically, it will just use JavaScript code, from what I understand,
+[0:46] and a JavaScript library to basically create animations
+[0:46] just out of thin air with code, basically.
+[0:46] But some of them look like super high quality image graphics and video graphics.
+[0:46] Let me show some of these.
+[0:47] There are some really impressive ones.
+[0:47] And so, yeah, people are saying that instead of telling an AI to create an HTML page to teach you
+[0:47] something which people have been kind of doing for a while because you know you can have an ai
+[0:47] summarize you just give you text but if you have an ai make like a a very well-designed visual page
+[0:47] with images and graphs and stuff a lot of content it's going to make it easier to understand right
+[0:47] but now you can take it to the next level of video like look apparently someone like made this
+[0:47] completely like it just is the the ai raw dogging it with code out of nothing like it doesn't even
+[0:47] need you don't even need to give it assets and it can just create this.
+[0:47] And there are a bunch of other uh impressive ones.
+[0:47] Yeah like this was like a really crazy I mean this is like a hybrid I think this is like someone
+[0:47] created this with like traditional video generation using Higgs field or whatever
+[0:48] And then on top of that, all the effects and everything of like text and everything you see on the screen is probably done with code.
+[0:48] But apparently, I mean, of course, in order to do this, this person did have to give the AI like a really detailed prompt and some like a mood board, which is basically giving it, you know, some resources of inspiration of what the visuals should look like.
+[0:48] But basically, AI can create videos like this all on its own now, which is really crazy.
+[0:48] Here's like another one that like went really viral.
+[0:48] of like the AI just animated this from scratch all on its own, basically.
+[0:48] So yeah, I was thinking about this for like making YouTube videos myself, obviously,
+[0:48] like about language learning.
+[0:48] But yeah, doing it for comprehensible input content is a really good idea.
+[0:48] Like you could basically just create a certain form of comprehensible slop.
+[0:48] It wasn't the original comprehensible slop I had in mind
+[0:48] because my original like holy grail comprehensible slop is like literally
+[0:49] it's just getting created in real time custom to you
+[0:49] because it knows like exactly what you know and don't know.
+[0:49] And like moment by moment,
+[0:49] it's like every second it's creating the next second
+[0:49] customized to like you in that moment.
+[0:49] But you could just create a library
+[0:49] of really high quality, comprehensible input content
+[0:49] with engaging visuals and engaging story
+[0:49] and stuff like that.
+[0:49] And they're sorted into levels.
+[0:49] And it'd just be like comprehensible input Japanese,
+[0:49] but you could make a library that's arbitrarily big
+[0:49] because they're all just generated.
+[0:49] And it could be on more topics.
+[0:49] and maybe even have more engaging visuals potentially, right?
+[0:49] If you can create like this level of animation.
+[0:49] So I definitely think that's worth exploring.
+[0:49] Yeah, I started, so I'm not sure if you've used Notebook LM before,
+[0:49] but they have a feature which is like podcasting.
+[0:49] So you can listen to your host talking about a topic
+[0:49] and you can choose which language you generated in.
+[0:49] So I used Cloud Code to connect to Notebook LM
+[0:49] and exported my like um cards that were due for that day and then like tried to incorporate them
+[0:50] naturally into a podcast some of the like things felt very forced so rather than making like one
+[0:50] big podcast it was like okay let's think of like seven eight distinct like really short ones instead
+[0:50] um and then some of it was still hard to understand and i was like okay what if
+[0:50] for this particular podcast i now have cloud generate a corresponding video with some like
+[0:50] simple animations and maybe like images that I pulled from Google online and stuff like that
+[0:50] if I give access to relevant tools and yeah then I was like okay well this is basically just a
+[0:50] comprehensive input Japanese like video now um yeah I mean I think the reality is that I mean
+[0:50] this is like a it's actually something very interesting that I've noticed on like AI
+[0:50] Twitter is that you would you would think that people would want to be taking lots of credit
+[0:50] for stuff right so they'd probably be like check out what I made you know I had a little help from
+[0:50] ai but like mostly i made it and then they want to show off some impressive thing right whereas
+[0:50] the exact opposite trend is what happens on twitter people are bragging about how
+[0:51] like the ai did the whole thing i did nothing one prompt the ai did the whole thing because
+[0:51] they want to like like brag on behalf of the models because i mean basically the vibe is
+[0:51] kind of like oh like ai has gotten so good you guys don't understand look how like this model
+[0:51] is so crazy guys and then that gets a lot of engagement because people are like oh shit the
+[0:51] model is so crazy but they actually like downplay how much they did so they'll be like oh my god
+[0:51] guys one prompt and the ai made this whole video and then you look at the details and it's like the
+[0:51] prompt was like you know 10 000 words long and they gave them all these api keys and all this
+[0:51] like access to the things they've made in the past and all these other things like that and so
+[0:51] like the reality is that making probably now making a good video with ai uh it's not necessarily
+[0:51] hard, but you have to know what you're doing. You have to have the right type of prompt and the
+[0:51] right type of resources that you give it access to and the right references and things like that.
+[0:51] And if someone that was totally new to this field just tried to send one prompt to make a video,
+[0:52] it would probably be really bad. You also have to know what a good video even is in the first
+[0:52] place to direct it. So the reality is that making even decent things with AI is actually still
+[0:52] kind of hard, or at least it takes expertise and experience and knowledge.
+[0:52] But it is getting easier and easier as time goes on.
+[0:52] So I think if the average person just said,
+[0:52] make me a comprehensible input Japanese video,
+[0:52] and that was their whole prompt,
+[0:52] probably it would be complete garbage that came out, right?
+[0:52] But if you worked on this,
+[0:52] I've spent a lot of time with AI,
+[0:52] so I can see, okay, if I worked on this,
+[0:52] I did a lot of trial and error.
+[0:52] I came up with a whole work a whole basically like pipeline just to create decent stories right and
+[0:52] another pipeline just for creating different visuals that have like a set you know an asset
+[0:52] library or like certain references and things like that and then another way to make the audio
+[0:52] better and then like another layer for having them combined like I don't know exactly what it would
+[0:52] look like but if you took the time to create the pipeline then maybe relatively quickly you could
+[0:53] make a lot of relatively good videos but we're still at the point where it would take a lot of
+[0:53] manual trial and error and creativity to like build this pipeline and a lot of taste right
+[0:53] because you'd have to know like when is it getting better when is it getting worse
+[0:53] but yeah i think obviously it's an amazing tool right now and that actually is a really good
+[0:53] transition to what i also was going to talk about um uh next which is what's the best transcript or
+[0:53] what's the best tts model right now for japanese and how good is the pitch accent because i know a
+[0:53] So, yeah, recently two new AI models came out.
+[0:53] Or sorry, two new text-to-speech models came out.
+[0:53] The 11 Labs V4 model and also Gemini 3.8.
+[0:53] And they're both amazing.
+[0:53] As far as I know, they probably are the two best models right now.
+[0:53] And so I did a test where I actually went and gave the same paragraph of Japanese text to both of them.
+[0:54] And listened and kind of compared the difference.
+[0:54] And also, with my girlfriend, I forced my girlfriend to listen to both of them really carefully and see if there were any pitch accent mistakes at all.
+[0:54] And so, here, I'll let you probably won't play the whole thing because it's kind of long, but I'll play part of it.
+[0:54] So, here's the Eleven Labs one.
+[0:54] Actually, hold on, are you going to be able to hear this?
+[0:54] Tell me if you can hear this.
+[0:54] There's a small town in the middle of the building.
+[0:54] Okay.
+[0:54] So, yeah, like...
+[0:54] Well, I'll just play both of them and then I'll see what I think.
+[0:55] So this is the Gemini 3.8.
+[0:55] Oh, oops. I just changed the tab on my computer. I forgot to show it.
+[0:55] Yeah, so there's...
+[0:55] There's a little sample.
+[0:55] So, overall...
+[0:55] what I found, I mean, to me, the Eleven Labs basically sounds like fully human.
+[0:56] Like, I don't think there weren't really any artifacts. If I just heard the audio,
+[0:56] I don't think I would be able to tell that it wasn't human. And my girlfriend said the same
+[0:56] thing. She said, like, it just sounds like an NHK announcer. Like, I would have just thought it was
+[0:56] a real human NHK announcer, basically. Gemini still has, like, some artifacts in audio. Like,
+[0:56] if you listen really carefully to a lot of AI audio, it kind of has this weird, like,
+[0:56] metallic ringy sound to it a lot of ai music has it as well and i can still hear it in gemini and
+[0:56] there's still just some intonation patterns that sound kind of robotic-y it's still really really
+[0:56] really good and there's maybe moments that sound human but especially side by side like 11 long
+[0:56] sounds a lot more human to me um pitch accent wise
+[0:56] Ray says, I think that AI ring sound is the watermark.
+[0:56] If so, that kind of is really sad or dumb
+[0:57] because that means they're just like handicapping their own model.
+[0:57] But I don't think it's just that though
+[0:57] because I mean, just the way the...
+[0:57] It doesn't feel...
+[0:57] The way it's animated doesn't feel as human.
+[0:57] It feels a little bit more like...
+[0:57] Even when it does kind of emote,
+[0:57] it kind of has...
+[0:57] It feels like a robot that's like trying to emote a little bit.
+[0:57] It doesn't feel as like fully integrated and cohesive to me.
+[0:57] I mean, it's really, really good.
+[0:57] but yeah go ahead ryan uh so i chatted with a friend who's working at google um and he said
+[0:57] something along the lines well he's like not like directly working he's kind of like advisors
+[0:57] advisor kind of thing um like the voice cloning that they introduced to every point atts like
+[0:57] they had that for about a year internally but they were like too afraid to release it because
+[0:57] of like the implications at least for a company as big as google um like the legal implications
+[0:57] all the all the countries so he said it was like kind of sad that they feel like it feels like it
+[0:57] kind of nerfed it a bit to comply in an easier way so it's quite likely that whatever they have
+[0:58] internally is like doesn't have that like ringiness i don't know if you've noticed but if you give like
+[0:58] an ai generated image to a ai model to kind of like make changes it gets like more and more like
+[0:58] worse like the artifacts over time like especially the face um and the skin feels off and that's
+[0:58] because like i guess it keeps applying the same watermark on the same watermark and so forth
+[0:58] um and maybe like gemini has like a stronger watermarking system compared to like 11 labs
+[0:58] damn well if they're basically just literally nerfing it themselves that's like
+[0:58] kind of sad but yeah the smaller startups like they don't have as many as much like legal risk
+[0:58] compared to like the trillion dollar company so i guess like that may be some compound hit could be
+[0:58] yeah i mean i know especially in the in europe the eu is trying to you know force ai companies
+[0:58] to have watermarks and and stuff like that so that people can tell whether it's ai generated or not
+[0:59] but i mean obviously it still sounds really good but i mean 11 labs is like it basically
+[0:59] sounds fully human. It's crazy. And yeah, with the pitch accent, both are virtually perfect.
+[0:59] So in terms of true mistakes, 11labs had zero mistakes. There was nothing that would actually
+[0:59] be like, that's a pitch accent mistake. There was one mistake in the Gemini version. Again,
+[0:59] this was an N of one, basically. I just put one paragraph into both, so I didn't do super
+[0:59] extensive testing but you know you could see the length of the paragraph here it's um how long it's
+[0:59] it's a minute and a half of audio so it's like 90 seconds of audio here and yeah there was like one
+[0:59] pitch action mistake my girlfriend didn't even catch it the first time i caught it and i was
+[0:59] like wait wait isn't this a mistake and i rewound it and she was like oh yeah that's wrong you know
+[0:59] but it was like so good it kind of like blended in almost and then they there was two places in
+[0:59] both of these where my girlfriend was like okay well i wouldn't have said it that way so it kind
+[1:00] of sounds like a little bit weird, but people do say it that way.
+[1:00] So it doesn't feel like wrong.
+[1:00] It's just not like the overall orthodox pronunciation.
+[1:00] And so, yeah.
+[1:00] And, yeah.
+[1:00] And the interesting thing was, it was the same two places on both of these.
+[1:00] Like, and you do hear this pronunciation a lot.
+[1:00] Like there was one where it said, like,
+[1:00] that's the most common pronunciation that you'd hear.
+[1:00] But both of them said
+[1:00] So after you have that
+[1:00] That normally becomes
+[1:00] And it's an exception to the
+[1:00] rule where normally when you have
+[1:00] no after something that's odaka
+[1:00] the no makes it heyban
+[1:00] but this is like an exception to that rule
+[1:00] and normally the no still goes low
+[1:00] but in these cases it pronounced it with it high
+[1:00] although you do hear that it's not like
+[1:00] super uncommon
+[1:00] and there was one other place
+[1:00] I think
+[1:00] I think it was the word
+[1:00] mulched it, like the they pronounce it as Hei-bon, whereas my girlfriend said it would sound more
+[1:01] natural to be Odaka. And when you look up in the dictionary, every dictionary lists both
+[1:01] pronunciations, but the Odaka one is more common. So it's like, okay, maybe some places it's using
+[1:01] like not the would be like considered the most 100% orthodox pronunciation, but they're not
+[1:01] really even wrong. And so honestly, for the first time, I felt like you could you can just use this
+[1:01] audio and input and it would it would pretty much be fine like it pretty much sounds completely
+[1:01] human it sounds like an nhk like announcer and its pitch accent is like virtually perfect it's
+[1:01] it's within the range of what you'll actually hear in real japanese you know and and again after like
+[1:01] this whole 60 seconds it was like only a couple things that were even like kind of questionable
+[1:01] but even then it wasn't really wrong these are like you hear this in real japanese and so yeah
+[1:01] that that is why i think it dovetails really well with what we were just talking about is like
+[1:01] if you you don't want all your input to be this especially because it's always going to be extra
+[1:02] clean and extra well enunciated right it's like similar to you don't you don't want to only listen
+[1:02] to anime voice actors and and like nhk announcers because then when you hear a real person talk
+[1:02] and they slur all their speech and they drop a lot of sounds that's going to throw you off right
+[1:02] so it's it's kind of same as that but like i don't i i used to feel like if you only used
+[1:02] text-to-speech, you're not, not only are you, is there the problem I just said, but also you might
+[1:02] acquire like AI artifacts. You might actually like sound more robotic or acquire like a different
+[1:02] tone of voice or like acquire intonation patterns that are kind of unnatural. But that worry is like
+[1:02] mostly gone because it's so good now. And of course, never make all of your input text-to-speech.
+[1:02] You want to always have, I mean, personally, I would always want to have at least like 50%
+[1:02] of your input come from actual natives
+[1:02] and ideally unscripted, you know, natural speech.
+[1:02] But like, you know, I think that,
+[1:02] especially starting off, right?
+[1:03] If all your, basically all your immersion
+[1:03] was comprehensible input content
+[1:03] that was generated using this voice,
+[1:03] like I kind of feel like it'd be fine
+[1:03] because it's like so good now.
+[1:03] Like it kind of just crossed some threshold
+[1:03] where I feel comfortable saying that,
+[1:03] which is like really crazy to think about, right?
+[1:03] but I do think that you could use mostly like 11labs v4 audio for your comprehensible input
+[1:03] content and uh you know do that for the first three months four months and then transition
+[1:03] more and more to like native content you'd be totally fine right because it's just that good
+[1:03] so you guys would there be an issue using it on cards instead of real audio
+[1:03] honestly on cards i think it's i think it's fine honestly um at this point because it's so good
+[1:03] fiza says can these models do consite pitch accent my guess would be no i mean they can but i don't
+[1:03] think it's going to be as accurate because actually i was actually testing it for chinese the other
+[1:04] day and first of all if you just put in individual words this is another thing to be aware of
+[1:04] actually if you just put in individual words even if you tell it that it's it's chinese sometimes
+[1:04] it would read the words as Japanese. Because you know there's times with traditional Chinese and
+[1:04] Japanese where it's literally the same characters and I told it like this is...
+[1:04] This is uh... I told it that this is Chinese and it would read the words as Japanese. And sometimes
+[1:04] it did this weird thing where it would read it like half Japanese and half Chinese. So there are
+[1:04] There are times where it gets confused about what language it's in.
+[1:04] So there's that.
+[1:04] If you put a whole sentence of text, I don't think it will have that problem.
+[1:04] I think the problem was only when you have an individual word out of context.
+[1:04] Or also, one time I tried to do this experiment where as a form of comprehensible input content,
+[1:04] I put basically Japanese sentences, but I replaced a bunch of the words with English
+[1:05] so that you could make it I plus one by just by having a hybrid.
+[1:05] It was like a hybrid of Japanese and English.
+[1:05] I wanted to be like, today I'm going to go to Gakkou.
+[1:05] And I tried to do it with 11 labs, like V3.
+[1:05] And it would sometimes pronounce the Japanese like Chinese.
+[1:05] So I guess when you mix languages together or you have just one word out of context, it gets confused.
+[1:05] But if you just have an entire sentence of Japanese and it goes fully into Japanese mode, it seems like it's no problem.
+[1:05] um but the thing with with Kansai Ben so like yeah I'm trying to learn Taiwanese Mandarin right
+[1:05] but their model is trained on a mostly mainland Mandarin but there are voices that are a Taiwanese
+[1:05] voice and so I was actually testing these and basically what it does is it like systematically
+[1:05] shifts the the vowels to be like Taiwanese Mandarin vowels but on the individual words
+[1:05] that are pronounced completely differently it pronounces them like mainland style still even
+[1:05] if you're using the like Taiwanese voice in 11 labs and it makes sense right because it's basically
+[1:06] like um there's the when you have like mainland mandarin versus taiwanese mandarin there's the
+[1:06] surface level differences which is like oh yeah all vowel a is shifted to be vowel b but then
+[1:06] there's these subtle differences like this word has it like a different tone just on this one
+[1:06] syllable or like this word just this one word has a different reading and for those the model doesn't
+[1:06] know because it wasn't it wasn't trained on massive amounts of taiwanese like uh audio right
+[1:06] it was trained like probably like 90 on mainland audio and then there were some taiwanese ones
+[1:06] mixed in and then the voice is just like a skin on top of it that changes the surface level
+[1:06] characteristics but it's not like deep in its training so it doesn't really have a deep
+[1:06] understanding of like the tones in taiwanese mandarin or like the specific words that are
+[1:06] different in taiwanese mandarin so i think it's going to be the same thing with kansai ben i don't
+[1:06] think it has it probably has a tiny fraction of the training in Kansai-ben as it has in standard
+[1:06] Japanese and the Kansai-ben voices are probably just like a skin that allows it to copy the
+[1:07] surface level characteristics but I highly doubt the pitch accent is going to be perfect because
+[1:07] the pitch accent of Kansai Japanese is super rich to nuance um I'm sure it can get some of the
+[1:07] obvious stuff I mean I almost kind of want to try it now like um if you like here you or yeah you
+[1:07] choose consite here. Choose this one. Are you referring probably can't hear, but
+[1:07] that one kind of felt like it had some AI artifacts in it. And then of course
+[1:07] you'd need to write up.
+[1:07] Let me try.
+[1:07] Experiment.
+[1:07] Although, like, I'm not going to be able to really judge
+[1:07] the Kansai pitch accent.
+[1:07] I would need, like, a native Kansai speaker
+[1:08] to strictly judge it.
+[1:08] But, okay.
+[1:08] Here's some Kansai speech.
+[1:08] Let's see.
+[1:08] I mean, yeah, I can't notice anything wrong.
+[1:08] Like all the little bits that I do know of Kansai Pitch, it's doing it.
+[1:08] Like, what does it say?
+[1:08] Like...
+[1:09] Uh...
+[1:09] Yeah, I mean,
+[1:09] I mean,
+[1:09] Yeah, I mean, it has a lot of the service level features for sure.
+[1:09] like a lot of the specific pitch accent patterns i can notice i can be like that
+[1:09] fits my model of concept pitch accent but i'm not i don't have like nearly a fully complete model so
+[1:09] i'd need uh maybe uh i think hideo his one his parents or at least one of his parents
+[1:09] is a native concept and speaker so we maybe he can judge for us later when he watches the recording
+[1:09] whether that's uh how native the pitch accent is we'll have to see like i said but that's just my
+[1:09] guess is that it's it's not going to be like 90 99 percent uh accurate with with concept and pitch
+[1:10] but i could be wrong maybe they solve that too because it's like so good we'll have to see
+[1:10] but anyway yeah making your own pricing on 11 labs
+[1:10] that's a good question reasonable or is it super expensive
+[1:10] i'm not sure i mean i don't think it's that expensive um but i'm not sure i know they they
+[1:10] kind of different pricing models i think like there's one where you can just buy you can just
+[1:10] pay like per the per token basically with credit and there's like monthly plans as well so that's
+[1:10] a good question i'm not really sure i mean for someone in my i i guess it does it does kind of
+[1:10] matter like for someone in my position where maybe i'm going to actually create a library of this and
+[1:10] provide it to people and maybe like hundreds of people would watch it i'm sure the price is
+[1:10] completely justifiable like easily but if you're doing it just for yourself and like you're going
+[1:10] gonna watch it one time it's like yeah you probably do have to think about a little bit you're like
+[1:11] how much how much is it am i willing to pay for a five minute video i'm gonna watch one time you
+[1:11] know like if it's more than a couple things what i would use it for mostly it would be like
+[1:11] text-to-speeching an entire manga just in case i want to hear the one bubble and then i would
+[1:11] throw it away after so if it's not like real affordable it's probably not worth it it could
+[1:11] be though like um i mean yeah especially if it's like a monthly it probably in cases like that you
+[1:11] do the monthly plan and it would be like 20 bucks a month or something and then you'd probably never
+[1:11] go over the limit so it'd basically be like you pay 20 bucks a month and you can use it as much
+[1:11] as you want that would probably be worth it yeah you could also maybe come up with something where
+[1:11] it would it would just generate it on the spot when you needed it rather than doing the whole
+[1:11] thing at once maybe i don't know how slow it would be because yeah i mean if it's more than
+[1:11] a couple seconds then it would the friction wouldn't ruin it probably maybe but while you're
+[1:11] reading like it's okay i could just be like i really want to hear this one i hit it and then
+[1:11] i wait five seconds and then i can hear it yeah yeah that wouldn't be that wouldn't be too bad
+[1:12] i'm sure it's less than five seconds at this point although like yeah one of the things that um
+[1:12] like developing my website gave me for the first time an actual subjective like sense of milliseconds
+[1:12] like normally if everyone whenever you hear people talking about milliseconds you think oh that must
+[1:12] be super fast but then you notice like if you're using a website and a button takes like 800
+[1:12] milliseconds for something to happen it feels like super slow you know because you can you can really
+[1:12] feel the difference between like you know 800 milliseconds first 400 milliseconds first 100
+[1:12] milliseconds um it has to basically be below 100 milliseconds to like really feel instant
+[1:12] but yeah then you realize a second is actually pretty long but so five seconds is like is like
+[1:12] way too long but in reality it would probably be like two seconds maybe that'd be fine
+[1:12] But yeah, I'm definitely going to experiment with this because I have a lot to gain from
+[1:12] creating videos, both as a creator and a comprehensible input content and just for talking about
+[1:12] language learning.
+[1:13] Of course, for me, I have a pretty high bar of quality.
+[1:13] I don't want to just produce slop, but I think there's a middle ground where you could use
+[1:13] these tools with some intervention and make stuff that's actually not bad.
+[1:13] Ray?
+[1:13] Maybe you won't like this because it sounds like I'm making you too obsolete again.
+[1:13] But essentially, one thing that I was kind of experimenting with recently is like,
+[1:13] so, you know, like when you close a feedback loop with an AI model,
+[1:13] it tends to get better results and it can like use,
+[1:13] like it can click around in the browser and like use that to then influence what it's going to do next.
+[1:13] Basically, your compression test gave me the idea whereby,
+[1:13] what if I just get Claude to make my own comprehension test every single day,
+[1:13] whereby it can then judge my own responses
+[1:13] based on content that appears in my recommended list,
+[1:13] and then it decides what to recommend me next based on that.
+[1:13] So the problem with Claude right now,
+[1:13] at least when it comes to recommended content,
+[1:13] is it doesn't have a way of regularly testing me and judging me,
+[1:14] and if this is a way of closing that feedback loop,
+[1:14] maybe it will be better.
+[1:14] So I ended up trying this out
+[1:14] and making my own comprehension test
+[1:14] instead of using yours, unfortunately.
+[1:14] So how'd it go?
+[1:14] I feel like it doesn't have a large enough sample size to be able to tell.
+[1:14] And I was like, okay, I got to streamline this workflow,
+[1:14] which is why I was interested in the Jellyfriend question early on.
+[1:14] But yeah, that's one of the things I'm trying out
+[1:14] because honestly, like closing the feedback loop,
+[1:14] you get two to three times better results than if it's not closed.
+[1:14] Yeah, I mean, well, I think it's a pretty different thing
+[1:14] to try to gauge someone's comprehension completely out of context
+[1:14] with out of context clips versus like if you actually watched a whole video then it's going
+[1:14] to have an easier time you know gauging how much you understood on like the whole video
+[1:14] yeah i guess it's like a mix of memory and comprehension if it's using your past to watch
+[1:14] content i mean there there is that but i think in a way i think the problem that i was trying
+[1:15] to solve is a little harder because it's like really hard to to uh to have such a to like
+[1:15] come to a conclusion on such a small sample you know and it's hard to even come up choose the
+[1:15] right samples and like make it so that it's not so awkward to take but i mean i think another thing
+[1:15] that you could just do is like i mean you could do youtube does and just gauge engagement like
+[1:15] you can have the ai look at like which videos did you actually watch all the way through and which
+[1:15] ones did you just leave halfway through and i mean of course you have to separate the signal between
+[1:15] just like interest versus comprehension but you could it could probably be smart enough to um
+[1:15] you know fine make a make a pretty educated guess on on which is which i tried to build a
+[1:15] comprehension test into my system as well and i i actually abandoned it because it did not go well
+[1:15] so if yours works out right let me know maybe i'll try it again yeah the main problem that i'm trying
+[1:15] to defeat for myself is like i've settled on a really narrow subset of youtube whereby i only
+[1:16] watch like uh draw like love related drama things and my understanding all over domains has become
+[1:16] really weak and i feel like uh some of the ways i tried to solve that i made a post about recently
+[1:16] whereby i have claude look at my um gaps in my cards and then i tell her what i'm going to be
+[1:16] doing next and it like makes me cards intentionally for that so for example like hey like next week
+[1:16] i'm going to be going to be at a tax office or whatever like can you make me some cards to do
+[1:16] of that uh next week i'll be going to taiwan like hey can you give me cards to do with that
+[1:16] and it would basically identify what you're missing and i feel like it did a pretty good
+[1:16] job there yeah and then they use an immersion kit and the nadeshiko sentence banks to like fill in
+[1:16] those with actual things and i know because it had an easy job of finding those
+[1:16] sentence cards like those words are actually used yeah that's that's pretty cool i mean
+[1:16] yeah i'm thinking of i mean in that case i guess what's kind of i kind of feel separate from what
+[1:17] you were asking about a second ago though just like you know getting it to kind of close the
+[1:17] loop and know on its own i guess yeah but it's also like it doesn't have the understanding into
+[1:17] what are you doing in the short term inside of your life for example like if you're going to be
+[1:17] moving in with your girlfriend next week there are a lot of words that like are just you'd be
+[1:17] using around the house that you may have never actually been exposed to.
+[1:17] Yeah, that's true.
+[1:17] It also depends on how much do you want to try to automate this?
+[1:17] Because at that point, I feel it's like, okay, maybe you tell the AI what's going on.
+[1:17] Like, do what you just said, right?
+[1:17] Hey, I'm going to be going to the tax office.
+[1:17] Hey, I'm going to go to Taiwan.
+[1:17] It's probably fine.
+[1:17] That's probably good enough.
+[1:17] You could have one agent that has access to all of your email and you work with on everything.
+[1:17] So it knows all the stuff going on in your computer.
+[1:17] And then it like record.
+[1:17] And then you just have like an audio recorder on your house.
+[1:17] And it's always listening to the audio and all the conversations in your house.
+[1:18] So it just like knows everything.
+[1:18] I mean, you could do that.
+[1:18] But, you know, how much benefit is that going to give you over you just tell the AI like what's going on?
+[1:18] Make me some cards, you know.
+[1:18] Yeah, I have a friend who tried to do something similar.
+[1:18] So like when I met up with him, he had this like pendant thing that was just always recording.
+[1:18] And he was like, oh, is it fine if I record this?
+[1:18] I'm like, yeah, sure, I don't care.
+[1:18] Right. But I think like, unfortunately, it's a double sided solve by the more data you collect,
+[1:18] it's the more useful it will be. But it also leads to some kind of privacy evasion. I did
+[1:18] actually like give it access. I don't know how my friends feel about this, but I just
+[1:18] exported all my messages from WhatsApp and I just gave it access to all of that. And
+[1:18] I was like, okay, like, which cards do you feel like I should make out of the things
+[1:18] that I regularly chat with my friends about?
+[1:18] Yeah, I mean, there definitely is that tension. I feel that a lot of between giving up your
+[1:18] privacy and giving the data to the AI because the AI will perform way better with more data.
+[1:18] But I think that's something everyone has to draw that line wherever I feel like it makes sense to
+[1:18] them. And there's definitely also points of diminishing return with like, like I said, I think
+[1:19] making the AI be able to guess what you're doing in your life so it knows what cards to make you.
+[1:19] There's also just the aspect I think we're probably the minority in this case, but for
+[1:19] probably me and you, Ray, it's like a hobby to try to just see what you can get the models to do and
+[1:19] and automate stuff kind of just for fun and to explore the technology.
+[1:19] So I like that as well.
+[1:19] But if you're going to be like really practical of like what's actually going to provide tangible
+[1:19] value to your life, like, you know, it pretty, pretty soon you pass a line where it's like,
+[1:19] obviously huge diminishing returns, you know, but there are also some things that are, that are
+[1:19] really like game changing. But yeah, I mean, I also have been, you know, kind of like slowly
+[1:19] building up my own personal agent. That's kind of like a Hermes or like, I mean, yeah, it's probably,
+[1:19] It's kind of similar.
+[1:19] Now, like for a while,
+[1:19] there was just like OpenClaw and like Hermes Agent,
+[1:19] which are like pretty DIY.
+[1:19] And you have to be probably pretty technically literate to use it.
+[1:19] Now these agents like GrokBot and Muse
+[1:20] and now OpenAI released their dot thing or whatever.
+[1:20] They're basically making these like more persistent personal agents
+[1:20] that are easier to use because they're just built into the program.
+[1:20] But yeah, I've kind of been building up my own
+[1:20] and upgrading it more and more since March.
+[1:20] And so, yeah, I kind of, I love to talk about it, but at this point we've already talked about AI.
+[1:20] I think we already, again, have gone over the AI talk budget for today.
+[1:20] But, yeah, I'm definitely excited to try to explore making new comprehensible input.
+[1:20] Okay, well, oh yeah, yeah.
+[1:20] the other thing I forgot to talk about is just like the, when, when we're going to like release
+[1:20] this thing. So like, basically like, yeah, what kind of happened was like, I was working on a,
+[1:20] on a flashcard. I wanted to make a flashcard app, right? I basically wanted to make an app
+[1:20] version of my original Anki add-on that I made, right? The MVJ Japanese add-on. And then I met
+[1:21] these two guys who make, you know, are like software engineers and we kind of formed a team
+[1:21] when we started making it.
+[1:21] But it, and basically we had like a first version of it,
+[1:21] but the problem was like, I made this parser
+[1:21] and the parser is like the core of the app.
+[1:21] But, you know, it was like, had some problems.
+[1:21] It wasn't like as accurate as I wanted it to be.
+[1:21] And I wanted to kind of remake it,
+[1:21] but I also didn't, you know,
+[1:21] like didn't want to like pause the entire development
+[1:21] of the app so that I could just make this parser all day.
+[1:21] And kind of like, we, yeah, we kind of like
+[1:21] were working in isolation and it kind of didn't go that well
+[1:21] and it kind of like came to a pause.
+[1:21] And then I started, and so like, that's why, you know,
+[1:21] a while ago I was saying, hey, we have this app,
+[1:21] we have like Mekon, right?
+[1:21] And we have, we actually like had a,
+[1:21] I asked people for a bit if they want to be beta tester
+[1:21] and I put beta testers in this discord server,
+[1:21] but we never really released it
+[1:21] because we never like got quite over the finish line.
+[1:21] We did have something that was like, okay,
+[1:21] but I wasn't really like super happy with it.
+[1:22] Mostly because like the parser wasn't fully done,
+[1:22] But yeah, it kind of just slowly kind of came to a pause.
+[1:22] And then on the side, I started making the comprehension test and I built the website.
+[1:22] And then I got really excited about the website.
+[1:22] And then I tried to like rebuild it so that it would have better architecture so that I could basically it would be a good foundation for me to grow into basically having something like the Flashcard app and everything.
+[1:22] And then at some point we kind of came together and, you know, they still wanted to work with me and I really wanted to make a kind of ambitious app.
+[1:22] And I was kind of feeling like maybe I could just build the whole thing myself.
+[1:22] But then I kind of realized that I was still kind of in over my head a little bit because
+[1:22] I just don't have enough of a background in like software engineering architecture.
+[1:22] And I want to build something that's like pretty, pretty complex, right?
+[1:22] Like, yeah, if it's like a simple app, like just the comprehension test, I can build that.
+[1:22] But, you know, I have, you know, pretty ambitious plan.
+[1:22] So basically we kind of came together and refactored our plan together.
+[1:22] And so we, yeah, we kind of like remade our roadmap.
+[1:22] And so now we're all working together pretty intensely to make this app.
+[1:23] And the first version of the app is kind of just like rebuilding the website with like proper architecture that was actually created by a human that's like a specialist in this, not just the AI.
+[1:23] Because I thought I figured out how to make the to prompt the AI to come up with good architecture.
+[1:23] But when I had an actual software engineer look at it, it wasn't really ideal.
+[1:23] So, yeah, there's kind of that.
+[1:23] there's kind of that. And so that's also why the comprehension test development is kind of
+[1:23] on hold, because we have to basically remake the website again with like proper architecture.
+[1:23] But this time there's actually a human that knows what they're doing involved in it. And also,
+[1:23] because basically for everything we're going to be doing, the Japanese parser is really,
+[1:23] is like totally crucial, right? Because like I was kind of talking about last week, it's like
+[1:23] being able to take a Japanese sentence and know exactly what words are in it, right? And have like
+[1:23] a database of every possible word that's linked up to this, right? That's like totally crucial.
+[1:23] so that we can, you know, look at the,
+[1:24] well, first of all, we can create a model
+[1:24] of what words you know.
+[1:24] Then we can look at what words are in pieces of content
+[1:24] and tell you like exactly what percentage
+[1:24] of the content you have word coverage of
+[1:24] and know exactly what sentences
+[1:24] are gonna be I plus one for you.
+[1:24] It's basically what Migaku does.
+[1:24] And like Link has similar features,
+[1:24] but they just do it really badly
+[1:24] because their parser is really bad.
+[1:24] And like I talked about last week,
+[1:24] no one's ever made like a fully good parser.
+[1:24] And it's just a really, really hard problem.
+[1:24] So, yeah, now, basically right now, I'm like putting aside most of all the other stuff I was doing.
+[1:24] And what I spent most of this week actually doing was making the Japanese parser because basically we need that to like really move forward.
+[1:24] And so, yeah, I'm basically working on that as like my main thing full time.
+[1:24] And so because that's necessary to create basically the Japanese version of what I showed you with my Chinese thing.
+[1:24] Like basically making a Japanese parser is like 20 times harder than making a Chinese parser, even though the Chinese one still was hard and had its own challenges.
+[1:24] But yeah.
+[1:25] So yeah, the kind of roadmap is right now they're working on the flashcard kind of part of the website and rebuilding the website.
+[1:25] And I'm building the parser.
+[1:25] And hopefully in like, hopefully, I mean, within, I mean, if we're going to be like really ambitious,
+[1:25] Hopefully within a month, we'll have something that we can have beta testers working on.
+[1:25] Of course, nothing ever goes on schedule, so don't get your hopes up.
+[1:25] But yeah, hopefully within a month or two, we can have something people can beta test.
+[1:25] And then within a few months after that, we can have something more really solid.
+[1:25] Basically, what we want to do longer term is make it so you can immerse in the app as well.
+[1:25] And you can watch Netflix and YouTube in the app.
+[1:25] and then we just know what you've watched
+[1:25] because you watched it in the app
+[1:25] and then we can just feed you cards from it basically.
+[1:25] And there's a lot of other features and stuff
+[1:25] that we have planned.
+[1:25] So will there still be legacy support for Anki users?
+[1:26] I mean, it depends what you mean.
+[1:26] Like if you just want to keep using Anki
+[1:26] and not come over to our system,
+[1:26] no, I don't think we're going to do that.
+[1:26] Like if you want to,
+[1:26] because I mean, our goal is to make it so that anyone can just jump in, like install this app,
+[1:26] click get started, and then be on the cutting edge of language learning basically is our goal.
+[1:26] We're not really trying to make a power user related tool because if you're a power user,
+[1:26] you don't need me to make a tool for you. Like just go and spin up Cloud Code and like make
+[1:26] your own tool basically, right? If you're a power user, like, you know, it took me, you know, a week
+[1:26] of sending a couple prompts on the side
+[1:26] to basically make the Chinese version of this
+[1:26] that I told you about, right?
+[1:26] So I kind of feel like
+[1:26] it's just kind of like a weird middle ground
+[1:26] for us to support Anki.
+[1:26] I can give you the code
+[1:26] that I wrote for my Chinese one
+[1:26] if you want to show it to a model
+[1:26] and have the model, you know,
+[1:27] kind of create a Japanese version.
+[1:27] I mean, the Japanese version,
+[1:27] it basically already exists.
+[1:27] It's what Ray's skill is, right?
+[1:27] And a lot of you are already using this.
+[1:27] So if you want to kind of have
+[1:27] the like power user do it yourself,
+[1:27] version where it's an onki and you have full control over it then um you can already do that
+[1:27] you know but what i'm creating is basically kind of like the apple of this product where it's going
+[1:27] to be very opinionated it's going to be like you install this app it's very easy to use you use it
+[1:27] in the in the way that i think is the best way to use it because having all this optionality
+[1:27] creates decision fatigue it makes it confusing to use i think migaku is kind of like that it's like
+[1:27] migaku lets you do almost anything and that's its biggest strength and its biggest weakness you know
+[1:27] it's like power users love that but there's a lot of people that probably install migaku and just
+[1:27] like what the fuck am i supposed to do with this you know so what i want to make is basically make
+[1:27] it so that anyone can just not have to make any decisions not have to think about anything they
+[1:27] can just go into this app and it will work perfectly and be completely integrated and
+[1:28] and really ideal.
+[1:28] And so, yeah, I feel like there's not really much benefit
+[1:28] or I can't really justify creating this middle ground
+[1:28] where it's like, you know, I'm doing it for you,
+[1:28] but I'm letting you, I'm letting it be all open
+[1:28] and you can do whatever you want, you know?
+[1:28] So, yeah, I mean, I think there's actually a lot of people,
+[1:28] I mean, the people that talk in the workshops,
+[1:28] I think there's a lot of people
+[1:28] that like to mess around with Claude and AI,
+[1:28] but I know there's also a lot of people
+[1:28] that just like want it to work,
+[1:28] even inside of Immersion Dojo.
+[1:28] And they're just like, I just wanna learn Japanese.
+[1:28] I don't wanna mess around with technology
+[1:28] and I don't wanna have to make an app.
+[1:28] I just wanna learn Japanese.
+[1:28] So I actually think for the majority of users,
+[1:28] they will really appreciate this.
+[1:28] And yeah, I can help you out
+[1:28] if you wanna build your own tool
+[1:28] and you're kinda getting stuck.
+[1:28] Sweet.
+[1:28] Well, okay.
+[1:28] Used up a lot of time
+[1:29] talking about this kind of stuff but um let's talk about a good old japanese question so
+[1:29] the question itself didn't make it onto whatever the agent that made this is
+[1:29] was really struggling with uh pictures today for some reason
+[1:29] hold on
+[1:29] Okay, well basically the question was, what's the most time efficient way to get better
+[1:29] at reading Japanese names?
+[1:29] I got slightly better at this when I started working at a Japanese company, but I still
+[1:29] struggle when it's not a particularly common name or has an unconventional kanji that's
+[1:29] used.
+[1:29] can't even figure out which kanji makes up the first name versus last name so yeah names are
+[1:30] really hard and it's probably one of the last things that you're going to get good at when you
+[1:30] learn how to read japanese um like i remember being at a point where i could read novels
+[1:30] no problem but most names i couldn't read and sometimes reading like if they didn't put furigana
+[1:30] on the name it would just i would have to kind of skip over it in my head because i couldn't
+[1:30] figure out how to read it. So yeah, place names too. Basically place names and people names
+[1:30] are kind of similar. They're in a similar category, but I'll talk about place names at the end.
+[1:30] So here's the deal with place. Okay, there we go. I just had, I just told the agent to do it.
+[1:30] Now the thing popped up here. Okay. So basically the first thing is that most Japanese names are
+[1:30] put together from a relatively small number of reusable components.
+[1:30] So, first of all, I mean, common Japanese names are a thing, right?
+[1:30] Like, you know, Hiroyuki, Hanako, that's not really a real name.
+[1:31] Hey, you know, Masami, Haruko, you know, there's like common names that you hear, Takayuki,
+[1:31] whatever, right?
+[1:31] And so there's common names, but even more than that, there's most names are made up
+[1:31] certain components that you hear right like most girls for not most but a lot of girl first names
+[1:31] end with either mi or ko right like asami or you know uh nobuko or something like that um and
+[1:31] so yeah there's there's these components you get familiar with like here are some random ones like
+[1:31] nobu like nobu yuki right or masayuki or here like hiro yuki right or you know kazuhiro or something
+[1:31] right? So there's these little, most Japanese names are basically like made up of these Lego
+[1:31] block components. So if you know the components, you can read the names, right? And then when it
+[1:31] comes to the actual kanji, so this is the thing that I think throws a lot of people off. Basically,
+[1:31] you know, kanji have readings, right? There's onyomi and kunyomi. Onyomi is basically the
+[1:32] Chinese reading, kunyomi is the Japanese reading. But a lot of kanji have readings that are only
+[1:32] used when that kanji is used in a name and that's the thing here so like for example this kanji here
+[1:32] most of the time its own yomi is shin like uh like uh like shindai right um but when it's used
+[1:32] in a name it can be read nobu like nobunaga or nobuko right here right or here's uh another one
+[1:32] like normally this is read chi, like chie,
+[1:32] but when it's a name, it can be read tomo,
+[1:32] like tomoko, right?
+[1:32] Or this one, normally it's read ga, like yuga,
+[1:32] but when it's a name, it can be read masa.
+[1:32] So basically there's a whole set of basically name readings.
+[1:32] So for every kanji,
+[1:32] like if you just get good at normal reading Japanese,
+[1:32] you'll intuitively learn the onyomi and the kunyomi,
+[1:32] which is just how they're used in everyday words
+[1:32] that are in the dictionary.
+[1:32] But you kind of have to separately learn
+[1:32] what readings all the common name kanji have
+[1:33] when they're used as a name.
+[1:33] It's not only just one of them. Sometimes there's multiple. Like this one, like sometimes the kanji
+[1:33] just for Ichi, it can be read as Hajime. Or sometimes it's like Kazu in like Kazuhiro or
+[1:33] something like that. And so sometimes there can be multiple. But yeah, that's kind of the key is
+[1:33] basically you just have to combine these two things. So once you're familiar with the individual
+[1:33] components and you're familiar with the names, kind of just by default, you put them together,
+[1:33] right? So you kind of see a name, you know, like maybe like this one, right? You're like, okay,
+[1:33] this one when it's a name this is normally read hirō when this is in a name it's normally read
+[1:33] mi right normally in normal japanese this is read b like bijin but in names it's normally read mi so
+[1:33] if you just kind of know okay this is a name so it's probably uh this one's probably hirō so
+[1:33] probably mi it's probably hirōmi and you know that this is a thing because you know that like
+[1:33] hirōmi is a name that exists in japanese so that also is kind of you use your kind of internal
+[1:33] database of like what names exist what name components exist what for each kanji how could
+[1:33] could it be read and then you put it together so once you get familiar with this you can read most
+[1:34] names but even natives can't be a hundred percent sure about a name that they're seeing for the
+[1:34] first time because like i said a lot of these characters have multiple readings so a lot of
+[1:34] times you'll see a name and you can like narrow it down to two or three possibilities but you can't
+[1:34] know like a hundred percent for sure right like you know this list here doesn't have any of the
+[1:34] but there are times where these can be one of two different readings and so you don't know if it's
+[1:34] reading A or reading B. And sometimes there's just pure bullshit names. Sometimes a parent will just
+[1:34] take a kanji and give it a completely random reading that it doesn't really have and there's
+[1:34] just no way to know ahead of time. When these get really really bad, there's a word for this in
+[1:34] Japanese, they're called kirakiraneimu. And these are basically names that are really
+[1:34] embarrassed basically like kind of embarrassing because they're just like really cringy names
+[1:34] where like the parent like there were names where like um like there was like the kanji for mermaid
+[1:35] and it was red ariel or something right like there i think someone actually had this name or someone
+[1:35] had someone had the name pikachu and it was like actually like um like the kanji for like like
+[1:35] uh i can't even remember what it was but you know some kanji that kind of makes sense for pikachu
+[1:35] Was it Kaminari? Let me see. Let me look it up.
+[1:35] Kira Kira...
+[1:35] Oh, it was... it was... it was this. It was basically Hikari and then Uchuu no Chuu. Pikachu.
+[1:35] So, yeah, probably get bullied at school. But yeah, recently they actually got legally banned.
+[1:35] band so you're not allowed to give your kid a kira kira name anymore kira kira is like the
+[1:35] onomatopoeia for sparkly so it literally means like a sparkly name or like a shiny name
+[1:35] so it's kind of they're using it kind of ironically right so yeah i think recently a law was passed
+[1:36] where you can basically for every kanji there is a list of basically certified readings that that
+[1:36] kanji can have like name readings and you have to make your like you have to give your kid a name
+[1:36] that is on the list.
+[1:36] Like you can't,
+[1:36] when you decide what kanji to use,
+[1:36] you can only use one of the readings
+[1:36] that's like an official reading of that kanji.
+[1:36] So that way kids won't get bullied in school
+[1:36] for having completely stupid names, basically.
+[1:36] So you might meet somebody in our generation
+[1:36] who has a name,
+[1:36] which actually would be illegal.
+[1:36] It's like they have an illegal name
+[1:36] because you couldn't give that new name
+[1:36] to a kid that was born,
+[1:36] which is kind of funny to think about.
+[1:36] But yeah, basically,
+[1:36] if you learn all the most common,
+[1:36] like you just become aware of the most common names.
+[1:36] If you learn the most common names,
+[1:36] you learn the most common name components by default.
+[1:36] And then you learn how to read
+[1:36] like the name readings for kanji.
+[1:36] Pretty quickly, you'll get to the point
+[1:36] where you can read 80% of names, no problem.
+[1:37] So the way to actually learn them
+[1:37] is just make Anki cards
+[1:37] and have the first and last name on the front
+[1:37] and have the reading of the name be on the back.
+[1:37] and I recommend doing this for celebrities
+[1:37] because then you kill two birds with one stone.
+[1:37] You learn, you know, Japanese pop culture figures
+[1:37] which are worth knowing
+[1:37] because they come up in conversation.
+[1:37] Japanese people reference them quite a bit.
+[1:37] And then also by default,
+[1:37] you're going to be learning the names.
+[1:37] And that's basically what I did.
+[1:37] I just made Anki cards for a couple hundred names
+[1:37] and that pretty much solved the problem.
+[1:37] Because then you, yeah, like,
+[1:37] if you just learn to read names,
+[1:37] like you just make Anki cards
+[1:37] where you memorize how to read names,
+[1:37] you learn all of this for free, right?
+[1:37] You learn what names exist.
+[1:37] you learn what readings different names can have and through those two you you build up a kind of
+[1:37] internal database of how to read names so it's not actually that hard you just got to learn like
+[1:37] you know probably like 300 i think i learned about 300 if you memorize the names of like 300
+[1:37] people you'll be decent at names you won't be amazing but you'll be decent and yeah also
+[1:38] for names there's a simple pitch accent rule basically every name whether it's a first name
+[1:38] or last name is either Heiban or it drops after the third from final Mora. So that means that
+[1:38] like if it's three Mora's and I'm going to counting for you like yeah if you have three Mora's
+[1:38] then it's going to go like one two three right so that means it's going to it's going to drop
+[1:38] after the after the third from final which means one two three it's the first one. So if a name is
+[1:38] three more along, it means it's going to be a tamadaka, like, you know, sakura. Like, sakura
+[1:38] is when it means actually a flower, like a cherry blossom flower. Sakura is the pitch accent when
+[1:38] it's the name, because it drops third from final. If there's four, then the third from final one
+[1:38] becomes the second one, right? So then it becomes like hiroyuki, and then it drops after the second
+[1:38] one uh so uh but but it could also be flat so basically it's like a it's a coin toss every
+[1:39] name is either flat or it drops after the third from final one so you have to find out on a per
+[1:39] name basis you can't i mean generally they're the same on all names like sakura as a name is always
+[1:39] sakura it's never sakura and but for every kind of name the first time you hear it you have to learn
+[1:39] is it you have to learn is it a or b is it is it heiban or is it third from final like honda
+[1:39] it's always gonna be heiban um but like you know it's like another last name like uh
+[1:39] or like matsumoto is always heiban or there's other names that i can't or like like katsumoto
+[1:39] right would be uh it would be a nakataka so you kind of just have to learn and there's no really
+[1:39] good place that you could look this up besides on youtube or something like that unfortunately
+[1:39] but yeah you just kind of have to wait until you hear the word pronounced and then you can
+[1:39] know whether it's you know the flat type and the not flat type and yeah in Kansai Ben that's also
+[1:39] the adjective type for yeah third from final in standard Japanese it's second from final
+[1:40] for adjectives and Kansai it's third from final I don't know what the name rule is in Kansai or how
+[1:40] it changes but yeah when it comes to place names it's pretty much the same as what I just said
+[1:40] but it's a little bit more of a wild card like i sometimes there's place names that have some
+[1:40] historical um like story behind it and and like in hokkaido a lot of the place names are based
+[1:40] off ainu and stuff like that so it's a little bit more of like you don't know how to read it until
+[1:40] you hear it and you can't know it in advance but that's true even for native speakers like there's
+[1:40] a lot of times if you go to some random city in japan and there's the name of you know some city
+[1:40] like even a native speaker will probably a lot of times not be confident on how you read it
+[1:40] unless you until you hear somebody say it so yeah it's one of the inconvenient things about japanese
+[1:40] i remember the first time i i really realized this was when i studied abroad in japan in high school
+[1:40] and i went to a japanese high school on the first day of school the tanning tanning sensei you know
+[1:41] the kind of like classroom the homeroom teacher went through the attendance list and called
+[1:41] everyone's names named out loud and there were a bunch of people where he wasn't sure how to read
+[1:41] the name he was like like is it not you know like and the person had to tell him like oh it's
+[1:41] and he's like okay and then he like wrote it down you know the same thing happened when i was a kid
+[1:41] in america because there was a lot of um people whose parents came from many different countries
+[1:41] and there was indian names and middle eastern names and asian names that the teacher didn't
+[1:41] know how to pronounce and he had to you know he or she the teacher had to ask the student how to
+[1:41] pronounce their name so it's kind of a similar thing like that but i remember it was kind of
+[1:41] shocking because i was like oh even native speakers sometimes don't know how to read names
+[1:41] it's kind of shocking when you don't when you first realize that right like you'd think native
+[1:41] speakers could read kanji perfectly but uh yeah that's actually perfect segment to the last thing
+[1:41] that I wanted to talk about, which was the Konken.
+[1:42] Don't have a lot of time, but I feel like we have to talk
+[1:42] about at least one more actual language learning topic here.
+[1:42] Yeah, so someone posted about the Konken
+[1:42] in the community this week.
+[1:42] And the Konken is a Japanese Kanji test for native speakers.
+[1:42] So, the way that it works is there's 12 levels.
+[1:42] The naming scheme is really dumb for the levels because the levels go from basically level 10 to level 1.
+[1:42] And it's just like the JLPT, it's a countdown system.
+[1:42] So, level 10 is the easiest and level 1 is the hardest.
+[1:42] But there's basically a level 2.5 and a level 1.5.
+[1:42] So, you know, when you pass level two, that doesn't mean that you pass the second hardest level.
+[1:42] It means you pass the third hardest level because there's a level in between level two and level one.
+[1:43] It's really dumb. I don't know why they didn't just make it 12 levels and then everything was like you think.
+[1:43] But there's like maybe maybe there's a historical reason because later they went in and added one in between two and one.
+[1:43] I don't know. I should have looked that up.
+[1:43] But anyway, here is a pretty interesting chart.
+[1:43] Let me try to shrink it so you can see the whole thing in one in one page here.
+[1:43] So you can see right here, this is the total kanji that you need to know to pass the test.
+[1:43] And this is the new kanji that was introduced just in that level. So for most of these here,
+[1:43] you can see that for each level, they only introduced like 200, 300 kanji most,
+[1:43] you know, which is kind of surprising, right? It's like you wouldn't, you could study for like,
+[1:43] you know, a month and then pass the next level. And you can see here, it goes from basically level
+[1:43] 10 is first grade second grade third grade fourth grade by the time you finish level four you're in
+[1:43] middle school and by the time you finish level 2.5 or jun jun niq you uh or never mind yeah yeah
+[1:44] sorry by the time you finish level two you've caught up to a high school graduate and you've
+[1:44] learned all of the joe yo kanji which are all the kanji that's used in a newspaper and yeah to pass
+[1:44] the test you need to get 80 percent and apparently 30 percent of the people that take the test fail
+[1:44] 100 people 100k people a year take it so there's and at this point they're only adding like one or
+[1:44] two hundred per year so yeah you need to know two thousand kanji right that's why people say you
+[1:44] need to know two thousand kanji to learn japanese that's the standard list then we have level 1.5
+[1:44] basically juneq which adds in a little under an additional thousand kanji takes you up to three
+[1:44] thousand kanji total and this is basically like an educated adult level right like if you read you
+[1:44] know this is basically probably covers all the the characters that you're going to see regularly
+[1:44] when you read novels and things like that and i would guess that if i looked at this list of
+[1:44] three thousand characters i would recognize pretty much every single one um i've never studied for a
+[1:45] kanji test i'm just guessing that after reading lots of novels and making lots of anki cards
+[1:45] that's probably, I mean, I probably recognize like 4,000 characters roughly, I would imagine,
+[1:45] based off some of the stuff I've looked at. And then to go to level one, there's this huge jump
+[1:45] and it literally doubles. So just from going to June EQ, you have to double your kanji knowledge
+[1:45] and learn a new 3,000 kanji. And we can see here only 13% of people pass this test and only like
+[1:45] less than 3 000 people a year take it and so there's just like a huge monumental gap between
+[1:45] the highest level and the second highest level and the thing with this is like these 3 000 characters
+[1:45] that you need to learn newly just for this highest level are basically characters that you're never
+[1:45] going to see anywhere and are literally only used in classical japanese or like sometimes literally
+[1:45] only used like once in one famous Japanese classical text sometimes. So you're never going
+[1:46] to see most of these literally ever and a lot of them aren't even in the dictionary. Like literally
+[1:46] they're only in special Konken dictionaries. Like they're not in like normal dictionaries even if
+[1:46] you look them up. And a lot of these characters they don't even have like a Unicode value so you
+[1:46] can't even type them. Ray asks, how is it tested? Well, I got you covered right here. Here are
+[1:46] basically everything that's on the test. There's many different types of questions and different
+[1:46] ones are on different levels. So yeah, I mean, you have to know these characters very thoroughly.
+[1:46] So there's ones where, you know, they don't just test the characters. They also test words and
+[1:46] and yojijukugo, basically, like idioms that use these.
+[1:46] And so you have to, it's not just memorizing kanji,
+[1:46] it's like basically just memorize,
+[1:46] it's kind of just a Japanese test
+[1:46] because you have to know like super rare yojijukugo
+[1:46] and things like that.
+[1:46] There's these tests where they have you write
+[1:47] like the difference between different,
+[1:47] like, you know, there's one word
+[1:47] that has multiple different kanji.
+[1:47] You have to know like, when do you use which one?
+[1:47] There's one where they have a yojijukugo
+[1:47] you have to fill in the missing one
+[1:47] or other things like that.
+[1:47] There's one where you have to like,
+[1:47] They purposely use like kanji wrong.
+[1:47] You have to find out which kanji is wrong
+[1:47] and write it the right way.
+[1:47] Classical proverbs and classical idioms, things like this.
+[1:47] And so basically,
+[1:47] I think there's other ones where they test the stroke order.
+[1:47] They ask you what radical is in it.
+[1:47] Like here, yeah, stroke order, radical.
+[1:47] Basically, you have to know these characters
+[1:47] and how they're used inside and out to pass this test.
+[1:47] And so, yeah.
+[1:47] Oh, this is a nice little chart.
+[1:47] I didn't even ask the AI for this.
+[1:47] But basically, I think that if you're going to take the test,
+[1:47] going up to Junikyu is probably...
+[1:47] Like, honestly, I think this is the only one that makes sense.
+[1:48] Because getting an IQ isn't even really impressive.
+[1:48] Because it's kind of like, okay, cool, you're like a high schooler.
+[1:48] That's great, right?
+[1:48] Like most Japanese people who are...
+[1:48] most educated Japanese people that read books could probably pass like level two.
+[1:48] I don't know. Maybe, maybe not. Um, wait, what, what percentage of people pass this?
+[1:48] Wait, only 31% of people pass. Okay. Nevermind. That's like objectively wrong then. Um, but yeah.
+[1:48] Uh, I mean, even then though. Okay. So yeah, you'd have to study for it, but even then it's kind of
+[1:48] like, okay, you know, all the kanji for it, that a high schooler knows, right? Juiq, that's kind of
+[1:48] I think impressive because it's like it's the second hardest level most natives would not be
+[1:48] able to pass it and that's what covers Japanese that you're actually going to come across in your
+[1:48] actual life so I think it's weird but EQ I just think is dumb because you're literally studying
+[1:48] just for the test and you're never going to use any of the knowledge that you acquire outside of
+[1:48] the test so it's really just to basically be able to flex that you have the certificate and honestly
+[1:49] is that even a test even is that even a flex because most like some some nerds might be like
+[1:49] well that's so impressive most people are just going to be like bro you have no life you have
+[1:49] nothing better to do than study three like spend thousands of hours studying for a kanji test that
+[1:49] like just to get a piece of paper that says whoop-de-doo you're like good at kanji because
+[1:49] like it's not like there's any job positions that are going to be more likely to hire you because
+[1:49] you have this right it's like it's not useful in any practical way but they're uh the reason why
+[1:49] someone posted this in the community is because there's this website here um here or yeah there's
+[1:49] this website that a russian guy made it's a really it's a funny domain name it's really like
+[1:49] it's like russia gene.jp i think yeah russia gene.jp and he is past n1 or sorry he's past
+[1:49] the kanken level one and he made a whole website about it and he keeps a collection of verified
+[1:50] foreign people that have passed and uh the the highest level and he doesn't count chinese people
+[1:50] or anyone who whose native language uses kanji which is kind of fair that is kind of cheating
+[1:50] right so he's like here are people who whose native language doesn't use kanji and they pass
+[1:50] the highest level of the kanji test that almost no japanese people would be able to pass so again
+[1:50] to kind of um you say here i mean what i think is that
+[1:50] let me see this one uh no this one no this one i think that there are some educated japanese people
+[1:50] that even without studying they could probably pass the second hardest level just because they're
+[1:50] they read a lot they pay attention to the japanese language and yeah they they are good at the
+[1:50] language but no one can pass this level one unless they study specifically for it probably for like
+[1:51] thousands of hours probably so yeah there's like a that's why there's such a big gap right here
+[1:51] although you can see here even even this one there's a there's quite a drop off here
+[1:51] and uh and the number of people that oh never mind this is this isn't how much people pass
+[1:51] this is just how many people attempt to take it um but anyway yeah you can you can still see the
+[1:51] even with these levels that yeah there's there still is a big drop off it's like almost half
+[1:51] as many people can actually pass but anyway yeah there are these people that have um i think six
+[1:51] people here that this guy could verify have passed this test and the interesting thing is obviously
+[1:51] it's very impressive and obviously these guys really love kanji and if you just love kanji so
+[1:51] much it is like the act of studying kanji brings you joy so you study for this test i kind of get
+[1:51] it although on this website this guy how close this here he like talks about his experience and
+[1:51] it was like a brutal journey he had to take it many many times and sometimes his and he failed
+[1:51] it many times and he even after passing and he took it again and then failed because there's like
+[1:52] a basically you know you can't study literally every kanji in in a ton of depth because there's
+[1:52] so many of them so there's like pockets of that he knows well and pockets that he doesn't know
+[1:52] well and if you get lucky and the and the kanji that's test that that shows up any given day when
+[1:52] you take the test has a lot of overlap with the kanji that you're that you're confident in then
+[1:52] you can pass right but it wasn't like he just knew every kanji perfectly it's like he was like
+[1:52] scraping by the pass line when he did pass and even then like i said he took it again and then
+[1:52] and then did worse the next time because you know he doesn't know all the kanji that much in depth
+[1:52] then again he didn't use anything like anki and he kind of studied in an inefficient way when you
+[1:52] like read about how he studied he kind of was just like brute forcing it and i was kind of like
+[1:52] if I really wanted to do this, I could create like a strategy with Anki that lets me just study for
+[1:52] like an hour a day. And in like a couple of years, I could probably pass and get like a perfect score
+[1:52] because I could just remember it all with Anki. But then again, it's easy to talk, right? It's
+[1:52] easy to say that. I haven't done it. So, but the thing that I have to point out is that for some
+[1:53] of these people, there's videos of them speaking Japanese. So you're like, okay, this guy's like,
+[1:53] must be fucking legendary level of Japanese, right? He literally passed the hardest test that
+[1:53] even native speakers can't pass like only 10% of people can pass this test but they don't sound
+[1:53] very impressive when you listen to them speak spoken Japanese and if you if you're in the dojo
+[1:53] maybe it's not super surprising I mean um here it's audio shared here I mean you might have to
+[1:53] be fluent in Japanese to like really judge the level I mean he's totally fluent in Japanese
+[1:53] and he's perfectly fine at Japanese he's just like not amazingly impressive he just has like
+[1:53] a very thick foreign accent basically.
+[1:54] Yeah, I mean, he has like a very thick American accent
+[1:54] when he speaks Japanese.
+[1:54] I mean, he's very fluent in Japanese.
+[1:54] He seems like he has a good command of the language.
+[1:54] but um the way yeah and then also idea really got me i was like this guy is american to hell
+[1:54] yeah like hanare banare ni narimashita like i mean maybe i'm exaggerating a little bit but
+[1:54] has that uniquely american um vowels coming across to the japanese and the guy that passed this test
+[1:54] too um one of them had
+[1:54] well anyway if you go this way there's another Russian guy who has a pretty thick Russian accent
+[1:54] when he speaks and and not even just the pronunciation like um yeah nobody would
+[1:54] confuse him for a native speaker of any language other than English I don't think but yeah uh yeah
+[1:54] like there's another Russian guy who like you know he had a you could tell he had a big vocabulary
+[1:55] and you could he was totally fluent in language but he didn't you know come across as having
+[1:55] like a very strong command of the language in the sense of like being able to just open his mouth
+[1:55] and have have articulate sentences come out effortlessly right which is i think what a lot
+[1:55] of people associate with with the highest levels of language ability kind of felt like he was
+[1:55] thinking about his words and picking his words and going kind of slow um not not that guy i was
+[1:55] showing on the screen in particular i think uh this guy yeah but um obviously it's still really
+[1:55] impressive and this guy he only he not he not only passed the the hongi test but there's also
+[1:55] something called nihongo kente which is just a general language proficiency test for japanese
+[1:55] meant for native speakers and again it's the type of thing where the highest level most native speak
+[1:55] or pretty much no native speaker could pass without specifically studying for it and he passed the
+[1:55] highest level of that too but he's still you know like here let me let me try this find it
+[1:55] anyway here's uh well here's his channel if you want to hear him speak but but yeah i mean i think
+[1:56] it's just a good it's like what i always say that's why like i don't love these tests because
+[1:56] it's basically um good heart's law right when a the the measure becomes the goal it ceases to be
+[1:56] a good measure because you just you know you you get good at passing content and actually when you
+[1:56] read his experience it does sound like half of what he's doing is building kanji ability and half
+[1:56] of what he's doing is building like the ability to his test taking ability right knowing how to
+[1:56] get good at the specific types of problems that they have like getting really good at filling in
+[1:56] a blank when you're when you're on on a kanji problem right or getting really good at um you
+[1:56] know being able to to to name the opposite of of a given word even though those are not skills you
+[1:56] ever need in real life you just need them to pass the test so yeah i mean on one hand it's obviously
+[1:56] really impressive and part of part of of course to be totally honest i do have part of me that's
+[1:57] like damn this is associated with the highest achievements as a japanese learner obviously
+[1:57] right it's something even native speakers can't do so being able to say that you did it would be
+[1:57] so cool right until like truly it's like the pinnacle of mastering kanji which is supposed
+[1:57] to be the pinnacle of why japanese is so hard right but at the same time it's like it's just
+[1:57] this is here's the the evidence that this is not measuring being good at japanese because
+[1:57] uh yeah there's these people that pass the test and and they're fluent in japanese they're good
+[1:57] at japanese but they're not nearly the most impressive foreign speakers that i've heard
+[1:57] right and most of the most impressive foreign speakers i've heard definitely could not pass
+[1:57] this test so then again it is possible i think if you take the dojo method you learn all through
+[1:57] audio you get you do phonetic training you get like an amazing accent and then later you go and
+[1:57] and do the test you could become like the first ever all-rounder you could be the first ever like
+[1:57] i have a pretty much perfect accent and i know more kanji than you um person but up until now
+[1:57] it seems like the only people that have passed this test are people who had to sacrifice many
+[1:58] things along the way including good pronunciation probably because they were just dealing only with
+[1:58] written japanese the entire time i mean more than anything what i think it really shows is just um
+[1:58] It's a reflection of people's interests, right?
+[1:58] People that are interested in sounding Japanese,
+[1:58] in the sounds of the Japanese language, in pronunciation,
+[1:58] are probably not going to be called to study for this test, right?
+[1:58] They probably wouldn't find it super interesting.
+[1:58] On the other hand, the type of person that is called to take this test,
+[1:58] that just loves written Japanese, that loves characters,
+[1:58] and wants to spend so much time working with them,
+[1:58] is probably not the type of person that is super interested
+[1:58] in the sounds of the Japanese language.
+[1:58] Clearly not, because clearly these people have not paid a lot of attention
+[1:58] to the sounds of this Japanese language.
+[1:58] So, I mean, part of it is just where your interests go, right?
+[1:58] But I always wanted to be an all-rounder for me.
+[1:58] Like, I want to be good in every area.
+[1:58] If I could, I had infinite time.
+[1:58] But that seems to be kind of rare.
+[1:58] Addy asks, Matt, what is the hantai of suki?
+[1:59] Hantai means opposite.
+[1:59] So, yeah, this thing they say is, like,
+[1:59] you'd think the opposite of suki would be kirai, right?
+[1:59] But sometimes they say, no, the opposite of suki is mukanshin,
+[1:59] which is uh having no feelings whatsoever towards something right because actually
+[1:59] ski and kirai liking something and hating loving something and hating something they're actually
+[1:59] two sides of the same coin right it means that you have strong emotional investment
+[1:59] in whatever we're talking about and so maybe they're not opposites maybe they're closer than
+[1:59] we think right a lot of times when you really like somebody and then they betray you that like
+[1:59] instantly becomes hate right whereas yeah maybe the opposite is uh is apathy yeah anyway um
+[1:59] nico says how much uh would the new app cost per month uh to run all ai i mean um yeah we haven't
+[1:59] really worked out the the the pricing scheme but i don't think it will be very very expensive i mean
+[1:59] our goal is to go for like many users at a relatively low price rather than fewer users
+[2:00] at like a premium price so maybe there'll be a premium tier just because like when you have a
+[2:00] business, it's in your interest to make a premium tier, even if you don't get very many benefits,
+[2:00] because there will always be customers that have extra money and they will just buy the premium
+[2:00] tier like blindly, even if it's a bad deal. So that's why literally every single service in the
+[2:00] world has like a has different like tiers is because like, you can make you what you really
+[2:00] want everyone to buy be the cheap tier and then be like, by the way, there's this premium tier,
+[2:00] it costs like five times as much and you get like some some extra perks, someone will buy that
+[2:00] just because they have so much disposable income
+[2:00] that they just don't give a fuck.
+[2:00] So you're like losing money
+[2:00] by not creating a little bucket
+[2:00] for those rich people to throw their money into.
+[2:00] But so maybe I'll have one of those,
+[2:00] but the main tier that we're gonna be expecting
+[2:00] most people to use will not be very expensive.
+[2:00] And I mean, yeah, definitely the AI
+[2:00] will be probably the biggest cost.
+[2:00] But the cool thing is the way that we're gonna do it
+[2:01] is processing all of the content
+[2:01] We'll only have to process each piece of content once.
+[2:01] So for every popular Netflix show,
+[2:01] we'll process it one time,
+[2:01] and then we'll store the results of that in the database.
+[2:01] And so every user that learns from that piece of content,
+[2:01] we won't have to reprocess it just for them.
+[2:01] We'll already know every word that's in every line of that show.
+[2:01] And we'll do that for lots of YouTube videos,
+[2:01] or I mean for probably thousands of YouTube videos as well.
+[2:01] So...
+[2:01] two sides of the same coin is the definition of opposite uh is it i mean maybe you're right maybe
+[2:01] i was actually thinking in japanese i was thinking of hyori which basically means that it kind of
+[2:01] means the same thing but i feel like if they're two sides of the same coin they're opposite but
+[2:01] they're not right because they're it's still one coin right i just feel like the go-to example of
+[2:01] opposites heads and tails they're opposites what's something else just in
+[2:02] the world that's two sides of the same coin
+[2:02] like physically or yes yes say this thing yes and no like uh
+[2:02] pulling enough no front and back zero and one no i'm thinking like an analogy
+[2:02] when people are like
+[2:02] normally people use this to talk about
+[2:02] something like metaphorically right they're like you know
+[2:02] like um you know
+[2:02] like uh
+[2:02] or maybe I'm thinking of a double edged sword
+[2:02] oh well I was thinking of the
+[2:02] phrase you can't be half pregnant
+[2:02] well you can't be half pregnant that's that's definitely
+[2:02] for sure. There are some things in the world
+[2:02] that are Booleans.
+[2:02] Yeah, that's true.
+[2:02] But we say
+[2:03] it's two sides of the same coin.
+[2:03] That doesn't imply that
+[2:03] it's something in that category, does it?
+[2:03] I guess the phrase
+[2:03] is often being used to discuss
+[2:03] two things that are
+[2:03] different but the same.
+[2:03] Let me ask.
+[2:03] confidence and arrogance are two sides of the same coin both come from believing in yourself
+[2:03] but one respects other people and others don't so i think yeah it kind of is more like um
+[2:03] it's two things that isn't it two things that seem very different on the surface but have some
+[2:03] common root i don't know but anyway john says i think it's interesting that being picky
+[2:03] with food uses the word suki kirai which that is a very interesting kind of like japanese thing
+[2:03] where um you know because basically suki kirai means having preferences it means having things
+[2:04] that you like and having things that you don't like and then therefore it just means being picky
+[2:04] it's kind of similar to how sometimes you can just say ura omote which just means basically
+[2:04] like it basically means inside out in terms of clothes but omote means the outside of clothes
+[2:04] like it just means outside, ura means inside
+[2:04] so when you say ura omote you're literally just saying
+[2:04] like in
+[2:04] in out
+[2:04] but what it really means is ura omote
+[2:04] ga gyaku
+[2:04] but then the you know it means the inside and outside
+[2:04] are reversed but then the gyaku
+[2:04] gets like
+[2:04] gyaku
+[2:04] gyakud
+[2:04] it gets shoryakud
+[2:04] it gets condensed
+[2:04] there's a word for that in English
+[2:04] but yeah
+[2:04] you drop it off and then it just means inside outside means having the inside outside be
+[2:04] reversed there's like weird weird kind of times like that in japanese yeah maybe i was just
+[2:04] thinking of emergent properties i've been talking too long my brain is fried right now
+[2:05] i'll probably realize that i was making no sense later
+[2:05] but anyway
+[2:05] i will not to kind of conclude whatever we were talking about
+[2:05] i uh i'm not against studying for this but don't study for this until you're like really really
+[2:05] good at spoken japanese like when somebody is like kind of still has mid-level spoken japanese
+[2:05] and that and they tell me they're starting to study for kanken i feel like they need to get
+[2:05] their priorities and like straight like this should be literally the very last thing that you
+[2:05] do on your Japanese journey because it's, you know, it's not going to give you any practical
+[2:05] benefits. And even then the bragging rights are quite limited because the number of people that
+[2:05] will find this impressive rather than weird is probably also a minority. But of course,
+[2:05] I will be jealous and I will be impressed. Okay, Adi, do you want to resume your regular role?
+[2:06] Resume my role? Yes, I'm happy to. I don't know how good my hours are going to be. I took four tests.
+[2:06] And when I got the last test, I thought,
+[2:06] I was like,
+[2:06] I'm not!
+[2:06] I got the best.
+[2:06] So, it was very nice.
+[2:06] Let out of prison.
+[2:06] Yeah, I was like,
+[2:06] And I don't know how, I mean, I'm in a new school. I do not know how anyone, like, I have time and a half because I got the ADHD.
+[2:06] Like, I would honestly say that I fully recovered.
+[2:06] like i don't really have adhd much anymore i do like fidget a lot with things but like i have i
+[2:06] can focus and i still take the time and a half and i i i finished 45 seconds left on that clock
+[2:06] i have and i was i was focusing the whole time i have no clue how anyone in a normal exam setting
+[2:06] got even close to like finishing that exam so damn well i'm glad you made it back alive
+[2:06] yeah on the air well hours suffered a little bit but you know for tests yes i'm sure you did
+[2:07] and now is the end of my excuses like i built my whole system now i have to do immersion
+[2:07] i have to actually learn language now so yeah okay ready
+[2:07] 66 i mean we've seen some big hours i feel like holy crap back to back 60 plus hours i mean
+[2:07] yeah 66 hours second week in japan acts are still on essentially you can't you can't be beaten if
+[2:07] you're in japan you know what i mean so andrew 41 hours typing it up i like it audio 46 46 god damn
+[2:07] I put a whole report in.
+[2:07] Yeah.
+[2:07] I like that.
+[2:07] See, when you see you can learn 100 words in a week, it feels like a lot.
+[2:07] But it's probably not that hard to do so.
+[2:08] Yeah.
+[2:08] 20, well, yeah, yeah, yeah.
+[2:08] It's not too bad.
+[2:08] 20, 15 words a day-ish.
+[2:08] It's not too bad.
+[2:08] Yeah.
+[2:08] Yeah.
+[2:08] So, basically, were you able to kind of just almost generate this automatically with your
+[2:08] system?
+[2:08] Yeah.
+[2:08] All automatically.
+[2:08] I think the coolest part is the number of words.
+[2:08] I think I heard like 90,000 words
+[2:08] and then unique
+[2:08] almost 10,000.
+[2:08] Yeah, that's really cool to see.
+[2:08] It sounds like
+[2:08] a gigantic amount, which is really cool.
+[2:08] That's really cool.
+[2:08] Yeah.
+[2:08] Hopefully, when I make my app,
+[2:08] you'll be able to just see this.
+[2:08] Similar type of stuff.
+[2:08] That's exactly what I want to do.
+[2:08] 36 for Milan?
+[2:08] I think this is kind of the highest we've seen.
+[2:08] At least I've seen from him my four weeks as a resident leaderboard reader.
+[2:08] He's living in the Inaka right now.
+[2:08] He's in Ehime.
+[2:09] Oh, wow.
+[2:09] It's not a bad...
+[2:09] I mean, I wouldn't mind being in Japan, honestly, so I don't know what I'm saying.
+[2:09] But Inaka isn't too bad.
+[2:09] Yeah, I mean, when I went to visit him in Ehime once ago,
+[2:09] and he showed me around and like because ehime is like you know it's a pretty small place and
+[2:09] like even within ehime it's not even the biggest city it's like the third biggest city that he's
+[2:09] like living in and so all the people there are all like so happy that someone came like chose
+[2:09] their city to like settle down and live in and they have had like very little exposure to foreigners
+[2:09] so they're there he's like everyone knows him he's like the famous foreigner dude everyone loves him
+[2:09] it was really cool to see he took me around introduced me to everybody and everybody was
+[2:09] super warm and friendly it was really cool nice nice damn fison yo he's killing it now yeah
+[2:09] wow what is that am i missing something what is kiosu that's the kansai ben version of kotsu that
+[2:10] fison made to train pitch oh okay okay it's interesting to see how much harder it is
+[2:10] it's a pun as well Kyoto yeah that's it's kind of perfect
+[2:10] so do you think that the test is just harder because the way you made it or is this just a
+[2:10] reflection of Kansai pitch being harder to hear or are you just not having the having trained it as
+[2:10] much a bit of both um it's definitely harder because the pitch is harder um yeah Sebastian
+[2:10] and in the dojo he's been using it as well and he said it's definitely harder and he's got
+[2:10] pretty good to give it much um but also i found out today that some of the labels were wrong
+[2:10] so i've went back and fixed like 30 labels which which isn't that bad because i've got 308 pairs
+[2:10] with three speakers but um yeah it was artificially more difficult as well because of that
+[2:11] cool cool yeah i mean that'd be funny if you fix the labels suddenly your score was like really high
+[2:11] because you were hearing them right the whole time although 30 out of 300 means they shouldn't
+[2:11] yeah shouldn't have like a huge impact on final score okay before we scroll on uh fison i'm just
+[2:11] reading the bottom here uh it's funny that a filthy frank video showed up and you you watched
+[2:11] you learn the uh as a result that's really i actually was debating on posting something i
+[2:11] was watching um it's kind of embarrassing to say i'm not uh you know i wasn't uh insecure about
+[2:11] about it but i was watching a video purely for the vocabulary reasons but it was about like
+[2:11] the way to have sex the way to have sex with a girl
+[2:11] was it shiniken like was it that guy i don't know what it was like an animated thing and it was just
+[2:12] like you know you gotta do this and i was like okay like i have a girlfriend like you know
+[2:12] she's told me you don't know you can't do that like this stuff this this and that you know what
+[2:12] i mean but it was just as a vocabulary thing i was like i think it's just such a great like
+[2:12] i'm sorry but like you know there's a specific type of anime that you might you know you might
+[2:12] if you're in the right you know area you might be coming across this type of vocabulary but that's
+[2:12] not me and so it was nice to kind of get act like access to that vocabulary um so i was thinking
+[2:12] about posting it but i didn't because it would i feel like it would be kind of weird if i was like
+[2:12] yo guys like here's a sex tutorial like good vocab you guys probably are gonna need it but
+[2:12] just in case you're like 100 you know what i mean like i wasn't trying to be like yo like
+[2:12] but uh yeah honestly like if i mean it's not a bad place to find vocabulary is all i'm saying
+[2:12] it's a have you ever uh have you ever seen that video of the guy who's like i passed n2 just from
+[2:12] watching so much japanese av yeah you know i met that guy two days ago he was like a he was like
+[2:13] a friend of a friend so i gotta meet him he's like really cool he's like chinese but his english
+[2:13] is like perfect is that different from the guy that did all the visual novels
+[2:13] is that a different guy it probably is here i'll post this guy he uh and apparently he didn't
+[2:13] actually learn japanese from ab it was it was like i actually asked him like is it was it is
+[2:13] it true like yeah it has a very uh cool what's the right word a very uh eye-catching thumbnail
+[2:13] yeah this is his i mean yeah almost almost eight of four four million views so yeah he was he was
+[2:13] really cool though he was actually like a very um like mellow calm and chill dude i think that
+[2:13] happens to a lot of people that there's like people a lot of people who are super energetic
+[2:14] and crazy in their videos in real life they're kind of quiet
+[2:14] but yeah we went to uh me him and another youtuber friend we went to the chinatown in yokohama and
+[2:14] we went to this like maraton place i don't that's what they say in japanese but he like spoke chinese
+[2:14] to the chinese staff and like got you know they gave us a bunch of free stuff it was cool
+[2:14] but he's just a salary man now he's like a normal salary man in japan
+[2:14] even though he was this crazy YouTube channel.
+[2:14] Only with, wow, only with N2.
+[2:14] I mean, geez, I hope I pass.
+[2:14] If I get the N1, I'm going to be like,
+[2:14] I'll be set, I guess, then I can get a job.
+[2:14] I really don't think I'd be ready for a job,
+[2:14] but, you know, who knows?
+[2:14] I mean, there is a funny YouTuber I can recommend.
+[2:14] Oh, I see, yeah, there's a post of somebody
+[2:14] that actually just watched, like...
+[2:14] The original was removed, but that's like a repost of it.
+[2:15] Ah, I see.
+[2:15] That's funny.
+[2:15] Wait, what is Nukige?
+[2:15] The hell?
+[2:15] I never know.
+[2:15] You gotta add it to your research.
+[2:15] Well, Nuku means to jack off.
+[2:15] Gay for gamu, I assume.
+[2:15] Okay.
+[2:15] Probably means those games where the whole point of the game is to try to, you know, get the girl.
+[2:15] and then have a happy ever after at the end.
+[2:15] Okay.
+[2:15] Interesting.
+[2:15] But a lot of those games actually use very poetic Japanese
+[2:15] with a lot of hard words and stuff.
+[2:15] So I could see it.
+[2:15] I mean, that is kind of the funny part,
+[2:15] is the stereotype for Japanese AVs are like,
+[2:15] they have a big story component.
+[2:15] You could watch the first half hour and not even know for sure
+[2:15] like where it's going because they they like to spend a lot of time on the story they don't want
+[2:16] to just jump into the the end stuff they need to build up to it you know so you could i'm you
+[2:16] probably could easily learn pretty much all of japanese just from it because the they also there's
+[2:16] they're very prolific like i mean you could get one in every situation you think of that one's at
+[2:16] the office one's at home one's at school you know like all the normal scenarios they have one for
+[2:16] you so like you could probably learn the whole language to to any level of fluency i would
+[2:16] imagine yeah don't recommend anyone trying it to try it but uh frying your brain you know what i
+[2:16] mean yeah yeah i mean i feel like you're you and mni dopamine laughed at the end yeah but yeah you
+[2:16] speak japanese maybe it could it could be like a good like i'm gonna say it's gonna sound so wrong
+[2:16] saying this like could be like a good type of like stimulus you know what i mean like you're
+[2:16] really especially like if you haven't if you like obviously if you're like uh you're it's not going
+[2:17] to be that much but like if you haven't like you've never done it before and you see it for the first
+[2:17] time i feel like all the words that are going to be in the scene are going to be just like burned
+[2:17] in there you know what i mean you're not going to need anki for those words you know yeah there's
+[2:17] only going to be like 10 of them but those 10 words like oh you're going to have those down
+[2:17] like you're good although there is kind of an argument for maybe it's going to be a little
+[2:17] bit easier to tolerate ambiguity when you have some other form of something to keep it interesting
+[2:17] while you're there you know yeah maybe yeah there maybe there's something to that but
+[2:17] maybe the optic optimal language learner does indeed watch avs you know what i mean is this
+[2:17] might be what we're discovering in the zoom call i think is what we're you got to cover every domain
+[2:17] like you said yeah with many caveats right it's like you got to learn those words somehow so
+[2:17] they're real words they come up obviously although to like be on a on a slightly more
+[2:18] serious note like there actually is a youtuber who's like i don't know if he's an ex porn star
+[2:18] or like an actual porn star like a male porn star but he actually is just like really charismatic
+[2:18] and like really funny
+[2:18] and he actually has like good videos
+[2:18] and some of them are like you said
+[2:18] they're like kind of like educational videos
+[2:18] but also you can just like learn about the
+[2:18] like the porn industry in Japan
+[2:18] which is interesting
+[2:18] because it's like a very big thing, right?
+[2:18] Just from an economic perspective
+[2:18] and like a sociological perspective
+[2:18] and he comes up a lot
+[2:18] he like does,
+[2:18] he does collabs with YouTubers
+[2:18] that are like totally normal famous YouTubers
+[2:18] that's not like doing anything weird
+[2:18] but it's good,
+[2:18] it's entertaining content.
+[2:18] Oops, I don't know why
+[2:18] It
+[2:18] Wait, what how did that happen?
+[2:18] Why did it add 69? Oh, oh wait, that's that gotta be actually part of his channel name
+[2:18] I was like did my keyboard just happen to type 69 at the end of that link. No, that's it. Oh
+[2:19] That's really weird. I don't know the link is broken like copy the whole link with the 69 and then it will it will show you his channel
+[2:19] yeah he's a he's a cool dude so actually i can recommend his content for for real
+[2:19] oh wait i just want to before we scroll has anyone been uh hearing about um matt you probably have
+[2:19] if you've been spending time on the internet but uh holy dice get anyone anyone been uh i've been
+[2:19] keeping up with this situation it's hilarious so has anyone has anyone has anyone uh heard about
+[2:19] that heard about him so i only know this because when i did a live stream with mr fuji like a like
+[2:19] a month ago polchan kept talking about hori daisuke and i didn't know who he was but he kept making
+[2:19] jokes of like oh we gotta surpass hori daisuke because we were gonna he was you know he was
+[2:19] streaming at the same time we were like trying to pass him um yeah i don't i can't remember if we
+[2:19] actually did or not but we got kind of close but yeah he's like something he's like some some
+[2:19] youtuber that or i don't know if he's originally a youtuber or what but he's some guy this is what
+[2:19] I know and you can fill in the rest out of it.
+[2:20] He's like some guy who claims that he only needs to sleep like 30 minutes a day.
+[2:20] And so he's like doing a 24-hour live stream to prove that he can like go without sleeping.
+[2:20] But he's basically like following sleep all the time on the live stream and trying to hide it or something.
+[2:20] Is that basically what's going on?
+[2:20] Yeah, he was really sleepy the whole time.
+[2:20] He was making a bunch of excuses.
+[2:20] He actually made up a new word in one of his excuses.
+[2:20] so obviously like there's suimin there's kamming there's tanming which is what he is and then he
+[2:20] made up a new word which is um like honning oh honming which i've never heard before like real
+[2:20] like honmono no suimin oh so he's like i don't have any honmin i just have kamming or something
+[2:20] is that what he's trying to say well i think i mean he was like trying to say like
+[2:20] 30 minutes is my own life
+[2:20] but I don't know
+[2:20] I forget what he was trying to say
+[2:20] but he was trying to say
+[2:20] coming wasn't real sleep
+[2:20] so it didn't get incorporated
+[2:21] into his own life
+[2:21] and there was something like that
+[2:21] he's making up his own sleep science here
+[2:21] so basically this guy
+[2:21] he's like a bodybuilder
+[2:21] it looks like
+[2:21] he goes and does competitions
+[2:21] but basically for a very long long time
+[2:21] he had been appearing on a bunch of people's YouTube channels.
+[2:21] And he actually got...
+[2:21] He was always like...
+[2:21] Not always, but with some people that would kind of more openly disagree with him,
+[2:21] he'd get really, really aggressive.
+[2:21] He would just be really, really aggressive.
+[2:21] Seeing some clips...
+[2:21] There's that one surgeon, that plastic surgeon guy,
+[2:21] that he did a bunch of collabs with.
+[2:21] Takasu Mikio.
+[2:21] Yeah.
+[2:21] And he was really rude in some of those collabs.
+[2:21] And he did, he went to a boxer's house one time for one collab and a ex boxer, uh, he's
+[2:21] like the mixed guy.
+[2:21] And, um, the boxer guy was like, you should do a seven day.
+[2:22] I'm sorry.
+[2:22] Valentine, something Valentine.
+[2:22] Yes, yes, yes.
+[2:22] You should do like a seven day stream to see that you really do it.
+[2:22] And for whatever reason he had been dodging it.
+[2:22] But when Valentine said it, he like couldn't dodge it.
+[2:22] I don't really, I don't really know.
+[2:22] And he actually did it.
+[2:22] and the first day was okay the second day he got a head massage and reportedly fell asleep
+[2:22] and then after that it was all downhill and he was like visibly like just like barely alive like
+[2:22] you could literally see us he was literally i can't do it because i'm not i'm not sleep deprived
+[2:22] so like his eyes were like all red like when you see his all red it looks like he's about to die
+[2:22] and um and there was one time like
+[2:22] like on stream he basically like showed his you know his ichimotsu to the entire stream of like
+[2:23] 10 000 people because he he entered he he went into the uh uh new new zoku shita
+[2:23] he didn't have his um mizugi he wasn't wearing his uh pants and so he basically just having
+[2:23] himself going into like the one side yeah so like for the whole because obviously one of the big
+[2:23] controversial things is that he he enters he goes into the um bath like seven times a day like that's
+[2:23] always part of his schedule it's like seven times literally he'll like every time he goes outside he
+[2:23] goes to the bath so everyone was like this guy's fucking sleeping in the bath so he had to put the
+[2:23] he had to put the camera on in the bath and he accidentally recorded his whole
+[2:23] his whole thing going into the bath because he was so tired he forgot to put the thing on so
+[2:23] i highly recommend is guys if you watch there's a lot of like meme content people have made around
+[2:23] it right yeah i saw some short some like short form videos on youtube were popping up i saw
+[2:24] yeah it's like in japan there's like a there's this word shoto suripa let me say it like that
+[2:24] where it means like somebody that just naturally only needs a few hours of sleep per night they're
+[2:24] just a short sleeper they don't need a lot of hours of sleep and and they just think of it as
+[2:24] it's like a category of person like there's normal people and then they're short sleepers and if
+[2:24] you're lucky and you're a short sleeper you just only need four hours of sleep and you feel as good
+[2:24] as if you if you're a normal person at eight hours of sleep and it's kind of funny because
+[2:24] like you don't overhear anyone in the west talking about short sleepers you know we don't have like a
+[2:24] word for that we don't really talk about that but of course japan is going to be the country where
+[2:24] that like becomes a concept right because they're trying to i mean apparently what i've heard is
+[2:24] like it is there are like one out of a thousand people or something actually does have some
+[2:24] genetic mutation where they only need four hours of sleep but it's like super rare and there's a
+[2:24] lot of people that are just calling themselves a short sleeper but really they're just they're
+[2:24] just sleep deprived they're just a normal dude that's sleep deprived and they've like convinced
+[2:25] themselves that that they're fine basically and so yeah of course that's going to be very popular
+[2:25] there's probably a lot of japanese like self-proclaimed short sleepers that are actually
+[2:25] just sleep deprived i would guess because are there's there's like research of like which
+[2:25] countries are the most sleep deprived right let me see i know i don't know if japan is literally
+[2:25] number one but they're definitely up there i think i think it might oh yeah i don't know i don't know
+[2:25] i mean oh no japan's like the most sleep deprived country according yeah that's what i
+[2:25] remember looking at it and i was like wait i think they are how much how many hours we get
+[2:25] five or six let me actually ask ai because i honestly i trust ai more than a random
+[2:25] google like image on google from facebook uh rankings of the most sleep deprived countries
+[2:25] at a lot of train stations in japan they play like a different ringtone um when the train is
+[2:25] about to like leave and apparently some people have like conditioned themselves to wake up like
+[2:26] one station before the station they're about to get off because they hear like that specific sound
+[2:26] i thought that was pretty interesting i've heard that japanese people yamanote right it has a
+[2:26] different jingle for every station yeah like the jingle is inspired by like the um that particular
+[2:26] like area and there's like a video on youtube where they interviewed the guy who was like
+[2:26] jingles yeah it was really interesting but like i i'd said this to one of my like exchange program
+[2:26] friends i was like oh did you know like the jingle is slightly different he's like
+[2:26] yeah i feel like everyone knows that but then again he's like a massive like trainer taku
+[2:26] yeah i like those videos where people will like recreate all the jingles on like a xylophone
+[2:26] that lc sometimes and they can sound like identical to it but anyway yeah i just looked
+[2:26] it up it's uh japan number one it says average uh measured average nightly sleep
+[2:27] six hours in japan next is singapore or south korea then singapore then philippines then india
+[2:27] america's number nine and uk is 10 most best rested are netherlands new zealand and finland
+[2:27] with 7.5 hours per night wow that's like i get i'm i'm like sleep depriving myself for
+[2:27] japan japanese and i get i go from 10 to 8 so like it's kind of ridiculous or sorry 10 to 6
+[2:27] i should probably get more sleep although a lot of times i just like like most of the time i mean
+[2:27] i kind of am in a bad situation right now because my girlfriend wakes up to go to work but her
+[2:27] getting up like wakes me up and so i should like i would just sleep in and sleep more because there's
+[2:27] a lot of times i'm self-employed i don't like have to wake up at any time but i just like end up
+[2:28] waking up and i can't really go back to sleep and then i'll have like six seven hours sometimes but
+[2:28] i take a lot of naps too although it's probably better to just sleep longer at night and not take
+[2:28] naps rather than to compensate wait matt can i can i ask what exactly like how does it wake you up
+[2:28] her alarm alarm well no it's extra bad because like she struggles to wake up in the morning yeah
+[2:28] so she does that thing where she like snoozes like five times so oh it's like if it was just once
+[2:28] i could probably like ignore it yeah it's like five or six so i don't know if you need it but i
+[2:28] my girlfriend i wake up at six my girlfriend is a very long sleeper and um i just got this band
+[2:28] so it vibrates oh nice you guys want to try that it might be a good idea
+[2:28] but uh i'm just true now i should get that for my girlfriend it'd be a very self-serving presence but
+[2:29] yeah well i was also thinking of i was also thinking of getting earplugs as well which
+[2:29] yeah could could also work yeah but it's kind of funny because like i already sleep with like an
+[2:29] eye mask because i'm like also very sensitive to light and uh so yeah i'm just like cutting out all
+[2:29] my senses i'm just going to be in like my own little universe the eye mask and the earplugs
+[2:29] probably for the best though it is for the best at least for me i have i i'm i'm in that i have uh
+[2:29] i'm in a completely different universe when i'm going to bed and uh yeah i don't know it's it's
+[2:29] not it's not bad it's not bad cool andrew shared some high quality earplugs if aizan said he wanted
+[2:29] to look into naps i think the thing with naps is like not all naps are the same like i think when
+[2:29] you take a power nap i'm pretty sure that's like good for you but if you're going like if it's like
+[2:29] an hour 90 minute nap and you're going through like an entire sleep cycle late in the day i'm
+[2:29] pretty sure that's doesn't like it negatively impacts your sleep
+[2:30] sleep core wait are these earplugs they look like headphones
+[2:30] they're marketed as the world's first sleep earbuds so basically they're flat so you can
+[2:30] lay on your side and they have local audio that like is downloaded to it or you can do bluetooth
+[2:30] and it basically will play rain in your ear like the whole i love them they're great but like the
+[2:30] the alarm's inconsistent like if you roll over too much on this like instead of going off multiple
+[2:30] times it'll go off for like short time and then go back to rain not ideal if you have to catch a
+[2:30] plane but in terms of like blocking out the world they're epic damn and they don't fall out like
+[2:30] they like stick in there really well wow would you ever use them just as headphones as well
+[2:30] no i tried it like because the problem is so like they're like like flat like that
+[2:31] okay like you can sleep on them um you could use them as headphones like they're regular bluetooth
+[2:31] headphones but the problem is like with the airpods the handoff is so good and i've gotten so used to
+[2:31] it working well so like i mean i'm sure they're perfectly fine but i use them just for sleep and
+[2:31] i think that's the ideal and then like i guess next month the a or maybe what is this a20 and
+[2:31] the 30 the a40 is coming out which i think will address some of the problems that people are
+[2:31] having like the alarms and more side sleeper and stuff so late a month but yeah like i'm a big fan
+[2:31] damn i that's like perfect for sleep immersion too if you have a partner uh i don't know if you
+[2:31] can like the bluetooth works but like at a certain point like that they like try and optimize the
+[2:31] battery life so like they've got anc and like the default is where like it'll start with anc
+[2:32] and then as soon as it's detected
+[2:32] you've dropped off, it shuts off the ANC
+[2:32] like 15 minutes later to conserve the battery
+[2:32] so you can go through like 8 or 9 hours
+[2:32] Well, that's probably
+[2:32] still again ideal because you can immerse
+[2:32] up until the moment you sleep but then not have it
+[2:32] wake you up
+[2:32] That's probably the best
+[2:32] That's cool, I'm definitely going to look into that
+[2:32] Yeah, check it out
+[2:32] That's a really nice idea
+[2:32] Yeah, I'm saying this here
+[2:32] to remind myself later that I want to make a new
+[2:32] section on the website just for links.
+[2:32] I'm just going to have the AI go through the whole chat
+[2:32] and take all the links and
+[2:32] organize them so that when people watch the recording
+[2:32] they can find all these two.
+[2:32] We just shared a lot of good links
+[2:32] in the chat.
+[2:32] Sweet. Well,
+[2:32] you want to go over the rest of the leaderboard
+[2:32] real quick, Addy, and then get out of here?
+[2:32] Yeah, sure.
+[2:32] After a break for
+[2:32] nine months, I restarted the flashcards.
+[2:33] Congrats.
+[2:33] Congrats for 30 minutes a day.
+[2:33] Okay.
+[2:33] Finally, Stephen, this past few weeks,
+[2:33] been a super 14-hour days.
+[2:33] Yo, damn.
+[2:33] Jesus.
+[2:33] Okay.
+[2:33] Damn.
+[2:33] Still getting in 23 hours is ridiculous
+[2:33] at the 14-hour days.
+[2:33] Yeah, very impressive.
+[2:33] That is insane.
+[2:33] My gosh.
+[2:33] 20 hours, still proud.
+[2:33] I had four tests.
+[2:33] Lucas, well, it's good to see.
+[2:33] I don't know if you're in the actual,
+[2:33] zoomed but it's nice to see you back in the leaderboard
+[2:33] if you hear this
+[2:33] Brent
+[2:33] I think he was here before but I think he might have already
+[2:33] headed out
+[2:33] who knows Dennis I don't know who Dennis is
+[2:33] or Denise
+[2:33] there's gotta be Denise
+[2:33] but I don't know
+[2:33] yeah my
+[2:33] I don't know
+[2:33] never know
+[2:33] goal achievers
+[2:34] nice
+[2:34] partial? Doesn't that look like full?
+[2:34] Yeah, I don't, okay,
+[2:34] I still don't know what the actual versus
+[2:34] capped is. I'm still completely lost.
+[2:34] Faison, do you know, are you putting in
+[2:34] something, like, in particular that gets it
+[2:34] like that? I don't understand what this is.
+[2:34] I'm not doing anything in particular.
+[2:34] I think it just caps it
+[2:34] if you don't meet your individual goals for each section.
+[2:34] Oh.
+[2:34] Interesting.
+[2:34] Maybe it has to do something if, like, you met
+[2:34] your total amount of time but just there was one section that you didn't get enough time but you
+[2:34] compensated for it with another time maybe that's when you get a pho
+[2:34] yeah oh phonetic oh oh oh it's for phonetic training okay so you hit your goal for phonetic
+[2:34] training but maybe not for some of the other categories for active okay but then this makes
+[2:34] it looks like you just ate some spicy pho that's like what i see when i see now i'm confused because
+[2:35] harman absolutely smashed his goal absolutely smashed it but only got but only got 72 percent
+[2:35] i have no clue what's going on well we we've made more progress at decoding this from last time so
+[2:35] can keep going a little bit at a time yeah
+[2:35] okay well i have to go to the bathroom very badly right now
+[2:35] so i think we should call it a day but uh yeah i still feel every time i feel bad we talk about
+[2:35] ai too much and not language i i should have disciplined talk about language learning first
+[2:35] and then talk about ai at the end but i feel like we we kind of we definitely goofed off near near
+[2:35] the end on this one so it wasn't wasn't it wasn't too bad it wasn't all that's the best part that's
+[2:35] the priority is goofing off number one language learning number two and then ai if we have time
+[2:35] and that should be.
+[2:35] Well, the leaderboard is always like,
+[2:35] I feel like it's always kind of just
+[2:35] a little bit of a goof-off sesh.
+[2:35] But, like...
+[2:36] I mean, I literally think...
+[2:36] I mean, the most important part
+[2:36] is just having community and having fun.
+[2:36] And because of that,
+[2:36] I think goofing off is the most important.
+[2:36] I think it's the most enjoyable.
+[2:36] Addy, are we doing a community meet this week?
+[2:36] We're still out.
+[2:36] Hey, I don't have four to...
+[2:36] We can do any.
+[2:36] I'm down for a community week.
+[2:36] I'll have to contact Hideo
+[2:36] but I can do that for you
+[2:36] so yeah if you want to hop on
+[2:36] I'm sure he'd be happy to meet you
+[2:36] talk with you
+[2:36] so yeah
+[2:36] you have to redeem yourself
+[2:36] yeah I do have to
+[2:36] I do have to
+[2:36] you missed this one
+[2:36] it's your reputation
+[2:36] is going to be
+[2:36] going to be on the decline
+[2:36] what was it
+[2:36] last week
+[2:36] you were talking about
+[2:36] that's what you said
+[2:36] yeah yeah
+[2:36] exactly
+[2:36] yeah
+[2:36] both of us
+[2:36] our stocks
+[2:36] are trending downwards right now
+[2:36] now's the time to buy okay yeah we gotta gotta get him back up gotta get him back up
+[2:36] the stock of our of our reputation in the community yeah metaphorically yeah
+[2:37] yeah okay sweet well okay i'm gonna i'm gonna immerse this week in chinese
+[2:37] at least start doing reps especially but i'm gonna i'm gonna have some immersion to brag about i
+[2:37] swear you pulled me to it okay later

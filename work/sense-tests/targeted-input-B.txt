@@ -1,0 +1,427 @@
+id: b06:324
+sentence: **Luego** brincas para México.
+special meanings of luego: S46 = immediately
+
+id: b06:340
+sentence: Y **este** periplo que describe es su ruta de trabajo.
+special meanings of este: S51 = um
+
+id: b06:354
+sentence: Ya **luego** empieza la otra parte del juego,
+special meanings of luego: S46 = immediately
+
+id: b06:376
+sentence: pacientemente hasta que **llegue** el momento.
+special meanings of llegar: S201 = hit on
+
+id: b06:402
+sentence: **pero** no tanto del guía al que se le conoce como coyote,
+special meanings of pero: S271 = objection
+
+id: b06:434
+sentence: Hombres como Carlos, que en **este** caso trabaja la ruta
+special meanings of este: S51 = um
+
+id: b06:444
+sentence: Para **este** episodio usamos
+special meanings of este: S51 = um
+
+id: b06:451
+sentence: un estilo narrativo un **poco** distinto.
+special meanings of poco: S53 = really
+
+id: b06:453
+sentence: **Van** a escuchar una sola voz, la del mismo coyote.
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b06:464
+sentence: Este **es** su testimonio.
+special meanings of este: S51 = um
+
+id: b06:483
+sentence: En este **negocio** inicié
+special meanings of este: S51 = um
+
+id: b06:492
+sentence: Yo fui **inmigrante,**
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b07:501
+sentence: Cuando **tomo** la decisión de irme de ilegal,
+special meanings of tomar: S37 = drink alcohol
+
+id: b07:505
+sentence: Cuando tomo la decisión de **irme** de ilegal,
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b07:513
+sentence: Yo me **voy** de una forma inocente con unos amigos,
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b07:516
+sentence: Yo me voy de una **forma** inocente con unos amigos,
+special meanings of forma: S262 = form (document)
+
+id: b07:546
+sentence: **Llego** a los Estados Unidos
+special meanings of llegar: S201 = hit on
+
+id: b07:565
+sentence: trabajando honestamente un tiempo y **luego,**
+special meanings of luego: S46 = immediately
+
+id: b07:566
+sentence: **pues** como nosotros decimos, de coyote.
+special meanings of pues: S228 = well
+
+id: b07:579
+sentence: uno **va** por un sueldo de cuatrocientos, quinientos, seiscientos dólares
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b07:598
+sentence: ya **jalando** indocumentados, ya migrantes, ya eran diez mil dólares.
+special meanings of jalar: S25 = work; S26 = go along
+
+id: b07:618
+sentence: Tú **miras** que es un dinero rápido,
+special meanings of mirar: S224 = listen
+
+id: b07:624
+sentence: **pero** es un dinero bien arriesgado.
+special meanings of pero: S271 = objection
+
+id: b07:643
+sentence: a través de unos amigos que ellos ya **hacían** esto.
+special meanings of hacer: S258 = pretend
+
+id: b07:650
+sentence: Me dicen que si quiero **ir** a traer gente
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b07:661
+sentence: Inocentemente **tomo** aquella camioneta
+special meanings of tomar: S37 = drink alcohol
+
+id: b07:665
+sentence: y **llego** a la orilla del río Bravo a traer gente
+special meanings of llegar: S201 = hit on
+
+id: b07:671
+sentence: y llego a la orilla del río **Bravo** a traer gente
+special meanings of Bravo: S180 = angry
+
+id: b07:689
+sentence: Así fue como me **fui** involucrando poco a poco en esto.
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b07:691
+sentence: Así fue como me fui involucrando **poco** a poco en esto.
+special meanings of poco: S53 = really
+
+id: b07:693
+sentence: Así fue como me fui involucrando poco a **poco** en esto.
+special meanings of poco: S53 = really
+
+id: b07:701
+sentence: Lo único que ahora lo **hago** de Centroamérica a Houston,
+special meanings of hacer: S258 = pretend
+
+id: b07:706
+sentence: **pero** el comienzo mío así fue.
+special meanings of pero: S271 = objection
+
+id: b07:712
+sentence: **Pues** es arriesgado, es una moneda en el aire
+special meanings of pues: S228 = well
+
+id: b07:726
+sentence: que uno no sabe qué **va** a pasar.
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b07:728
+sentence: que uno no sabe qué va a **pasar.**
+special meanings of pasar: S38 = go too far
+
+id: b08:729
+sentence: **Pasan** momentos bonitos y momentos feos,
+special meanings of pasar: S38 = go too far
+
+id: b08:740
+sentence: momentos en que te, te **para** un sheriff.
+special meanings of parar: S41 = stand up
+
+id: b08:745
+sentence: Tienes que **chocar** esa camioneta y salir corriendo,
+special meanings of chocar: S19 = annoy
+
+id: b08:749
+sentence: Tienes que chocar esa camioneta y **salir** corriendo,
+special meanings of salir: S17 = ok deal
+
+id: b08:762
+sentence: Nos **paran** y te quitan la gente.
+special meanings of parar: S41 = stand up
+
+id: b08:774
+sentence: y **pues** hay que volverla a llevar.
+special meanings of pues: S228 = well
+
+id: b08:783
+sentence: O mucha gente, **pues** no llega.
+special meanings of pues: S228 = well
+
+id: b08:785
+sentence: O mucha gente, pues no **llega.**
+special meanings of llegar: S201 = hit on
+
+id: b08:795
+sentence: **pero** la realidad de las cosas
+special meanings of pero: S271 = objection
+
+id: b08:817
+sentence: hasta **llegar** a un cártel que quiere también su parte.
+special meanings of llegar: S201 = hit on
+
+id: b08:826
+sentence: **Este** es un negocio lucrativo.
+special meanings of este: S51 = um
+
+id: b08:838
+sentence: **pero** del cien por ciento de lo que tú cobras como coyote,
+special meanings of pero: S271 = objection
+
+id: b08:852
+sentence: solo te **queda** el veinticinco por ciento.
+special meanings of quedar: S199 = agree; S200 = fit
+
+id: b08:866
+sentence: Si tú cobras siete mil dólares, lo que te **van** a quedar,
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b08:868
+sentence: Si tú cobras siete mil dólares, lo que te van a **quedar,**
+special meanings of quedar: S199 = agree; S200 = fit
+
+id: b08:873
+sentence: En **este** trabajo, tú mismo te forjas tu currículo,
+special meanings of este: S51 = um
+
+id: b08:893
+sentence: Si eres un mal coyote, llevas **aguantando** hambre a la gente,
+special meanings of aguantar: S198 = wait
+
+id: b08:898
+sentence: **aguantando** sueño, guindado en un tren, caminando días y noches.
+special meanings of aguantar: S198 = wait
+
+id: b08:910
+sentence: Cuestión que **pasan** coyotes.
+special meanings of pasar: S38 = go too far
+
+id: b08:914
+sentence: Muchos coyotes **pasan** eso.
+special meanings of pasar: S38 = go too far
+
+id: b08:918
+sentence: Menos te **van** a ir recomendando,
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b08:920
+sentence: Menos te van a **ir** recomendando,
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b08:933
+sentence: **pero** tú les aseguras seguridad a ellos y un bienestar.
+special meanings of pero: S271 = objection
+
+id: b08:944
+sentence: Te **queda** dinero.
+special meanings of quedar: S199 = agree; S200 = fit
+
+id: b08:948
+sentence: Siento que **vale** la pena el riesgo.
+special meanings of valer: S225 = ok; S226 = not care
+
+id: b08:950
+sentence: Siento que vale la **pena** el riesgo.
+special meanings of pena: S184 = embarrassment
+
+id: b09:983
+sentence: **pero** pues gracias a Dios nunca se me ha muerto gente.
+special meanings of pero: S271 = objection
+
+id: b09:984
+sentence: pero **pues** gracias a Dios nunca se me ha muerto gente.
+special meanings of pues: S228 = well
+
+id: b09:1002
+sentence: Todavía no, y espero que, que no me **vaya** a pasar eso,
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b09:1004
+sentence: Todavía no, y espero que, que no me vaya a **pasar** eso,
+special meanings of pasar: S38 = go too far
+
+id: b09:1008
+sentence: porque ha **pasado** en muchos casos, ¿verdad?
+special meanings of pasar: S38 = go too far
+
+id: b09:1014
+sentence: Por **manos** de personas sin escrúpulos, que son coyotes,
+special meanings of mano: S263 = bro
+
+id: b09:1023
+sentence: que **llegan** a Tapachula, contratan un tráiler,
+special meanings of llegar: S201 = hit on
+
+id: b09:1045
+sentence: Y a **parar** a la frontera.
+special meanings of parar: S41 = stand up
+
+id: b09:1053
+sentence: Ellos no saben qué **va** pasando dentro de ese tráiler,
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b09:1054
+sentence: Ellos no saben qué va **pasando** dentro de ese tráiler,
+special meanings of pasar: S38 = go too far
+
+id: b09:1059
+sentence: **pero** siempre míralo del lado m-humano, pues.
+special meanings of pero: S271 = objection
+
+id: b09:1061
+sentence: pero siempre **míralo** del lado m-humano, pues.
+special meanings of mirar: S224 = listen
+
+id: b09:1063
+sentence: pero siempre míralo del **lado** m-humano, pues.
+special meanings of lado: S120 = the us
+
+id: b09:1065
+sentence: pero siempre míralo del lado m-humano, **pues.**
+special meanings of pues: S228 = well
+
+id: b09:1067
+sentence: Trata **bien** tu gente, que no te vaya a pasar algo así.
+special meanings of bien: S232 = very
+
+id: b09:1073
+sentence: Trata bien tu gente, que no te **vaya** a pasar algo así.
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b09:1075
+sentence: Trata bien tu gente, que no te vaya a **pasar** algo así.
+special meanings of pasar: S38 = go too far
+
+id: b09:1082
+sentence: Tienes que tratar de **hacerlo** con, con más corazón.
+special meanings of hacer: S258 = pretend
+
+id: b09:1093
+sentence: No es lo mismo decirle que **va** a salir
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b09:1095
+sentence: No es lo mismo decirle que va a **salir**
+special meanings of salir: S17 = ok deal
+
+id: b09:1127
+sentence: **Este** negocio es una mina en plena explotación.
+special meanings of este: S51 = um
+
+id: b09:1131
+sentence: Este negocio es una **mina** en plena explotación.
+special meanings of mina: S173 = girl
+
+id: b09:1165
+sentence: Más le toca **ir** guindado en la bestia
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b09:1170
+sentence: **aguantando** frío, sol, hambre, sueño.
+special meanings of aguantar: S198 = wait
+
+id: b09:1185
+sentence: Corres el riesgo que te cortes un pie, que te **caigas** del tren,
+special meanings of caer: S20 = like someone
+
+id: b09:1204
+sentence: porque ya es el último **medio** que hay.
+special meanings of medio: S231 = kind of
+
+id: b10:1228
+sentence: te **quedas** con el sentimiento de que hiciste buenos amigos,
+special meanings of quedar: S199 = agree; S200 = fit
+
+id: b10:1234
+sentence: te quedas con el sentimiento de que **hiciste** buenos amigos,
+special meanings of hacer: S258 = pretend
+
+id: b10:1235
+sentence: te quedas con el sentimiento de que hiciste **buenos** amigos,
+special meanings of bueno: S49 = hello phone; S50 = well
+
+id: b10:1238
+sentence: porque **vas** en el camino
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b10:1246
+sentence: y les empiezas a **tomar** afecto a aquellas personas.
+special meanings of tomar: S37 = drink alcohol
+
+id: b10:1251
+sentence: **Van** buscando el sueño americano, van confiando en ti,
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b10:1256
+sentence: Van buscando el sueño americano, **van** confiando en ti,
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b10:1260
+sentence: **vas** ganando dinero y se siente bien.
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b10:1266
+sentence: vas ganando dinero y se siente **bien.**
+special meanings of bien: S232 = very
+
+id: b10:1300
+sentence: los cruzabas el río **Bravo** y que los agarrara Migración.
+special meanings of bravo: S180 = angry
+
+id: b10:1333
+sentence: Es menos dinero, **pero** es un dinero seguro,
+special meanings of pero: S271 = objection
+
+id: b10:1337
+sentence: Es menos dinero, pero es un dinero **seguro,**
+special meanings of seguro: S254 = public clinic
+
+id: b10:1340
+sentence: porque el **padre** quiere que se lo entregues a Migración el niño.
+special meanings of padre: S2 = cool
+
+id: b10:1353
+sentence: O sea que **vas** a lo seguro.
+special meanings of ir: S195 = ok deal; S261 = okay (agreement)
+
+id: b10:1356
+sentence: O sea que vas a lo **seguro.**
+special meanings of seguro: S254 = public clinic
+
+id: b10:1360
+sentence: Ahora pregúntame qué **hacen** los gobiernos
+special meanings of hacer: S258 = pretend
+
+id: b10:1407
+sentence: Es mal visto ante los ojos del hombre, **pero** no ante los ojos de Dios.
+special meanings of pero: S271 = objection
+
+id: b10:1443
+sentence: si lo quiero ver con morbo y si lo quiere ver del **lado** humanitario.
+special meanings of lado: S120 = the us
+
+id: b10:1468
+sentence: cuando están uno o dos **padres** de familia
+special meanings of padre: S2 = cool

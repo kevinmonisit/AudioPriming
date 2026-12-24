@@ -351,3 +351,7 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 ### D52 — One place to start: CLAUDE.md, and a tidier repo (Dec 24) · **current**
 - **Decided:** any agent without context starts at `CLAUDE.md`. The code goes to `main`.
 - **Changes:** each episode has its own folder in `mining/episodes/`, the tools work for any episode, and retired things are in `mining/history/`. The website's data came out identical after the move.
+
+### D53 — Everything on main (Dec 24) · **current**
+- **Decided:** the transcripts, primes and test data from `gold-data` move to `main`, and that branch is deleted. Work happens on `main`; branch only when it's needed.
+- **Changes:** `work/` stays git-ignored, so audio can't get in by accident. New transcripts are added by name.

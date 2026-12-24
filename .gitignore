@@ -17,7 +17,8 @@ ledger.json
 # Cloudflare tool cache (account ID and name)
 .wrangler/
 
-# Per-episode working folders (downloaded audio, transcripts, primes)
+# Per-episode working folders. Ignored so that audio and private lists never get in by accident.
+# Transcripts and primes ARE kept here: add them by name with  git add -f work/<slug>/scribe.json ...
 work/
 
 # Free local English voice (priming/tools/setup_kokoro.sh)

@@ -1,0 +1,105 @@
+{
+ "level": "intermediate",
+ "chunks": [
+  {
+   "i0": 0,
+   "i1": 3,
+   "mode": "P",
+   "text": "El cinco, güey. [risa]",
+   "syllables": 4,
+   "speaker": "speaker_0",
+   "prime": "The five, dude."
+  },
+  {
+   "i0": 4,
+   "i1": 4,
+   "mode": "N",
+   "text": "Ajá.",
+   "syllables": 2,
+   "speaker": "speaker_1",
+   "prime": null
+  },
+  {
+   "i0": 5,
+   "i1": 14,
+   "mode": "P",
+   "text": "Pero ves que tienes, tienes como que darle un documento",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": "But you see, you have to, like, give them a document"
+  },
+  {
+   "i0": 15,
+   "i1": 22,
+   "mode": "P",
+   "text": "y Script te da el documento a cambio.",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": "and they give you the document in return."
+  },
+  {
+   "i0": 23,
+   "i1": 29,
+   "mode": "N",
+   "text": "Ajá. Sí, sí, sí, va, no sé.",
+   "syllables": 8,
+   "speaker": "speaker_0",
+   "prime": null
+  },
+  {
+   "i0": 30,
+   "i1": 34,
+   "mode": "P",
+   "text": "Bueno, yo lo encontré ahí,",
+   "syllables": 9,
+   "speaker": "speaker_1",
+   "prime": "Well, I found it there,"
+  },
+  {
+   "i0": 35,
+   "i1": 46,
+   "mode": "P",
+   "text": "no lo encontré en la página oficial de bla, bla, bla, bla.",
+   "syllables": 18,
+   "speaker": "speaker_1",
+   "prime": "I didn't find it on the official site of blah, blah, blah, blah."
+  },
+  {
+   "i0": 47,
+   "i1": 50,
+   "mode": "P",
+   "text": "Pero dices: \"Bueno, va\".",
+   "syllables": 7,
+   "speaker": "speaker_1",
+   "prime": "But you're like, \"Okay, fine.\""
+  },
+  {
+   "i0": 51,
+   "i1": 57,
+   "mode": "P",
+   "text": "Total, le, le pagamos a una morra",
+   "syllables": 12,
+   "speaker": "speaker_1",
+   "prime": "So anyway, we paid this chick"
+  },
+  {
+   "i0": 58,
+   "i1": 62,
+   "mode": "P",
+   "text": "para traducir oficialmente el documento.",
+   "syllables": 15,
+   "speaker": "speaker_1",
+   "prime": "to officially translate the document."
+  },
+  {
+   "i0": 63,
+   "i1": 66,
+   "mode": "P",
+   "text": "Lo selló, lo firmó",
+   "syllables": 6,
+   "speaker": "speaker_1",
+   "prime": "She stamped it, she signed it"
+  }
+ ],
+ "output": "episode"
+}

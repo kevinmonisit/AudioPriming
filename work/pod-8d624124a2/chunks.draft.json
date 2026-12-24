@@ -1,0 +1,5882 @@
+{
+ "level": "intermediate",
+ "chunks": [
+  {
+   "i0": 174,
+   "i1": 180,
+   "mode": "P",
+   "text": "Esto es Radio Ambulante, soy Daniel Alarcón.",
+   "syllables": 15,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 181,
+   "i1": 189,
+   "mode": "P",
+   "text": "Hace unos meses, al inicio de la temporada quince,",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 190,
+   "i1": 195,
+   "mode": "P",
+   "text": "publicamos un episodio llamado «Antología Argentina».",
+   "syllables": 21,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 196,
+   "i1": 206,
+   "mode": "P",
+   "text": "Tres historias tempranas de Radio Ambulante que ocurren en ese país.",
+   "syllables": 23,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 207,
+   "i1": 214,
+   "mode": "P",
+   "text": "Estas semanas, mientras trabajamos en nuestra próxima temporada,",
+   "syllables": 21,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 215,
+   "i1": 218,
+   "mode": "P",
+   "text": "queremos retomar ese concepto.",
+   "syllables": 11,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 219,
+   "i1": 229,
+   "mode": "P",
+   "text": "Es una oportunidad para mirar atrás y ver cómo hemos cambiado,",
+   "syllables": 23,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 230,
+   "i1": 241,
+   "mode": "P",
+   "text": "y nos pareció un buen momento para recordar con ustedes aquellos tiempos.",
+   "syllables": 24,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 242,
+   "i1": 251,
+   "mode": "P",
+   "text": "Y en caso de que no hayan escuchado estas historias,",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 252,
+   "i1": 257,
+   "mode": "P",
+   "text": "ahora tengan la oportunidad de hacerlo.",
+   "syllables": 15,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 258,
+   "i1": 266,
+   "mode": "P",
+   "text": "Sin duda hemos crecido, nos hemos vuelto más ambiciosos,",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 267,
+   "i1": 276,
+   "mode": "P",
+   "text": "pero el ADN de Radio Ambulante está en las historias",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 277,
+   "i1": 287,
+   "mode": "P",
+   "text": "que les traemos hoy y que esta vez vienen desde Centroamérica.",
+   "syllables": 21,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 288,
+   "i1": 293,
+   "mode": "P",
+   "text": "La primera historia es del 2015,",
+   "syllables": 17,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 294,
+   "i1": 299,
+   "mode": "P",
+   "text": "la publicamos en nuestra cuarta temporada",
+   "syllables": 14,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 300,
+   "i1": 308,
+   "mode": "P",
+   "text": "y es sobre un hombre al que llamaremos Carlos.",
+   "syllables": 15,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 309,
+   "i1": 315,
+   "mode": "P",
+   "text": "De Corinto para la capital de Guatemala.",
+   "syllables": 15,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 316,
+   "i1": 320,
+   "mode": "P",
+   "text": "De Guatemala para Tecún Umán.",
+   "syllables": 11,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 321,
+   "i1": 327,
+   "mode": "P",
+   "text": "Tecún Umán descansas. Luego brincas para México.",
+   "syllables": 16,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 328,
+   "i1": 333,
+   "mode": "P",
+   "text": "Ahí es donde empieza el juego.",
+   "syllables": 11,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 334,
+   "i1": 338,
+   "mode": "P",
+   "text": "Chiapas. De Chiapas para Veracruz.",
+   "syllables": 10,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 339,
+   "i1": 348,
+   "mode": "N",
+   "text": "Y este periplo que describe es su ruta de trabajo.",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 349,
+   "i1": 352,
+   "mode": "P",
+   "text": "Y Monterrey, la frontera.",
+   "syllables": 8,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 353,
+   "i1": 360,
+   "mode": "P",
+   "text": "Ya luego empieza la otra parte del juego,",
+   "syllables": 14,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 361,
+   "i1": 366,
+   "mode": "P",
+   "text": "lo que es la frontera americana.",
+   "syllables": 12,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 367,
+   "i1": 372,
+   "mode": "P",
+   "text": "Esperar tu viaje y tu turno",
+   "syllables": 10,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 373,
+   "i1": 378,
+   "mode": "P",
+   "text": "pacientemente hasta que llegue el momento.",
+   "syllables": 14,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 379,
+   "i1": 388,
+   "mode": "P",
+   "text": "Para nosotros en Radio Ambulante, el tema migratorio es central,",
+   "syllables": 22,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 389,
+   "i1": 396,
+   "mode": "P",
+   "text": "especialmente la migración latinoamericana a los Estados Unidos.",
+   "syllables": 25,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 397,
+   "i1": 401,
+   "mode": "P",
+   "text": "Y solemos hablar del migrante,",
+   "syllables": 10,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 402,
+   "i1": 413,
+   "mode": "P",
+   "text": "pero no tanto del guía al que se le conoce como coyote,",
+   "syllables": 20,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 414,
+   "i1": 422,
+   "mode": "P",
+   "text": "el que vive de cruzar inmigrantes por las fronteras",
+   "syllables": 16,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 423,
+   "i1": 431,
+   "mode": "P",
+   "text": "en su ruta al país norteamericano. Hombres como Carlos,",
+   "syllables": 20,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 432,
+   "i1": 442,
+   "mode": "P",
+   "text": "que en este caso trabaja la ruta desde Honduras hasta Arizona.",
+   "syllables": 23,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 443,
+   "i1": 452,
+   "mode": "P",
+   "text": "Para este episodio usamos un estilo narrativo un poco distinto.",
+   "syllables": 25,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 453,
+   "i1": 462,
+   "mode": "P",
+   "text": "Van a escuchar una sola voz, la del mismo coyote.",
+   "syllables": 17,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 463,
+   "i1": 466,
+   "mode": "P",
+   "text": "Este es su testimonio.",
+   "syllables": 8,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 467,
+   "i1": 475,
+   "mode": "P",
+   "text": "En Honduras, Carlos habló con las periodistas Illoani Pérez",
+   "syllables": 20,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 476,
+   "i1": 480,
+   "mode": "P",
+   "text": "y Jennifer Ávila. Aquí Carlos.",
+   "syllables": 11,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 481,
+   "i1": 489,
+   "mode": "P",
+   "text": "En este negocio inicié sí, aproximadamente unos quince años.",
+   "syllables": 23,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 490,
+   "i1": 499,
+   "mode": "P",
+   "text": "Yo fui inmigrante, yo viajé para Estados Unidos de indocumentado.",
+   "syllables": 24,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 500,
+   "i1": 507,
+   "mode": "P",
+   "text": "Cuando tomo la decisión de irme de ilegal,",
+   "syllables": 15,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 508,
+   "i1": 510,
+   "mode": "P",
+   "text": "yo estaba estudiando.",
+   "syllables": 8,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 511,
+   "i1": 520,
+   "mode": "P",
+   "text": "Yo me voy de una forma inocente con unos amigos,",
+   "syllables": 18,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 521,
+   "i1": 524,
+   "mode": "P",
+   "text": "buscando el sueño americano.",
+   "syllables": 11,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 525,
+   "i1": 535,
+   "mode": "P",
+   "text": "Me impulsa la crimi-- el alto grado de criminalidad que hay",
+   "syllables": 20,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 536,
+   "i1": 545,
+   "mode": "P",
+   "text": "en mi país, obviamente, que esto ha existido de tiempos.",
+   "syllables": 19,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 546,
+   "i1": 550,
+   "mode": "P",
+   "text": "Llego a los Estados Unidos",
+   "syllables": 10,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 551,
+   "i1": 559,
+   "mode": "P",
+   "text": "y radico más de diez años en Estados Unidos,",
+   "syllables": 16,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 560,
+   "i1": 565,
+   "mode": "P",
+   "text": "trabajando honestamente un tiempo y luego,",
+   "syllables": 15,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 566,
+   "i1": 571,
+   "mode": "P",
+   "text": "pues como nosotros decimos, de coyote.",
+   "syllables": 13,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 572,
+   "i1": 577,
+   "mode": "P",
+   "text": "Trabajando en Estados Unidos como migrante,",
+   "syllables": 16,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 578,
+   "i1": 587,
+   "mode": "P",
+   "text": "uno va por un sueldo de cuatrocientos, quinientos, seiscientos dólares",
+   "syllables": 21,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 588,
+   "i1": 596,
+   "mode": "P",
+   "text": "cuando mucho, bien trabajados, bien sudados en la construcción,",
+   "syllables": 18,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 597,
+   "i1": 606,
+   "mode": "P",
+   "text": "ya jalando indocumentados, ya migrantes, ya eran diez mil dólares.",
+   "syllables": 22,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 607,
+   "i1": 616,
+   "mode": "P",
+   "text": "O sea que automáticamente hay un cambio en tu vida.",
+   "syllables": 19,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 617,
+   "i1": 623,
+   "mode": "P",
+   "text": "Tú miras que es un dinero rápido,",
+   "syllables": 12,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 624,
+   "i1": 629,
+   "mode": "P",
+   "text": "pero es un dinero bien arriesgado.",
+   "syllables": 12,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 630,
+   "i1": 636,
+   "mode": "P",
+   "text": "Se me presenta la oportunidad a través",
+   "syllables": 14,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 637,
+   "i1": 644,
+   "mode": "P",
+   "text": "de unos amigos que ellos ya hacían esto.",
+   "syllables": 15,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 645,
+   "i1": 659,
+   "mode": "P",
+   "text": "Me dicen que si quiero ir a traer gente a la frontera en una camioneta.",
+   "syllables": 25,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 660,
+   "i1": 663,
+   "mode": "P",
+   "text": "Inocentemente tomo aquella camioneta",
+   "syllables": 15,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 664,
+   "i1": 676,
+   "mode": "P",
+   "text": "y llego a la orilla del río Bravo a traer gente de Houston",
+   "syllables": 21,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 677,
+   "i1": 684,
+   "mode": "P",
+   "text": "a Laredo, Texas, de Laredo, Texas a Houston.",
+   "syllables": 15,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 685,
+   "i1": 695,
+   "mode": "P",
+   "text": "Así fue como me fui involucrando poco a poco en esto.",
+   "syllables": 20,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 696,
+   "i1": 705,
+   "mode": "P",
+   "text": "Lo único que ahora lo hago de Centroamérica a Houston,",
+   "syllables": 21,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 706,
+   "i1": 711,
+   "mode": "P",
+   "text": "pero el comienzo mío así fue.",
+   "syllables": 11,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 712,
+   "i1": 720,
+   "mode": "P",
+   "text": "Pues es arriesgado, es una moneda en el aire",
+   "syllables": 16,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 721,
+   "i1": 728,
+   "mode": "P",
+   "text": "que uno no sabe qué va a pasar.",
+   "syllables": 11,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 729,
+   "i1": 734,
+   "mode": "P",
+   "text": "Pasan momentos bonitos y momentos feos,",
+   "syllables": 14,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 735,
+   "i1": 742,
+   "mode": "P",
+   "text": "momentos en que te, te para un sheriff.",
+   "syllables": 12,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 743,
+   "i1": 750,
+   "mode": "P",
+   "text": "Tienes que chocar esa camioneta y salir corriendo,",
+   "syllables": 17,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 751,
+   "i1": 760,
+   "mode": "P",
+   "text": "porque ellos no quieren a los indocumentados, quieren al chofer.",
+   "syllables": 20,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 761,
+   "i1": 770,
+   "mode": "P",
+   "text": "Nos paran y te quitan la gente. Gente que viene",
+   "syllables": 15,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 771,
+   "i1": 779,
+   "mode": "P",
+   "text": "deportada nuevamente y pues hay que volverla a llevar.",
+   "syllables": 18,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 780,
+   "i1": 785,
+   "mode": "P",
+   "text": "O mucha gente, pues no llega.",
+   "syllables": 9,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 786,
+   "i1": 794,
+   "mode": "P",
+   "text": "Las mismas autoridades dizque te siguen porque eres coyote,",
+   "syllables": 20,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 795,
+   "i1": 809,
+   "mode": "P",
+   "text": "pero la realidad de las cosas es que ellos reciben una parte del pastel también.",
+   "syllables": 27,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 810,
+   "i1": 820,
+   "mode": "P",
+   "text": "Tienes que sobornar policías, federales, migración, hasta llegar a un cártel",
+   "syllables": 25,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 821,
+   "i1": 830,
+   "mode": "P",
+   "text": "que quiere también su parte. Este es un negocio lucrativo.",
+   "syllables": 19,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 831,
+   "i1": 837,
+   "mode": "P",
+   "text": "De ambas partes se ha vuelto lucrativo,",
+   "syllables": 13,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 838,
+   "i1": 849,
+   "mode": "P",
+   "text": "pero del cien por ciento de lo que tú cobras como coyote,",
+   "syllables": 18,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 850,
+   "i1": 856,
+   "mode": "P",
+   "text": "solo te queda el veinticinco por ciento.",
+   "syllables": 13,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 857,
+   "i1": 868,
+   "mode": "P",
+   "text": "Si tú cobras siete mil dólares, lo que te van a quedar,",
+   "syllables": 17,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 869,
+   "i1": 871,
+   "mode": "P",
+   "text": "mil ochocientos dólares.",
+   "syllables": 8,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 872,
+   "i1": 880,
+   "mode": "P",
+   "text": "En este trabajo, tú mismo te forjas tu currículo,",
+   "syllables": 17,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 881,
+   "i1": 886,
+   "mode": "P",
+   "text": "tú mismo te forjas tu destino.",
+   "syllables": 10,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 887,
+   "i1": 897,
+   "mode": "P",
+   "text": "Si eres un mal coyote, llevas aguantando hambre a la gente,",
+   "syllables": 20,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 898,
+   "i1": 907,
+   "mode": "P",
+   "text": "aguantando sueño, guindado en un tren, caminando días y noches.",
+   "syllables": 21,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 908,
+   "i1": 915,
+   "mode": "P",
+   "text": "Cuestión que pasan coyotes. Muchos coyotes pasan eso.",
+   "syllables": 17,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 916,
+   "i1": 921,
+   "mode": "P",
+   "text": "Menos te van a ir recomendando,",
+   "syllables": 11,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 922,
+   "i1": 932,
+   "mode": "P",
+   "text": "porque ellos están expuestos a pagar la cantidad que uno dice,",
+   "syllables": 21,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 933,
+   "i1": 942,
+   "mode": "P",
+   "text": "pero tú les aseguras seguridad a ellos y un bienestar.",
+   "syllables": 20,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 943,
+   "i1": 952,
+   "mode": "P",
+   "text": "Te queda dinero. Siento que vale la pena el riesgo.",
+   "syllables": 17,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 953,
+   "i1": 963,
+   "mode": "P",
+   "text": "Yo te puedo decir que a diario mueren indocumentados, a diario.",
+   "syllables": 21,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 964,
+   "i1": 970,
+   "mode": "P",
+   "text": "No son uno, son millones de personas.",
+   "syllables": 12,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 971,
+   "i1": 982,
+   "mode": "P",
+   "text": "Al menos yo tengo las experiencias que sí me han agarrado gente,",
+   "syllables": 21,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 983,
+   "i1": 993,
+   "mode": "P",
+   "text": "pero pues gracias a Dios nunca se me ha muerto gente.",
+   "syllables": 16,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 994,
+   "i1": 1005,
+   "mode": "P",
+   "text": "Todavía no, y espero que, que no me vaya a pasar eso,",
+   "syllables": 20,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1006,
+   "i1": 1012,
+   "mode": "P",
+   "text": "porque ha pasado en muchos casos, ¿verdad?",
+   "syllables": 13,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1013,
+   "i1": 1021,
+   "mode": "P",
+   "text": "Por manos de personas sin escrúpulos, que son coyotes,",
+   "syllables": 17,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1022,
+   "i1": 1028,
+   "mode": "P",
+   "text": "que llegan a Tapachula, contratan un tráiler,",
+   "syllables": 14,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1029,
+   "i1": 1036,
+   "mode": "P",
+   "text": "te meten en un tráiler cuarenta, cincuenta, sesenta.",
+   "syllables": 16,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1037,
+   "i1": 1048,
+   "mode": "P",
+   "text": "Para ellos es lo de menos. Y a parar a la frontera.",
+   "syllables": 18,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1049,
+   "i1": 1058,
+   "mode": "P",
+   "text": "Ellos no saben qué va pasando dentro de ese tráiler,",
+   "syllables": 17,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1059,
+   "i1": 1065,
+   "mode": "P",
+   "text": "pero siempre míralo del lado m-humano, pues.",
+   "syllables": 14,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1066,
+   "i1": 1077,
+   "mode": "P",
+   "text": "Trata bien tu gente, que no te vaya a pasar algo así.",
+   "syllables": 18,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1078,
+   "i1": 1086,
+   "mode": "P",
+   "text": "Tienes que tratar de hacerlo con, con más corazón.",
+   "syllables": 15,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1087,
+   "i1": 1101,
+   "mode": "P",
+   "text": "No es lo mismo decirle que va a salir en un autobús, en una camioneta,",
+   "syllables": 25,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1102,
+   "i1": 1112,
+   "mode": "P",
+   "text": "a que te lleve quince, diecisiete días guindado en un tren.",
+   "syllables": 19,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1113,
+   "i1": 1125,
+   "mode": "P",
+   "text": "Por eso es que se cobra lo que se cobra, por tu seguridad.",
+   "syllables": 19,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1127,
+   "i1": 1134,
+   "mode": "P",
+   "text": "Este negocio es una mina en plena explotación.",
+   "syllables": 17,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1135,
+   "i1": 1145,
+   "mode": "P",
+   "text": "El último recurso que agota el inmigrante ya es el tren,",
+   "syllables": 20,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1146,
+   "i1": 1161,
+   "mode": "P",
+   "text": "porque es el que-- es el verdadero inmigrante que ya no lleva un peso para pagarlo.",
+   "syllables": 28,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1162,
+   "i1": 1174,
+   "mode": "P",
+   "text": "Más le toca ir guindado en la bestia aguantando frío, sol, hambre, sueño.",
+   "syllables": 23,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1175,
+   "i1": 1187,
+   "mode": "P",
+   "text": "Corres el riesgo que te cortes un pie, que te caigas del tren,",
+   "syllables": 17,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1188,
+   "i1": 1198,
+   "mode": "P",
+   "text": "que te deshidrates, que mueras de frío, que mueras de calor,",
+   "syllables": 18,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1199,
+   "i1": 1206,
+   "mode": "P",
+   "text": "porque ya es el último medio que hay.",
+   "syllables": 12,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1207,
+   "i1": 1213,
+   "mode": "P",
+   "text": "El verdadero indocumentado, la bestia, el tren,",
+   "syllables": 16,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1214,
+   "i1": 1219,
+   "mode": "P",
+   "text": "de una frontera a otra frontera.",
+   "syllables": 12,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1220,
+   "i1": 1226,
+   "mode": "P",
+   "text": "Después que terminas un trabajo, un viaje,",
+   "syllables": 13,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1227,
+   "i1": 1236,
+   "mode": "P",
+   "text": "te quedas con el sentimiento de que hiciste buenos amigos,",
+   "syllables": 19,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1237,
+   "i1": 1250,
+   "mode": "P",
+   "text": "porque vas en el camino y les empiezas a tomar afecto a aquellas personas.",
+   "syllables": 26,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1251,
+   "i1": 1259,
+   "mode": "P",
+   "text": "Van buscando el sueño americano, van confiando en ti,",
+   "syllables": 18,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1260,
+   "i1": 1272,
+   "mode": "P",
+   "text": "vas ganando dinero y se siente bien. Lo que hubo fue un...",
+   "syllables": 18,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1273,
+   "i1": 1282,
+   "mode": "P",
+   "text": "como una avalancha de jóvenes niños huyendo de nuestros países.",
+   "syllables": 23,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1283,
+   "i1": 1290,
+   "mode": "P",
+   "text": "Te podríamos decir que fue un tiempo maravilloso.",
+   "syllables": 17,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1291,
+   "i1": 1295,
+   "mode": "P",
+   "text": "Agarraba a los niños centroamericanos,",
+   "syllables": 15,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1296,
+   "i1": 1304,
+   "mode": "P",
+   "text": "los cruzabas el río Bravo y que los agarrara",
+   "syllables": 16,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1305,
+   "i1": 1312,
+   "mode": "P",
+   "text": "Migración. Migración te tiene que extender un documento,",
+   "syllables": 18,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1313,
+   "i1": 1323,
+   "mode": "P",
+   "text": "un permiso, a que aún existe, esa ley siempre ha existido,",
+   "syllables": 21,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1324,
+   "i1": 1329,
+   "mode": "P",
+   "text": "porque eres un menor de edad.",
+   "syllables": 10,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1330,
+   "i1": 1337,
+   "mode": "P",
+   "text": "Es menos dinero, pero es un dinero seguro,",
+   "syllables": 16,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1338,
+   "i1": 1349,
+   "mode": "P",
+   "text": "porque el padre quiere que se lo entregues a Migración el niño.",
+   "syllables": 20,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1350,
+   "i1": 1356,
+   "mode": "P",
+   "text": "O sea que vas a lo seguro.",
+   "syllables": 10,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1357,
+   "i1": 1367,
+   "mode": "P",
+   "text": "Ahora pregúntame qué hacen los gobiernos de nuestros países para eso.",
+   "syllables": 24,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1368,
+   "i1": 1377,
+   "mode": "P",
+   "text": "Nada. Ese es el problema que hay en esa frontera,",
+   "syllables": 17,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1378,
+   "i1": 1384,
+   "mode": "P",
+   "text": "cualquier cantidad de niños huyendo de aquí.",
+   "syllables": 14,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1385,
+   "i1": 1393,
+   "mode": "P",
+   "text": "Según las autoridades de nuestro país, somos unos delincuentes.",
+   "syllables": 21,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1394,
+   "i1": 1398,
+   "mode": "P",
+   "text": "Todo el que es coyote.",
+   "syllables": 8,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1399,
+   "i1": 1413,
+   "mode": "P",
+   "text": "Es mal visto ante los ojos del hombre, pero no ante los ojos de Dios.",
+   "syllables": 22,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1414,
+   "i1": 1420,
+   "mode": "P",
+   "text": "Muchas veces también ayudamos a muchos indocumentados.",
+   "syllables": 19,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1421,
+   "i1": 1436,
+   "mode": "P",
+   "text": "Todo depende con el morbo que tú lo quieras ver, si lo quiero ver con morbo",
+   "syllables": 23,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1437,
+   "i1": 1444,
+   "mode": "P",
+   "text": "y si lo quiere ver del lado humanitario.",
+   "syllables": 14,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1445,
+   "i1": 1453,
+   "mode": "P",
+   "text": "Hay muchos coyotes que han ayudado a mucha gente.",
+   "syllables": 17,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1454,
+   "i1": 1462,
+   "mode": "P",
+   "text": "Hay mucha gente que ha sobresalido con familias grandes",
+   "syllables": 18,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1463,
+   "i1": 1470,
+   "mode": "P",
+   "text": "cuando están uno o dos padres de familia",
+   "syllables": 14,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1471,
+   "i1": 1477,
+   "mode": "P",
+   "text": "trabajando en los exteriores de nuestro país,",
+   "syllables": 15,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1478,
+   "i1": 1489,
+   "mode": "P",
+   "text": "que no-- tú sabes que son cosas que no se logran acá.",
+   "syllables": 16,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1490,
+   "i1": 1502,
+   "mode": "P",
+   "text": "Graduar a un hijo, darle una universidad a un hijo, comprarse una casa.",
+   "syllables": 26,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1503,
+   "i1": 1508,
+   "mode": "P",
+   "text": "Gracias a un coyote llegaron ellos.",
+   "syllables": 12,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1509,
+   "i1": 1513,
+   "mode": "P",
+   "text": "Sí existe el sueño americano.",
+   "syllables": 12,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1514,
+   "i1": 1518,
+   "mode": "P",
+   "text": "Yo viví el sueño americano.",
+   "syllables": 11,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1519,
+   "i1": 1530,
+   "mode": "P",
+   "text": "¿Crees que van a tapar esa frontera los gringos así por así?",
+   "syllables": 20,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1531,
+   "i1": 1538,
+   "mode": "P",
+   "text": "No la tapan, hombre. Ellos no lo paran.",
+   "syllables": 12,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1539,
+   "i1": 1544,
+   "mode": "P",
+   "text": "Eso es imposible que paren eso.",
+   "syllables": 12,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1545,
+   "i1": 1557,
+   "mode": "P",
+   "text": "Si la tapan, hacemos un hoyo y los metemos por bajo la tierra.",
+   "syllables": 21,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1558,
+   "i1": 1561,
+   "mode": "P",
+   "text": "Pero tenemos que llegar.",
+   "syllables": 8,
+   "speaker": "speaker_3",
+   "prime": null
+  },
+  {
+   "i0": 1563,
+   "i1": 1571,
+   "mode": "P",
+   "text": "Carlos fue entrevistado por Yolani Pérez y Jennifer Ávila,",
+   "syllables": 21,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1572,
+   "i1": 1574,
+   "mode": "P",
+   "text": "ambas periodistas hondureñas.",
+   "syllables": 10,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1575,
+   "i1": 1584,
+   "mode": "P",
+   "text": "Yolani trabaja en Radio Progreso y Jennifer es la cofundadora",
+   "syllables": 23,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1585,
+   "i1": 1589,
+   "mode": "P",
+   "text": "y directora editorial de Contracorriente.",
+   "syllables": 15,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1590,
+   "i1": 1596,
+   "mode": "P",
+   "text": "Esta historia fue producida por Camila Segura.",
+   "syllables": 17,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1597,
+   "i1": 1609,
+   "mode": "P",
+   "text": "La música y el diseño sonido son de Andrés Aspiri y Remi Lozano.",
+   "syllables": 25,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1610,
+   "i1": 1619,
+   "mode": "P",
+   "text": "Vamos a una pausa y volvemos con la próxima historia.",
+   "syllables": 19,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1620,
+   "i1": 1625,
+   "mode": "P",
+   "text": "Estamos de vuelta en Radio Ambulante.",
+   "syllables": 13,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1627,
+   "i1": 1635,
+   "mode": "P",
+   "text": "Esta canción es del conocido cantautor argentino Facundo Cabral.",
+   "syllables": 22,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1636,
+   "i1": 1640,
+   "mode": "P",
+   "text": "Facundo inspiró al público latinoamericano",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1641,
+   "i1": 1649,
+   "mode": "P",
+   "text": "con su música de protesta y de crítica social.",
+   "syllables": 16,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1650,
+   "i1": 1661,
+   "mode": "P",
+   "text": "Desde los años setenta fue por el mundo promoviendo mensajes de paz.",
+   "syllables": 22,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1662,
+   "i1": 1664,
+   "mode": "P",
+   "text": "Pero en 2011,",
+   "syllables": 11,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1665,
+   "i1": 1672,
+   "mode": "P",
+   "text": "Facundo Cabral murió de una forma inesperadamente violenta.",
+   "syllables": 22,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1673,
+   "i1": 1681,
+   "mode": "P",
+   "text": "El mundo de la cultura vive hoy una sensible",
+   "syllables": 16,
+   "speaker": "speaker_4",
+   "prime": null
+  },
+  {
+   "i0": 1682,
+   "i1": 1687,
+   "mode": "P",
+   "text": "e inesperada pérdida. El cantautor argen-",
+   "syllables": 15,
+   "speaker": "speaker_4",
+   "prime": null
+  },
+  {
+   "i0": 1688,
+   "i1": 1697,
+   "mode": "P",
+   "text": "Un grupo de sicarios han interceptado y acribillado el coche",
+   "syllables": 22,
+   "speaker": "speaker_5",
+   "prime": null
+  },
+  {
+   "i0": 1698,
+   "i1": 1707,
+   "mode": "P",
+   "text": "de Facundo Cabral en la capital guatemalteca cuando se dirigía-",
+   "syllables": 23,
+   "speaker": "speaker_5",
+   "prime": null
+  },
+  {
+   "i0": 1708,
+   "i1": 1716,
+   "mode": "P",
+   "text": "La camioneta fue impactada por más de veinticinco proyectiles.",
+   "syllables": 21,
+   "speaker": "speaker_6",
+   "prime": null
+  },
+  {
+   "i0": 1717,
+   "i1": 1730,
+   "mode": "P",
+   "text": "El autor de No soy de aquí ni soy de allá murió dentro del-",
+   "syllables": 19,
+   "speaker": "speaker_6",
+   "prime": null
+  },
+  {
+   "i0": 1731,
+   "i1": 1743,
+   "mode": "P",
+   "text": "Sucedió en la madrugada del 9 de julio en la Ciudad de Guatemala.",
+   "syllables": 24,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1744,
+   "i1": 1752,
+   "mode": "P",
+   "text": "Facundo Cabral estaba con su íntimo amigo Percy Llanos",
+   "syllables": 20,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1753,
+   "i1": 1761,
+   "mode": "P",
+   "text": "y con Henry Fariñas, un hombre de negocios nicaragüense.",
+   "syllables": 19,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1762,
+   "i1": 1767,
+   "mode": "P",
+   "text": "Esa madrugada, Fariñas llevaba a Facundo",
+   "syllables": 16,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1768,
+   "i1": 1775,
+   "mode": "P",
+   "text": "y a Percy al aeropuerto en su auto.",
+   "syllables": 14,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1776,
+   "i1": 1780,
+   "mode": "P",
+   "text": "Nunca llegaron. Este es Percy.",
+   "syllables": 10,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1781,
+   "i1": 1794,
+   "mode": "P",
+   "text": "Pensé que estaba muerto y que, y, y por qué había ocurrido todo eso.",
+   "syllables": 25,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 1795,
+   "i1": 1806,
+   "mode": "P",
+   "text": "Y no sabía. Cuando me vino un estado emocional muy, muy grave,",
+   "syllables": 22,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 1807,
+   "i1": 1815,
+   "mode": "P",
+   "text": "un shock tremendo que me impidió por segundos razonar",
+   "syllables": 17,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 1816,
+   "i1": 1830,
+   "mode": "P",
+   "text": "y me he dado cuenta que en segundos más iba a ser gravísimo todo esto,",
+   "syllables": 25,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 1831,
+   "i1": 1841,
+   "mode": "P",
+   "text": "porque, porque se trataba del asesinato de una personalidad del mundo",
+   "syllables": 25,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 1842,
+   "i1": 1849,
+   "mode": "P",
+   "text": "y que yo estaba ahí como único testigo.",
+   "syllables": 16,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 1850,
+   "i1": 1858,
+   "mode": "P",
+   "text": "Esta historia se llama La muerte de Facundo Cabral.",
+   "syllables": 17,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1859,
+   "i1": 1870,
+   "mode": "P",
+   "text": "La productora es Gabriela Llanos, la hija menor de Percy. Aquí Gabriela.",
+   "syllables": 24,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 1871,
+   "i1": 1877,
+   "mode": "P",
+   "text": "Mi papá conoció a Facundo en Argentina",
+   "syllables": 15,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 1878,
+   "i1": 1883,
+   "mode": "P",
+   "text": "en la década de los sesenta,",
+   "syllables": 10,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 1884,
+   "i1": 1893,
+   "mode": "P",
+   "text": "cuando trabajaba como disc jockey en Radio Universidad de Córdoba.",
+   "syllables": 23,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 1894,
+   "i1": 1898,
+   "mode": "P",
+   "text": "Los dos eran muy jóvenes",
+   "syllables": 8,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 1899,
+   "i1": 1905,
+   "mode": "P",
+   "text": "y Facundo recién arrancaba su carrera artística",
+   "syllables": 18,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 1906,
+   "i1": 1909,
+   "mode": "P",
+   "text": "Era un hombre desgarbado,",
+   "syllables": 9,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 1910,
+   "i1": 1920,
+   "mode": "P",
+   "text": "además con un atractivo impresionante para hacia las, hacia las mujeres.",
+   "syllables": 25,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 1921,
+   "i1": 1930,
+   "mode": "P",
+   "text": "Un hombre muy seductor, con el pelo largo, barba, anteojos,",
+   "syllables": 19,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 1931,
+   "i1": 1943,
+   "mode": "P",
+   "text": "un vestuario que creo que fue el precursor de, del uso del jean,",
+   "syllables": 20,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 1944,
+   "i1": 1949,
+   "mode": "P",
+   "text": "pantalón y camisa vaquero, botas tejanas",
+   "syllables": 15,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 1950,
+   "i1": 1962,
+   "mode": "P",
+   "text": "que después dio lugar a muchos chistes con el sentido humorístico de Facundo,",
+   "syllables": 25,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 1963,
+   "i1": 1977,
+   "mode": "P",
+   "text": "que en alguna de las canciones dice siempre que él se ponía las botas, eh,",
+   "syllables": 24,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 1978,
+   "i1": 1983,
+   "mode": "P",
+   "text": "tejanas y en realidad eran cordobesas.",
+   "syllables": 15,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 1984,
+   "i1": 1987,
+   "mode": "P",
+   "text": "Yo nací en Córdoba.",
+   "syllables": 7,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 1988,
+   "i1": 2000,
+   "mode": "P",
+   "text": "En el año 82, en el mes de mayo, antes de que terminara",
+   "syllables": 22,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2001,
+   "i1": 2011,
+   "mode": "P",
+   "text": "la guerra de las Malvinas, mi familia se mudó a Venezuela.",
+   "syllables": 20,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2012,
+   "i1": 2022,
+   "mode": "P",
+   "text": "Mi papá pasó de trabajar en la radio a producir espectáculos.",
+   "syllables": 22,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2023,
+   "i1": 2031,
+   "mode": "P",
+   "text": "Crearon junto a mi mamá, Anita, su propia empresa.",
+   "syllables": 18,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2032,
+   "i1": 2040,
+   "mode": "P",
+   "text": "En el año 83 contactaron otra vez a Facundo,",
+   "syllables": 19,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2041,
+   "i1": 2047,
+   "mode": "P",
+   "text": "que se había convertido en un ícono",
+   "syllables": 14,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2048,
+   "i1": 2055,
+   "mode": "P",
+   "text": "de la música popular en la Argentina. Gracias.",
+   "syllables": 16,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2056,
+   "i1": 2067,
+   "mode": "P",
+   "text": "Mi papá y mi mamá fueron los primeros en llevarlo a Venezuela",
+   "syllables": 22,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2068,
+   "i1": 2079,
+   "mode": "P",
+   "text": "Porque ya, ya era un trotamundos, ya era un vagabundo first class.",
+   "syllables": 21,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2080,
+   "i1": 2093,
+   "mode": "P",
+   "text": "Facundo fue un ídolo en, primero en Caracas y después en todo el país.",
+   "syllables": 25,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2094,
+   "i1": 2104,
+   "mode": "P",
+   "text": "Mmm, de allí nos fuimos interesando en su trabajo y fuimos",
+   "syllables": 20,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2105,
+   "i1": 2112,
+   "mode": "P",
+   "text": "y, y le ofrecimos hacer giras por Centroamérica.",
+   "syllables": 18,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2113,
+   "i1": 2118,
+   "mode": "P",
+   "text": "Pero eso no viene al caso.",
+   "syllables": 10,
+   "speaker": "speaker_9",
+   "prime": null
+  },
+  {
+   "i0": 2119,
+   "i1": 2124,
+   "mode": "P",
+   "text": "No viene al caso, decía, decía...",
+   "syllables": 12,
+   "speaker": "speaker_9",
+   "prime": null
+  },
+  {
+   "i0": 2125,
+   "i1": 2137,
+   "mode": "P",
+   "text": "Durante más de veinte años, Facundo y mi papá organizaron giras de conciertos,",
+   "syllables": 27,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2138,
+   "i1": 2144,
+   "mode": "P",
+   "text": "algunas muy largas, de casi tres meses.",
+   "syllables": 12,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2145,
+   "i1": 2153,
+   "mode": "P",
+   "text": "Cada año viajaban juntos, compartían cenas, desayunos, charlas, mates.",
+   "syllables": 23,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2154,
+   "i1": 2156,
+   "mode": "N",
+   "text": "Sobre gustos, nada...",
+   "syllables": 6,
+   "speaker": "speaker_9",
+   "prime": null
+  },
+  {
+   "i0": 2157,
+   "i1": 2160,
+   "mode": "P",
+   "text": "Hasta el año 99,",
+   "syllables": 9,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2161,
+   "i1": 2170,
+   "mode": "P",
+   "text": "cuando a Facundo le diagnosticaron un cáncer en la próstata.",
+   "syllables": 20,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2171,
+   "i1": 2180,
+   "mode": "P",
+   "text": "De ahí en adelante, sus problemas de salud fueron muchos",
+   "syllables": 19,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2181,
+   "i1": 2190,
+   "mode": "P",
+   "text": "y en los últimos años tuvo que cancelar varias giras,",
+   "syllables": 18,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2191,
+   "i1": 2198,
+   "mode": "P",
+   "text": "incluyendo una por Centroamérica en el año 2009.",
+   "syllables": 25,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2199,
+   "i1": 2203,
+   "mode": "P",
+   "text": "No fue hasta el 2011",
+   "syllables": 13,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2204,
+   "i1": 2209,
+   "mode": "P",
+   "text": "cuando Facundo pudo reprogramar esa gira.",
+   "syllables": 15,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2210,
+   "i1": 2215,
+   "mode": "P",
+   "text": "Un año durísimo para mi familia.",
+   "syllables": 13,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2216,
+   "i1": 2223,
+   "mode": "P",
+   "text": "Mi mamá murió de una manera terrible, rápida,",
+   "syllables": 17,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2224,
+   "i1": 2232,
+   "mode": "P",
+   "text": "sin que nos diera tiempo de asimilar su enfermedad.",
+   "syllables": 17,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2233,
+   "i1": 2239,
+   "mode": "P",
+   "text": "Por eso esa gira tan cortita, tranquila.",
+   "syllables": 14,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2240,
+   "i1": 2244,
+   "mode": "P",
+   "text": "Para mí suponía una terapia.",
+   "syllables": 12,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2245,
+   "i1": 2255,
+   "mode": "P",
+   "text": "Los médicos y mis hijas y mi familia me habían pedido",
+   "syllables": 20,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2256,
+   "i1": 2268,
+   "mode": "P",
+   "text": "que para salir de, de la depresión de la muerte de mi esposa,",
+   "syllables": 20,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2269,
+   "i1": 2278,
+   "mode": "P",
+   "text": "volviera a trabajar. Y la mejor manera de volver era",
+   "syllables": 19,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2279,
+   "i1": 2288,
+   "mode": "P",
+   "text": "justamente con algo que, que me estaba ofreciendo en bandeja",
+   "syllables": 21,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2289,
+   "i1": 2295,
+   "mode": "P",
+   "text": "el cumplir con esta gira pendiente.",
+   "syllables": 11,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2296,
+   "i1": 2305,
+   "mode": "P",
+   "text": "El 2 de julio de 2011, mi papá y Facundo",
+   "syllables": 22,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2306,
+   "i1": 2315,
+   "mode": "P",
+   "text": "aterrizaron en Nicaragua para el primer concierto de la gira.",
+   "syllables": 22,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2316,
+   "i1": 2323,
+   "mode": "P",
+   "text": "Facundo estaba mal. Su cáncer se había extendido",
+   "syllables": 18,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2324,
+   "i1": 2331,
+   "mode": "P",
+   "text": "y tenía que comenzar otro ciclo de quimioterapia.",
+   "syllables": 18,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2332,
+   "i1": 2338,
+   "mode": "P",
+   "text": "Por eso, esta semana que pasaron juntos,",
+   "syllables": 14,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2339,
+   "i1": 2350,
+   "mode": "P",
+   "text": "a papá no le sorprendió nada que el tema recurrente fuera ese,",
+   "syllables": 22,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2351,
+   "i1": 2361,
+   "mode": "P",
+   "text": "el de la muerte. Según mi padre, Facundo hasta tuvo premoniciones.",
+   "syllables": 22,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2362,
+   "i1": 2368,
+   "mode": "P",
+   "text": "Pero lamentablemente yo me di cuenta después,",
+   "syllables": 15,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2369,
+   "i1": 2373,
+   "mode": "P",
+   "text": "no cuando me las decía,",
+   "syllables": 8,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2374,
+   "i1": 2385,
+   "mode": "P",
+   "text": "porque yo trataba de, de exculparlo cuando, cuando él me, me comentaba.",
+   "syllables": 23,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2386,
+   "i1": 2396,
+   "mode": "P",
+   "text": "Trataba de, de hacer ver que cuando hablaba de la muerte,",
+   "syllables": 18,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2397,
+   "i1": 2410,
+   "mode": "P",
+   "text": "pues no estaba hablando de, de, de que él presentía su, su fin inmediato,",
+   "syllables": 24,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2411,
+   "i1": 2420,
+   "mode": "P",
+   "text": "sino que presentía que, que por su enfermedad estaba realmente",
+   "syllables": 22,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2421,
+   "i1": 2430,
+   "mode": "P",
+   "text": "pensando que, que su, su vida estaba en el final.",
+   "syllables": 16,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2431,
+   "i1": 2436,
+   "mode": "P",
+   "text": "Al llegar al aeropuerto de Nicaragua,",
+   "syllables": 14,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2437,
+   "i1": 2447,
+   "mode": "P",
+   "text": "papá conoció a la persona que, sin saberlo, iba a ser",
+   "syllables": 19,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2448,
+   "i1": 2457,
+   "mode": "P",
+   "text": "clave en el desenlace fatal de esta historia: Henry Fariñas,",
+   "syllables": 21,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2458,
+   "i1": 2468,
+   "mode": "P",
+   "text": "el empresario que los contrató para un solo concierto en Managua.",
+   "syllables": 22,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2469,
+   "i1": 2476,
+   "mode": "P",
+   "text": "Facundo ya lo conocía de otra gira anterior,",
+   "syllables": 17,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2477,
+   "i1": 2481,
+   "mode": "P",
+   "text": "por eso se saludaron afectuosamente.",
+   "syllables": 14,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2482,
+   "i1": 2492,
+   "mode": "P",
+   "text": "Mi papá, en cambio, era la primera vez que lo veía.",
+   "syllables": 18,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2493,
+   "i1": 2505,
+   "mode": "P",
+   "text": "Papá y yo hemos hablado muchísimo del día en el que Facundo murió",
+   "syllables": 24,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2506,
+   "i1": 2512,
+   "mode": "P",
+   "text": "y siempre, inevitablemente, mencionábamos a Henry Fariñas.",
+   "syllables": 21,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2513,
+   "i1": 2524,
+   "mode": "P",
+   "text": "Al verlo me sorprendí. Un tipo muy joven, cuarenta y dos años,",
+   "syllables": 20,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2525,
+   "i1": 2533,
+   "mode": "P",
+   "text": "vestido con el estilo del yuppie, del empresario actual,",
+   "syllables": 18,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2534,
+   "i1": 2543,
+   "mode": "P",
+   "text": "no de los viejos empresarios como los que yo había",
+   "syllables": 17,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2544,
+   "i1": 2551,
+   "mode": "P",
+   "text": "conocido a través de los años en Centroamérica,",
+   "syllables": 18,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2552,
+   "i1": 2557,
+   "mode": "P",
+   "text": "con el habano y la guayabera.",
+   "syllables": 11,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2558,
+   "i1": 2569,
+   "mode": "P",
+   "text": "Evidentemente, se notaba que Henry Fariñas era un fan más que nada,",
+   "syllables": 24,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2570,
+   "i1": 2578,
+   "mode": "P",
+   "text": "un empresario, pero de otro tipo, no de espectáculos.",
+   "syllables": 19,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2579,
+   "i1": 2587,
+   "mode": "P",
+   "text": "El único concierto que organizó Henry Fariñas en esa",
+   "syllables": 20,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2588,
+   "i1": 2596,
+   "mode": "P",
+   "text": "gira fue en el teatro Rubén Darío de Nicaragua",
+   "syllables": 18,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2597,
+   "i1": 2600,
+   "mode": "P",
+   "text": "y estuvo lleno total,",
+   "syllables": 8,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2601,
+   "i1": 2614,
+   "mode": "P",
+   "text": "al igual que los otros dos en la ciudad de Guatemala y el último,",
+   "syllables": 22,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2615,
+   "i1": 2617,
+   "mode": "P",
+   "text": "el de Quetzaltenango.",
+   "syllables": 7,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2618,
+   "i1": 2626,
+   "mode": "P",
+   "text": "Gracias. Papá cuenta que Facundo estaba de buen humor,",
+   "syllables": 17,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2627,
+   "i1": 2637,
+   "mode": "P",
+   "text": "con ganas de hablar, de hacer chistes, de disfrutar del paisaje.",
+   "syllables": 19,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2638,
+   "i1": 2644,
+   "mode": "P",
+   "text": "Me da mucho gusto estar con ustedes.",
+   "syllables": 12,
+   "speaker": "speaker_9",
+   "prime": null
+  },
+  {
+   "i0": 2645,
+   "i1": 2649,
+   "mode": "P",
+   "text": "Son muchos años de amistad.",
+   "syllables": 9,
+   "speaker": "speaker_9",
+   "prime": null
+  },
+  {
+   "i0": 2650,
+   "i1": 2659,
+   "mode": "P",
+   "text": "Vivieron abrigo mis canciones y fueron mis compinches, mis socios",
+   "syllables": 20,
+   "speaker": "speaker_9",
+   "prime": null
+  },
+  {
+   "i0": 2660,
+   "i1": 2669,
+   "mode": "P",
+   "text": "en esta aventura extraordinaria que es la vida. Les agradezco...",
+   "syllables": 23,
+   "speaker": "speaker_9",
+   "prime": null
+  },
+  {
+   "i0": 2670,
+   "i1": 2674,
+   "mode": "P",
+   "text": "Yo recuerdo perfectamente una charla",
+   "syllables": 13,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2675,
+   "i1": 2686,
+   "mode": "P",
+   "text": "que tuvimos con él en uno de-- en el viaje a Quetzaltenango,",
+   "syllables": 20,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2687,
+   "i1": 2695,
+   "mode": "P",
+   "text": "que en donde me, él pedía al, al chofer",
+   "syllables": 13,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2696,
+   "i1": 2705,
+   "mode": "P",
+   "text": "a cada momento parar en cada lugar que, que pasábamos,",
+   "syllables": 19,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2706,
+   "i1": 2714,
+   "mode": "P",
+   "text": "porque re-- iba recordando los momentos en los cuales",
+   "syllables": 17,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2715,
+   "i1": 2722,
+   "mode": "P",
+   "text": "él había pasado hacía como veinte años atrás",
+   "syllables": 18,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2723,
+   "i1": 2729,
+   "mode": "P",
+   "text": "en su primer viaje a Guatemala.",
+   "syllables": 11,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2730,
+   "i1": 2734,
+   "mode": "P",
+   "text": "Son cincuenta y un años",
+   "syllables": 8,
+   "speaker": "speaker_9",
+   "prime": null
+  },
+  {
+   "i0": 2735,
+   "i1": 2740,
+   "mode": "P",
+   "text": "de caminar este, este planeta maravilloso.",
+   "syllables": 16,
+   "speaker": "speaker_9",
+   "prime": null
+  },
+  {
+   "i0": 2741,
+   "i1": 2751,
+   "mode": "P",
+   "text": "El viernes 8 de julio de 2011 se terminó la gira.",
+   "syllables": 24,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2752,
+   "i1": 2755,
+   "mode": "P",
+   "text": "Al día siguiente viajaban.",
+   "syllables": 9,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2756,
+   "i1": 2764,
+   "mode": "P",
+   "text": "Facundo rumbo a Buenos Aires para hacerse su quimioterapia",
+   "syllables": 21,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2765,
+   "i1": 2770,
+   "mode": "P",
+   "text": "y mi papá volvía a Caracas.",
+   "syllables": 11,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2771,
+   "i1": 2774,
+   "mode": "P",
+   "text": "Los dos estaban melancólicos.",
+   "syllables": 10,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2775,
+   "i1": 2778,
+   "mode": "P",
+   "text": "Se terminaba una semana",
+   "syllables": 10,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2779,
+   "i1": 2785,
+   "mode": "P",
+   "text": "donde habían podido escapar de la realidad.",
+   "syllables": 17,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2786,
+   "i1": 2797,
+   "mode": "P",
+   "text": "Facundo de su cáncer y papá de la ausencia de mi madre.",
+   "syllables": 19,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2798,
+   "i1": 2808,
+   "mode": "P",
+   "text": "Pero ese viernes, volviendo de Quetzaltenango a la ciudad de Guatemala,",
+   "syllables": 24,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2809,
+   "i1": 2814,
+   "mode": "P",
+   "text": "todo dio un giro totalmente inesperado.",
+   "syllables": 15,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2815,
+   "i1": 2827,
+   "mode": "P",
+   "text": "El vuelo salía a las, a las seis y media de la mañana",
+   "syllables": 19,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2828,
+   "i1": 2836,
+   "mode": "P",
+   "text": "y, y al llegar a Quetzaltenango el día viernes",
+   "syllables": 16,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2837,
+   "i1": 2849,
+   "mode": "P",
+   "text": "a las cinco o seis de la tarde, en la recepción del hotel",
+   "syllables": 18,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2850,
+   "i1": 2856,
+   "mode": "P",
+   "text": "nos encontramos sorpresivamente con... Con Henry Fariñas.",
+   "syllables": 18,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2857,
+   "i1": 2865,
+   "mode": "P",
+   "text": "Y inmediatamente im-im-- nos invita e invita a Facundo",
+   "syllables": 21,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2866,
+   "i1": 2869,
+   "mode": "P",
+   "text": "a cenar esa noche.",
+   "syllables": 7,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2870,
+   "i1": 2882,
+   "mode": "P",
+   "text": "Ese viernes a la noche, mi papá se enteró de que el empresario",
+   "syllables": 22,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2883,
+   "i1": 2890,
+   "mode": "P",
+   "text": "que los había contratado en Guatemala, Estuardo Castañeda,",
+   "syllables": 21,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2891,
+   "i1": 2900,
+   "mode": "P",
+   "text": "no iba a poder llevarlos al aeropuerto al día siguiente.",
+   "syllables": 21,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2901,
+   "i1": 2912,
+   "mode": "P",
+   "text": "Se lo contó a Facundo en aquella cena, delante de Henry Fariñas,",
+   "syllables": 23,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2913,
+   "i1": 2921,
+   "mode": "P",
+   "text": "que enseguida se ofreció a llevarlos en su auto.",
+   "syllables": 17,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2922,
+   "i1": 2924,
+   "mode": "P",
+   "text": "Facundo aceptó encantado",
+   "syllables": 10,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2925,
+   "i1": 2937,
+   "mode": "P",
+   "text": "porque iban a ir al aeropuerto en la Range Rover blanca de Fariñas,",
+   "syllables": 24,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2938,
+   "i1": 2943,
+   "mode": "P",
+   "text": "una camioneta que lo tenía loco.",
+   "syllables": 13,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2944,
+   "i1": 2952,
+   "mode": "P",
+   "text": "Como en una película, papá recuerda minuto a minuto",
+   "syllables": 21,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2953,
+   "i1": 2964,
+   "mode": "P",
+   "text": "lo que pasó esa madrugada del 9 de julio de 2011.",
+   "syllables": 25,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2965,
+   "i1": 2972,
+   "mode": "P",
+   "text": "Eran las cuatro y veinte de la mañana.",
+   "syllables": 13,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2973,
+   "i1": 2984,
+   "mode": "P",
+   "text": "Salieron del hotel Tikal rumbo al aeropuerto de La Aurora de Guatemala.",
+   "syllables": 26,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 2985,
+   "i1": 2996,
+   "mode": "P",
+   "text": "Facundo, como era habitual en él, pidió sentarse al lado de Fariñas,",
+   "syllables": 24,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 2997,
+   "i1": 3000,
+   "mode": "P",
+   "text": "o sea, como copiloto.",
+   "syllables": 9,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3001,
+   "i1": 3007,
+   "mode": "P",
+   "text": "Yo me se ubiqué detrás de Facundo",
+   "syllables": 12,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3008,
+   "i1": 3019,
+   "mode": "P",
+   "text": "y me acercaba mucho hacia él con el apoya cabezas de Facundo",
+   "syllables": 23,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3020,
+   "i1": 3027,
+   "mode": "P",
+   "text": "para poder hablar con-- a su oído izquierdo.",
+   "syllables": 15,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3028,
+   "i1": 3033,
+   "mode": "P",
+   "text": "Y era noche cerrada, totalmente oscura.",
+   "syllables": 15,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3034,
+   "i1": 3046,
+   "mode": "P",
+   "text": "No había nadie en la calle, nada alrededor de ese Range Rover blanco.",
+   "syllables": 25,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3047,
+   "i1": 3051,
+   "mode": "P",
+   "text": "Papá y Facundo iban hablando,",
+   "syllables": 11,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3052,
+   "i1": 3056,
+   "mode": "P",
+   "text": "charlando, curiosamente sobre el futuro.",
+   "syllables": 14,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3057,
+   "i1": 3063,
+   "mode": "P",
+   "text": "Henry Fariñas conducía el coche en silencio.",
+   "syllables": 16,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3064,
+   "i1": 3075,
+   "mode": "P",
+   "text": "Estaban a unos cuatro o cinco minutos del aeropuerto cuando de pronto...",
+   "syllables": 25,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3076,
+   "i1": 3081,
+   "mode": "P",
+   "text": "Empezaron una suerte de disparos secos.",
+   "syllables": 14,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3082,
+   "i1": 3086,
+   "mode": "P",
+   "text": "Fueron pasando los minutos lentamente,",
+   "syllables": 13,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3087,
+   "i1": 3095,
+   "mode": "P",
+   "text": "hasta que veo cómo Henry Fariñas cae de bruces",
+   "syllables": 17,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3096,
+   "i1": 3105,
+   "mode": "P",
+   "text": "frente al volante y la camioneta gira hacia la derecha,",
+   "syllables": 20,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3106,
+   "i1": 3114,
+   "mode": "P",
+   "text": "tal vez por el peso del cuerpo de Fariñas,",
+   "syllables": 13,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3115,
+   "i1": 3125,
+   "mode": "P",
+   "text": "que iba todo hacia el pie derecho que apretaba el acelerador.",
+   "syllables": 23,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3126,
+   "i1": 3133,
+   "mode": "P",
+   "text": "Nos chocamos violentamente con un camión de bomberos",
+   "syllables": 17,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3134,
+   "i1": 3140,
+   "mode": "P",
+   "text": "que estaba saliendo para cumplir un servicio.",
+   "syllables": 15,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3141,
+   "i1": 3149,
+   "mode": "P",
+   "text": "Creo que esa fue nuestra salvación en ese momento,",
+   "syllables": 17,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3150,
+   "i1": 3156,
+   "mode": "P",
+   "text": "pues los tipos no siguieron disparando más.",
+   "syllables": 13,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3157,
+   "i1": 3161,
+   "mode": "P",
+   "text": "Sabía que éramos actores, eh,",
+   "syllables": 11,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3162,
+   "i1": 3169,
+   "mode": "P",
+   "text": "de una obra que no habríamos querido protagonizar.",
+   "syllables": 19,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3170,
+   "i1": 3184,
+   "mode": "P",
+   "text": "El caso es que el, el mundo se me vino abajo cuando vi a Facundo",
+   "syllables": 23,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3185,
+   "i1": 3192,
+   "mode": "P",
+   "text": "inclinarse con su cabeza sobre su hombro izquierdo.",
+   "syllables": 17,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3193,
+   "i1": 3203,
+   "mode": "P",
+   "text": "Traté de levantarlo, pero me di cuenta que ya era tarde,",
+   "syllables": 19,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3204,
+   "i1": 3211,
+   "mode": "P",
+   "text": "que ya no había ninguna posibilidad ni esperanza",
+   "syllables": 19,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3212,
+   "i1": 3216,
+   "mode": "P",
+   "text": "de que estuviera con vida.",
+   "syllables": 9,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3217,
+   "i1": 3226,
+   "mode": "P",
+   "text": "Durante unos segundos, papá pensó que él también estaba muerto.",
+   "syllables": 21,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3227,
+   "i1": 3234,
+   "mode": "P",
+   "text": "Pero entonces llegó el ruido de los bomberos.",
+   "syllables": 15,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3235,
+   "i1": 3244,
+   "mode": "P",
+   "text": "Rodearon el coche y preguntaron por, por los heridos, obviamente.",
+   "syllables": 22,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3245,
+   "i1": 3252,
+   "mode": "P",
+   "text": "Yo les decía que era Facundo. Facundo, sí,",
+   "syllables": 15,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3253,
+   "i1": 3263,
+   "mode": "P",
+   "text": "dicho a secas, de pronto no significa nada en ninguna parte.",
+   "syllables": 21,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3264,
+   "i1": 3272,
+   "mode": "P",
+   "text": "Pero en Guatemala decir Facundo Cabral era otra cosa.",
+   "syllables": 20,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3273,
+   "i1": 3283,
+   "mode": "P",
+   "text": "Se preocuparon mucho más inmediatamente de acercarme y con una seña",
+   "syllables": 26,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3284,
+   "i1": 3292,
+   "mode": "P",
+   "text": "me dijeron prácticamente que no había nada que hacer.",
+   "syllables": 19,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3293,
+   "i1": 3297,
+   "mode": "P",
+   "text": "Henry Fariñas sobrevivió al atentado,",
+   "syllables": 14,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3298,
+   "i1": 3303,
+   "mode": "P",
+   "text": "que claramente iba dirigido a él.",
+   "syllables": 13,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3304,
+   "i1": 3313,
+   "mode": "P",
+   "text": "Todas las balas entraron por su ventanilla, la del piloto.",
+   "syllables": 19,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3314,
+   "i1": 3318,
+   "mode": "P",
+   "text": "Solo se escapó una bala,",
+   "syllables": 10,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3319,
+   "i1": 3328,
+   "mode": "P",
+   "text": "una bala que le atravesó la cabeza a Facundo Cabral.",
+   "syllables": 20,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3329,
+   "i1": 3331,
+   "mode": "P",
+   "text": "Fue así, fugaz.",
+   "syllables": 5,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3332,
+   "i1": 3342,
+   "mode": "P",
+   "text": "Facundo no tuvo tiempo, no se dio cuenta absolutamente de nada.",
+   "syllables": 22,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3343,
+   "i1": 3348,
+   "mode": "P",
+   "text": "Eso, eso sí doy fe ciega.",
+   "syllables": 9,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3349,
+   "i1": 3357,
+   "mode": "P",
+   "text": "A mi papá lo sacaron los bomberos del auto,",
+   "syllables": 15,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3358,
+   "i1": 3363,
+   "mode": "P",
+   "text": "preocupados porque estaba lleno de sangre.",
+   "syllables": 15,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3364,
+   "i1": 3372,
+   "mode": "P",
+   "text": "Lo examinaron y se dieron cuenta de que solo",
+   "syllables": 16,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3373,
+   "i1": 3381,
+   "mode": "P",
+   "text": "tenía esquirlas en el cuerpo y un ojo amoratado.",
+   "syllables": 19,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3382,
+   "i1": 3386,
+   "mode": "P",
+   "text": "Lo peor era el miedo.",
+   "syllables": 8,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3387,
+   "i1": 3398,
+   "mode": "P",
+   "text": "El miedo es, eh, dicen que es libre, no sé por qué",
+   "syllables": 15,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3399,
+   "i1": 3408,
+   "mode": "P",
+   "text": "siempre el miedo es libre y yo se-- lo sentí",
+   "syllables": 14,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3409,
+   "i1": 3419,
+   "mode": "P",
+   "text": "como-- y se exteriorizó como una, eh, el estado de shock",
+   "syllables": 20,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3420,
+   "i1": 3429,
+   "mode": "P",
+   "text": "en el que estaba. Parecía un, un robot, un autómata,",
+   "syllables": 19,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3430,
+   "i1": 3442,
+   "mode": "P",
+   "text": "que hasta no podía ni enderezar los, las piernas ni, ni los brazos.",
+   "syllables": 21,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3443,
+   "i1": 3450,
+   "mode": "P",
+   "text": "Sentí que hubo un fra-- como digo, segundos,",
+   "syllables": 14,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3451,
+   "i1": 3460,
+   "mode": "P",
+   "text": "tal vez eran fracción, tal vez fueron fracción de segundos",
+   "syllables": 16,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3461,
+   "i1": 3472,
+   "mode": "P",
+   "text": "en los cuales no, no, no podía pensar. Pero cuando lo hice,",
+   "syllables": 19,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3473,
+   "i1": 3482,
+   "mode": "P",
+   "text": "la mente es como supera totalmente el estado de miedo,",
+   "syllables": 20,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3483,
+   "i1": 3486,
+   "mode": "P",
+   "text": "el estado de pánico.",
+   "syllables": 8,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3487,
+   "i1": 3492,
+   "mode": "P",
+   "text": "Cuando pudo recuperarse, mi papá quiso",
+   "syllables": 14,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3493,
+   "i1": 3500,
+   "mode": "P",
+   "text": "comunicarse con nosotras, con mi hermana y conmigo.",
+   "syllables": 18,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3501,
+   "i1": 3515,
+   "mode": "P",
+   "text": "Quería ser él quien nos contase que Facundo estaba muerto y que él estaba vivo.",
+   "syllables": 27,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3516,
+   "i1": 3517,
+   "mode": "P",
+   "text": "Estaba preocupado",
+   "syllables": 8,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3518,
+   "i1": 3524,
+   "mode": "P",
+   "text": "porque la noticia estuviese circulando por Internet.",
+   "syllables": 18,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3525,
+   "i1": 3534,
+   "mode": "P",
+   "text": "Y efectivamente, la noticia de la muerte de Facundo Cabral",
+   "syllables": 21,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3535,
+   "i1": 3545,
+   "mode": "P",
+   "text": "ya estaba corriendo por todo el mundo. Papá viajó a Madrid.",
+   "syllables": 20,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3546,
+   "i1": 3555,
+   "mode": "P",
+   "text": "Mi hermana y yo lo fuimos a buscar al aeropuerto.",
+   "syllables": 18,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3556,
+   "i1": 3563,
+   "mode": "P",
+   "text": "Nos vimos y nos dimos un abrazo eterno.",
+   "syllables": 14,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3564,
+   "i1": 3567,
+   "mode": "P",
+   "text": "Después, durante un tiempo,",
+   "syllables": 8,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3568,
+   "i1": 3577,
+   "mode": "P",
+   "text": "hicimos como si no hubiera pasado nada. Pero yo sabía,",
+   "syllables": 21,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3578,
+   "i1": 3586,
+   "mode": "P",
+   "text": "todos sabíamos que estábamos siguiendo las noticias como escondidas,",
+   "syllables": 24,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3587,
+   "i1": 3595,
+   "mode": "P",
+   "text": "sin comentarlas. Así nos enteramos de que la balacera",
+   "syllables": 19,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3596,
+   "i1": 3605,
+   "mode": "P",
+   "text": "fue un ajuste de cuentas contra Henry Fariñas. Que Fariñas,",
+   "syllables": 19,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3606,
+   "i1": 3616,
+   "mode": "P",
+   "text": "ese tipo culto, elegante y al parecer superserio en el trabajo,",
+   "syllables": 24,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3617,
+   "i1": 3624,
+   "mode": "P",
+   "text": "estaba siendo buscado por la policía por narcotráfico",
+   "syllables": 20,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3625,
+   "i1": 3630,
+   "mode": "P",
+   "text": "e incluso por trata de blancas.",
+   "syllables": 10,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3631,
+   "i1": 3643,
+   "mode": "P",
+   "text": "Poco tiempo después lo capturaron y lo condenaron a treinta años de prisión,",
+   "syllables": 25,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3644,
+   "i1": 3648,
+   "mode": "P",
+   "text": "la pena máxima en Nicaragua.",
+   "syllables": 11,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3649,
+   "i1": 3655,
+   "mode": "P",
+   "text": "Henry Fariñas supuestamente utilizaba a artistas internacionales",
+   "syllables": 25,
+   "speaker": "speaker_6",
+   "prime": null
+  },
+  {
+   "i0": 3656,
+   "i1": 3663,
+   "mode": "P",
+   "text": "para lavar dinero. Así lo afirma una denuncia-",
+   "syllables": 18,
+   "speaker": "speaker_6",
+   "prime": null
+  },
+  {
+   "i0": 3664,
+   "i1": 3671,
+   "mode": "P",
+   "text": "Fue capturado en el aeropuerto internacional de Managua,",
+   "syllables": 21,
+   "speaker": "speaker_4",
+   "prime": null
+  },
+  {
+   "i0": 3672,
+   "i1": 3677,
+   "mode": "P",
+   "text": "en Nicaragua, el empresario Henry Fariñas,",
+   "syllables": 15,
+   "speaker": "speaker_4",
+   "prime": null
+  },
+  {
+   "i0": 3678,
+   "i1": 3686,
+   "mode": "P",
+   "text": "quien resultó herido en el atentado que terminó- Culpable,",
+   "syllables": 20,
+   "speaker": "speaker_4",
+   "prime": null
+  },
+  {
+   "i0": 3687,
+   "i1": 3696,
+   "mode": "P",
+   "text": "así declaró la justicia de Nicaragua al empresario Henry Fariñas,",
+   "syllables": 24,
+   "speaker": "speaker_4",
+   "prime": null
+  },
+  {
+   "i0": 3697,
+   "i1": 3706,
+   "mode": "P",
+   "text": "presunto blanco del ataque en el que murió el cantautor",
+   "syllables": 18,
+   "speaker": "speaker_4",
+   "prime": null
+  },
+  {
+   "i0": 3707,
+   "i1": 3713,
+   "mode": "P",
+   "text": "argentino Facundo Cabral en julio del 2011.",
+   "syllables": 21,
+   "speaker": "speaker_4",
+   "prime": null
+  },
+  {
+   "i0": 3714,
+   "i1": 3719,
+   "mode": "P",
+   "text": "El 9 de julio de 2013",
+   "syllables": 15,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3720,
+   "i1": 3728,
+   "mode": "P",
+   "text": "se cumplieron dos años del asesinato de Facundo Cabral.",
+   "syllables": 19,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3729,
+   "i1": 3734,
+   "mode": "P",
+   "text": "Decimos asesinato con todas sus letras",
+   "syllables": 14,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3735,
+   "i1": 3742,
+   "mode": "P",
+   "text": "y nos sigue pareciendo una película terrible, injusta.",
+   "syllables": 20,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3743,
+   "i1": 3750,
+   "mode": "P",
+   "text": "Sí, cuando uno trata de encontrar una explicación",
+   "syllables": 17,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3751,
+   "i1": 3760,
+   "mode": "P",
+   "text": "al porqué le ocurren las cosas, por qué a uno,",
+   "syllables": 15,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3761,
+   "i1": 3766,
+   "mode": "P",
+   "text": "por qué a Facundo, es inexplicable.",
+   "syllables": 12,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3767,
+   "i1": 3778,
+   "mode": "P",
+   "text": "Lo cierto del caso es que, mmm, pienso que simplemente me salvé",
+   "syllables": 19,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3779,
+   "i1": 3789,
+   "mode": "P",
+   "text": "porque yo no estaba en ninguna agenda ese día y sí",
+   "syllables": 20,
+   "speaker": "speaker_7",
+   "prime": null
+  },
+  {
+   "i0": 3790,
+   "i1": 3799,
+   "mode": "P",
+   "text": "Estaba Facundo. Era el día de Facundo. Fue la fatalidad.",
+   "syllables": 21,
+   "speaker": "speaker_10",
+   "prime": null
+  },
+  {
+   "i0": 3800,
+   "i1": 3807,
+   "mode": "P",
+   "text": "Y la fatalidad ese día estaba, estaba conmigo,",
+   "syllables": 19,
+   "speaker": "speaker_10",
+   "prime": null
+  },
+  {
+   "i0": 3808,
+   "i1": 3812,
+   "mode": "P",
+   "text": "estaba en contra de Facundo.",
+   "syllables": 10,
+   "speaker": "speaker_10",
+   "prime": null
+  },
+  {
+   "i0": 3813,
+   "i1": 3818,
+   "mode": "P",
+   "text": "A mi papá lo veo bien,",
+   "syllables": 8,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3819,
+   "i1": 3826,
+   "mode": "P",
+   "text": "como si se hubiese agarrado a la vida.",
+   "syllables": 15,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3827,
+   "i1": 3836,
+   "mode": "P",
+   "text": "Escribimos juntos un libro y esto le sirvió de terapia.",
+   "syllables": 19,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3837,
+   "i1": 3845,
+   "mode": "P",
+   "text": "Por fin pudo sacar todo lo que tenía adentro.",
+   "syllables": 16,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3846,
+   "i1": 3851,
+   "mode": "P",
+   "text": "Por fin pudo llorar. A veces,",
+   "syllables": 9,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3852,
+   "i1": 3861,
+   "mode": "P",
+   "text": "cuando estamos en casa y escuchamos alguna canción de Facundo,",
+   "syllables": 22,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3862,
+   "i1": 3873,
+   "mode": "P",
+   "text": "le entra un poco de bronca, pero por suerte se le pasa.",
+   "syllables": 18,
+   "speaker": "speaker_8",
+   "prime": null
+  },
+  {
+   "i0": 3874,
+   "i1": 3885,
+   "mode": "P",
+   "text": "Yo bailo con mi canción y no con la que me tocan.",
+   "syllables": 15,
+   "speaker": "speaker_10",
+   "prime": null
+  },
+  {
+   "i0": 3886,
+   "i1": 3896,
+   "mode": "P",
+   "text": "Yo no soy la libertad, pero sí el que la provoca.",
+   "syllables": 16,
+   "speaker": "speaker_10",
+   "prime": null
+  },
+  {
+   "i0": 3897,
+   "i1": 3908,
+   "mode": "P",
+   "text": "Si ya conozco el camino, ¿pa qué voy a andar al costado?",
+   "syllables": 19,
+   "speaker": "speaker_10",
+   "prime": null
+  },
+  {
+   "i0": 3909,
+   "i1": 3922,
+   "mode": "P",
+   "text": "Si la libertad me gusta, ¿pa qué voy a vivir de esclavo? Elegir",
+   "syllables": 21,
+   "speaker": "speaker_10",
+   "prime": null
+  },
+  {
+   "i0": 3923,
+   "i1": 3928,
+   "mode": "P",
+   "text": "Gabriela Llanos es periodista y escritora.",
+   "syllables": 15,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 3929,
+   "i1": 3935,
+   "mode": "P",
+   "text": "El libro que escribió con su padre,",
+   "syllables": 11,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 3936,
+   "i1": 3945,
+   "mode": "P",
+   "text": "Percy, se llama Facundo Cabral: Crónica de sus últimos días.",
+   "syllables": 20,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 3946,
+   "i1": 3956,
+   "mode": "P",
+   "text": "Gabriela también conduce el pódcast Punto y coma de la vida.",
+   "syllables": 20,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 3957,
+   "i1": 3963,
+   "mode": "P",
+   "text": "Esta historia fue editada por Camila Segura.",
+   "syllables": 17,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 3964,
+   "i1": 3974,
+   "mode": "P",
+   "text": "La música es de Andrés Aspidi, Remi Lozano y Ana Turial.",
+   "syllables": 21,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 3975,
+   "i1": 3980,
+   "mode": "P",
+   "text": "Ya volvemos con la última historia.",
+   "syllables": 12,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 3981,
+   "i1": 3989,
+   "mode": "P",
+   "text": "Siempre se llega primero el que va más descargado.",
+   "syllables": 16,
+   "speaker": "speaker_10",
+   "prime": null
+  },
+  {
+   "i0": 3990,
+   "i1": 4002,
+   "mode": "P",
+   "text": "El día que yo me muera no habrá que usar la balanza",
+   "syllables": 18,
+   "speaker": "speaker_10",
+   "prime": null
+  },
+  {
+   "i0": 4349,
+   "i1": 4354,
+   "mode": "P",
+   "text": "Estamos de vuelta en Radio Ambulante.",
+   "syllables": 13,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4355,
+   "i1": 4364,
+   "mode": "P",
+   "text": "La última historia de esta antología se llama El exilio",
+   "syllables": 22,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4365,
+   "i1": 4375,
+   "mode": "P",
+   "text": "de Manuel Zelaya y la publicamos por allá en el 2012.",
+   "syllables": 25,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4376,
+   "i1": 4383,
+   "mode": "P",
+   "text": "La productora, Ani Avilés, viajó a Tegucigalpa, Honduras,",
+   "syllables": 21,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4384,
+   "i1": 4393,
+   "mode": "P",
+   "text": "para conversar con el protagonista de esta mudanza tan inesperada,",
+   "syllables": 24,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4394,
+   "i1": 4399,
+   "mode": "P",
+   "text": "pero a su vez, tan latinoamericana.",
+   "syllables": 14,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4400,
+   "i1": 4411,
+   "mode": "P",
+   "text": "Nos abrieron la puerta, me bajé y cerraron otra vez la puerta.",
+   "syllables": 20,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4412,
+   "i1": 4425,
+   "mode": "P",
+   "text": "Y arrancaron. Y me quedé en medio, en medio de la pista.",
+   "syllables": 19,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4426,
+   "i1": 4433,
+   "mode": "P",
+   "text": "Presidente de Honduras, electo democráticamente por el pueblo,",
+   "syllables": 22,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4434,
+   "i1": 4446,
+   "mode": "P",
+   "text": "en medio de la pista, en ropa y cama, en Costa Rica",
+   "syllables": 18,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4448,
+   "i1": 4457,
+   "mode": "P",
+   "text": "Cuando Ani conoció a Manuel Zelaya hacía un calor insoportable.",
+   "syllables": 24,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4458,
+   "i1": 4468,
+   "mode": "P",
+   "text": "Este señor, alto, con bigote grande, estaba vestido todo de negro.",
+   "syllables": 23,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4469,
+   "i1": 4480,
+   "mode": "P",
+   "text": "Tenía puestas unas botas de cuero que son como su marca registrada.",
+   "syllables": 23,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4481,
+   "i1": 4489,
+   "mode": "P",
+   "text": "Y le dio a Ani una tarjeta muy simple.",
+   "syllables": 14,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4490,
+   "i1": 4494,
+   "mode": "P",
+   "text": "Decía: José Manuel Zelaya, expresidente.",
+   "syllables": 15,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4495,
+   "i1": 4503,
+   "mode": "P",
+   "text": "Esta es la historia que le contó a Ani",
+   "syllables": 14,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4504,
+   "i1": 4510,
+   "mode": "P",
+   "text": "y que narré yo en el 2012.",
+   "syllables": 15,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4511,
+   "i1": 4516,
+   "mode": "P",
+   "text": "Siempre estamos sujetos a ese peligro.",
+   "syllables": 14,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4517,
+   "i1": 4526,
+   "mode": "P",
+   "text": "Siempre estamos sujetos a que el hombre, el ser humano,",
+   "syllables": 18,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4527,
+   "i1": 4532,
+   "mode": "P",
+   "text": "saque el animal que tiene adentro.",
+   "syllables": 12,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4533,
+   "i1": 4540,
+   "mode": "P",
+   "text": "Siempre. El ser humano adentro es un santo,",
+   "syllables": 14,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4541,
+   "i1": 4545,
+   "mode": "P",
+   "text": "pero también es un bárbaro.",
+   "syllables": 9,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4546,
+   "i1": 4557,
+   "mode": "P",
+   "text": "Y te puede sacar el bárbaro cuando se le ocurra.",
+   "syllables": 17,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4558,
+   "i1": 4565,
+   "mode": "P",
+   "text": "La historia de cómo se desarrolla este golpe,",
+   "syllables": 16,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4566,
+   "i1": 4573,
+   "mode": "P",
+   "text": "de cómo Zelaya fue expulsado de su país",
+   "syllables": 15,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4574,
+   "i1": 4581,
+   "mode": "P",
+   "text": "y de cómo finalmente logra regresar es increíble.",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4582,
+   "i1": 4589,
+   "mode": "P",
+   "text": "E igualmente increíble es cómo habla de ella.",
+   "syllables": 17,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4590,
+   "i1": 4592,
+   "mode": "P",
+   "text": "Imaginemos esa escena,",
+   "syllables": 10,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4593,
+   "i1": 4598,
+   "mode": "P",
+   "text": "el expresidente sentado en su sofá,",
+   "syllables": 13,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4599,
+   "i1": 4606,
+   "mode": "P",
+   "text": "algunos amigos y familiares pasando por el patio,",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4607,
+   "i1": 4614,
+   "mode": "P",
+   "text": "un olor a plátano frito inundando la casa.",
+   "syllables": 16,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4615,
+   "i1": 4620,
+   "mode": "P",
+   "text": "Está tan relajado, las piernas cruzadas,",
+   "syllables": 13,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4621,
+   "i1": 4632,
+   "mode": "P",
+   "text": "se ríe como si estuviera contando una divertida historia en una reunión.",
+   "syllables": 27,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4633,
+   "i1": 4643,
+   "mode": "P",
+   "text": "Describe la noche más aterradora de su vida y, sin embargo,",
+   "syllables": 21,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4644,
+   "i1": 4653,
+   "mode": "P",
+   "text": "parece que lo único que necesita es una cerveza fría",
+   "syllables": 21,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4654,
+   "i1": 4663,
+   "mode": "P",
+   "text": "y unas gafas de sol. Así es como lo cuenta.",
+   "syllables": 15,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4664,
+   "i1": 4675,
+   "mode": "P",
+   "text": "Bueno, a las cinco y media empezaron los tiros, cinco y veinte,",
+   "syllables": 21,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4676,
+   "i1": 4679,
+   "mode": "P",
+   "text": "empezaron los tiros, disparos.",
+   "syllables": 10,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4680,
+   "i1": 4691,
+   "mode": "P",
+   "text": "Yo me desperté y me tiré de la cama así como estaba,",
+   "syllables": 20,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4692,
+   "i1": 4698,
+   "mode": "P",
+   "text": "en pijama, en buzo y una camiseta.",
+   "syllables": 14,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4699,
+   "i1": 4707,
+   "mode": "P",
+   "text": "Bajé aquí a la primera planta donde usted está",
+   "syllables": 17,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4708,
+   "i1": 4721,
+   "mode": "P",
+   "text": "a ver qué es lo que estaba pasando. Cuando empezó en mayor,",
+   "syllables": 20,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4722,
+   "i1": 4730,
+   "mode": "P",
+   "text": "con mayor violencia los disparos, las ráfagas de metralleta,",
+   "syllables": 19,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4731,
+   "i1": 4740,
+   "mode": "P",
+   "text": "botaron las puertas y ahí me capturaron en el parque.",
+   "syllables": 18,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4741,
+   "i1": 4755,
+   "mode": "P",
+   "text": "Los soldados lo metieron en un avión pequeño que lo llevó a Costa Rica.",
+   "syllables": 24,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4756,
+   "i1": 4764,
+   "mode": "P",
+   "text": "Ahí se detuvieron en una pista secundaria del aeropuerto",
+   "syllables": 22,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4765,
+   "i1": 4768,
+   "mode": "P",
+   "text": "por unos pocos minutos.",
+   "syllables": 8,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4769,
+   "i1": 4778,
+   "mode": "P",
+   "text": "Ni siquiera hubo tiempo para bajar las escaleras del avión.",
+   "syllables": 20,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4779,
+   "i1": 4788,
+   "mode": "P",
+   "text": "Un soldado le dijo a Zelaya que saltara al pavimento.",
+   "syllables": 20,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4789,
+   "i1": 4794,
+   "mode": "P",
+   "text": "Así lo hizo. Justo después arrancaron.",
+   "syllables": 13,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4795,
+   "i1": 4807,
+   "mode": "P",
+   "text": "Ellos abrieron la puerta, me bajé Y cerraron otra vez la puerta.",
+   "syllables": 21,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4808,
+   "i1": 4820,
+   "mode": "P",
+   "text": "Y me quedé en medio, en medio de la pista, presidente de Honduras,",
+   "syllables": 22,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4821,
+   "i1": 4825,
+   "mode": "P",
+   "text": "electo democráticamente por el pueblo,",
+   "syllables": 14,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4826,
+   "i1": 4837,
+   "mode": "P",
+   "text": "en medio de la pista, en ropa cama, en Costa Rica.",
+   "syllables": 17,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4838,
+   "i1": 4849,
+   "mode": "P",
+   "text": "De eso venía de uno de los hangares, venía caminando un señor",
+   "syllables": 24,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4850,
+   "i1": 4859,
+   "mode": "P",
+   "text": "pequeño, no pequeño, pues no, no alto, de mediana estatura.",
+   "syllables": 20,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4860,
+   "i1": 4870,
+   "mode": "P",
+   "text": "Venía caminando hasta que llegó donde estaba yo y me dijo:",
+   "syllables": 22,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4871,
+   "i1": 4879,
+   "mode": "P",
+   "text": "\"Tengo instrucciones del presidente Arias de invitarlo a pasar\".",
+   "syllables": 21,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4880,
+   "i1": 4892,
+   "mode": "P",
+   "text": "En los primeros días de su exilio le llegaron al menos tres propuestas",
+   "syllables": 23,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4893,
+   "i1": 4902,
+   "mode": "P",
+   "text": "para quedarse de manera permanente fuera de Honduras. Las rechazó.",
+   "syllables": 23,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4903,
+   "i1": 4917,
+   "mode": "P",
+   "text": "Yo le dije: \"No, yo voy para Naciones Unidas a denunciarlo, voy para la OEA",
+   "syllables": 27,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4918,
+   "i1": 4928,
+   "mode": "P",
+   "text": "y además dentro de cuatro días voy para Honduras otra vez",
+   "syllables": 20,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4929,
+   "i1": 4944,
+   "mode": "P",
+   "text": "y voy por aire, por tierra, por mar, hasta que vuelva a regresar a mi patria,",
+   "syllables": 23,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4945,
+   "i1": 4952,
+   "mode": "P",
+   "text": "porque ustedes no me pueden expulsar de allí\".",
+   "syllables": 15,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 4953,
+   "i1": 4961,
+   "mode": "P",
+   "text": "Entonces Zelaya empezó su lucha por regresar a Honduras,",
+   "syllables": 20,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4962,
+   "i1": 4967,
+   "mode": "P",
+   "text": "una lucha que duraría dos años.",
+   "syllables": 12,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4968,
+   "i1": 4974,
+   "mode": "P",
+   "text": "Primero con la OEA liderando el camino.",
+   "syllables": 16,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4975,
+   "i1": 4983,
+   "mode": "P",
+   "text": "La escena suena como algo sacado de un cómic",
+   "syllables": 17,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4984,
+   "i1": 4990,
+   "mode": "P",
+   "text": "donde los héroes son presidentes con trajes",
+   "syllables": 14,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 4991,
+   "i1": 4999,
+   "mode": "P",
+   "text": "y maletines en vez de capas y poderes especiales.",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5000,
+   "i1": 5003,
+   "mode": "P",
+   "text": "Cristina Fernández, de Argentina.",
+   "syllables": 11,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5004,
+   "i1": 5006,
+   "mode": "P",
+   "text": "La restauración democrática",
+   "syllables": 10,
+   "speaker": "speaker_5",
+   "prime": null
+  },
+  {
+   "i0": 5007,
+   "i1": 5016,
+   "mode": "P",
+   "text": "en la América Latina es un logro que costó demasiado.",
+   "syllables": 20,
+   "speaker": "speaker_5",
+   "prime": null
+  },
+  {
+   "i0": 5017,
+   "i1": 5020,
+   "mode": "P",
+   "text": "Fernando Lugo, de Paraguay.",
+   "syllables": 9,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5021,
+   "i1": 5031,
+   "mode": "P",
+   "text": "La no intervención y la condena a toda forma de dictadura,",
+   "syllables": 21,
+   "speaker": "speaker_13",
+   "prime": null
+  },
+  {
+   "i0": 5032,
+   "i1": 5034,
+   "mode": "P",
+   "text": "colonialismo e imperialismo.",
+   "syllables": 11,
+   "speaker": "speaker_13",
+   "prime": null
+  },
+  {
+   "i0": 5035,
+   "i1": 5038,
+   "mode": "P",
+   "text": "Rafael Correa, del Ecuador.",
+   "syllables": 10,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5039,
+   "i1": 5044,
+   "mode": "P",
+   "text": "Pueblo hondureño, nuestro más afectuoso saludo",
+   "syllables": 16,
+   "speaker": "speaker_14",
+   "prime": null
+  },
+  {
+   "i0": 5045,
+   "i1": 5048,
+   "mode": "P",
+   "text": "a su legítimo representante,",
+   "syllables": 11,
+   "speaker": "speaker_14",
+   "prime": null
+  },
+  {
+   "i0": 5049,
+   "i1": 5053,
+   "mode": "P",
+   "text": "presidente constitucional, José Manuel Zelaya.",
+   "syllables": 16,
+   "speaker": "speaker_14",
+   "prime": null
+  },
+  {
+   "i0": 5054,
+   "i1": 5064,
+   "mode": "P",
+   "text": "Presidente Zelaya, lo escuchamos en Telesur, lo escucha todo su pueblo.",
+   "syllables": 25,
+   "speaker": "speaker_6",
+   "prime": null
+  },
+  {
+   "i0": 5065,
+   "i1": 5069,
+   "mode": "P",
+   "text": "Y el mismo Manuel Zelaya.",
+   "syllables": 9,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5070,
+   "i1": 5073,
+   "mode": "P",
+   "text": "Mire, mire, aquí, eh,",
+   "syllables": 7,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5074,
+   "i1": 5081,
+   "mode": "P",
+   "text": "realmente ellos me están, eh, impidiendo el aterrizaje.",
+   "syllables": 20,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5082,
+   "i1": 5089,
+   "mode": "P",
+   "text": "No nos autorizan, nos están amenazando con mandar",
+   "syllables": 17,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5090,
+   "i1": 5094,
+   "mode": "P",
+   "text": "aviones de la Fuerza Aérea.",
+   "syllables": 11,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5095,
+   "i1": 5103,
+   "mode": "P",
+   "text": "Cada uno en su propio avión, volando hacia Honduras",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5104,
+   "i1": 5116,
+   "mode": "P",
+   "text": "para intentar juntos lo que él nunca lograría solo: volver a su país.",
+   "syllables": 24,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5117,
+   "i1": 5127,
+   "mode": "P",
+   "text": "Eh, nos amenazaron, nos pusieron dos aviones a que nos persiguieran",
+   "syllables": 22,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5128,
+   "i1": 5134,
+   "mode": "P",
+   "text": "y decían que nos iban a derribar.",
+   "syllables": 12,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5135,
+   "i1": 5142,
+   "mode": "P",
+   "text": "Y habían más de medio millón de personas",
+   "syllables": 14,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5143,
+   "i1": 5148,
+   "mode": "P",
+   "text": "abajo en la pista esperándome retorno.",
+   "syllables": 15,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5149,
+   "i1": 5153,
+   "mode": "P",
+   "text": "Cuatro presidentes, todos elegidos democráticamente.",
+   "syllables": 19,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5154,
+   "i1": 5161,
+   "mode": "P",
+   "text": "Juntos representan más de sesenta millones de personas",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5162,
+   "i1": 5168,
+   "mode": "P",
+   "text": "y detrás de ellos, el apoyo explícito",
+   "syllables": 14,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5169,
+   "i1": 5176,
+   "mode": "P",
+   "text": "de casi todos los países de América Latina.",
+   "syllables": 17,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5177,
+   "i1": 5185,
+   "mode": "N",
+   "text": "Ni, ni dejaron que el avión de Cristina aterrizara.",
+   "syllables": 18,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5186,
+   "i1": 5189,
+   "mode": "P",
+   "text": "Es más, ninguno aterrizó.",
+   "syllables": 9,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5190,
+   "i1": 5200,
+   "mode": "P",
+   "text": "Y los cientos de miles de personas que apoyaban a Zelaya,",
+   "syllables": 20,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5201,
+   "i1": 5208,
+   "mode": "P",
+   "text": "pues lo esperaron en el aeropuerto, en vano.",
+   "syllables": 16,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5209,
+   "i1": 5214,
+   "mode": "P",
+   "text": "La tensión aumentaba y terminó mal.",
+   "syllables": 12,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5215,
+   "i1": 5216,
+   "mode": "P",
+   "text": "Desde Tegucigalpa,",
+   "syllables": 7,
+   "speaker": "speaker_13",
+   "prime": null
+  },
+  {
+   "i0": 5217,
+   "i1": 5223,
+   "mode": "P",
+   "text": "manifestantes en apoyo al presidente Manuel Zelaya.",
+   "syllables": 19,
+   "speaker": "speaker_13",
+   "prime": null
+  },
+  {
+   "i0": 5224,
+   "i1": 5230,
+   "mode": "P",
+   "text": "Se ha derramado sangre de nuestros compañeros.",
+   "syllables": 15,
+   "speaker": "speaker_6",
+   "prime": null
+  },
+  {
+   "i0": 5231,
+   "i1": 5236,
+   "mode": "P",
+   "text": "Homenajearon a los dos manifestantes asesinados.",
+   "syllables": 19,
+   "speaker": "speaker_13",
+   "prime": null
+  },
+  {
+   "i0": 5237,
+   "i1": 5248,
+   "mode": "P",
+   "text": "Los golpistas en este momento no están sintiendo el dolor que está",
+   "syllables": 22,
+   "speaker": "speaker_6",
+   "prime": null
+  },
+  {
+   "i0": 5249,
+   "i1": 5259,
+   "mode": "P",
+   "text": "sintiendo en verdad el pueblo hondureño por lo que ocurrió ayer.",
+   "syllables": 21,
+   "speaker": "speaker_6",
+   "prime": null
+  },
+  {
+   "i0": 5260,
+   "i1": 5269,
+   "mode": "P",
+   "text": "Este fue su intento más dramático de volver a casa.",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5270,
+   "i1": 5279,
+   "mode": "P",
+   "text": "Pero no el único. Y no se rindió. Vendrían otros.",
+   "syllables": 17,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5280,
+   "i1": 5289,
+   "mode": "P",
+   "text": "La siguiente vez trataría de cruzar la frontera desde Nicaragua.",
+   "syllables": 22,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5290,
+   "i1": 5295,
+   "mode": "P",
+   "text": "Un gesto simbólico más que nada.",
+   "syllables": 11,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5296,
+   "i1": 5309,
+   "mode": "P",
+   "text": "Yo llegué hasta la frontera y entré y levanté la cadena y me pasé.",
+   "syllables": 24,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5310,
+   "i1": 5319,
+   "mode": "P",
+   "text": "Y estuve ahí. Me tomaron fotos dentro del territorio nacional,",
+   "syllables": 22,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5320,
+   "i1": 5326,
+   "mode": "P",
+   "text": "pero los militares estaban ahí para capturarme.",
+   "syllables": 18,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5327,
+   "i1": 5335,
+   "mode": "P",
+   "text": "Zelaya no tuvo opción sino volver a territorio nicaragüense.",
+   "syllables": 22,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5336,
+   "i1": 5344,
+   "mode": "P",
+   "text": "Al final pasa la mayor parte de su exilio,",
+   "syllables": 15,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5345,
+   "i1": 5354,
+   "mode": "P",
+   "text": "cerca de un año y medio, en la República Dominicana.",
+   "syllables": 20,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5355,
+   "i1": 5359,
+   "mode": "P",
+   "text": "Y esto es lo clave.",
+   "syllables": 7,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5360,
+   "i1": 5370,
+   "mode": "P",
+   "text": "No solo es que cambie de hogar, su identidad también cambia.",
+   "syllables": 19,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5371,
+   "i1": 5376,
+   "mode": "P",
+   "text": "Pasa de ser un hombre importante,",
+   "syllables": 11,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5377,
+   "i1": 5386,
+   "mode": "P",
+   "text": "alguien que firma decretos, que camina por la alfombra roja",
+   "syllables": 19,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5387,
+   "i1": 5392,
+   "mode": "P",
+   "text": "y es homenajeado en cenas estatales,",
+   "syllables": 15,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5393,
+   "i1": 5397,
+   "mode": "P",
+   "text": "a ser un simple exiliado,",
+   "syllables": 9,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5398,
+   "i1": 5414,
+   "mode": "P",
+   "text": "un ser que tiene que matar el tiempo lejos de la acción en una isla del Caribe.",
+   "syllables": 26,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5415,
+   "i1": 5419,
+   "mode": "P",
+   "text": "Sigue siendo un hombre importante,",
+   "syllables": 11,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5420,
+   "i1": 5430,
+   "mode": "P",
+   "text": "pero a su vez es un extranjero. Está a la espera.",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5431,
+   "i1": 5440,
+   "mode": "P",
+   "text": "Las relaciones humanas, que son al final relaciones de poder",
+   "syllables": 20,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5441,
+   "i1": 5449,
+   "mode": "P",
+   "text": "en cuanto a los intereses, son difíciles de contemplar",
+   "syllables": 18,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5450,
+   "i1": 5457,
+   "mode": "P",
+   "text": "cuando estás en otra sociedad porque te volvés",
+   "syllables": 15,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5458,
+   "i1": 5464,
+   "mode": "P",
+   "text": "una persona desconocida. Siempre sos un extranjero.",
+   "syllables": 18,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5465,
+   "i1": 5473,
+   "mode": "P",
+   "text": "De vez en cuando, el presidente dominicano lo llama",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5474,
+   "i1": 5482,
+   "mode": "P",
+   "text": "para ver cómo está. Desde lejos, Zelaya observa impotente",
+   "syllables": 21,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5483,
+   "i1": 5492,
+   "mode": "P",
+   "text": "cómo la situación en Honduras se deteriora cada vez más.",
+   "syllables": 19,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5493,
+   "i1": 5500,
+   "mode": "P",
+   "text": "Uno que otro familiar o amigo lo visita.",
+   "syllables": 16,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5501,
+   "i1": 5512,
+   "mode": "P",
+   "text": "Pero el tedio es lo que predomina. Casi dos años de tedio.",
+   "syllables": 20,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5513,
+   "i1": 5521,
+   "mode": "P",
+   "text": "Zelaya prefiere no contar cómo logra volver a Honduras.",
+   "syllables": 19,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5522,
+   "i1": 5527,
+   "mode": "P",
+   "text": "Eso lo dejo para la historia,",
+   "syllables": 11,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5528,
+   "i1": 5536,
+   "mode": "P",
+   "text": "porque como hay personas que colaboraron, los pueden sacrificar.",
+   "syllables": 21,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5537,
+   "i1": 5544,
+   "mode": "P",
+   "text": "Me metí clandestinamente de una forma muy limpia,",
+   "syllables": 17,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5545,
+   "i1": 5551,
+   "mode": "P",
+   "text": "pasando todas las barreras durante tres días",
+   "syllables": 15,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5552,
+   "i1": 5562,
+   "mode": "P",
+   "text": "y tres noches hasta que llegué a la embajada de Brasil.",
+   "syllables": 18,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5563,
+   "i1": 5574,
+   "mode": "P",
+   "text": "¿Por qué Brasil? Porque tiene una buena relación con Lula, el presidente.",
+   "syllables": 23,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5575,
+   "i1": 5586,
+   "mode": "P",
+   "text": "De manera que cuando llega a Tegucigalpa se dirige a la embajada,",
+   "syllables": 25,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5587,
+   "i1": 5590,
+   "mode": "P",
+   "text": "pero no puede entrar.",
+   "syllables": 7,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5591,
+   "i1": 5602,
+   "mode": "P",
+   "text": "Es lunes por la mañana y lo dejan esperando en la puerta.",
+   "syllables": 20,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5603,
+   "i1": 5614,
+   "mode": "P",
+   "text": "Hay protocolos que hay que seguir y esto es un incidente internacional.",
+   "syllables": 24,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5615,
+   "i1": 5624,
+   "mode": "P",
+   "text": "El guardia debe llamar a un empleado de la embajada,",
+   "syllables": 19,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5625,
+   "i1": 5633,
+   "mode": "P",
+   "text": "quien a su vez tiene que llamar al embajador,",
+   "syllables": 14,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5634,
+   "i1": 5644,
+   "mode": "P",
+   "text": "quien debe llamar al canciller brasilero, quien debe llamar a Lula.",
+   "syllables": 21,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5645,
+   "i1": 5649,
+   "mode": "P",
+   "text": "Todos deben, de manera oficial,",
+   "syllables": 11,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5650,
+   "i1": 5656,
+   "mode": "P",
+   "text": "decidir si Zelaya puede entrar o no.",
+   "syllables": 13,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5657,
+   "i1": 5667,
+   "mode": "P",
+   "text": "Mientras tanto, él se encuentra a pocas cuadras del palacio presidencial,",
+   "syllables": 22,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5668,
+   "i1": 5672,
+   "mode": "P",
+   "text": "aquel que alguna vez dirigió.",
+   "syllables": 10,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5673,
+   "i1": 5680,
+   "mode": "P",
+   "text": "La capital hondureña está llena de enemigos políticos,",
+   "syllables": 21,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5681,
+   "i1": 5688,
+   "mode": "P",
+   "text": "de soldados y policías que solo quieren arrestarlo.",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5689,
+   "i1": 5695,
+   "mode": "P",
+   "text": "Y él está en la calle esperando.",
+   "syllables": 12,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5696,
+   "i1": 5703,
+   "mode": "P",
+   "text": "A las dos horas ellos dijeron que entrara",
+   "syllables": 14,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5704,
+   "i1": 5711,
+   "mode": "P",
+   "text": "y me pusieron al canciller Amorim por teléfono.",
+   "syllables": 17,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5712,
+   "i1": 5726,
+   "mode": "P",
+   "text": "Le dije: \"Canciller, yo he venido aquí en son de paz a buscar un diálogo",
+   "syllables": 24,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5727,
+   "i1": 5735,
+   "mode": "P",
+   "text": "para ver si podemos restituir el, el hilo democrático\".",
+   "syllables": 19,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5736,
+   "i1": 5746,
+   "mode": "P",
+   "text": "Y quisiera que usted me permitiera el refugio de la embajada.",
+   "syllables": 22,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5747,
+   "i1": 5755,
+   "mode": "P",
+   "text": "Entonces me dijo, nuestra casa es su casa, presidente.",
+   "syllables": 18,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5756,
+   "i1": 5769,
+   "mode": "P",
+   "text": "Bueno, casi. De igual manera es un gesto importante de parte de los brasileros.",
+   "syllables": 27,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5770,
+   "i1": 5778,
+   "mode": "P",
+   "text": "El nuevo gobierno, el que lo tumbó del poder,",
+   "syllables": 14,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5779,
+   "i1": 5789,
+   "mode": "P",
+   "text": "está furioso de que Zelaya haya logrado entrar a la embajada.",
+   "syllables": 23,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5790,
+   "i1": 5799,
+   "mode": "P",
+   "text": "Prohíbe el acceso y las condiciones adentro empiezan a empeorar.",
+   "syllables": 24,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5800,
+   "i1": 5802,
+   "mode": "P",
+   "text": "Zelaya sigue esperando,",
+   "syllables": 9,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5803,
+   "i1": 5811,
+   "mode": "P",
+   "text": "pero esta vez no está en una isla tropical,",
+   "syllables": 16,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5812,
+   "i1": 5822,
+   "mode": "P",
+   "text": "está sitiado dentro de las fronteras de su propio país, sí,",
+   "syllables": 19,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5823,
+   "i1": 5828,
+   "mode": "P",
+   "text": "pero sin estar en su casa.",
+   "syllables": 9,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5829,
+   "i1": 5838,
+   "mode": "P",
+   "text": "Cuatro meses rodeado, durmiendo en el piso, en el suelo.",
+   "syllables": 19,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5839,
+   "i1": 5846,
+   "mode": "P",
+   "text": "Por día nos cortaron el agua, la luz,",
+   "syllables": 12,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5847,
+   "i1": 5854,
+   "mode": "P",
+   "text": "los teléfonos, nos tenía un bloqueo de celulares.",
+   "syllables": 18,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5855,
+   "i1": 5858,
+   "mode": "P",
+   "text": "Los alimentos eran racionados.",
+   "syllables": 11,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5859,
+   "i1": 5863,
+   "mode": "P",
+   "text": "Las noches nos ponían música",
+   "syllables": 10,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5864,
+   "i1": 5870,
+   "mode": "P",
+   "text": "a todo volumen para que no durmiéramos.",
+   "syllables": 14,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5871,
+   "i1": 5878,
+   "mode": "P",
+   "text": "Y nos iluminaban con reflectores toda la embajada",
+   "syllables": 19,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5879,
+   "i1": 5886,
+   "mode": "P",
+   "text": "para que en la noche fuera el día.",
+   "syllables": 12,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5887,
+   "i1": 5895,
+   "mode": "P",
+   "text": "Precisamente, Honduras espera la llegada del expresidente Manuel Zelaya.",
+   "syllables": 26,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5896,
+   "i1": 5909,
+   "mode": "P",
+   "text": "Sus partidarios lo guardan en las calles de Tegucigalpa tras meses de exilio forzado.",
+   "syllables": 28,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 5910,
+   "i1": 5920,
+   "mode": "P",
+   "text": "Después de dos años de negociaciones e intentos fallidos de reconciliación,",
+   "syllables": 25,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5921,
+   "i1": 5925,
+   "mode": "P",
+   "text": "finalmente llegan a un acuerdo.",
+   "syllables": 11,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5926,
+   "i1": 5937,
+   "mode": "P",
+   "text": "Zelaya vuelve a su país de manera oficial en mayo del 2011.",
+   "syllables": 28,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5938,
+   "i1": 5942,
+   "mode": "P",
+   "text": "Ahora vive en su casa,",
+   "syllables": 9,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5943,
+   "i1": 5951,
+   "mode": "P",
+   "text": "cuyas paredes aún están plagadas de huecos de balas.",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5952,
+   "i1": 5956,
+   "mode": "P",
+   "text": "Lidera un nuevo partido político.",
+   "syllables": 13,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5957,
+   "i1": 5960,
+   "mode": "P",
+   "text": "En las próximas elecciones,",
+   "syllables": 9,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5961,
+   "i1": 5967,
+   "mode": "P",
+   "text": "su esposa será la candidata para presidente.",
+   "syllables": 17,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5968,
+   "i1": 5974,
+   "mode": "P",
+   "text": "Honduras, según la mayoría de sus ciudadanos,",
+   "syllables": 16,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5975,
+   "i1": 5981,
+   "mode": "P",
+   "text": "incluyendo Zelaya mismo, sigue siendo un desastre.",
+   "syllables": 17,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5982,
+   "i1": 5991,
+   "mode": "P",
+   "text": "El país más peligroso del mundo, según las Naciones Unidas.",
+   "syllables": 20,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 5992,
+   "i1": 5999,
+   "mode": "P",
+   "text": "Pero para Zelaya, eso no es el punto.",
+   "syllables": 14,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6000,
+   "i1": 6008,
+   "mode": "P",
+   "text": "Quiero volver a mi casa, mi patria, mi pueblo.",
+   "syllables": 14,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 6009,
+   "i1": 6014,
+   "mode": "P",
+   "text": "Siempre supe que iba a volver,",
+   "syllables": 10,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 6015,
+   "i1": 6023,
+   "mode": "P",
+   "text": "aunque fuera en cuatro tablas, pero iba a volver.",
+   "syllables": 16,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 6024,
+   "i1": 6032,
+   "mode": "P",
+   "text": "Aunque sea para enterrarme, pero iba a volver aquí.",
+   "syllables": 19,
+   "speaker": "speaker_12",
+   "prime": null
+  },
+  {
+   "i0": 6033,
+   "i1": 6037,
+   "mode": "P",
+   "text": "Annie Avilés es periodista estadounidense",
+   "syllables": 16,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6038,
+   "i1": 6049,
+   "mode": "P",
+   "text": "y ha escrito para The Atlantic, NPR y Vice, entre otros medios.",
+   "syllables": 21,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6050,
+   "i1": 6056,
+   "mode": "P",
+   "text": "Esta historia fue editada por Camila Segura.",
+   "syllables": 17,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6057,
+   "i1": 6063,
+   "mode": "P",
+   "text": "La historia fue mezclada por Martina Castro",
+   "syllables": 14,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6064,
+   "i1": 6071,
+   "mode": "P",
+   "text": "y Andrés Aspiri, con música de Remi Lozano.",
+   "syllables": 16,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6072,
+   "i1": 6082,
+   "mode": "P",
+   "text": "El resto del equipo de Radio Ambulante incluye a Paola Leán,",
+   "syllables": 23,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6083,
+   "i1": 6088,
+   "mode": "P",
+   "text": "Adriana Bernal, Anaris Casasús, Diego Corzo,",
+   "syllables": 15,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6089,
+   "i1": 6095,
+   "mode": "P",
+   "text": "Emilia Erbetta, Camilo Jiménez Santofimio, Germán Montoya,",
+   "syllables": 21,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6096,
+   "i1": 6105,
+   "mode": "P",
+   "text": "Sara Selva Ortiz, Samanta Proaño, Natalia Ramírez, Juan Pablo Santos,",
+   "syllables": 23,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6106,
+   "i1": 6115,
+   "mode": "P",
+   "text": "Bruno Celza, David Trujillo, Elsa Liliana Ulloa, Luis Fernando Vargas,",
+   "syllables": 23,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6116,
+   "i1": 6121,
+   "mode": "P",
+   "text": "Franklin Villa Vicencio y Mariana Zúñiga.",
+   "syllables": 14,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6122,
+   "i1": 6126,
+   "mode": "P",
+   "text": "Carolina Guerrero es la CEO.",
+   "syllables": 11,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6127,
+   "i1": 6135,
+   "mode": "P",
+   "text": "Radio Ambulante es un pódcast de Radio Ambulante Studios.",
+   "syllables": 19,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6136,
+   "i1": 6145,
+   "mode": "P",
+   "text": "Se produce y se mezcla en el programa Hindenburg Pro.",
+   "syllables": 17,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6146,
+   "i1": 6155,
+   "mode": "P",
+   "text": "Si te gustó este episodio y quieres que sigamos haciendo",
+   "syllables": 20,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6156,
+   "i1": 6160,
+   "mode": "P",
+   "text": "periodismo independiente sobre América Latina,",
+   "syllables": 18,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6161,
+   "i1": 6170,
+   "mode": "P",
+   "text": "apóyanos a través de De Ambulantes, nuestro programa de membresías.",
+   "syllables": 23,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6171,
+   "i1": 6179,
+   "mode": "P",
+   "text": "Visita radioambulante.org/donar y ayúdanos a seguir narrando la región.",
+   "syllables": 26,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6180,
+   "i1": 6187,
+   "mode": "P",
+   "text": "Radio Ambulante cuenta las historias de América Latina.",
+   "syllables": 20,
+   "speaker": "speaker_2",
+   "prime": null
+  },
+  {
+   "i0": 6188,
+   "i1": 6194,
+   "mode": "P",
+   "text": "Soy Daniel Alarcón. Gracias por escuchar.",
+   "syllables": 12,
+   "speaker": "speaker_2",
+   "prime": null
+  }
+ ]
+}

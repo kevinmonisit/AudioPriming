@@ -35,7 +35,7 @@ mining/             Anki cards from real audio
 CLAUDE.md           start here if you're an AI agent
 docs/decisions.md   the choices you've made and why, for both projects (read after PLAN.md)
 GLOSSARY.md         the words we use
-work/<slug>/        (local) one folder per source, shared: transcribed once, used by both projects
+work/<slug>/        one folder per source, shared: transcript and primes are in git, audio stays local
 library/            (local) the primed-episode library, mirrored to R2
 ```
 

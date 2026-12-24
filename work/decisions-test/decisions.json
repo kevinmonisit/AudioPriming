@@ -1,0 +1,2075 @@
+{
+ "model": "gpt-6-luna",
+ "answers": [
+  {
+   "type": "score",
+   "name": "y1",
+   "score": 3.56,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.0
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.02
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.4
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.58
+    }
+   ],
+   "confidence": 0.63
+  },
+  {
+   "type": "score",
+   "name": "y2",
+   "score": 2.53,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.03
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.07
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.38
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.38
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.14
+    }
+   ],
+   "confidence": 0.34
+  },
+  {
+   "type": "score",
+   "name": "y3",
+   "score": 2.7,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.0
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.35
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.6
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.05
+    }
+   ],
+   "confidence": 0.67
+  },
+  {
+   "type": "score",
+   "name": "y4",
+   "score": 2.77,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.01
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.27
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.66
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.06
+    }
+   ],
+   "confidence": 0.71
+  },
+  {
+   "type": "score",
+   "name": "y5",
+   "score": 3.81,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.0
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.01
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.17
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.82
+    }
+   ],
+   "confidence": 0.84
+  },
+  {
+   "type": "score",
+   "name": "y6",
+   "score": 1.87,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.01
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.27
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.57
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.14
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.01
+    }
+   ],
+   "confidence": 0.63
+  },
+  {
+   "type": "score",
+   "name": "y7",
+   "score": 2.97,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.01
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.01
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.21
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.54
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.23
+    }
+   ],
+   "confidence": 0.59
+  },
+  {
+   "type": "score",
+   "name": "y8",
+   "score": 2.68,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.01
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.32
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.65
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.02
+    }
+   ],
+   "confidence": 0.7
+  },
+  {
+   "type": "score",
+   "name": "y9",
+   "score": 3.53,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.0
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.01
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.45
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.54
+    }
+   ],
+   "confidence": 0.61
+  },
+  {
+   "type": "score",
+   "name": "y10",
+   "score": 3.01,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.0
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.09
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.81
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.1
+    }
+   ],
+   "confidence": 0.84
+  },
+  {
+   "type": "score",
+   "name": "y11",
+   "score": 2.87,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.0
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.17
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.79
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.04
+    }
+   ],
+   "confidence": 0.83
+  },
+  {
+   "type": "score",
+   "name": "y12",
+   "score": 2.65,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.01
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.38
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.56
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.05
+    }
+   ],
+   "confidence": 0.63
+  },
+  {
+   "type": "score",
+   "name": "y13",
+   "score": 1.13,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.01
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.85
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.14
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.0
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.88
+  },
+  {
+   "type": "score",
+   "name": "y14",
+   "score": 1.01,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.15
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.72
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.11
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.01
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.01
+    }
+   ],
+   "confidence": 0.74
+  },
+  {
+   "type": "score",
+   "name": "y15",
+   "score": 1.1,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.02
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.86
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.12
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.0
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.88
+  },
+  {
+   "type": "score",
+   "name": "y16",
+   "score": 1.16,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.04
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.77
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.18
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.01
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.8
+  },
+  {
+   "type": "score",
+   "name": "y17",
+   "score": 1.23,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.01
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.76
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.22
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.01
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.79
+  },
+  {
+   "type": "score",
+   "name": "y18",
+   "score": 0.99,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.05
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.91
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.04
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.0
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.93
+  },
+  {
+   "type": "score",
+   "name": "y19",
+   "score": 1.77,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.03
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.29
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.57
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.1
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.01
+    }
+   ],
+   "confidence": 0.61
+  },
+  {
+   "type": "score",
+   "name": "y20",
+   "score": 1.31,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.09
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.56
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.31
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.03
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.01
+    }
+   ],
+   "confidence": 0.59
+  },
+  {
+   "type": "score",
+   "name": "y21",
+   "score": 1.02,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.02
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.94
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.04
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.0
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.95
+  },
+  {
+   "type": "score",
+   "name": "y22",
+   "score": 2.87,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.0
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.18
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.77
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.05
+    }
+   ],
+   "confidence": 0.81
+  },
+  {
+   "type": "score",
+   "name": "y23",
+   "score": 2.24,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.0
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.77
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.22
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.01
+    }
+   ],
+   "confidence": 0.8
+  },
+  {
+   "type": "score",
+   "name": "y24",
+   "score": 3.06,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.01
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.1
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.71
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.18
+    }
+   ],
+   "confidence": 0.75
+  },
+  {
+   "type": "score",
+   "name": "y25",
+   "score": 2.63,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.01
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.41
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.52
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.06
+    }
+   ],
+   "confidence": 0.59
+  },
+  {
+   "type": "score",
+   "name": "y26",
+   "score": 2.69,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.0
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.35
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.61
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.04
+    }
+   ],
+   "confidence": 0.68
+  },
+  {
+   "type": "score",
+   "name": "y27",
+   "score": 2.43,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.01
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.56
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.42
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.01
+    }
+   ],
+   "confidence": 0.63
+  },
+  {
+   "type": "score",
+   "name": "y28",
+   "score": 2.36,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.03
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.6
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.35
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.02
+    }
+   ],
+   "confidence": 0.65
+  },
+  {
+   "type": "score",
+   "name": "y29",
+   "score": 2.24,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.03
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.71
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.25
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.01
+    }
+   ],
+   "confidence": 0.75
+  },
+  {
+   "type": "score",
+   "name": "y30",
+   "score": 2.7,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.01
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.37
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.53
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.09
+    }
+   ],
+   "confidence": 0.6
+  },
+  {
+   "type": "score",
+   "name": "y31",
+   "score": 2.04,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.03
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.2
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.51
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.22
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.04
+    }
+   ],
+   "confidence": 0.53
+  },
+  {
+   "type": "score",
+   "name": "y32",
+   "score": 1.72,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.3
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.68
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.02
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.73
+  },
+  {
+   "type": "score",
+   "name": "y33",
+   "score": 0.94,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.07
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.92
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.01
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.0
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.93
+  },
+  {
+   "type": "score",
+   "name": "y34",
+   "score": 1.03,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.01
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.95
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.04
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.0
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.96
+  },
+  {
+   "type": "score",
+   "name": "y35",
+   "score": 1.26,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.12
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.54
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.31
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.02
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.01
+    }
+   ],
+   "confidence": 0.58
+  },
+  {
+   "type": "score",
+   "name": "y36",
+   "score": 0.88,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.17
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.78
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.05
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.0
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.82
+  },
+  {
+   "type": "score",
+   "name": "y37",
+   "score": 0.88,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.13
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.86
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.01
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.0
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.88
+  },
+  {
+   "type": "score",
+   "name": "y38",
+   "score": 1.78,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.03
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.27
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.6
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.09
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.01
+    }
+   ],
+   "confidence": 0.63
+  },
+  {
+   "type": "score",
+   "name": "y39",
+   "score": 2.56,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.0
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.45
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.54
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.01
+    }
+   ],
+   "confidence": 0.62
+  },
+  {
+   "type": "score",
+   "name": "y40",
+   "score": 1.91,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.01
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.1
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.86
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.03
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.88
+  },
+  {
+   "type": "score",
+   "name": "y41",
+   "score": 1.4,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.08
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.5
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.37
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.04
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.01
+    }
+   ],
+   "confidence": 0.53
+  },
+  {
+   "type": "score",
+   "name": "y42",
+   "score": 1.77,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.01
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.22
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.76
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.01
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.79
+  },
+  {
+   "type": "score",
+   "name": "y43",
+   "score": 1.54,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.46
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.54
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.0
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.62
+  },
+  {
+   "type": "score",
+   "name": "y44",
+   "score": 3.1,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.0
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.02
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.86
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.12
+    }
+   ],
+   "confidence": 0.88
+  },
+  {
+   "type": "score",
+   "name": "y45",
+   "score": 3.07,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.0
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.06
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.81
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.13
+    }
+   ],
+   "confidence": 0.84
+  },
+  {
+   "type": "score",
+   "name": "y46",
+   "score": 0.88,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.18
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.77
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.04
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.01
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.8
+  },
+  {
+   "type": "score",
+   "name": "y47",
+   "score": 2.13,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.01
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.86
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.12
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.01
+    }
+   ],
+   "confidence": 0.88
+  },
+  {
+   "type": "score",
+   "name": "y48",
+   "score": 2.66,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.01
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.01
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.38
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.51
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.09
+    }
+   ],
+   "confidence": 0.57
+  },
+  {
+   "type": "score",
+   "name": "y49",
+   "score": 1.73,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.01
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.27
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.7
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.02
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.74
+  },
+  {
+   "type": "score",
+   "name": "y50",
+   "score": 1.1,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.9
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.1
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.0
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.92
+  },
+  {
+   "type": "score",
+   "name": "y51",
+   "score": 1.47,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.07
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.46
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.41
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.05
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.01
+    }
+   ],
+   "confidence": 0.49
+  },
+  {
+   "type": "score",
+   "name": "y52",
+   "score": 1.84,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.01
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.15
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.83
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.01
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.0
+    }
+   ],
+   "confidence": 0.85
+  },
+  {
+   "type": "score",
+   "name": "y53",
+   "score": 1.43,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.07
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.49
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.39
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.04
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.01
+    }
+   ],
+   "confidence": 0.52
+  },
+  {
+   "type": "score",
+   "name": "y54",
+   "score": 2.17,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.01
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.03
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.75
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.2
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.01
+    }
+   ],
+   "confidence": 0.77
+  },
+  {
+   "type": "score",
+   "name": "y55",
+   "score": 2.16,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.01
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.07
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.69
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.21
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.02
+    }
+   ],
+   "confidence": 0.72
+  },
+  {
+   "type": "score",
+   "name": "y56",
+   "score": 2.98,
+   "probabilities": [
+    {
+     "value": 0,
+     "label": "1",
+     "probability": 0.0
+    },
+    {
+     "value": 1,
+     "label": "2",
+     "probability": 0.0
+    },
+    {
+     "value": 2,
+     "label": "3",
+     "probability": 0.09
+    },
+    {
+     "value": 3,
+     "label": "4",
+     "probability": 0.84
+    },
+    {
+     "value": 4,
+     "label": "5",
+     "probability": 0.07
+    }
+   ],
+   "confidence": 0.87
+  },
+  {
+   "type": "predicate",
+   "name": "g1",
+   "probability": 0.62
+  },
+  {
+   "type": "predicate",
+   "name": "g2",
+   "probability": 0.76
+  },
+  {
+   "type": "predicate",
+   "name": "g3",
+   "probability": 0.49
+  },
+  {
+   "type": "predicate",
+   "name": "g4",
+   "probability": 0.25
+  },
+  {
+   "type": "predicate",
+   "name": "g5",
+   "probability": 0.31
+  },
+  {
+   "type": "predicate",
+   "name": "g6",
+   "probability": 0.49
+  },
+  {
+   "type": "predicate",
+   "name": "g7",
+   "probability": 0.47
+  },
+  {
+   "type": "predicate",
+   "name": "g8",
+   "probability": 0.22
+  },
+  {
+   "type": "predicate",
+   "name": "g9",
+   "probability": 0.22
+  },
+  {
+   "type": "predicate",
+   "name": "g10",
+   "probability": 0.24
+  },
+  {
+   "type": "predicate",
+   "name": "g11",
+   "probability": 0.2
+  },
+  {
+   "type": "predicate",
+   "name": "g12",
+   "probability": 0.42
+  },
+  {
+   "type": "predicate",
+   "name": "g13",
+   "probability": 0.24
+  },
+  {
+   "type": "predicate",
+   "name": "g14",
+   "probability": 0.68
+  },
+  {
+   "type": "predicate",
+   "name": "g15",
+   "probability": 0.7
+  },
+  {
+   "type": "predicate",
+   "name": "g16",
+   "probability": 0.57
+  },
+  {
+   "type": "predicate",
+   "name": "g17",
+   "probability": 0.42
+  },
+  {
+   "type": "predicate",
+   "name": "g18",
+   "probability": 0.47
+  },
+  {
+   "type": "predicate",
+   "name": "g19",
+   "probability": 0.75
+  },
+  {
+   "type": "predicate",
+   "name": "g20",
+   "probability": 0.49
+  },
+  {
+   "type": "predicate",
+   "name": "g21",
+   "probability": 0.27
+  },
+  {
+   "type": "predicate",
+   "name": "g22",
+   "probability": 0.56
+  },
+  {
+   "type": "predicate",
+   "name": "g23",
+   "probability": 0.65
+  },
+  {
+   "type": "predicate",
+   "name": "g24",
+   "probability": 0.56
+  },
+  {
+   "type": "predicate",
+   "name": "g25",
+   "probability": 0.59
+  },
+  {
+   "type": "predicate",
+   "name": "g26",
+   "probability": 0.36
+  },
+  {
+   "type": "predicate",
+   "name": "g27",
+   "probability": 0.38
+  },
+  {
+   "type": "predicate",
+   "name": "g28",
+   "probability": 0.89
+  },
+  {
+   "type": "predicate",
+   "name": "g29",
+   "probability": 0.38
+  },
+  {
+   "type": "predicate",
+   "name": "g30",
+   "probability": 0.36
+  },
+  {
+   "type": "predicate",
+   "name": "g31",
+   "probability": 0.41
+  },
+  {
+   "type": "predicate",
+   "name": "g32",
+   "probability": 0.57
+  },
+  {
+   "type": "predicate",
+   "name": "g33",
+   "probability": 0.68
+  },
+  {
+   "type": "predicate",
+   "name": "g34",
+   "probability": 0.3
+  },
+  {
+   "type": "predicate",
+   "name": "g35",
+   "probability": 0.35
+  },
+  {
+   "type": "predicate",
+   "name": "g36",
+   "probability": 0.64
+  },
+  {
+   "type": "predicate",
+   "name": "g37",
+   "probability": 0.33
+  },
+  {
+   "type": "predicate",
+   "name": "g38",
+   "probability": 0.77
+  },
+  {
+   "type": "predicate",
+   "name": "g39",
+   "probability": 0.62
+  },
+  {
+   "type": "predicate",
+   "name": "g40",
+   "probability": 0.36
+  },
+  {
+   "type": "predicate",
+   "name": "g41",
+   "probability": 0.7
+  },
+  {
+   "type": "predicate",
+   "name": "g42",
+   "probability": 0.81
+  }
+ ],
+ "usage": {
+  "input_tokens": 18666,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0
+  },
+  "output_tokens": 0,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 18666
+ }
+}
