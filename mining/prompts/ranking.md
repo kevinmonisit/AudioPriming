@@ -41,19 +41,19 @@ Once about 10 episodes are in, real counts take over: the share of episodes a me
 
 ## From level to order
 
-1. **Level,** 1 first.
+1. **Level,** 1 first. Within a level, an expression goes before a single word (your wish from the first ranking design).
 2. **Easier clip first** within a level: one speaker, 6 seconds or less, no other new item, no broken-off words.
 3. **Variety:** no more than two vulgar cards in a row, and no three in a row on one topic.
 
-New cards are limited to about 15 a week, so this order decides what gets learned at all.
+If you study about 15 new cards a week (suggested, not decided yet), this order decides what gets learned at all. So **every new item gets a level first**, and cards are written from the top of the list.
 
 ## Ratings so far (No Hay Tos, "¿Un México Cashless?", 2026-12-24)
 
 Claude's judgment, not counts. Least sure between 2 and 3.
 
-- **1:** padre · ¿qué pedo? · ya se chingó · el vato · una madre · efectivo · y ya
+- **1:** padre · ¿qué pedo? · ya se chingó · el vato `?` · una madre · efectivo · y ya
 - **2:** no hay de otra · la banda · pasarse de lanza · aventarse algo · echarle huevos · quitarse · cobrar · caer (fall for it) · chingarse algo (eat up) · meter en pedos a alguien · de morro · y cacho · el estacionamiento · el poli · tener saldo · loco (man)
 - **3:** ¿qué dice la vida? · de cajón · clavarse · estar mal visto · de pura cagada · meter al bote · aprovecharse · pendejez · la ofrenda · si te contara · el viene viene · al pedo `?` · estar en la pendeja `?` · darle en la madre `?`
 - **4:** un fajo · el cempasúchil · caerse con · el castre `?` · írsele
 
-A quick look at the four transcripts on file agrees where it can: *vato* 15 times, *una madre* (thing) in three episodes. Most of the others appear in only one episode, so four episodes can't confirm them yet.
+A quick look at the four transcripts on file helps a little: *una madre* (thing) is in three of them, from two shows. *Vato* comes up 15 times, but always in No Hay Tos, and by the rule above one show can just be how that host talks. So it stays at 1 with a `?`. Most of the others appear in only one episode, so four episodes can't confirm them yet.

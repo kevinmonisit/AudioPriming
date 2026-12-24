@@ -43,3 +43,28 @@ _Avoid_: Translation, English clip, subtitle
 **Chapter**:
 A topic-titled section of a primed episode, titled in Spanish, always starting at a chunk boundary.
 _Avoid_: Part, section
+
+## Mining
+
+**Known**:
+A word or expression in one meaning that a learned Anki card teaches, or that you marked as known.
+_Avoid_: Mature, learned word
+
+**Seen**:
+Something that only appears in a card's sentence. It never counts as known.
+
+**Level**:
+How often you'd hear something in casual Mexican Spanish: 1 Core, 2 Common, 3 Occasional, 4 Rare. (In priming, a level is the size of the chunks.)
+
+**Clip**:
+The piece of real audio on a card, cut between two pauses.
+_Avoid_: Span, segment
+
+**Bury**:
+Keep a good line for later because its audio is too hard now. No card is made, and it isn't marked known.
+
+**Waiting list**:
+New items without a good clip yet.
+
+**Batch**:
+The cards you decide on together, 5 at a time.

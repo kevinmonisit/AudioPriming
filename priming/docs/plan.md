@@ -1,5 +1,18 @@
 # Natural Interleave Plan — v3
 
+> **This is the November design, not what runs today.** What runs is in [pipeline.md](pipeline.md); the current plan is [PLAN.md](../../PLAN.md).
+>
+> | Part of this design | What became of it |
+> |---|---|
+> | English before Spanish, natural lines that keep the Spanish order, drafted cuts | Built |
+> | Code tuned against hand-marked cuts, a native speaker's check | Replaced: Opus makes the final cuts (D14) |
+> | ElevenLabs voice, web player, feed with a site | Replaced: Kokoro (D16), Apple Podcasts (D9), managing by asking (D15) |
+> | Typing what you hear, the English-first or Spanish-first test | **Never built, never dropped.** Now in PLAN.md, part 5 |
+> | A hint in place of the full line, repeat listens with less English, fading | **Never built, never dropped.** Now in PLAN.md as ideas |
+> | A shared sheet for the whole episode | **Never built, never dropped.** Its absence caused real mistakes; a fix is in PLAN.md, part 2 |
+> | Checks for giving things away and for bad audio, one voice per speaker | **Never built, never dropped.** Now in PLAN.md |
+> | Second transcriber, second model as judge | Not now; PLAN.md says when |
+
 v3 = v2 + round-2 panel fixes. Round-1 → v2 mapping is in history/plan-v2.md §11; round-2 → v3 mapping is in §11 below.
 
 ## 1. Purpose and success metric

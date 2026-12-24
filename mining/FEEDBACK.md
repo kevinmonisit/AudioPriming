@@ -1,10 +1,10 @@
-# Card feedback log
+# Feedback log
 
-Every dud card you point out, and what changed because of it. Newest first.
+Everything you say sounds or looks wrong, and what changed because of it. Newest first. One log for **both tools**: cards, and primed episodes.
 
-**Where feedback comes from:** unchecking a card on the dashboard's Send page (with its reason), the AI-instructions field or a `redo` tag in Anki, or telling Claude in chat.
+**Where feedback comes from:** the grading page (later the website), or telling Claude in chat.
 
-**What happens to it:** Claude reads this log whenever it makes cards. A one-off gets a fix for that card. A pattern becomes a rule in `mining/prompts/cards.md` (naming the entries it came from), a change to the score, or a change to the audio cut. Each entry says which, and later whether it worked (the dashboard tracks the dud rate per batch).
+**What happens to it:** Claude reads this log whenever it makes cards or primes. One complaint gets a fix for that card or line. The same complaint again becomes a rule in `mining/prompts/cards.md` or `priming/prompts/primes.md`, naming the entries it came from. A new rule is tried on the cards you kept before it's used, and checked again two batches later.
 
 **Format of an entry:**
 
@@ -19,4 +19,16 @@ Every dud card you point out, and what changed because of it. Newest first.
 
 ---
 
-*No feedback yet: card-making isn't built.*
+### F1 — Offered a word you already have (2026-12-24)
+- **Card:** y cacho · ¿Un México Cashless?
+- **You said:** it's already in your Anki as *y cachito*.
+- **Problem:** items were compared by their exact form, so near matches slipped through. The same happened with *aprovecharse*, *neta*, *carecer de* and *el pedo de…*.
+- **Change:** a near-match check before cards are made, and a line on the card ("you have: y cachito"). In the plan and the card rules; **not built yet.**
+- **Worked?** Not yet checked.
+
+### Grades so far (2026-12-24, 3 of 42)
+| Card | Grade | Note |
+|---|---|---|
+| ¿qué dice la vida? | too easy | counts as known |
+| y cacho | keep | graded before we saw F1; ask again |
+| meter en pedos a alguien | too hard | no reason given. The blind check had already said to start this clip earlier, and that wasn't done |

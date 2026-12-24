@@ -26,7 +26,7 @@ Anything that costs ElevenLabs credits is shown and confirmed first.
 shared/             link → transcript: intake, ad removal, Scribe transcription, credit ledger
 priming/            primed episodes: chunker, primes, Kokoro voice, library and feed
 mining/             i+1 mining and Anki cards
-docs/decisions.md   every preference you've stated, for both projects (read first)
+docs/decisions.md   the choices you've made and why, for both projects (read after PLAN.md)
 GLOSSARY.md         the words we use
 work/<slug>/        (local) one folder per source, shared: transcribed once, used by both projects
 library/            (local) the primed-episode library, mirrored to R2
