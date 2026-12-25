@@ -5,7 +5,7 @@
 **Set up** a private work folder outside the repo, `WORKDIR`:
 
 ```
-WORKDIR/known_items.csv     the learner's known list (private; made with ../known)
+WORKDIR/known-list.json     the learner's known list (private; made with ../known, D62)
 WORKDIR/othernew.json       new words already found in earlier episodes: ["vato", ...]
 WORKDIR/base/               cards.json and words.json from the live website
 WORKDIR/site/               what goes to the website
