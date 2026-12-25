@@ -390,8 +390,8 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **Decided:** a button in the website's top bar opens a popup: how cards are ranked, how the next batch is chosen, how the shows are merged, and how many cards are ready, on hold and paused right now.
 - **Keep it true:** when the ranking, batch or merge rules change, change the popup's text in `mining/site/index.html` too.
 
-### D60 — Spanish first, English on a tap (Dec 24) · **trial on 5 cards**
+### D60 — Spanish first, English on a tap (Dec 24) · **current**
 - **Decided:** a card explains itself in Spanish (meaning, what's happening, note, conversation). "Show English" adds the English under every part. The next card starts in Spanish again. The Anki back works the same way. Buttons and the level stay in English.
 - **How to write it:** the way a Mexican friend would naturally explain it, not in simplified language (the learner's choice after the first version, which was simplified to about B1). Explain the expression, don't translate it. The English tap is there for any harder word. As short as possible: a second sentence only if it adds something, because *parejo* first came out far longer than its English for no reason. Vulgar words are explained as directly as in English (D58).
-- **Changes:** a card with `es` (mean, scene, note, have) in its data gets the two tiers; the others look as before. The texts are in `mining/episodes/politicos-3/cards.py`.
-- **Next:** the other 149 cards wait until the learner has judged the Spanish on the five Proyecto Escolar cards.
+- **After the trial (Dec 25):** the learner likes the five as they are, so all 154 cards have it, until they give other feedback. They asked to drop "Never say the same thing twice" from the card rules: Claude had added it, they never said it.
+- **Changes:** a card has `es` (mean, scene, note, have, and `also` for the Anki back) in its data. The texts are in `mining/episodes/<episode>/es.txt`, added by `tools/episode/es.py`; those of the first five are in `politicos-3/cards.py`.

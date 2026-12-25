@@ -122,7 +122,7 @@ async function apkg(cards, sound, deck, now, o = {}) {
   let did = 7; for (const ch of deck) did = (did * 31 + ch.codePointAt(0)) % 2 ** 31; did += 1700000000000;
   for (let i = 0; i < cards.length; i++) {
     const c = cards[i], file = `audioprime_${c.ep}_${c.id}.mp3`, id = ms + c.no, label = `${String(c.no).padStart(3, '0')} ${c.item}`, pic = o.pics?.[c.id], shot = `audioprime_${c.ep}_${c.id}.jpg`;
-    const notes_ = (x, have, also) => [x.note, x.have && `${have}: ${x.have}.`, c.also && `${also}: ${c.also}.`].filter(Boolean).map(esc).join('<br>'), en = notes_(c, 'You have', 'Also here');
+    const notes_ = (x, have, also) => [x.note, x.have && `${have}: ${x.have}.`, x.also && `${also}: ${x.also}.`].filter(Boolean).map(esc).join('<br>'), en = notes_(c, 'You have', 'Also here');
     const note = c.es && en ? `<span lang="es">${notes_(c.es, 'Ya tienes', 'También aquí')}</span><span class="en">${en}</span>` : en;
     const f = [esc(label), String(c.no), c.id, esc(c.item), `[sound:${file}]`, wave(c), line(c), two(c, 'mean'), c.es ? `<span class="en">${esc(c.en)}</span>${TAP}` : esc(c.en), two(c, 'scene'), note, `<b>${esc(c.showName)}</b><br>${esc(`${c.epName}, ${c.t}`)}`, (pic ? `<img src="${shot}">` : '') + (c.talk ? talk(c) : '')];
     notes.push([id, [null, `ap-${c.ep}-${c.id}`, MODEL, c.edited || s, -1, ` audioPrime::batch-${String(c.batch || 0).padStart(2, '0')} `, f.join('\x1f'), label, await checksum(label), 0, '']]);

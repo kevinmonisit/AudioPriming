@@ -1,0 +1,160 @@
+# The Spanish explanations (D60), by "Spanish explanations" in mining/prompts/cards.md. M = mean, S = scene, N = note, H = have, A = also here (on the Anki back); each is there exactly when the English one is. tools/episode/es.py adds them
+c77
+M empezar a odiarlo
+S La última vez que quiso ir a un evento en Puebla había tanto tráfico que ni llegó.
+N Hate es la palabra en inglés, dicha a la mexicana.
+H agarrar = tomar algo con la mano
+c78
+M echarte la mano, ayudarte
+S Hablan de la despensa gratis que regalan los políticos.
+N Muy mexicano, informal. Hazme un paro = hazme un favor.
+c79
+M pasar por bueno, aunque no sea el original
+S Hablan de un actor que imita el acento de Veracruz.
+N Muy mexicano. Si no te fijas mucho, sí la hace.
+c80
+M imagínate que…, es como si…
+S Está empezando a contar de qué va la película.
+N En México lo dicen todo el tiempo para empezar a explicar algo.
+c81
+M esta cosa
+S Un estudiante de cine busca dónde grabar un trabajo de la escuela.
+N Vulgar, pero se oye a cada rato.
+H otra madre = otra cosa
+c82
+M ¿cómo es que lo logran?
+S En la película, a un extranjero le sorprende cómo es la gente.
+N Aquí hacerle es arreglárselas. Muy mexicano.
+c83
+M vete a la chingada
+S Está dando ejemplos de groserías.
+N De los insultos más fuertes que hay.
+c84
+M ya es algo serio, no cualquier cosa
+S Alguien dijo que en Alvarado vive la gente más feliz de México.
+N Como decir: eso ya es hablar en grande.
+c85
+M ¡ay, yo también quiero!
+S Una de las que los escuchan vive en Portland.
+N Es de buena onda, no con coraje.
+c86
+M ser el que todos voltean a ver
+S Hablan de los personajes más chistosos de la película.
+N También vas a oír «robarse el show».
+c87
+M se supone que nadie sabe, pero todos saben
+S Hablan de que los de Alvarado son bien groseros.
+N O sea, un secreto que anda en boca de todos.
+c88
+M ¡no manches!, ¡qué bárbaro!
+S Hablan del calor que hace en la costa.
+N Vulgar. No habla de la mamá de nadie.
+c89
+M que acaba de pasar
+S Vio la película hace poco.
+N Tiene poco que + lo que pasó.
+c90
+M ir agarrando fuerza, ir para arriba
+S Hablan de un actor que apenas se está dando a conocer.
+c91
+M algo interesante que casi nadie sabe
+S Hablan de una película de James Bond y del desfile de la Ciudad de México.
+N Luego luego lo dice en inglés.
+c92
+M cuando te venden una cosa y resulta ser otra
+S Por el póster, la película se ve peor de lo que es.
+c93
+M que le va a ir muy bien, va a triunfar
+S Hablan del actor que hace del alcalde.
+c94
+M y así, todo lo que se te ocurra
+S Está diciendo las groserías que se usan por allá.
+N Va al final de una lista: y todas las que te imagines.
+c95
+M ni idea, nadie sabe
+S Hablan de por qué en Estados Unidos usan «quinceañera» al revés.
+c96
+M ni que fuera para tanto, ¿no?
+S El alcalde cree que hacer una película es facilísimo.
+N Qué tan + adjetivo: ¿qué tan lejos?, ¿qué tan caro?
+c97
+M una cerveza grande, como de litro
+S Cuenta cómo te reciben en Alvarado.
+N Muy mexicano. También es una tortuga de mar.
+c98
+M trabajar
+S Hablan de por qué en la Ciudad de México la gente tiene menos tiempo para ti.
+N Informal. El trabajo es la chamba.
+c99
+M la bolsa con comida básica que te regalan
+S A la gente le dan algo por ir al evento de un político.
+N Muy de la política mexicana. En una casa es donde guardas la comida.
+c100
+M un anuncio gigante en la calle
+S Cuenta dónde vio primero los anuncios de la película.
+N En México. Si describes algo, es que está increíble.
+c102
+M una palabra fea, una mala palabra
+S Hablan de cómo habla la gente en México.
+N Grosero = el que es maleducado.
+c104
+M quince días, de un pago al otro
+S Hablan de cuánto te dura la despensa gratis.
+N En México te pagan cada quincena, así que también es el día de pago.
+c105
+M tonto, sin chiste
+S Cuenta qué le pareció la película a primera vista.
+c106
+M la historia, lo que va pasando
+S En la película, la gente está haciendo una película.
+c107
+M el carrito viejo de Volkswagen, el redondito
+S En el póster pusieron todo lo «típico mexicano».
+N Así le dicen en México.
+c109
+M el que gobierna una ciudad o un pueblo
+S Es el personaje principal de la película.
+c110
+M que te da risa
+S Hablan de qué es lo que hace buena la película.
+N Un chiste es lo que cuentas para que la gente se ría.
+H chiste = lo que cuentas para hacer reír
+c111
+M reírse de alguien o de algo
+S Hablan del filtro amarillo que le ponen a México en las películas gringas.
+N Siempre con «de».
+c112
+M que no te cuesta nada
+S Hablan de un festival de mariscos en Alvarado.
+N Libre es otra cosa: que nadie te detiene, o que está desocupado.
+c113
+M durar, alcanzar para rato
+S Hablan de cuánto te dura la despensa gratis.
+H rendir = dar resultado, producir
+c114
+M convertirse en
+S Por la película, a la gente le dieron ganas de ir.
+N Volver, sin «se», es regresar.
+c115
+M acabar haciendo algo que no era el plan
+S Era un trabajo de la escuela y acabó en fiesta.
+c116
+M algo malísimo, que no sirve
+S Habla de otras comedias que ha visto.
+N No es grosería, pero suena duro.
+H porquería = mugre, basura
+c118
+M y todo eso
+S Hablan de los lugares de Veracruz que salen en la película.
+N Va al final de una lista o de lo que cuentas.
+c119
+M hacer que voltees, que te dé curiosidad
+S Hablan del nombre tan raro de la película.
+N También puede ser regañar a alguien.
+c120
+M hacer sentir mal a alguien con lo que dices
+S Los de Alvarado dicen groserías sin mala intención.
+c122
+M piénsalo nomás
+S Hablan del festival de mariscos.
+N También se dice como reacción: ¿tú crees?

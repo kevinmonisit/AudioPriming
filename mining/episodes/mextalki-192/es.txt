@@ -1,0 +1,156 @@
+# The Spanish explanations (D60), by "Spanish explanations" in mining/prompts/cards.md. M = mean, S = scene, N = note, H = have, A = also here (on the Anki back); each is there exactly when the English one is. tools/episode/es.py adds them
+c130
+M güey, carnal
+S Abrió su chela y salió toda la espuma.
+N Viene de hermano. Muy mexicano, y en este programa lo dicen a cada rato.
+H mano = lo que tienes al final del brazo
+c131
+M de mentiritas, que no cuenta
+S Hablan de las bodas en Las Vegas que en México no son válidas.
+N Muy mexicano. Los niños lo dicen del que juega, pero no cuenta.
+c132
+M ahora sí se va a hacer
+S Lleva ya muchas vueltas al juzgado.
+N Aquí «la buena» es la vez que sí sale.
+c133
+M no importa, no pasa nada
+S Le pidieron un número y tiene que ir a imprimirlo.
+N Muy mexicano. Es lo mismo que «no importa».
+c134
+M nomás por joder
+S Hablan de un papel que piden y que no sirve para nada.
+N Vulgar. Pa' = para.
+H chingar = molestar, joder
+c135
+M buscarle problemas a todo
+S Están en el juzgado.
+N Un pero es una objeción, como cuando dices «sí, pero…».
+c136
+M de verdad, créeme
+S Cuenta lo vacío que estaba el lugar.
+c137
+M que lo que dices es cierto
+S Su papá le dijo que diera una lana para que fuera más rápido.
+N O sea, él estaba en lo correcto.
+c138
+M se me hace que no
+S Su papá piensa que en el juzgado quieren una mordida.
+N Así solito, sin «que» ni «eso».
+H creer = pensar que algo es cierto
+c140
+M falta muy poquito
+S Está contando una historia larga.
+N En México también lo dicen solo: ¡ya casi!
+H casi = por poco, falta poquito
+c141
+M pues ya qué, no se puede hacer nada
+S En el juzgado no le aceptaron un papel.
+N Muy mexicano, y de lo más útil que te puedes aprender.
+c142
+M en internet
+S Hablan de unos papeles que ya habían mandado.
+c143
+M bueno, el chiste es que…, al final…
+S Hablan de un acta de nacimiento de Arizona.
+N Sirve para saltarse al final de la historia. Aquí no es una suma ni «completo».
+c144
+M ya está, ya quedó
+S Hablan de lo que dice la página del juzgado.
+N Con estar: ya preparado. Con ser: inteligente.
+H listo = preparado; inteligente
+c145
+M ropa vieja o fea, de andar en casa
+S Les explica la palabra a los que hablan inglés.
+N Andar en fachas = andar mal vestido.
+c146
+M la oficina del juez, donde te casas por lo civil
+S En el primero ya no había citas.
+N En México te casas ahí.
+c147
+M el que te casa por lo civil, o el que decide en un juicio
+S Están esperando para casarse.
+N Si es mujer: la juez o la jueza.
+c148
+M el papel oficial que dice que naciste, te casaste, etcétera
+S Su prometida nació en Arizona.
+N Acta de nacimiento: la que te dan cuando naces. Es femenina, aunque se diga «el».
+c149
+M todo el papeleo que te piden para algo oficial
+S Hablan de sacar el permiso para casarse.
+N En inglés no hay una palabra exacta.
+c150
+M no dejarte pasar, dejarte detenido ahí
+S Le pidieron un papel que él ni sabía.
+N Muy mexicano. Atorarse = quedarse atrapado.
+c151
+M cuando la policía para los coches para revisarlos
+S Él mismo explica la palabra.
+c152
+M lo que le dejas extra al que te atiende
+S Comparan lo que se deja en Estados Unidos y en México.
+c153
+M el que te atiende en un restaurante
+S Ya habían acabado de cenar con unos amigos.
+N En México. En España: camarero.
+c154
+M ponerle la marca oficial a un papel
+S Hablan de lo que hizo la traductora.
+N El sello es esa marca, o con lo que la pones.
+c155
+M marcado por algo feo, con miedo
+S Está explicando qué es «ciscado».
+N Informal, y muchas veces de broma.
+c157
+M apartar día y hora
+S La jueza por fin los ayuda.
+N Se dice en Latinoamérica. En España: pedir cita.
+c158
+M el papel que prueba dónde vives
+S Es la lista de papeles que te piden.
+N Casi siempre es el recibo de la luz o del teléfono.
+c159
+M la credencial para votar
+S Es la lista de papeles que te piden.
+N Se lee como palabra: «ine». Todos la usan para identificarse.
+c160
+M abrir una botella o una lata
+S Hablan de una chela que salió con toda la espuma.
+N O sea, quitarle la tapa.
+c161
+M hablar de algo, echar plática
+S Hablan de las propinas, un tema de otro episodio.
+N En México se dice todos los días. En otros lados: charlar.
+c162
+M enojado
+S Habla de los del juzgado.
+N También puede ser algo o alguien que te molesta.
+H molestar = fastidiar a alguien
+c163
+M el número de tu trámite
+S Se lo pide la señora del juzgado.
+N Muy de los trámites en México.
+c164
+M ya, eso es todo
+S Es el final de su historia, que estuvo larga.
+H acabar = terminar
+c165
+M que esperabas más y te quedaron mal
+S Empieza a contar lo que le pasó en el juzgado.
+N No es que te hayan engañado, es que esperabas otra cosa.
+c166
+M tranquilizarse, bajarle al enojo
+S Su prometida estaba enojada por lo del primer juzgado.
+N ¡Cálmate! = ¡tranquilo!
+c167
+M fíjate que sí, apenas me doy cuenta
+S Algo estaba raro en el juzgado.
+c168
+M que algo te asuste
+S Hablan de decir el nombre de la jueza en el podcast.
+N Me da miedo = me asusta.
+c169
+M las burbujas blancas que se le hacen arriba a la cerveza
+S Hablan de una chela que se regó.
+c170
+M dos veces lo mismo
+S Hablan de cuánto cuesta casarse en el juzgado.

@@ -23,5 +23,5 @@ What Claude follows when it writes a card. A rule names where it came from.
 
 **Length:** meaning in a few words; English for the whole clip; one short note only if it helps.
 
-## Spanish explanations (D60, on trial with five cards)
-Write `es` (mean, scene, note, have) the way a Mexican friend would explain it out loud: natural phrases (*o sea*, *es como decir*, *le toca*) and no simplified or textbook Spanish. **As short as a friend would say it:** the meaning should fit into the line (*parejo* = igual para todos). Add a sentence only if it says something new, like when people use it. Never say the same thing twice. Explain, don't translate. Don't pile on slang to sound Mexican. Vulgar words are explained directly (D58). Every Spanish part has its English behind the tap.
+## Spanish explanations (D60, on every card)
+Write `es` (mean, scene, note, have) the way a Mexican friend would explain it out loud: natural phrases (*o sea*, *es como decir*, *le toca*) and no simplified or textbook Spanish. **As short as a friend would say it:** the meaning should fit into the line (*parejo* = igual para todos). Add a sentence only if it says something new, like when people use it. Explain, don't translate. Don't pile on slang to sound Mexican. Vulgar words are explained directly (D58). Every Spanish part has its English behind the tap.

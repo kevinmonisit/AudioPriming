@@ -1,0 +1,277 @@
+# The Spanish explanations (D60), by "Spanish explanations" in mining/prompts/cards.md. M = mean, S = scene, N = note, H = have, A = also here (on the Anki back); each is there exactly when the English one is. tools/episode/es.py adds them
+c01
+M ¿cómo te va?, ¿qué hay de nuevo?
+N Es un saludo de cuates. Tenochtitlán es la Ciudad de México, dicho de broma.
+c02
+M y un poco más
+N Va después de un número: una hora y cacho, veinte pesos y cacho.
+H y cachito = y un poquito más
+c03
+M meterlo en broncas, en problemas
+S Uno de los conductores pregunta qué le pasaría si hace un meme burlándose de un político.
+N Vulgar.
+A morenista = del partido Morena
+c04
+M la gente
+S Hablan de los estafadores que usan logos oficiales.
+N Muy mexicano, informal. Aquí no es un grupo de música.
+H banda = grupo de música; tira de tela o de color
+c05
+M sacar ventaja de los demás a la mala
+S Hablan de los estafadores que usan logos oficiales.
+H aprovecharse de = sacarle ventaja a alguien
+c06
+M una estupidez; un momento en que no piensas
+S Hablan de lo fácil que es caer en un fraude.
+N Vulgar.
+c07
+M creérsela, que te vean la cara
+S Hablan de los fraudes en internet. «Se cae» quiere decir que la gente se la cree.
+N Tu tarjeta de «caer» es la de irse al suelo.
+H caer = irse al suelo
+c08
+M ir por el dinero que te toca, que te lo paguen
+S Por qué funcionan tan bien los fraudes con las ayudas del gobierno.
+N Tu tarjeta de «cobrar» es la de pedirle a alguien que te pague.
+H cobrar = pedir que te paguen
+A pensión del bienestar = el dinero que les da el gobierno a los adultos mayores
+c09
+M eso de andar molestando y burlándose de broma
+S Hablan de la nueva ley contra los memes.
+N Muy mexicano, y no se oye mucho. Si tú oyes otra cosa, pon una nota.
+c10
+M meter a la cárcel
+S Hablan de la nueva ley contra los memes.
+N El bote es la cárcel, informal.
+c11
+M echarle ganas, pero en serio
+S Hablan de los eventos de Día de Muertos de este año.
+N Vulgar.
+A megaofrenda = una ofrenda gigante
+c12
+M algo que ya se sabe que va, que nunca falta
+S Hablan de los eventos de Día de Muertos que hacen cada año.
+N Pasa siempre; ni hay que preguntar.
+H cajón = donde guardas cosas en un mueble, lo jalas para abrirlo
+c13
+M de chiquito, de niño
+S Hablan del pan y los dulces de Día de Muertos.
+N Muy mexicano, informal.
+H morro = niño, chavo
+c14
+M chido, muy bueno
+N Muy mexicano. Va con estar: está padre.
+c15
+M comérselo todo, con ganas
+N Vulgar, pero aquí es de cuates, no es insulto. Tu tarjeta de «chingarse» es la de fregar a alguien.
+H chingarse a alguien = fregárselo, hacerle una mala jugada
+c16
+M el altar de Día de Muertos, con todo lo que les pones a tus muertos
+S Hablan de para qué sirve el altar de Día de Muertos.
+N Es el altar mismo, en la casa: fotos, comida, velas y flores.
+c17
+M pasarse de la raya, abusar
+S Es broma: un muerto pide que se acuerden más de él.
+N Muy mexicano, informal.
+c18
+M animarse a hacer algo, echárselo
+N Muy mexicano, informal. Tu tarjeta de «aventarse» es la de lanzarse uno mismo.
+H aventarse = lanzarse, entrarle sin pensarlo
+c19
+M la flor anaranjada de Día de Muertos
+c20
+M que a la gente no le parece bien
+S Hablan de guardar las cosas de familiares que ya murieron.
+c21
+M que se te escape algo, que lo vayas perdiendo
+S Hablan de tradiciones que se están perdiendo.
+c22
+M billetes y monedas, no tarjeta
+S Hablan de ir por las tortillas.
+c23
+M un montón de billetes juntos
+S Un cuate guardaba todo su dinero debajo de la cama.
+N Un chingo de = muchísimos (vulgar).
+A un chingo de = muchísimos (vulgar)
+c24
+M ¿qué onda?, ¿qué te pasa?
+S Un cuate guardaba todo su dinero debajo de la cama.
+N Vulgar.
+H pedo = problema, bronca
+c25
+M ya valió madre, ya no tiene salida
+S Hablan del cuate que tiene todo en efectivo, por si un día el efectivo desaparece.
+N Vulgar.
+H chingarse = fregar a alguien
+c26
+M y listo, y se acabó el asunto
+S Las tiendas te cobran un 2 % más si pagas con tarjeta.
+c27
+M uy, si supieras… no me lo creerías
+N Chingado antes de la cosa = maldito (vulgar).
+A el tag = lo que pegas en el parabrisas para pagar la caseta; chingado = maldito
+c28
+M de pura suerte, de milagro
+S Están en la caseta, y el tag no trae dinero.
+N Vulgar.
+c29
+M que todavía le quede dinero (a la tarjeta, al tag o al celular)
+S Están en la caseta.
+A el tag = lo que pegas en el parabrisas para pagar la caseta
+c30
+M hacerse a un lado
+S En la caseta le falló el tag.
+H quitar = sacar algo de donde está
+c31
+M el policía, el guardia
+S Bromean con qué hacer cuando falla el tag.
+N Viene de policía.
+c32
+M perfecto, sin una sola falla
+N Vulgar y muy mexicano. En Argentina es otra cosa: para nada, en vano.
+A terminales = los aparatos para cobrar con tarjeta
+c33
+M el tipo, el güey
+S Andan comprando chela en un concierto, y la terminal la trae otro vendedor.
+N Muy mexicano, informal.
+c34
+M el que te ayuda a estacionarte en la calle por una propina
+S Hablan de los que te ayudan a estacionarte. Sin efectivo, ¿cómo les pagas?
+N Le dicen así por lo que grita: «viene, viene».
+c35
+M una cosa, un aparato, lo que sea
+N Vulgar.
+A abogado del diablo = el que lleva la contra a propósito, para discutir
+c36
+M donde dejas el coche
+A es el pedo = es la bronca, la lata (vulgar)
+c37
+M no queda más que eso
+H no quedarle de otra = tener que hacerlo porque no hay más opción
+c38
+M soltar la lana, poner el dinero
+S Hablan de un señor que trae una G-Wagon y solo gana en efectivo.
+N Informal. La feria es dinero, esa ya te la sabes.
+H caer = irse al suelo
+c39
+M quedarte con dinero que no es tuyo, a escondidas
+S Hablan de la gente que cobra puro efectivo.
+N Informal. Aquí es lo que ganan y no declaran.
+c40
+M güey, hermano
+S Se están despidiendo, ya al final.
+N De cuates; no te está diciendo que estés mal de la cabeza. Sale = okey.
+c41
+M andar distraído, en la luna
+S Compró un boleto de camión en una página falsa.
+N Vulgar.
+c42
+M pegarle durísimo, chingárselo
+S Hablan de cómo les pegaría un México sin efectivo a los que los escuchan y viven aquí.
+N Vulgar.
+c43
+M una cosa, lo que sea
+S Compró un boleto de camión en una página falsa y no se fijó en la dirección. ADO sí es una línea de camiones de verdad.
+N Vulgar, pero se oye a cada rato. Otra madre = otra cosa.
+H una madre así = algo así
+c44
+M solo eso, nada más que eso
+S Hablan de a qué gente le quiere caer el gobierno.
+N Va antes de la cosa: puro cash, puras mentiras. Aquí no es «limpio, sin mezcla».
+c45
+M también, por qué no (una idea, sin insistir)
+S Hablan de qué se le pone a un altar de Día de Muertos.
+N Aquí no es «lo mismo». En México también puede ser «a lo mejor».
+c46
+M ser un relajo, una lata
+S Quieres comprar chela en un concierto, y la que vende no trae terminal.
+N Vulgar, pero entre cuates se dice todo el tiempo.
+H pedo = problema, bronca
+c47
+M que algo te moleste, no estar de acuerdo
+S Hablan de que el gobierno quiere que todos paguen con tarjeta.
+N Vulgar. Casi siempre con no: no tengo pedos con eso.
+H pedo = problema, bronca
+c48
+M eso, exacto
+S Hablan de memes de políticos. Rocío Nahle es gobernadora.
+N Le está dando la razón. Aquí no es «apúrate».
+c50
+M lo más probable es que sí
+S ¿La UNAM va a poner su megaofrenda este año?
+N No es tan seguro como suena: es probable, no un hecho.
+c51
+M tu novio, tu novia, tu esposo o tu esposa
+S Hablan de la gente que fue a visitar. «Su» es de Adriana.
+N Siempre es «la», aunque sea hombre: su pareja.
+H pareja = dos que andan juntos; dos cosas que van juntas
+c52
+M el hermano de tu pareja, o el esposo de tu hermana
+S Hablan de la gente que fue a visitar.
+N Ahí mismo lo explica.
+c55
+M donde venden tortillas
+S Hablan de los negocitos que no aceptan tarjeta.
+c58
+M está permitido, no tiene nada de malo
+S Hablan de que cada quien celebra el Día de Muertos a su manera.
+N Se vale que + subjuntivo: se vale que lo hagas a tu modo.
+c59
+M ya mero, en estos días
+S Hablan de un desfile de Día de Muertos.
+N Lo dice cuando faltan pocos días.
+H ahorita = en un ratito
+c60
+M hasta donde yo sé, como yo lo veo
+S Él cree que la nueva ley de los memes no prohíbe decir nombres de políticos.
+N Lo dice por si se equivoca. «Según tú» puede sonar a que no te creo.
+c61
+M sí, por supuesto
+S Hablan de la ley de los memes.
+N Este «no» no le lleva la contra. Es como decir: sí, claro.
+c62
+M ahí la llevo, estoy bien
+S Le preguntaron cómo lo trata la vida.
+N Es una respuesta de cuates a «¿cómo estás?».
+c63
+M llevarse lo que no es tuyo
+S Hablan de cuentas falsas que parecen oficiales.
+N En México se dice mucho robarse, no solo robar.
+c64
+M conforme te vas haciendo grande
+S Hablan de comida que de niño no te gustaba y luego sí.
+c65
+M en los últimos días de (un mes, un año)
+S Está presentando el siguiente tema.
+N Completo es «a finales de octubre». Lo contrario: a principios de.
+c66
+M que te da mala espina
+S Cerca de su casa hay una farmacia que solo acepta efectivo.
+c67
+M hacer que alguien pague por lo que hizo
+S Hablan de una nueva ley sobre los memes que usan logos oficiales.
+c69
+M un caldo con maíz de grano grande y carne
+S Hablan de ponerle en el altar la comida favorita al que ya murió.
+c70
+M la calaca elegante, con su sombrero, de Día de Muertos
+S Hablan de los eventos de Día de Muertos de este año.
+c71
+M la plaza principal
+S Hablan de dónde van a poner una ofrenda enorme.
+N En muchas ciudades y pueblos de México le dicen así a la plaza del centro.
+c72
+M ir al banco para que te den una cuenta
+S Un cuate tiene todo su dinero en efectivo, y a lo mejor el efectivo desaparece.
+N Informal. Lo más formal es abrir una cuenta.
+c73
+M los militares del mar
+S Hablan de las cosas viejas que uno guarda de la familia.
+c74
+M hacer que ya no se tome tan en serio
+S Hablan de subir las tradiciones de Día de Muertos a las redes.
+H quitar = sacar algo de donde está
+c76
+M lo que compras para poder entrar o viajar
+S Compró su pasaje de camión en una página falsa.
+N En México se dice así para todo: camiones, conciertos, cine.

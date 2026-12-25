@@ -26,7 +26,7 @@ WORKDIR/<episode>/cards/    copy these tools and mining/episodes/<episode>/* her
 | 9 | Check the meanings blind | a fresh Opus | [blind_check.md](blind_check.md). Every note gets fixed or answered |
 | 10 | Cut the audio, build the lists | code | `WORKDIR=... add_episode.py <episode>` |
 | 10b | The conversation around each line: as much as it takes to follow it, with English | Opus 5.6 writes `episodes/<episode>/talk.txt`, code copies the Spanish | `talk.py cards.json <episode> <work folder>`. It stops if the lines, speakers or marked words don't fit |
-| 10c | The Spanish explanations (`es`), shown before the English. On trial with `politicos-3` only: ask the learner before doing it for other cards | Opus 5.6, by "Spanish explanations" in [cards.md](../../prompts/cards.md) | `ES` in `episodes/politicos-3/cards.py` is the example (D60) |
+| 10c | The Spanish explanations (`es`), shown before the English (D60) | Opus 5.6 writes `episodes/<episode>/es.txt`, by "Spanish explanations" in [cards.md](../../prompts/cards.md) | `es.py cards.json <episode>`. It stops if a part has only one of the two languages. (`politicos-3` keeps its texts in `cards.py`) |
 | 11 | One ranked line for all shows | code | `WORKDIR=... merge_shows.py <episode> ...`, from `episodes/shows.json` |
 | 12 | Website | Claude | [mining/site](../../site/README.md): test, then update the live page |
 
