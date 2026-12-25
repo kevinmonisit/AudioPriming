@@ -5,8 +5,8 @@ nz=lambda s:re.sub(r'^\(?(el|la|los|las|un|una)\)? ','',re.sub(r'\s*\([^)]*\)','
 cards=B+[c for n in N for c in n['cards']]; assert len({c['id'] for c in cards})==len(cards); have={nz(c['item']) for c in cards}
 for c in cards: c.setdefault('ask',0)
 left=sorted(cards,key=lambda c:(not c['ask'],c['lv'],c['kind']!='e',c['easy'])); order=[]
-while left:            # useful first; never three in a row on one topic or from one show, nor three vulgar ones, if the level has another
-    def bad(c): o=order[-2:]; return len(o)==2 and (3*(c['v'] and o[0]['v'] and o[1]['v'])+2*(o[0]['topic']==o[1]['topic']==c['topic'])+2*(o[0]['show']==o[1]['show']==c['show']))
+while left:            # useful first; never three in a row on one topic or from one show, if the level has another. Vulgarity (v) never counts (D58)
+    def bad(c): o=order[-2:]; return len(o)==2 and (2*(o[0]['topic']==o[1]['topic']==c['topic'])+2*(o[0]['show']==o[1]['show']==c['show']))
     same=[c for c in left if (c['ask'],c['lv'])==(left[0]['ask'],left[0]['lv'])]; c=min(same,key=lambda c:(bad(c) or 0)); order.append(c); left.remove(c)
 for n,c in enumerate(order,1): c['rank']=n
 out={}

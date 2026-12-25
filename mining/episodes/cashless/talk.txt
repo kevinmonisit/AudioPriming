@@ -1,0 +1,409 @@
+# The conversation around each card's line. first-last word in the transcript | English. * = the card's own line, ... = something left out
+c01
+218-222* | Héctor, how's life?
+223-226* | How's Tenochtitlán treating you?
+227-229 | The great Tenochtitlán.
+230-236 | All good, honestly, I can't complain.
+c62
+218-222 | Héctor, how's life?
+223-226 | How's Tenochtitlán treating you?
+227-229 | The great Tenochtitlán.
+230-236* | All good, honestly, I can't complain.
+237-247 | Last week, on the weekend, I went to Cholula, dude.
+c52
+259-263 | Did you go to the pyramid?
+264-268 | No, I mean, it's that-
+269-272 | You did a ritual there.
+273-284 | I went with, I went with Adriana, um, with Hippie, you know them.
+285-302* | It's that Adriana's brother-in-law, um, her partner's brother, lives over there in Cholula.
+303-303 | Oh, nice.
+c51
+273-284 | I went with, I went with Adriana, um, with Hippie, you know them.
+285-302* | It's that Adriana's brother-in-law, um, her partner's brother, lives over there in Cholula.
+303-303 | Oh, nice.
+304-323 | So we went there just for the weekend, and we went to a little park there, um, near...
+c02
+400-418 | Um, there's a waterfall, um, there are, like, some stands there with micheladas and where they sell tacos, dude.
+419-428 | Hey, but that's like an hour from Cholula.
+429-442* | About an hour, about an hour and a bit from, from Cholula, dude.
+443-443 | Right.
+444-452 | Um, I don't remember the name, but it's cool.
+c67
+618-653 | But anyway, among all these things that happen, I recently saw in the news that they passed a, I'd even say badly named anti-meme law, that, that talks about, like, the improper use of, well, of logos, right?
+654-657 | Of official graphic identity.
+658-665* | And what exactly is being punished?
+666-696 | Apparently, they want to punish, or they're going to punish, using, reproducing or imitating commercially anything that's a logo, an emblem, um, an official document of a public institution, right?
+c63
+666-696 | Apparently, they want to punish, or they're going to punish, using, reproducing or imitating commercially anything that's a logo, an emblem, um, an official document of a public institution, right?
+697-724* | This with the intention of tricking people by telling them that, well, this is official, and maybe that's how they can steal people's information.
+725-766 | I mean, if I, for example, I take the logo of something from Morena or from Bienestar or something like that and I use it for: "Ah, um, look, give me your information and I'm going to give you a welfare deposit" or something like that.
+c03
+768-773 | That's, that's now strictly forbidden.
+774-774 | Yes.
+775-781 | Um, all of that is really good, right?
+782-819* | All of that sounds good, but what happens if I now, like, make a meme or make a video with AI or something making fun of Armenta, the Morena governor of Puebla, and I put the Morena logo on it?
+820-827* | Are they going to get me in trouble or not?
+c48
+903-914 | You're making fun, you're maybe making a caricature or memes of politicians
+915-918* | Rocío Nahle, for example
+919-939* | Exactly, but, but I don't know, dude, I... I mean, I want to believe that it's more, like, to prevent fraud, because-
+940-940 | Okay
+c60
+996-1017 | Because I think in the end, if it's only about... no, they're not talking, I think, about people's own names.
+1018-1029 | It's not: "Ah, you can't say Sheinbaum, you can't say Rocío Nahle".
+1030-1034* | Um, as far as I know, as far as I know.
+1035-1037 | So I think that-
+1038-1039 | They're logos
+1040-1041 | ...logos, logos.
+c04
+1038-1039 | They're logos
+1040-1041 | ...logos, logos.
+1042-1054* | And I think it's more, more likely that people use those logos.
+1055-1066* | That's, um, well yeah, all these official symbols to take advantage, dude.
+1067-1079 | I mean, to try to steal money from, steal information from, from people.
+c05
+1042-1054 | And I think it's more, more likely that people use those logos.
+1055-1066* | That's, um, well yeah, all these official symbols to take advantage, dude.
+1067-1079* | I mean, to try to steal money from, steal information from, from people.
+1080-1082 | No, of course, of course.
+1083-1088 | And even more now, with AI.
+c06
+1156-1179 | I mean, I don't know if you... if you've had any experience with that, but I think now it's really easy to, like, fall for scams.
+1180-1180 | Yes.
+1181-1193* | Or, or that they, that they catch you in your two minutes of stupidity.
+1194-1194 | [laughter]
+1195-1204 | And then... look, it happened to me once.
+c41
+1246-1267 | And I... and the first page that came up was where I clicked, and it was, like, an outside site, dude.
+1268-1285* | And, and by the time I noticed, I mean, I bought the ticket because I was spaced out, I didn't even notice
+1286-1316 | and they charged me like a hundred pesos more for the ticket, and then I realized that I'd bought it through, like, well, an outside service, that they do-
+c76
+1233-1245 | They took me for a fool, because I wanted to buy an ADO bus ticket, okay?
+1246-1267 | And I... and the first page that came up was where I clicked, and it was, like, an outside site, dude.
+...
+1286-1316* | and they charged me like a hundred pesos more for the ticket, and then I realized that I'd bought it through, like, well, an outside service, that they do-
+1317-1320 | That's a scammer.
+c43
+1343-1347 | Without offering anything of value.
+1348-1352 | No, no, no, no, no.
+1353-1366* | I mean, still, but I didn't notice that it said... not ado.com.mx, it said some other thing.
+1367-1367 | Yes.
+1368-1382 | "Travel through Mexico", I don't know, but to me the thing looked really official, dude.
+c07
+1409-1417 | ...but I mean, I'm not lacking in mental faculties either, um.
+1418-1425 | No, and you're young, imagine your grandma, dude.
+1426-1429* | Yeah, imagine, anybody.
+1430-1432* | People fall for it really fast.
+1433-1465 | And everybody's looking to, well, collect their welfare pension, or maybe they're looking to, um, collect, I don't know, for, for the government to, I don't know, give them something too, right?
+c08
+1426-1429 | Yeah, imagine, anybody.
+1430-1432 | People fall for it really fast.
+1433-1465* | And everybody's looking to, well, collect their welfare pension, or maybe they're looking to, um, collect, I don't know, for, for the government to, I don't know, give them something too, right?
+1466-1476 | There are a lot of people who do need it, and because they want to, you know?
+1477-1486 | To get these benefits, well, I think it's really easy to fall for it.
+c61
+1477-1486 | To get these benefits, well, I think it's really easy to fall for it.
+1487-1489* | Yeah, of course, of course.
+1490-1497* | Look, in general I agree with you.
+1498-1509* | I think there are more pros than cons with a law like this one.
+1510-1510 | Mhm.
+c09
+1511-1537 | I mean, there really are a lot of people who fall for... it's more, more common every day, like you said, it's easier with AI.
+1538-1550* | So, um, yeah, although I get it, Mexicans love teasing, right?
+1551-1561 | And the government is known, well known, for not being able to take a joke.
+1562-1562 | Mhm.
+1563-1595 | I mean, many, many times in Mexico's history the governments have tried to get rid of mockery and jokes, but I think in this case something does have to be done.
+c10
+1596-1601 | Now, anybody can make laws, right?
+1602-1608 | Ah, let's make a new law.
+1609-1609* | Yes.
+1610-1614* | But are you really going to enforce it?
+1615-1620* | Are you going to throw people in jail?
+1621-1621 | Mhm.
+1622-1627 | That's what I want to see.
+c65
+1654-1661 | And speaking of things that are very present-
+1662-1662 | Mhm
+1663-1665 | ...in the conversation.
+1666-1672* | Late October, the Day of the Dead.
+1673-1673 | Mhm.
+c11
+1666-1672 | Late October, the Day of the Dead.
+...
+1676-1685* | This year it's like they're putting more effort into it, right?
+1686-1695* | At the... I mean, they even say it's a giant altar.
+1696-1696 | Mhm.
+1697-1699 | At the UNAM.
+c12
+1697-1699 | At the UNAM.
+1700-1700 | Yes.
+1701-1704 | Do you know anything about that?
+1705-1711 | Honestly, I haven't seen anything.
+1712-1726* | I mean, there are already some events that are, like, well, a given, as we say colloquially.
+1727-1738 | I mean, that, that always happen now in Mexico City.
+c50
+1727-1738 | I mean, that, that always happen now in Mexico City.
+1739-1768* | The UNAM's giant altar, I don't remember, but most likely yes, yes, it's every year, and apparently it's going to be from October 21 to November 2.
+c71
+1739-1768 | The UNAM's giant altar, I don't remember, but most likely yes, yes, it's every year, and apparently it's going to be from October 21 to November 2.
+1769-1791* | And, um, well, there's this, there's the... there's also going to be a big monumental altar in the main square of Mexico City.
+1792-1792 | Um-
+1793-1793 | Wow.
+c70
+1769-1791 | And, um, well, there's this, there's the... there's also going to be a big monumental altar in the main square of Mexico City.
+1792-1792 | Um-
+1793-1793 | Wow.
+1794-1804* | And yeah, there's going to be a 32-meter Catrina.
+1805-1810 | Um, there are also going to be parades.
+c59
+1805-1810 | Um, there are also going to be parades.
+1811-1820 | I mean, there's always, like... for example, there's a parade.
+1821-1832* | There's going to be a procession of Catrinas on Sunday, October 25.
+1833-1836* | I mean, any day now.
+1837-1837 | Yes.
+c13
+2277-2294 | And I remember, for example, something my family used to do, my mom, she made candied pumpkin, okay?
+2295-2303 | I don't know if you've ever tried it.
+2304-2307 | Yes, yes, of course, of course.
+...
+2310-2330* | As a kid I didn't like it, and now as an adult it's like one of those acquired tastes that, well yeah, that you develop.
+2331-2333 | Of course, of course, of course.
+c64
+2310-2330 | As a kid I didn't like it, and now as an adult it's like one of those acquired tastes that, well yeah, that you develop.
+2331-2333 | Of course, of course, of course.
+2334-2338 | I'm into those things.
+2339-2352* | Yeah, maybe it's something that, as you get older, over the years-
+2353-2353 | Mhm.
+c77
+2454-2460 | Monday at seven, I mean, worse.
+2461-2469 | No, actually, we didn't even... we didn't even get there, dude.
+2470-2481 | We said it's not worth being two hours here driving to get there.
+2482-2482 | Yes.
+2483-2494* | So, I don't know, I think I started to hate it a bit there.
+c14
+2572-2584 | And that kind of thing, Catrinas and all that, well, it's super Instagrammable, right?
+2585-2585 | Yes.
+2586-2593 | It's very, like, you can show it on social media.
+2594-2595 | Really colorful.
+2596-2598* | Exactly, really colorful.
+2599-2614* | And so, I mean, that's cool, because it also, it also spreads the message.
+c74
+2599-2614 | And so, I mean, that's cool, because it also, it also spreads the message.
+2615-2615 | Mhm.
+2616-2616 | Yes.
+2617-2623* | But it also takes away some of the seriousness, dude.
+2624-2639 | I mean, like: "Ah, let's see some, some kids there, um, with their reels on Insta".
+c58
+2832-2844 | And, and I don't know, I mean, I also think that, well, there's something for everyone.
+2845-2870* | I mean, there's something for people who want to do the thing on a big scale, or it's also fine, um, to put up your altar at home,
+2871-2891 | and, and that, I mean, maybe that's another topic, but to me it doesn't seem like cultural appropriation.
+c15
+2923-2932 | You can put up an altar even though it's a Mexican custom.
+2933-2947 | And it's like, I don't know, if you want to celebrate Thanksgiving, celebrate it.
+2948-2950 | I mean, give thanks.
+2951-2962* | Yeah, scarf down your turkey there, your, your gravy, whatever you want.
+c16
+2951-2962 | Yeah, scarf down your turkey there, your, your gravy, whatever you want.
+2963-2971* | No, look, in the end, well, what's the ofrenda?
+2972-2977* | Well, it's remembering the dead.
+2978-2978 | Mhm.
+2979-2981 | Well, it's cool.
+c17
+2982-3005 | Um, now, ideally, well, I think that, well, the dead person would say: "Hey, no way, I mean, don't remember me just one day a year, right?
+3006-3010 | Don't be, don't be an asshole".
+3011-3016* | Don't be out of line, dude.
+3017-3023* | I mean, one day a year, seriously.
+3024-3031* | Then... or well, however many days.
+c18
+3095-3106* | Hey, and what, what goes on, according to you, let's see, a traditional altar?
+3107-3122* | I mean, if someone listening to us says: "Okay, I want to have a go at my own altar".
+3123-3125 | What would you put on it?
+3126-3142 | I don't know if my family had a lot of vices, dude, but I always see, like, packs of cigarettes.
+c19
+3213-3216 | For me it's that.
+3217-3217 | Okay.
+3218-3226* | Sure, and there are elements that are, well, like, classics, right?
+3227-3231* | Like the cempasúchil flower.
+3232-3234 | Um, what else?
+3235-3236 | Water.
+c45
+3227-3231 | Like the cempasúchil flower.
+3232-3234 | Um, what else?
+3235-3236 | Water.
+3237-3246* | I mean, you can just as well put tequila or water, right?
+3247-3248* | I think.
+3249-3249 | Yes.
+c69
+3267-3279 | And, and like you say, maybe a food they liked, right?
+3280-3292 | I mean, you can put a pan de muerto or a tamal there.
+3293-3293 | Yes.
+3294-3311* | Or I don't know, maybe they liked, um, a pozole there, you put out a bowl of pozole.
+3312-3313 | Could be.
+c20
+3442-3468 | I mean, that's also why I think it's important, it can be a good reason to celebrate the Day of the Dead, like, keeping physical things from other people.
+3469-3471 | I know that-
+3472-3472* | Of course
+3473-3482* | ...that maybe that's also frowned upon, right?
+3483-3489* | Like: "Dude, why do you keep so much crap?
+3490-3500 | Why do you keep the photos, the album, the whatever?".
+c73
+3563-3575 | I mean, just, like, say: "Okay, I'm going to keep the most essential things", right?
+3576-3577 | Yes, of course.
+3578-3580 | Three, three photos.
+...
+3582-3583 | Uh-huh, dude.
+3584-3597* | There, the, I don't know, the plaque from when my grandfather was in the navy.
+3598-3598 | Exactly.
+c21
+3712-3716 | The world is very globalized.
+3717-3718 | That's true.
+3719-3741* | And actually, speaking of traditions that are changing, Héctor, there's one, there's another one that's slipping away from us really fast: cash.
+3742-3742 | Mhm.
+3743-3749 | It's Klaus Schwab's wet dream.
+c23
+3968-3979 | I mean, all their money, they handle it in cash.
+3980-4008* | I had a buddy like that, dude, who didn't... I mean, all his... he had under his bed, there was, I mean, he had a ton of, like, wads of bills.
+4009-4009 | Yes.
+4010-4016 | And I said to him: "Dude, what the hell?"
+c24
+3980-4008 | I had a buddy like that, dude, who didn't... I mean, all his... he had under his bed, there was, I mean, he had a ton of, like, wads of bills.
+4009-4009* | Yes.
+4010-4016* | And I said to him: "Dude, what the hell?"
+4017-4027* | And he said: "It's that I don't trust banks, honestly".
+4028-4029 | I don't trust them.
+c25
+4017-4027 | And he said: "It's that I don't trust banks, honestly".
+4028-4029 | I don't trust them.
+4030-4040* | And like you say, I mean, now what's he going to do?
+4041-4044* | He's screwed now, right?
+4045-4056 | He's going to have to go to Banco Azteca and open an account.
+c72
+4030-4040 | And like you say, I mean, now what's he going to do?
+4041-4044 | He's screwed now, right?
+4045-4056* | He's going to have to go to Banco Azteca and open an account.
+4057-4057 | Yes.
+4058-4059 | What a mess.
+c66
+4129-4148 | I mean, even businesses, like, near where I live there's a pharmacy that says: "Cash only".
+4149-4153* | Oh, that's very suspicious.
+4154-4167* | Honestly, it seems very suspicious to me, um, because, well, why?
+c26
+4149-4153 | Oh, that's very suspicious.
+4154-4167 | Honestly, it seems very suspicious to me, um, because, well, why?
+4168-4201* | I mean, I do understand that if you take cards you're going to have to pay a 2% fee, but dude, I mean, if my medicine is a hundred pesos, charge me a hundred and two and that's it.
+4202-4211 | I mean, you make, you make my life a lot easier.
+c47
+4213-4222 | Um, so I don't know, I'd say it's something to do with taxes.
+4223-4245* | And look, I, I've got no problem with the government wanting to do this, but I don't know how much experience you have with Capufe.
+4246-4249 | Probably not much, Héctor.
+c27
+4223-4245 | And look, I, I've got no problem with the government wanting to do this, but I don't know how much experience you have with Capufe.
+4246-4249 | Probably not much, Héctor.
+...
+4253-4268* | But if I told you how many times the damn toll tag has failed me when paying my tolls.
+4269-4274 | No, you have to carry cash there.
+c28
+4289-4306 | I think he didn't have... I went with Hippie and I think he didn't have money on his tag.
+4307-4307 | Uh-huh.
+4308-4312* | And well, we had to pay.
+4313-4337* | I mean, by sheer luck I had three hundred pesos on me, and I think from here to Puebla it's like two hundred... two hundred and fifty pesos, more or less.
+4338-4344 | Yes, it's like two hundred, it's pretty cheap.
+c29
+4376-4387 | Well, I wasn't carrying cash, we weren't carrying cash, and the tag failed.
+4388-4419* | I put, I put a thousand pesos on the tag, and the, and the, that person who charges you said: "No, it's that your tag has no balance, it's not, not, not showing anything".
+4420-4427* | And I say: "Dude, I just loaded it, look".
+4428-4430 | Well, I don't know.
+4431-4437 | And I said: "And now what do I do?"
+c30
+4420-4427 | And I say: "Dude, I just loaded it, look".
+4428-4430 | Well, I don't know.
+4431-4437 | And I said: "And now what do I do?"
+4438-4447* | Well, he told me: "Then move, because other cars are coming", right?
+4448-4454* | Like, well, there's no solution.
+c31
+4431-4437 | And I said: "And now what do I do?"
+4438-4447 | Well, he told me: "Then move, because other cars are coming", right?
+4448-4454 | Like, well, there's no solution.
+4455-4463* | Go and ask the, the cop for cash.
+4464-4464 | Uh-huh.
+c32
+4455-4463 | Go and ask the, the cop for cash.
+4464-4464 | Uh-huh.
+4465-4493* | So that's where I say: dude, I mean, if you want to go cashless, if you want to do... okay, then make sure your, your card machines and all that work perfectly, dude.
+4494-4494 | Of course.
+c46
+4596-4611 | And suddenly, like, a, well, a lady, a woman would come with... offering you beers, right?
+4612-4628 | Like, they'd have a bucket and, um, and you'd say to her: "Hey, can I pay you by card?"
+4629-4641 | And she'd say: "Ah, no, it's that the other guy has the card machine.
+4642-4646 | So, um, right now only cash".
+4647-4647* | Uh-huh.
+4648-4652* | [laughter] It's a hassle, right?
+c33
+4629-4641 | And she'd say: "Ah, no, it's that the other guy has the card machine.
+4642-4646 | So, um, right now only cash".
+4647-4647 | Uh-huh.
+4648-4652 | [laughter] It's a hassle, right?
+4653-4656* | So what do you do, dude?
+4657-4666* | You have to wait for the other guy or go find him.
+c34
+4657-4666 | You have to wait for the other guy or go find him.
+4667-4669* | Yeah, I don't know.
+4670-4682* | And also, for example, what's going to happen to the viene viene, dude?
+4683-4683 | Mhm.
+4684-4697 | I mean, seriously, is the fire-breather going to have his freaking Mercado Pago card reader?
+c55
+4705-4735 | Yeah, I think it's like one of those things, um, I mean, like, going back to the anti-meme law, that, that yes, there have to, I mean, there have to be exceptions,
+4736-4751* | there have to be situations where, dude, honestly, you're not going to go to the tortilla shop,
+4752-4771 | I don't know, I mean, maybe if they have the option to, to pay by card, well, that's fine, but...
+4772-4772 | Yes
+4773-4777 | ...you're going to buy twenty pesos' worth.
+c22
+4773-4777 | ...you're going to buy twenty pesos' worth.
+4778-4785* | I mean, how much is a kilo of tortillas?
+4786-4788* | Twenty-two pesos, dude.
+4789-4791* | Pay for it in cash.
+c35
+4786-4788 | Twenty-two pesos, dude.
+4789-4791 | Pay for it in cash.
+4792-4815* | Yes, but look, look, playing devil's advocate, for example, I don't know if you know a thing called Kigo or Parkimóvil.
+4816-4818 | Do you know it, dude?
+4819-4822 | Ah, yes, yes, yes.
+c36
+4823-4840 | It's like, uh-huh, I mean, you go to... you go shopping in Santa Fe, whatever.
+4841-4841* | Yes.
+4842-4858* | And honestly it's always a pain when you're leaving and you say: damn, the parking, you have to pay.
+4859-4859 | Yes.
+4860-4889 | So you go and there's the little machine and there's a line, and then maybe it's your turn, but you put the bill in and it spits it out and you say: damn.
+c37
+4970-4978 | The only thing I ask for is the option, dude.
+4979-4983 | You have to have the options.
+4984-4989 | Yes, yes, that's true, that's true.
+4990-5022* | You have to have options, but yes, again, I think that despite this new anti-cash law, if you can call it that, I think if you visit Mexico you need to carry cash, dude.
+5023-5028* | I mean, there's no other way.
+c38
+5077-5092 | I mean, the guy from the Central de Abastos market, let's see how much fruit he's selling, right?
+5093-5105 | How much cash, because I saw him arriving in his G-Wagon the other day.
+5106-5113* | I mean, let's see, he should cough it up, right?
+5114-5117* | Some, some cash.
+5118-5132 | Well yeah, I think that... I think that both things can be true. Okay.
+c44
+5106-5113 | I mean, let's see, he should cough it up, right?
+5114-5117 | Some, some cash.
+5118-5132 | Well yeah, I think that... I think that both things can be true. Okay.
+5133-5161* | Maybe they're more interested in that part of the population that, that, yes, is getting paid in nothing but cash, and in the end they don't really know how much money they're pocketing.
+c39
+5118-5132 | Well yeah, I think that... I think that both things can be true. Okay.
+5133-5161* | Maybe they're more interested in that part of the population that, that, yes, is getting paid in nothing but cash, and in the end they don't really know how much money they're pocketing.
+5162-5162 | Yes.
+5163-5173 | [laughter] I think the numbers lie a lot, dude, honestly.
+c42
+5255-5271 | Maybe you already live in Stockholm and you say: "Dude, we lived through that twenty years ago, right?
+5272-5282 | Seriously, I haven't seen a bill in my whole life".
+5283-5285 | Yes, surely yes.
+5286-5319* | Yes, but, um, some of you, in fact, I know you live in Mexico, you listen to us, you're already expats here, so it could end up, well, hitting us hard, right?
+c40
+5410-5415 | And now, Beto, that's all.
+5416-5416 | Take care.
+5417-5418* | Okay, man.
+5419-5420* | See you.
+5421-5421 | Bye.

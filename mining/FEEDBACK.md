@@ -19,6 +19,20 @@ Everything you say sounds or looks wrong, and what changed because of it. Newest
 
 ---
 
+### F5 — Vulgar words must not be held back (2026-12-24)
+- **Card:** none in particular; the order of all cards.
+- **You said:** never filter vulgar words or expressions, and don't make that decision for you. Be objective: they're learning opportunities.
+- **Problem:** the order avoided three vulgar cards in a row. Claude's own rule, never asked about.
+- **Change:** removed everywhere (D58). It's now a rule in CLAUDE.md and ranking.md.
+- **Worked?** The order of the 154 cards didn't change, so the rule had not held any back yet.
+
+### F4 — The card reads like one long paragraph, with too little context (2026-12-24)
+- **Card:** agarrarle hate a algo · ¿Un México Cashless? (about how every card looks)
+- **You said:** keep the information, but organize it better; and show the sentences before and after the line, as many as needed.
+- **Problem:** scene, line, meaning, English, note and look-alikes ran on with no labels, and one summary line had to carry all the context.
+- **Change:** labelled parts, and the real conversation around the line with English under it (D56). Tried on five cards, then added to all 154 when you asked for it.
+- **Worked?** You wanted it everywhere after seeing the first five. While reading the conversations, seven summaries or translations turned out wrong and were fixed (for example *llegar lejos* said "a young actor", but he's an older man).
+
 ### F3 — i+1 counts words and expressions, no exceptions (2026-12-24)
 - **Card:** all of them.
 - **You said:** the cards should be i+1, and that includes both single words and multi-word expressions.

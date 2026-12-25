@@ -232,7 +232,7 @@ def main():
     if not ep.exists():
         clip = a.clip.replace("-", "–") if a.clip else None
         ep.write_text(json.dumps({"source_url": src["url"], "level": a.level, "clip": clip,
-                                  "prime_writer": "Claude Opus 5.5 (Claude Code)", "summary_en": None,
+                                  "prime_writer": "Claude Opus 5.6 (Claude Code)", "summary_en": None,
                                   "chapters": []}, ensure_ascii=False, indent=1))
 
     ads_line, feed_len = ads_report(src, folder, full)

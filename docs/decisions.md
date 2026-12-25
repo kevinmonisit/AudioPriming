@@ -32,6 +32,7 @@ The whole plan for both projects: [PLAN.md](../PLAN.md).
 - A private website gives you 5, 10 or 20 cards as an Anki file. You study first, then judge by card number (D36, D46). Dark, with a Flow page (D50).
 - A similar form is its own item, never hidden: *y cacho* and *y cachito* are separate (D44).
 - One card type, with the audio on the front (D27).
+- Cards from a video show a screenshot from their line, with the text and on the Anki back (D54).
 - Real cards come before better measuring (D39). No ready-made card apps (D42).
 
 **Across both**
@@ -355,3 +356,42 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 ### D53 — Everything on main (Dec 24) · **current**
 - **Decided:** the transcripts, primes and test data from `gold-data` move to `main`, and that branch is deleted. Work happens on `main`; branch only when it's needed.
 - **Changes:** `work/` stays git-ignored, so audio can't get in by accident. New transcripts are added by name.
+
+### D54 — A screenshot from the line, on the website and the Anki back (Dec 24) · **current**
+- **Decided:** a card from a YouTube video shows a picture of the moment the line is said. New cards are previewed on the website, not on a separate page.
+- **Why (inferred):** the picture ties the expression to a real scene.
+- **Changes:** five cards from Proyecto Escolar, *Incomodando Políticos 3* (c171 to c175), picked and cut by hand. When you listen first, the picture stays hidden until the text shows, and the Anki front stays audio only (D27). In Anki it uses the empty "More" field, so older cards aren't affected.
+- **Still open:** choosing screenshots automatically. These were picked by eye, because a fixed moment often lands on the back of a head. The rest of the episode hasn't been read, and these five haven't had the blind check.
+
+### D55 — Opus 5.6 writes the primes (Dec 24) · **current**
+- **Decided:** new primes are written by Opus 5.6, and the label on every episode in the repo now says 5.6.
+- **Note:** the primes made before Dec 24 were written by Opus 5.5. The old test reports still name the models that were tested.
+
+### D56 — A clearer card, with the conversation around the line (Dec 24)
+- **Decided:** the inside of a card is sorted into labelled parts instead of one run of text: the line with its English, the new expression in a box, What's happening, In the conversation, Note, You have, Other words, Level. All the information stays.
+- **Decided:** the card shows the sentences before and after the line, on the website and the Anki back. How many isn't fixed: back to where the topic starts, and after the line only if it adds something. Try it on the five Proyecto Escolar cards first.
+- **Why:** the old card read like one long paragraph, and the line alone doesn't give enough context.
+- **Changes:** all 154 cards have it, and the old layout is gone. The lines and English for an episode are in `mining/episodes/<episode>/talk.txt`; `talk.py` copies the Spanish from the transcript. Words in the surrounding sentences don't count for i+1, which is about the clip (D45).
+- **Then:** on the website the conversation is folded behind "Show what was said", because the card got long on a phone. On the Anki back it's open. After looking at the five, the learner asked for it on all cards (Dec 24).
+- **Dropped:** a new layout for the Cards list. Claude misread which part felt cluttered; it was only a sketch.
+
+### D57 — The website works with any number of shows (Dec 24)
+- **Decided:** Flow, Send and Shows draw a few shows and count the rest. Flow: the shows are a list under the dots, biggest first, five until "Show all"; tapping one lights up its cards. Send: at most five rows, for shows in the next batch only. Shows: one line each, opened by a tap, with a search and a "Paused" filter.
+- **Decided:** no color per show. A dot's color says how common the word is, the same as its number.
+- **Why:** four shows already broke the Flow boxes, there were only four colors, and many more shows are coming.
+- **Checked with:** 4, 15 and 50 shows, at phone, side panel and desktop width. Those checks stay in `test.js` (part 3).
+
+### D58 — Vulgar words and expressions are treated like all others (Dec 24)
+- **Decided:** vulgarity never affects which words get a card, their level, or their order. The note may still say "vulgar", as a fact about how the word is used.
+- **Why:** the learner is an adult learning the real slang of Mexico, and it's not Claude's place to choose for them. Treating these words as lesser disrespects the people and the culture that use them.
+- **Changes:** drops the rule "no more than two vulgar cards in a row" from the ranking and from both scripts. Claude had added it without asking. Removing it moved none of the 154 cards.
+
+### D59 — An "i" button explains how cards are chosen (Dec 24) · **current**
+- **Decided:** a button in the website's top bar opens a popup: how cards are ranked, how the next batch is chosen, how the shows are merged, and how many cards are ready, on hold and paused right now.
+- **Keep it true:** when the ranking, batch or merge rules change, change the popup's text in `mining/site/index.html` too.
+
+### D60 — Spanish first, English on a tap (Dec 24) · **trial on 5 cards**
+- **Decided:** a card explains itself in Spanish (meaning, what's happening, note, conversation). "Show English" adds the English under every part. The next card starts in Spanish again. The Anki back works the same way. Buttons and the level stay in English.
+- **How to write it:** the way a Mexican friend would naturally explain it, not in simplified language (the learner's choice after the first version, which was simplified to about B1). Explain the expression, don't translate it. The English tap is there for any harder word. As short as possible: a second sentence only if it adds something, because *parejo* first came out far longer than its English for no reason. Vulgar words are explained as directly as in English (D58).
+- **Changes:** a card with `es` (mean, scene, note, have) in its data gets the two tiers; the others look as before. The texts are in `mining/episodes/politicos-3/cards.py`.
+- **Next:** the other 149 cards wait until the learner has judged the Spanish on the five Proyecto Escolar cards.

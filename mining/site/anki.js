@@ -88,11 +88,11 @@ function zip(files) {
 }
 
 // ---- the card
-// Set for good before the first import: once Anki has cards, a new field would stop it from updating them. "More" is kept free for later.
+// Set for good before the first import: once Anki has cards, a new field would stop it from updating them. "More" holds the screenshot and the conversation, on cards that have them.
 const FIELDS = ['Label', 'ID', 'Key', 'Word', 'Audio', 'Wave', 'Line', 'Meaning', 'English', 'Context', 'Note', 'Source', 'More'], MODEL = 1766534400123;
 const FRONT = '<div class="ap"><div class="snd">{{Audio}}</div>{{Wave}}</div>';
 const BACK = '{{FrontSide}}<div class="ap back"><p class="line" lang="es">{{Line}}</p><p class="mean"><b lang="es">{{Word}}</b>: {{Meaning}}</p><p>{{English}}</p>{{#Context}}<p class="soft">{{Context}}</p>{{/Context}}{{#Note}}<p class="note">{{Note}}</p>{{/Note}}{{#More}}<div class="soft">{{More}}</div>{{/More}}<p class="src">@ID@<span>{{Source}}</span></p></div>';
-const CSS = '.card{font:18px/1.5 system-ui,sans-serif;color:#12201f;background:#fff;text-align:center;padding:12px}.ap{max-width:620px;margin:0 auto}.ap p{margin:.55em 0}.wave{width:100%;height:72px;color:#a9c4c3}.wave .on{color:#097f7c}.back{border-top:1px solid #d5e5e4;margin-top:14px}.line{font-size:24px;font-weight:600;line-height:1.35}.line mark{background:#ffd23e;color:inherit;border-radius:4px;padding:0 3px}.soft,.src{color:#566c6d;font-size:16px}.src{font-size:13px;line-height:1.4;display:flex;justify-content:center;align-items:center;gap:12px;text-align:start}.id{flex:none;font-size:17px;font-weight:700;line-height:41px;color:#086e6b;text-decoration:none;border:1.5px solid;border-radius:22px;padding:0 14px}.note{color:#086e6b;font-size:16px}.nightMode .card,.card.nightMode{color:#ebf4f3;background:#101617}.nightMode .wave{color:#50686a}.nightMode .wave .on{color:#2ec4bb}.nightMode .line mark{background:#8a5a00}.nightMode .soft,.nightMode .src{color:#a6babb}.nightMode .note,.nightMode .id{color:#6fe0d6}.nightMode .back{border-color:#2d3e41}';
+const CSS = '.ap .en{display:none}.ap.eng .en{display:block;color:#566c6d}.tap{font:500 16px system-ui,sans-serif;color:#086e6b;background:none;border:1.5px solid;border-radius:22px;min-height:44px;padding:0 18px;margin-top:8px}.nightMode .ap.eng .en{color:#a6babb}.nightMode .tap{color:#6fe0d6}.card{font:18px/1.5 system-ui,sans-serif;color:#12201f;background:#fff;text-align:center;padding:12px}.ap{max-width:620px;margin:0 auto}.ap p{margin:.55em 0}.wave{width:100%;height:72px;color:#a9c4c3}.wave .on{color:#097f7c}.back{border-top:1px solid #d5e5e4;margin-top:14px}.line{font-size:24px;font-weight:600;line-height:1.35}.line mark{background:#ffd23e;color:inherit;border-radius:4px;padding:0 3px}.soft,.src{color:#566c6d;font-size:16px}.src{font-size:13px;line-height:1.4;display:flex;justify-content:center;align-items:center;gap:12px;text-align:start}.id{flex:none;font-size:17px;font-weight:700;line-height:41px;color:#086e6b;text-decoration:none;border:1.5px solid;border-radius:22px;padding:0 14px}.note{color:#086e6b;font-size:16px}.talk{text-align:start;margin-top:14px}.talk p{color:#12201f;padding-left:22px;text-indent:-22px}.talk p.on,.talk p.on *,.talk small{text-indent:0}.talk .da{display:inline-block;width:22px;text-indent:0}.ap img{max-width:100%;height:auto;border-radius:8px}.talk small{display:block;color:#566c6d;font-size:14px}.talk .me{font-weight:600}.talk .me small{font-weight:400}.talk mark{background:#ffd23e;color:inherit;border-radius:4px;padding:0 3px}.nightMode .card,.card.nightMode{color:#ebf4f3;background:#101617}.nightMode .wave{color:#50686a}.nightMode .wave .on{color:#2ec4bb}.nightMode .line mark,.nightMode .talk mark{background:#8a5a00}.nightMode .talk p{color:#ebf4f3}.nightMode .talk small{color:#a6babb}.nightMode .soft,.nightMode .src{color:#a6babb}.nightMode .note,.nightMode .id{color:#6fe0d6}.nightMode .back{border-color:#2d3e41}';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function wave(c) {
   const n = c.wave.length, on = i => c.mark.some(([a, b]) => (i + 1) / n > a && i / n < b);
@@ -104,21 +104,30 @@ function line(c) {
   const two = c.turns?.length, out = c.text.map(([w, h], i) => (two && c.turns.includes(i) ? '<br>\u2014' : '') + (h ? `<mark>${esc(w)}</mark>` : esc(w))).join(' ').replace(/<\/mark> <mark>/g, ' ');
   return (two ? '\u2014' : '') + out;
 }
+// the conversation around the line, a dash for each new speaker, English under each part
+function talk(c) {
+  return `<div class="talk">${c.talk.map(t => t.gap ? '<p class="on">\u2026</p>' : `<p class="${[t.me && 'me', !t.new && 'on'].filter(Boolean).join(' ')}"><span lang="es">${t.new ? '<span class="da">\u2014 </span>' : ''}${t.runs ? t.runs.map(([w, h]) => h ? `<mark>${esc(w)}</mark>` : esc(w)).join(' ') : t.hl ? esc(t.es).replace(esc(t.hl), m => `<mark>${m}</mark>`) : esc(t.es)}</span><small${c.es ? ' class="en"' : ''}>${esc(t.en)}</small></p>`).join('')}</div>`;
+}
+// a part in Spanish with its English hidden under it (D60); cards without `es` keep only the English
+const two = (c, k) => !c[k] ? '' : c.es ? `<span lang="es">${esc(c.es[k])}</span><span class="en">${esc(c[k])}</span>` : esc(c[k]);
+const TAP = `<button class="tap" onclick="var b=this.closest('.back');this.textContent=b.classList.toggle('eng')?'Hide English':'Show English'">Show English</button>`;
 async function checksum(s) { const h = new Uint8Array(await crypto.subtle.digest('SHA-1', enc.encode(s))); return h[0] * 2 ** 24 + h[1] * 65536 + h[2] * 256 + h[3] }
 
 // cards: the site's cards, each with its number (no) and batch; sound: id -> Uint8Array; deck: full Anki deck name; now: Date
+// o.pics: id -> Uint8Array, a .jpg screenshot from the line, for the back; cards without one stay as they were
 // o.link: address of the card website, for the number on the back; o.page: true for the .zip that a web page hands over
 async function apkg(cards, sound, deck, now, o = {}) {
   const ms = now.getTime(), s = Math.floor(ms / 1000), notes = [], rows = [], files = [], media = {};
   // the same deck name always gets the same number
   let did = 7; for (const ch of deck) did = (did * 31 + ch.codePointAt(0)) % 2 ** 31; did += 1700000000000;
   for (let i = 0; i < cards.length; i++) {
-    const c = cards[i], file = `audioprime_${c.ep}_${c.id}.mp3`, id = ms + c.no, label = `${String(c.no).padStart(3, '0')} ${c.item}`;
-    const note = [c.note, c.have && 'You have: ' + c.have + '.', c.also && 'Also here: ' + c.also + '.'].filter(Boolean).map(esc).join('<br>');
-    const f = [esc(label), String(c.no), c.id, esc(c.item), `[sound:${file}]`, wave(c), line(c), esc(c.mean), esc(c.en), esc(c.scene), note, `<b>${esc(c.showName)}</b><br>${esc(`${c.epName}, ${c.t}`)}`, ''];
+    const c = cards[i], file = `audioprime_${c.ep}_${c.id}.mp3`, id = ms + c.no, label = `${String(c.no).padStart(3, '0')} ${c.item}`, pic = o.pics?.[c.id], shot = `audioprime_${c.ep}_${c.id}.jpg`;
+    const notes_ = (x, have, also) => [x.note, x.have && `${have}: ${x.have}.`, c.also && `${also}: ${c.also}.`].filter(Boolean).map(esc).join('<br>'), en = notes_(c, 'You have', 'Also here');
+    const note = c.es && en ? `<span lang="es">${notes_(c.es, 'Ya tienes', 'También aquí')}</span><span class="en">${en}</span>` : en;
+    const f = [esc(label), String(c.no), c.id, esc(c.item), `[sound:${file}]`, wave(c), line(c), two(c, 'mean'), c.es ? `<span class="en">${esc(c.en)}</span>${TAP}` : esc(c.en), two(c, 'scene'), note, `<b>${esc(c.showName)}</b><br>${esc(`${c.epName}, ${c.t}`)}`, (pic ? `<img src="${shot}">` : '') + (c.talk ? talk(c) : '')];
     notes.push([id, [null, `ap-${c.ep}-${c.id}`, MODEL, c.edited || s, -1, ` audioPrime::batch-${String(c.batch || 0).padStart(2, '0')} `, f.join('\x1f'), label, await checksum(label), 0, '']]);
     rows.push([id, [null, id, did, 0, s, -1, 0, 0, c.no, 0, 0, 0, 0, 0, 0, 0, 0, '']]);
-    media[i] = file; files.push([String(i), sound[c.id]]);
+    const put = (name, data) => { media[files.length] = name; files.push([String(files.length), data]) }; put(file, sound[c.id]); if (pic) put(shot, pic);
   }
   const id = o.link ? `<a class="id" href="${esc(o.link)}#cards-{{text:Key}}">#{{ID}} \u2197</a>` : '<b class="id">#{{ID}}</b>';
   const model = { id: MODEL, name: 'audioPrime listening', type: 0, mod: s, usn: -1, sortf: 0, did, tmpls: [{ name: 'Listen', ord: 0, qfmt: FRONT, afmt: BACK.replace('@ID@', id), did: null, bqfmt: '', bafmt: '' }], flds: FIELDS.map((name, ord) => ({ name, ord, sticky: false, rtl: false, font: 'Arial', size: 20, media: [], excludeFromSearch: name === 'Wave' })), css: CSS, latexPre: '\\documentclass[12pt]{article}\n\\begin{document}\n', latexPost: '\\end{document}', tags: [], vers: [], req: [[0, 'any', [4, 5]]] };
@@ -145,6 +154,6 @@ async function apkg(cards, sound, deck, now, o = {}) {
   // Safari unpacks a .zip by itself and throws it away; then the real deck file is there in the folder
   return o.page ? zip([['OPEN THIS IN ANKI.apkg', one], ...inside]) : one;
 }
-root.AnkiFile = { apkg, wave, line };
+root.AnkiFile = { apkg, wave, line, talk, two };
 if (typeof module !== 'undefined') module.exports = root.AnkiFile;
 })(typeof self !== 'undefined' ? self : globalThis);

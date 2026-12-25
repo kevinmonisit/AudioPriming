@@ -36,5 +36,17 @@
     "note": "Transcribed, not read yet. It also needs its audio here."
    }
   ]
+ },
+ {
+  "id": "pe",
+  "name": "Proyecto Escolar",
+  "eps": [
+   {
+    "id": "pe-politicos3",
+    "name": "Incomodando Políticos 3: Navidad Millonaria",
+    "mined": 1,
+    "note": "Five cards so far, each with a screenshot. The rest of the episode hasn't been read yet."
+   }
+  ]
  }
 ]

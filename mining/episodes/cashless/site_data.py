@@ -103,7 +103,7 @@ ASKED={'c77'}
 for c in out: c['ask']=int(c['id'] in ASKED)
 left=sorted(out,key=lambda c:(not c['ask'],c['lv'],c['kind']!='e',c['easy'])); order=[]
 while left:
-    def ok(c): return not (c['v'] and len(order)>1 and order[-1]['v'] and order[-2]['v']) and not (len(order)>1 and order[-1]['topic']==order[-2]['topic']==c['topic'])
+    def ok(c): return not (len(order)>1 and order[-1]['topic']==order[-2]['topic']==c['topic'])
     same=[c for c in left if (c['ask'],c['lv'])==(left[0]['ask'],left[0]['lv'])]; c=next((c for c in same if ok(c)),same[0]); order.append(c); left.remove(c)
 for n,c in enumerate(order,1): c['rank']=n
 # ---- word lists

@@ -52,22 +52,29 @@ au.ontimeupdate = () => { const h = document.querySelector('#play .hd'); if (h &
 function play(c, m = 'clip') { mode = m; const src = (m === 'clip' ? 'audio/' : 'ctx/') + c.id + '.mp3'; if (au.getAttribute('src') !== src) au.src = src; au.currentTime = 0; if (m === 'clip') plays++; else near++; au.play().catch(e => { if (e.name === 'NotAllowedError') lab('Tap to play') }) }
 
 // ---- one card, used on Send and on Cards
-const mark = c => `<i class="sdot" style="background:var(--s${SHOWS.indexOf(EP[c.ep].show)})"></i>`;
+let engOn = null;                           // the card whose English you opened (D60): the next card starts in Spanish again
+$('view').addEventListener('click', e => { const b = e.target.closest('#eng'); if (!b) return; const card = b.closest('.card'), on = card.classList.toggle('eng'); engOn = on ? card.dataset.id : null; b.textContent = on ? 'Hide English' : 'Show English' });
+let talkOpen = null;                         // the card whose conversation you opened: it stays open while you tap other things on that card
+$('view').addEventListener('toggle', e => { if (e.target.isConnected && e.target.matches('.fold')) talkOpen = e.target.open ? e.target.closest('.card').dataset.id : null }, true);
 function cardHTML(c, solo, after) {         // after: it's in Anki, so what you can say about it comes right under the line
-  const s = st(c), hide = !revealed, e = EP[c.ep], from = `<p class="from">${mark(c)}<b>${esc(e.show.name)}</b> ${esc(e.name)}, ${esc(c.t)}</p>`;
+  const s = st(c), hide = !revealed, e = EP[c.ep], from = `<p class="from"><b>${esc(e.show.name)}</b> ${esc(e.name)}, ${esc(c.t)}</p>`;
   const play = `<button id="play" aria-label="Play the clip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg><span class="w">${AnkiFile.wave(c)}<i class="hd"></i></span><span class="lab" id="lab">Play the clip</span></button>`, ctx = '<div class="under"><button id="near">Hear before and after</button></div>';
-  const scene = c.scene ? `<p class="soft">${esc(c.scene)}</p>` : '', line = `<p class="line" lang="es">${AnkiFile.line(c)}</p><p class="mean"><b lang="es">${esc(c.item)}</b>: ${esc(c.mean)}</p>`, rest = `<p class="soft">${esc(c.en)}</p>${c.note ? `<p class="nt">${esc(c.note)}</p>` : ''}${c.have ? `<p class="nt">You have: ${esc(c.have)}</p>` : ''}`;
-  const more = `${c.hold ? '' : `<p class="soft small as">${c.second?.length ? `Also new in this clip: ${esc(c.second.join(', '))}.` : c.assume?.length ? 'i+1: everything else is on your cards, or Claude assumed you know it. Tap any you don\u2019t:' : 'i+1: everything else in this clip is on your cards.'}</p>${c.second?.length ? '' : `<div class="seg" style="margin-top:6px">${(c.assume || []).map(([w, m]) => `<button class="mini" data-as="${esc(w)}" data-hm="${esc(m)}" aria-pressed="${!!s.hard?.includes(w)}"><span lang="es">${esc(w)}</span> <span class="soft">${esc(m)}</span></button>`).join('')}</div>`}`}
-  ${c.ear.length ? `<div class="ask"><p>The transcript is unclear here. What do you hear?</p><div>${c.ear.map(x => `<button data-ear="${esc(x)}" aria-pressed="${s.heard === x}">${esc(x)}</button>`).join('')}</div></div>` : ''}
-  <details><summary>Why is it ranked here? <span class="soft">Level ${lv(c)}, ${LEVEL[lv(c)]}</span></summary><p>${c.ask ? 'You asked for this one, so it goes first. ' : ''}${esc(c.why)}${c.sure || s.lv ? '' : ' <span class="soft">(Claude isn\u2019t sure.)</span>'}</p><p class="soft small">Level ${lv(c)} means ${OFTEN[lv(c)]}. Inside a level, expressions go before single words, and easier clips first.</p><div class="lv">${[1, 2, 3, 4].map(n => `<button data-lv="${n}" aria-pressed="${lv(c) === n}">${n} ${LEVEL[n]}</button>`).join('')}</div></details>`;
+  const pic = c.img ? `<img class="pic" src="img/${c.id}.jpg" width="800" height="450" alt="The moment in the video when this is said">` : '';     // a screenshot from the line, shown with the text and never before it
+  const words = (c.assume || []).map(([w, m]) => `<button class="mini" data-as="${esc(w)}" data-hm="${esc(m)}" aria-pressed="${!!s.hard?.includes(w)}"><span lang="es">${esc(w)}</span> <span class="soft${c.es ? ' en' : ''}">${esc(m)}</span></button>`).join(''), ear = c.ear.length ? `<div class="ask"><p>The transcript is unclear here. What do you hear?</p><div>${c.ear.map(x => `<button data-ear="${esc(x)}" aria-pressed="${s.heard === x}">${esc(x)}</button>`).join('')}</div></div>` : '';
+  const level = `<details class="lvl"><summary>${lv(c)}, ${LEVEL[lv(c)]}</summary><p>${c.ask ? 'You asked for this one, so it goes first. ' : ''}${esc(c.why)}${c.sure || s.lv ? '' : ' <span class="soft">(Claude isn\u2019t sure.)</span>'}</p><p class="soft small">Level ${lv(c)} means ${OFTEN[lv(c)]}. Inside a level, expressions go before single words, and easier clips first.</p><div class="lv">${[1, 2, 3, 4].map(n => `<button data-lv="${n}" aria-pressed="${lv(c) === n}">${n} ${LEVEL[n]}</button>`).join('')}</div></details>`;
   const judge = `${held(c) ? `<p class="ask">On hold: ${c.hold ? `this clip has a second new thing (${esc(c.hold)}). It comes back with a clearer clip, or once you know that.` : esc(held(c)) + '.'} You can still decide on it now.</p>` : ''}
   <div class="dec"><button class="main" data-v="keep" aria-pressed="${s.v === 'keep'}">Keep</button><button data-v="bury" aria-pressed="${s.v === 'bury'}" title="Good line, but the audio is too hard for now">Bury<small>audio too hard for now</small></button></div>
   <p class="why">Or reject it, because:</p><div class="rej">${WHY.map(w => `<button data-v="${w[0]}" aria-pressed="${s.v === w[0]}" title="${w[2]}">${w[1]}</button>`).join('')}</div>
   <div class="ask" id="hard" ${s.v === 'hard' ? '' : 'hidden'}><p>What didn\u2019t you know? It joins your list.</p><div>${(c.more || []).map(([w, m]) => `<button data-hw="${esc(w)}" data-hm="${esc(m)}" aria-pressed="${!!s.hard?.includes(w)}"><span lang="es">${esc(w)}</span></button>`).join('')}${c.text.map(([w], n) => ({ w: w.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, ''), n })).filter(x => x.w).map(x => `<button data-hw="${esc(x.w)}" aria-pressed="${!!s.hard?.includes(x.w)}" lang="es">${esc(x.w)}</button>`).join('')}</div></div>
   <input id="note" placeholder="Add a note (optional)" aria-label="Add a note" maxlength="500" value="${esc(store('-n' + c.id) ?? s.note ?? '')}">
   <div class="nav">${after === 1 ? '<button id="tonums">Back to the numbers</button>' : solo ? '<button id="tolist">Back to the list</button>' : `<button id="back" ${at ? '' : 'disabled'}>Back</button><button id="skip">${s.v ? 'Next' : 'Skip'}</button>`}</div>`;
-  if (after) return `<div class="card" id="one" data-id="${c.id}"><h3 class="no">#${s.no}</h3>${from}${play}<div class="txt">${line}</div>${judge}<div class="txt">${ctx}${scene}${rest}</div>${more}</div>`;
-  return `<div class="card" data-id="${c.id}">${from}${play}${ctx}${hide ? '<button id="hid">Show the text</button>' : `<div class="txt">${scene}${line}${rest}</div>${more}`}${judge}</div>`;
+  // the line, the new expression, then labelled parts (D56)
+    // a card with `es` explains itself in Spanish, and one tap adds the English under every part (D60)
+    const S = c.es, eng = S && engOn === c.id, cls = `card${eng ? ' eng' : ''}`, two = k => AnkiFile.two(c, k), name = (en, es) => S ? `<span lang="es">${es}</span>` : en;
+    const part = (t, x) => x ? `<dt>${t}</dt><dd>${x}</dd>` : '', main = `<p class="line" lang="es">${AnkiFile.line(c)}</p>${S ? `<p class="soft en">${esc(c.en)}</p><button id="eng">${eng ? 'Hide' : 'Show'} English</button>` : `<p class="soft">${esc(c.en)}</p>`}`, item = `<p class="item mean"><b lang="es">${esc(c.item)}</b><br>${two('mean')}</p>`;
+    const parts = `<dl class="parts">${part(name('What\u2019s happening', 'Qué está pasando'), two('scene'))}${part(name('In the conversation', 'La conversación'), c.talk && `<details class="fold" ${talkOpen === c.id ? 'open' : ''}><summary>${name('Show what was said', 'Ver lo que dijeron')}</summary>${AnkiFile.talk(c)}</details>`)}${part(name('Note', 'Nota'), two('note'))}${part(name('You have', 'Ya tienes'), two('have'))}${c.hold ? '' : part(c.second?.length ? name('Also new', 'También nuevo') : name('Other words', 'Otras palabras'), c.second?.length ? esc(c.second.join(', ')) : words ? `<p class="soft small">${name('Tap any you don\u2019t know', 'Toca las que no conozcas')}</p><div class="seg">${words}</div>` : name('All on your cards', 'Todas están en tus tarjetas'))}${part('Level', level)}</dl>${ear}`;
+    if (after) return `<div class="${cls}" id="one" data-id="${c.id}"><h3 class="no">#${s.no}</h3>${from}${play}<div class="txt">${main}${item}</div>${judge}<div class="txt">${pic}${ctx}${parts}</div></div>`;
+    return `<div class="${cls}" data-id="${c.id}">${from}${play}${ctx}${hide ? '<button id="hid">Show the text</button>' : `<div class="txt">${main}${pic}${item}${parts}</div>`}${judge}</div>`;
 }
 function decide(c, v) {
   const n = $('note').value.trim(), s = st(c);
@@ -83,38 +90,44 @@ function start() {                         // listening first: what you decided 
 }
 const monday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime() };
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-// the picture: each show, its episodes, and how many cards it gives this batch
+// There can be any number of shows. Every page draws a few and counts the rest
+const sizeOf = x => CARDS.filter(c => c.show === x.id).length, bySize = () => SHOWS.map(x => [x, sizeOf(x)]).sort((a, b) => b[1] - a[1]);
+const names = a => a.length > 3 ? `${a.slice(0, 2).join(', ')} and ${a.length - 2} more` : a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a.join('');
+const nameOf = k => SHOWS.find(x => x.id === k)?.name || EP[k]?.name || '', resume = ks => ks.length > 3 ? '<a class="btn main" href="#shows-paused">See what\u2019s paused</a>' : ks.map(k => `<button class="main" data-pause="${k}">Resume${ks.length > 1 ? ' ' + esc(nameOf(k)) : ''}</button>`).join('');
+// the picture: the shows in this batch, and how many cards each one gives. At most five rows
 function picture(B, all) {
-  const R = 62, H = SHOWS.length * R, T = 46, box = Math.max(64, Math.min(H, T + 22)), p = set().paused; let y = (H - T) / 2;
-  const n = x => B.filter(c => c.show === x.id).length, left = x => CARDS.filter(c => c.show === x.id && !st(c).v && !held(c)).length, off = x => p[x.id] || x.eps.some(e => p[e.id] && CARDS.some(c => c.ep === e.id));
-  const why = x => off(x) && left(x) ? `paused, ${left(x)} waiting` : n(x) ? (all === B ? plural(n(x), 'card') : `${n(x)} of ${all.filter(c => c.show === x.id).length} ready`) : x.eps.some(e => e.mined) ? 'none ready' : 'no cards yet', eps = x => x.eps.filter(e => B.some(c => c.ep === e.id)).map(e => e.name).join(', ');
-  const band = SHOWS.map((x, i) => { const m = i * R + R / 2, t = B.length ? n(x) / B.length * T : 0; if (!t) return ''; const d = `M0 ${m - t / 2}C55 ${m - t / 2} 45 ${y} 100 ${y}V${y + t}C45 ${y + t} 55 ${m + t / 2} 0 ${m + t / 2}Z`; y += t; return `<path d="${d}" fill="var(--s${i})"/>` }).join('');
-  return `<div class="src" style="--h:${H}px"><ul>${SHOWS.map((x, i) => `<li><button data-show="${x.id}" class="${n(x) ? '' : 'none'}" style="--c:var(--s${i})"><b>${esc(x.name)}</b><small>${[eps(x), why(x)].filter(Boolean).map(esc).join('<br>')}</small></button></li>`).join('')}</ul>
-  <svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">${SHOWS.map((x, i) => n(x) ? '' : `<path d="M0 ${i * R + R / 2}H30" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4" fill="none" vector-effect="non-scaling-stroke"/>`).join('')}${band}</svg>
-  <div class="into" style="height:${box}px"><b>${B.length}</b>card${B.length === 1 ? '' : 's'}</div></div>`;
+  const n = x => B.filter(c => c.show === x.id).length, p = set().paused, on = SHOWS.filter(n).sort((a, b) => n(b) - n(a)), top = on.slice(0, on.length > 5 ? 4 : 5), rest = on.slice(top.length), rows = top.map(x => ({ id: x.id, t: x.name, n: n(x), s: [names(x.eps.filter(e => B.some(c => c.ep === e.id)).map(e => e.name)), all === B ? plural(n(x), 'card') : `${n(x)} of ${all.filter(c => c.show === x.id).length} ready`] }));
+  if (rest.length) { const m = rest.reduce((a, x) => a + n(x), 0); rows.push({ t: `${rest.length} more shows`, n: m, s: [names(rest.map(x => x.name)), plural(m, 'card')] }) }
+  const kind = x => all.some(c => c.show === x.id) ? 0 : CARDS.some(c => c.show === x.id && !st(c).v && !held(c) && (p[x.id] || p[c.ep])) ? 1 : sizeOf(x) ? 2 : 3, off = SHOWS.filter(x => !n(x)).map(kind);
+  const others = off.length ? `<p class="soft small">${plural(off.length, on.length ? 'other show' : 'show')}: ${['further back in line', 'paused', 'with none ready', 'with no cards yet'].map((t, k) => [off.filter(o => o === k).length, t]).filter(x => x[0]).map(x => x.join(' ')).join(', ')}. <a style="color:var(--ptext)" href="#shows">See all shows</a></p>` : '';
+  if (!rows.length) return others; const R = 62, H = rows.length * R, T = 46, box = Math.max(64, Math.min(H, T + 22)); let y = (H - T) / 2;
+  const band = rows.map((x, i) => { const m = i * R + R / 2, t = x.n / B.length * T, d = `M0 ${m - t / 2}C55 ${m - t / 2} 45 ${y} 100 ${y}V${y + t}C45 ${y + t} 55 ${m + t / 2} 0 ${m + t / 2}Z`; y += t; return `<path d="${d}"/>` }).join(''), inside = x => `<b>${esc(x.t)}</b>${x.s.map(t => `<small>${esc(t)}</small>`).join('')}`;
+  return `<div class="src" style="--h:${H}px"><ul>${rows.map(x => `<li>${x.id ? `<button data-show="${x.id}">${inside(x)}</button>` : `<div>${inside(x)}</div>`}</li>`).join('')}</ul>
+  <svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">${band}</svg>
+  <div class="into" style="height:${box}px"><b>${B.length}</b>card${B.length === 1 ? '' : 's'}</div></div>${others}`;
 }
 const sizes = () => `<div class="sizes" role="group" aria-label="How many cards"><span>How many?</span>${[...new Set([5, 10, 20, set().size])].sort((a, b) => a - b).map(n => `<button data-size="${n}" aria-pressed="${set().size === n}">${n}</button>`).join('')}</div>`;
 const cardsOf = b => b.kept.map(by).filter(Boolean), listed = b => cardsOf(b).filter(c => st(c).v !== 'keep' || st(c).late), word = c => st(c).v !== 'keep' ? NAME[st(c).v] : st(c).late ? 'Note' : '';
 const score = b => { const n = listed(b).length; return n ? `${b.kept.length - n} fine, ${n} for Claude` : `all ${b.kept.length} fine` };
 function getPage() {
-  const s = set(), all = pool(), B = best(), n = sent().length + 1, a = nextNo(), un = WORDS.unmade?.length || 0, stop = Object.keys(s.paused).filter(k => s.paused[k]), name = k => esc(SHOWS.find(x => x.id === k)?.name || EP[k]?.name), open = CARDS.filter(c => !st(c).v && !held(c)), wait = open.filter(paused).length, ears = open.filter(c => !paused(c) && deaf(c)), blocked = wait > 0 && B.length < s.size, d = finished && S.batches[finished];
+  const s = set(), all = pool(), B = best(), n = sent().length + 1, a = nextNo(), un = WORDS.unmade?.length || 0, open = CARDS.filter(c => !st(c).v && !held(c)), stop = Object.keys(s.paused).filter(k => s.paused[k] && open.some(c => c.show === k || c.ep === k)), wait = open.filter(paused).length, ears = open.filter(c => !paused(c) && deaf(c)), blocked = wait > 0 && B.length < s.size, d = finished && S.batches[finished];
   $('view').innerHTML = `<div class="two"><section>${d ? `<div class="ask done"><p>Batch ${d.file} is saved: ${score(d)}.</p><span class="small">${listed(d).length ? 'Say \u201cdo my card feedback\u201d in Claude Code first if you want the next cards to learn from it.' : ''} <button class="quiet" id="reopen">Undo</button></span></div>` : ''}
   <h2>${blocked && !B.length ? 'Everything is paused' : B.length ? `Batch ${n}` : 'No cards left'}</h2>
-  ${blocked ? `<div class="ask done"><p>\u201c${stop.map(name).join('\u201d and \u201c')}\u201d is paused, with ${plural(wait, 'card')} waiting.</p><div class="seg">${stop.map(k => `<button class="main" data-pause="${k}">Resume${stop.length > 1 ? ' ' + name(k) : ''}</button>`).join('')}</div></div>` : ''}
+  ${blocked ? `<div class="ask done"><p>${esc(names(stop.map(nameOf)))} ${stop.length > 1 ? 'are' : 'is'} paused, with ${plural(wait, 'card')} waiting.</p><div class="seg">${resume(stop)}</div></div>` : ''}
   ${B.length ? sizes() : ''}${picture(B, all)}
   ${B.length ? `<button class="${blocked ? '' : 'main '}big" id="get" ${live || !self.claude ? '' : 'disabled'}>${live || !self.claude ? `Get ${plural(B.length, 'card')} for Anki` : 'Connecting\u2026'}</button><p class="soft small" id="fmsg" aria-live="polite">${blocked ? 'That\u2019s all there is without the paused one.' : B.length < s.size ? `Only ${B.length} ${B.length === 1 ? 'is' : 'are'} ready. ${un} more new words have no card yet: ask Claude for more.` : `They get the numbers ${a} to ${a + B.length - 1}. Study them, then come back here and say which ones weren\u2019t good.`}</p><button class="quiet" id="hearfirst">Listen to them one by one first</button>` : blocked ? '' : `<p>You\u2019ve had every card that\u2019s ready. ${un} more new words have no card yet. Ask Claude for more, or pick the ones you want.</p><div class="seg"><a href="#cards-unmade"><button tabindex="-1">See those words</button></a></div>`}
-  ${ears.length ? `<p class="small" style="margin-top:14px">${plural(ears.length, 'card')} ${ears.length === 1 ? 'needs' : 'need'} your ears before ${ears.length === 1 ? 'it' : 'they'} can go: ${ears.map(c => `<a style="color:var(--ptext)" href="#cards-${c.id}">${esc(c.item)}</a>`).join(', ')}</p>` : ''}</section>${aside()}</div>`;
+  ${ears.length ? `<p class="small" style="margin-top:14px">${plural(ears.length, 'card')} ${ears.length === 1 ? 'needs' : 'need'} your ears before ${ears.length === 1 ? 'it' : 'they'} can go: ${ears.slice(0, 5).map(c => `<a style="color:var(--ptext)" href="#cards-${c.id}">${esc(c.item)}</a>`).join(', ')}${ears.length > 5 ? `, and ${ears.length - 5} more` : ''}</p>` : ''}</section>${aside()}</div>`;
 }
 function tip(b) {
   const l = last && by(last); if (l) return `<p><b>#${st(l).no} ${esc(l.item)}:</b> ${word(l) || 'fine after all'}</p><button data-addnote="${l.id}">${st(l).note ? 'Change the note' : 'Add a note'}</button>`;
   return saved ? `<div><p>Put <b>${esc(saved)}</b> into Anki. On your Mac, drag it onto Anki\u2019s deck list, or use File, Import. On your iPhone, share it to Anki.</p><p class="soft small">Did it turn into a folder? Open it and double-click OPEN THIS IN ANKI.</p></div>` : '<p>Tap any card that wasn\u2019t good. Its number is at the bottom of its back in Anki.</p>';
 }
-const cell = (x, i, many) => `<button data-one="${i}" class="${word(x) ? 'bad' : ''}" ${i === at ? 'aria-current="true"' : ''}><b>${st(x).no}</b><small ${word(x) ? '' : 'lang="es"'}>${esc(word(x) || x.item.split(' / ')[0])}</small>${many ? `<i style="background:var(--s${SHOWS.findIndex(y => y.id === x.show)})"></i>` : ''}</button>`;
+const cell = (x, i) => `<button data-one="${i}" class="${word(x) ? 'bad' : ''}" ${i === at ? 'aria-current="true"' : ''}><b>${st(x).no}</b><small ${word(x) ? '' : 'lang="es"'}>${esc(word(x) || x.item.split(' / ')[0])}</small></button>`;
 const endText = b => saved ? 'Study them first. Then come back, tap any card that wasn\u2019t good, and press Next batch.' : `${score(b)[0].toUpperCase() + score(b).slice(1)}. Nothing said about a card means it was fine.`;
 function afterPage() {
-  const [, b] = out(), B = cardsOf(b), c = B[at], many = new Set(B.map(x => x.show)).size > 1;
+  const [, b] = out(), B = cardsOf(b), c = B[at];
   $('view').innerHTML = `<div class="two after"><section><h2>${saved ? `Batch ${b.file} is ready` : `How was batch ${b.file}?`}</h2><div class="tip" id="tip" aria-live="polite">${tip(b)}</div>
-  <div class="nums2" id="nums">${B.map((x, i) => cell(x, i, many)).join('')}</div>
+  <div class="nums2" id="nums">${B.map((x, i) => cell(x, i)).join('')}</div>
   <button class="${saved ? '' : 'main '}big" id="finish">Next batch</button><p class="soft small" id="fmsg">${endText(b)}</p><button class="quiet" id="again" style="padding:0">Get this file again</button></section>
   <aside>${c ? cardHTML(c, 0, 1) : `<section><h3>Where batch ${b.file} came from</h3>${picture(B, B)}</section>${week()}`}</aside></div>`;
 }
@@ -160,9 +173,9 @@ async function make(cards, nos, n, t) {     // t: when the batch was made, so a 
   if (!dl) return msg('This view can\u2019t save files. Tell Claude \u201cmake my Anki file\u201d and you\u2019ll get it in the chat.');
   if (making) return; making = 1;
   try {
-    msg('Making the file\u2026'); const sound = {};
-    await Promise.all(cards.map(async c => { const r = await fetch('audio/' + c.id + '.mp3'); if (!r.ok) throw Error('audio'); sound[c.id] = new Uint8Array(await r.arrayBuffer()) }));
-    const data = await AnkiFile.apkg(cards.map((c, i) => ({ ...c, no: nos[i], batch: n, showName: EP[c.ep].show.name, epName: EP[c.ep].name })), sound, set().deck.trim() || 'Podcast cards', t, { link: LINK, page: true });
+    msg('Making the file\u2026'); const sound = {}, pics = {}, bytes = async f => { const r = await fetch(f); if (!r.ok) throw Error(f); return new Uint8Array(await r.arrayBuffer()) };
+    await Promise.all(cards.flatMap(c => [bytes(`audio/${c.id}.mp3`).then(b => { sound[c.id] = b }), ...(c.img ? [bytes(`img/${c.id}.jpg`).then(b => { pics[c.id] = b })] : [])]));
+    const data = await AnkiFile.apkg(cards.map((c, i) => ({ ...c, no: nos[i], batch: n, showName: EP[c.ep].show.name, epName: EP[c.ep].name })), sound, set().deck.trim() || 'Podcast cards', t, { link: LINK, page: true, pics });
     const filename = `audioPrime batch ${n}, ${plural(cards.length, 'card')}.zip`; await dl.save({ filename, data }); msg(`Saved: ${filename}`); return filename;
   } catch (e) { msg(e?.code === 'declined' ? 'Not saved. The cards stay ready here.' : 'The file couldn\u2019t be saved here. Tell Claude \u201cmake my Anki file\u201d and you\u2019ll get it in the chat.') } finally { making = 0 }
 }
@@ -170,16 +183,28 @@ async function make(cards, nos, n, t) {     // t: when the batch was made, so a 
 // ---- Shows
 const count = (e, f) => CARDS.filter(c => c.ep === e && f(st(c), c)).length;
 const wn = (k, ep) => WORDS[k].filter(w => (w.eps || [w.ep]).includes(ep)).length;      // words of one episode
-function showsPage(only) {
-  const s = set();
-  $('view').innerHTML = `<h2>Shows</h2><p class="soft">Pausing a show or an episode stops new cards from it. Cards already in Anki stay.</p>` + SHOWS.map(x => `<section class="show" id="show-${x.id}"><div class="t"><h3 style="font-size:22px">${esc(x.name)}</h3><button data-pause="${x.id}" aria-pressed="${!!s.paused[x.id]}">${s.paused[x.id] ? 'Paused. Resume' : 'Pause'}</button></div>
-  ${x.eps.map(e => `<div class="ep"><div class="t" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><b>${esc(e.name)}</b>${e.mined ? `<button data-pause="${e.id}" aria-pressed="${!!s.paused[e.id]}">${s.paused[e.id] ? 'Paused. Resume' : 'Pause'}</button>` : ''}</div>${e.note ? `<p class="soft">${esc(e.note)}</p>` : ''}
-   ${e.mined ? `<div class="nums">${[[new Set(CARDS.filter(c => c.ep === e.id).map(c => c.item)).size + wn('unmade', e.id) + wn('waiting', e.id), 'new words and expressions found', ''], [count(e.id, (z, c) => !z.v && !held(c)), 'cards waiting for you', 'waiting'], [count(e.id, (z, c) => held(c)), 'on hold: a second new thing', 'held'], [count(e.id, z => z.filed), 'in Anki', 'keep'], [count(e.id, z => z.v === 'bury'), 'buried', 'bury'], [wn('unmade', e.id), 'no card yet', 'unmade'], [wn('waiting', e.id), 'waiting for a better clip', 'noclip'], [wn('skipped', e.id), 'skipped because you know them', 'skipped'], [wn('probably', e.id), 'you probably know', 'probably']].map(([n, t, g]) => `<button ${g ? `data-seg="${g}"` : 'disabled style="opacity:1"'}><b>${n}</b>${t}</button>`).join('')}</div>` : ''}</div>`).join('')}
-  ${CARDS.some(c => c.show === x.id) ? `<details ${only === x.id ? 'open' : ''}><summary>Its own ranked list</summary><ul class="rows">${ranked(CARDS.filter(c => c.show === x.id)).map((c, i) => row(c, i + 1)).join('')}</ul></details>` : ''}</section>`).join('');
-  if (only) $('show-' + only)?.scrollIntoView();
+const openS = new Map(); let sq = '', onlyP = false;      // what you opened, what you typed, and "only the paused ones"
+const pausedIn = x => { const p = set().paused; return p[x.id] ? 'Paused' : x.eps.some(e => p[e.id]) ? 'Partly paused' : '' };
+const pauseBtn = (k, what) => `<button data-pause="${k}" aria-pressed="${!!set().paused[k]}">${set().paused[k] ? `Paused. Resume this ${what}` : `Pause this ${what}`}</button>`;
+function showBody(x) {
+  const many = x.eps.length > 2, ep = e => `<details class="ep" data-open="${e.id}" ${openS.get(e.id) ?? !many ? 'open' : ''}><summary><b>${esc(e.name)}</b></summary>${e.note ? `<p class="soft">${esc(e.note)}</p>` : ''}
+   ${e.mined ? `<div class="nums">${[[new Set(CARDS.filter(c => c.ep === e.id).map(c => c.item)).size + wn('unmade', e.id) + wn('waiting', e.id), 'new words and expressions found', ''], [count(e.id, (z, c) => !z.v && !held(c)), 'cards waiting for you', 'waiting'], [count(e.id, (z, c) => held(c)), 'on hold: a second new thing', 'held'], [count(e.id, z => z.filed), 'in Anki', 'keep'], [count(e.id, z => z.v === 'bury'), 'buried', 'bury'], [wn('unmade', e.id), 'no card yet', 'unmade'], [wn('waiting', e.id), 'waiting for a better clip', 'noclip'], [wn('skipped', e.id), 'skipped because you know them', 'skipped'], [wn('probably', e.id), 'you probably know', 'probably']].map(([n, t, g]) => `<button ${g ? `data-seg="${g}"` : 'disabled style="opacity:1"'}><b>${n}</b>${t}</button>`).join('')}</div><div class="seg">${pauseBtn(e.id, 'episode')}</div>` : ''}</details>`;
+  return `<div class="seg">${pauseBtn(x.id, 'show')}</div>${x.eps.map(ep).join('')}${sizeOf(x) ? `<details data-open="rank-${x.id}" ${openS.get('rank-' + x.id) ? 'open' : ''}><summary>Its own ranked list</summary><ul class="rows">${ranked(CARDS.filter(c => c.show === x.id)).map((c, i) => row(c, i + 1)).join('')}</ul></details>` : ''}`;
 }
+function showsPage(only) {                 // one line a show. A tap opens it, and only then is its inside made
+  if (only) { sq = ''; onlyP = only === 'paused'; if (!onlyP) { openS.set(only, true); openS.set('rank-' + only, true) } }
+  $('view').innerHTML = `<h2>Shows</h2><p class="soft">Tap a show to see its episodes, or to pause it. Pausing stops new cards from it. Cards already in Anki stay.</p><div class="find"><input id="sq" type="search" placeholder="Find a show or an episode" aria-label="Find a show or an episode" value="${esc(sq)}"><button id="onlyp" aria-pressed="${onlyP}">Paused ${SHOWS.filter(pausedIn).length}</button></div><p class="soft small" id="sn" aria-live="polite"></p>` + bySize().map(([x, n]) => { const w = CARDS.filter(c => c.show === x.id && !st(c).v && !held(c)).length, open = openS.get(x.id); return `<details class="show" id="show-${x.id}" data-open="${x.id}" ${open ? 'open' : ''}><summary><h3>${esc(x.name)}</h3><span>${n ? plural(n, 'card') + (w ? `, ${w} waiting` : '') : 'no cards yet'}</span>${pausedIn(x) ? `<em>${pausedIn(x)}</em>` : ''}</summary><div class="body">${open ? showBody(x) : ''}</div></details>` }).join('');
+  sift(); if (only && !onlyP) $('show-' + only)?.scrollIntoView();
+}
+function sift() {
+  const t = plain(sq.trim()), hit = SHOWS.filter(x => { const y = (!t || plain([x.name, ...x.eps.map(e => e.name)].join(' ')).includes(t)) && (!onlyP || pausedIn(x)); $('show-' + x.id).hidden = !y; return y }).length;
+  $('sn').textContent = hit ? hit < SHOWS.length ? `${hit} of ${plural(SHOWS.length, 'show')}` : plural(hit, 'show') : t ? 'No show or episode has that name.' : 'Nothing is paused.';
+}
+$('view').addEventListener('toggle', e => { const d = e.target, k = d.dataset?.open; if (!k || !d.isConnected) return; openS.set(k, d.open); const b = d.matches('.show') && d.querySelector('.body'); if (b && d.open && !b.firstChild) b.innerHTML = showBody(SHOWS.find(x => x.id === k)) }, true);
+$('view').addEventListener('input', e => { if (e.target.id === 'sq') { sq = e.target.value; sift() } });
+$('view').addEventListener('click', e => { const b = e.target.closest('#onlyp'); if (b) { onlyP = !onlyP; b.setAttribute('aria-pressed', onlyP); sift() } });
 const tag = c => { const s = st(c); return s.v === 'keep' ? s.filed ? 'In Anki' : 'Kept' : NAME[s.v] || (held(c) ? 'On hold' : 'Waiting') };
-const row = (c, n) => `<li>${n ? `<span class="tag">${n}</span>` : ''}<button class="go" data-card="${c.id}"><span lang="es">${st(c).no ? `<b>#${st(c).no}</b> ` : ''}${esc(c.item)}</span><small>${esc(c.mean)}</small><small>${mark(c)} ${esc(EP[c.ep].show.name)}</small></button><span class="tag">${LEVEL[lv(c)]}</span><span class="tag ${st(c).v === 'keep' ? 'keep' : ''}">${tag(c)}</span></li>`;
+const row = (c, n) => `<li>${n ? `<span class="tag">${n}</span>` : ''}<button class="go" data-card="${c.id}"><span lang="es">${st(c).no ? `<b>#${st(c).no}</b> ` : ''}${esc(c.item)}</span><small>${esc(c.mean)}</small><small>${esc(EP[c.ep].show.name)}</small></button><span class="tag">${LEVEL[lv(c)]}</span><span class="tag ${st(c).v === 'keep' ? 'keep' : ''}">${tag(c)}</span></li>`;
 
 // ---- Cards and word lists
 const SEG = { all: ['All', () => 1], waiting: ['Waiting', (s, c) => !s.v && !held(c)], held: ['On hold', (s, c) => held(c)], keep: ['Kept', s => s.v === 'keep'], bury: ['Buried', s => s.v === 'bury'], no: ['Rejected', s => s.v && !['keep', 'bury', 'easy'].includes(s.v)], easy: ['Known', s => s.v === 'easy'] };
@@ -214,10 +239,10 @@ function historyPage() {
 }
 
 // ---- pages and clicks
-// ---- Flow: where every card is now, drawn as a climb from its show to Anki. One dot is one card; its color is its show, its place in line is its real rank
+// ---- Flow: where every card is now, drawn as a climb from its show to Anki. One dot is one card; its color is how common the word is, its place in line is its real rank. The shows are a list below, because there can be any number of them
 const FLOW = { done: ['Done, in Anki', 'Batches you finished. You said nothing bad about these cards.'], study: ['In Anki now', 'The batch you\u2019re studying. Come back and say which ones weren\u2019t good.'], tray: ['Next batch', 'These go to Anki when you get the next batch.'], line: ['In line, best first', 'Next up, in rank order, from all your shows. When a card above leaves, everything behind it moves up.'], paused: ['Paused by you', 'These could be in line, but you paused their show or episode.'], hold: ['On hold', 'Not ready for you yet: a second new thing in the clip, a word you said you don\u2019t know, or another card comes first. You can still open one and decide on it.'], out: ['Left out', 'You knew it, buried it, or said what was wrong with it.'], words: ['words with no card yet', ''] };
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
-let F = { at: null, zone: '', run: 0, sim: false, opened: 0 };   // at: what is drawn right now, so a change can move from there
+let F = { at: null, z: null, pick: null, all: false, zone: '', run: 0, sim: false, opened: 0 };   // at: what is drawn right now, so a change can move from there
 const LIST7 = () => ({ done: [], study: [], tray: [], line: [], paused: [], hold: [], out: [] });
 function stages() {
   const z = LIST7(), next = best().map(c => c.id), T = new Set(next);
@@ -241,15 +266,20 @@ function layout(z, W) {
   let y = 2; for (const k of ['done', 'study', 'tray', 'line', 'paused']) if (k !== 'paused' || z.paused.length) y = put(k, 2, y, mw - 4) + 28;
   let b = 0; if (z.out.length) b = put('out', mw + gap, 2, sw - 2) + 24;
   if (z.hold.length) b = put('hold', mw + gap, Math.max(b, Z.line.y), sw - 2) + 28;
-  y = Math.max(y, b); Z.words = { x: 2, y, w: W - 4, h: 42 }; y += 70; const hs = W < 560 ? 74 : 58; const n = SHOWS.length, w3 = (W - 4 - 10 * (n - 1)) / n; SHOWS.forEach((x, i) => Z['show-' + x.id] = { x: 2 + i * (w3 + 10), y, w: w3, h: hs });
-  return { W, H: y + hs + 2, Z, dots, slots, mw };
+  y = Math.max(y, b); Z.words = { x: 2, y, w: W - 4, h: 42 }; y += 42;
+  return { W, H: y + 2, Z, dots, slots, mw };
 }
 const mix = (a, b, t) => a + (b - a) * t, ease = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
-const face = (id, k) => { const c = by(id), v = st(c).v, sh = 'sh' + SHOWS.findIndex(x => x.id === c.show) + ' '; return k === 'out' ? [sh + 'x', v === 'easy' ? '\u2713' : v === 'bury' ? '\u2013' : '\u00d7'] : [sh + (k === 'hold' ? 'h' : 'l' + lv(c)), lv(c)] };
+const face = (id, k) => { const c = by(id), v = st(c).v, sh = F.pick && c.show !== F.pick ? 'dim ' : ''; return k === 'out' ? [sh + 'x', v === 'easy' ? '\u2713' : v === 'bury' ? '\u2013' : '\u00d7'] : [sh + (k === 'hold' ? 'h' : 'l' + lv(c)), lv(c)] };
+const mineOnly = l => F.pick ? l.filter(id => by(id).show === F.pick) : l, wordsOnly = l => F.pick ? l.filter(w => (w.eps || [w.ep]).some(e => EP[e]?.show.id === F.pick)) : l;
+function counts(zn) {                             // the number in each box: every card, or only the show you picked
+  const from = F.pick ? ' from ' + nameOf(F.pick) : '';
+  document.querySelectorAll('.zone:not([hidden])').forEach(g => { const k = g.dataset.zone, n = k === 'words' ? wordsOnly(WORDS.unmade).length : mineOnly(F.z[k]).length; g.querySelector('.n').textContent = n; g.setAttribute('aria-label', k === 'words' ? `${n} words with no card yet${from}` : `${FLOW[k][0]}: ${plural(n, 'card')}${from}${k === zn ? '. Most cards are stopped here' : ''}`) });
+}
 function moveTo(z, fast) {                        // draws stage lists z, moving everything from where it is
   const svg = $('climb'); if (!svg) return; const W = svg.parentNode.clientWidth, to = layout(z, W), neck = stuck(z), zn = neck[0] === 'turn' ? 'tray' : neck[0];
   let from = F.at && F.at.W === W ? F.at : { ...to, dots: Object.fromEntries(Object.keys(to.dots).map(id => [id, { x: to.mw / 2, y: to.H - 40, o: 0 }])) }; const run = ++F.run;
-  svg.querySelectorAll('.zone').forEach(g => { const k = g.dataset.zone, on = !!to.Z[k]; g.toggleAttribute('hidden', !on); g.classList.toggle('neck', neck[1] > 0 && k === zn); if (!on) return; const x = SHOWS.find(x => 'show-' + x.id === k), n = x ? CARDS.filter(c => c.show === x.id).length : k === 'words' ? WORDS.unmade.length : z[k].length; g.querySelector('.n').textContent = x && !n ? '' : n; g.setAttribute('aria-label', x ? `${x.name}: ${n ? plural(n, 'card') : 'no cards yet'}` : k === 'words' ? `${n} words with no card yet` : `${FLOW[k][0]}: ${plural(n, 'card')}${k === zn ? '. Most cards are stopped here' : ''}`) });
+  F.z = z; svg.querySelectorAll('.zone').forEach(g => { const k = g.dataset.zone, on = !!to.Z[k]; g.toggleAttribute('hidden', !on); g.classList.toggle('neck', neck[1] > 0 && k === zn) }); counts(zn);
   const ids = Object.keys(to.dots), moved = ids.filter(id => { const a = from.dots[id], b = to.dots[id]; return !a || a.k !== b.k || a.x !== b.x || a.y !== b.y });
   // whoever is highest leaves first
   moved.sort((a, b) => (to.dots[a].y - to.dots[b].y) || (to.dots[a].x - to.dots[b].x)); const lag = {}, stepBy = Math.min(38, 900 / (moved.length || 1)); moved.forEach((id, i) => lag[id] = i * stepBy);
@@ -276,34 +306,50 @@ function paint(svg, L, zn, n) {
   if (Z.out) { const o = Z.out, s = Z.tray.y + 28 > o.y + o.h ? Z.tray : Z.line; d += `M${s.x + s.w} ${s.y + 12}H${o.x + o.w / 2 - 8}V${o.y + o.h}H${o.x + o.w / 2 + 8}V${s.y + 28}H${s.x + s.w}Z` }
   if (Z.words) { const b = Z[main.at(-1)], y0 = b.y + b.h; d += `M${cx - 8} ${y0}H${cx + 8}V${Z.words.y}H${cx - 8}Z` }
   $('pipes').setAttribute('d', d);
-  $('srcs').innerHTML = SHOWS.map((x, i) => { const b = Z['show-' + x.id], n = CARDS.filter(c => c.show === x.id).length, m = b.x + b.w / 2, y0 = Z.words.y + Z.words.h, t = n ? 9 + 25 * n / CARDS.length : 0; return n ? `<path d="M${m - t / 2} ${b.y}V${y0}H${m + t / 2}V${b.y}Z" fill="var(--s${i})"/>` : `<path d="M${m} ${b.y}V${y0}" stroke="var(--edge)" stroke-width="2" stroke-dasharray="3 5"/>` }).join('');
   const g = $('gate'); g.setAttribute('d', bar);
   $('slots').innerHTML = L.slots.map(s => `<circle cx="${s.x + (Z.tray.x - 2)}" cy="${s.y}" r="11.5"/>`).join('');
 }
 function headline(z) {
-  const [k, n] = stuck(z), s = set(), ks = Object.keys(s.paused).filter(p => s.paused[p] && z.paused.some(id => by(id).show === p || by(id).ep === p)), nm = p => SHOWS.find(x => x.id === p)?.name || EP[p]?.name, b = out()?.[1], two = z.hold.filter(id => by(id).hold).length;
-  const r = { study: () => [`Batch ${b.file} is with you: ${plural(n, 'card')}`, 'Study them in Anki, then say which ones weren\u2019t good. The next batch moves up after that.', '<a class="btn main" href="#send">How was it?</a>'], turn: () => [`${plural(n, 'card')} ready for you`, `The first ${z.tray.length} go next. Each batch you take lets the rest climb.`, '<a class="btn main" href="#send">Get the next batch</a>'], hold: () => [`${plural(n, 'card')} ${n === 1 ? 'is' : 'are'} on hold`, `${two} ${two === 1 ? 'has' : 'have'} a second new thing in the clip.${n - two ? ` ${n - two} ${n - two === 1 ? 'waits' : 'wait'} for something else.` : ''}`, '<button class="main" data-zone="hold">See them</button>'], paused: () => [`${plural(n, 'card')} stuck behind a pause`, `You paused ${ks.map(p => '\u201c' + esc(nm(p)) + '\u201d').join(' and ')}. ${z.line.length + z.tray.length ? 'The other cards can still climb.' : 'No new card can climb until you resume it.'}`, ks.map(p => `<button class="main" data-pause="${p}">Resume${ks.length > 1 ? ' ' + esc(nm(p)) : ''}</button>`).join('')] }[k]();
+  const [k, n] = stuck(z), s = set(), ks = Object.keys(s.paused).filter(p => s.paused[p] && z.paused.some(id => by(id).show === p || by(id).ep === p)), b = out()?.[1], two = z.hold.filter(id => by(id).hold).length;
+  const r = { study: () => [`Batch ${b.file} is with you: ${plural(n, 'card')}`, 'Study them in Anki, then say which ones weren\u2019t good. The next batch moves up after that.', '<a class="btn main" href="#send">How was it?</a>'], turn: () => [`${plural(n, 'card')} ready for you`, `The first ${z.tray.length} go next. Each batch you take lets the rest climb.`, '<a class="btn main" href="#send">Get the next batch</a>'], hold: () => [`${plural(n, 'card')} ${n === 1 ? 'is' : 'are'} on hold`, `${two} ${two === 1 ? 'has' : 'have'} a second new thing in the clip.${n - two ? ` ${n - two} ${n - two === 1 ? 'waits' : 'wait'} for something else.` : ''}`, '<button class="main" data-zone="hold">See them</button>'], paused: () => [`${plural(n, 'card')} stuck behind a pause`, `You paused ${esc(names(ks.map(nameOf)))}. ${z.line.length + z.tray.length ? 'The other cards can still climb.' : 'No new card can climb until you resume it.'}`, resume(ks)] }[k]();
   return n ? { k, h: r[0], p: r[1], b: r[2] } : { k: 'words', h: 'No cards are waiting', p: `${WORDS.unmade.length} new words have no card yet. Ask Claude for more.`, b: '<a class="btn main" href="#cards-unmade">See those words</a>' };
 }
 const why = c => c.hold ? 'Also new in the clip: ' + c.hold : held(c) || (deaf(c) ? 'The transcript is unclear here. It needs your ears.' : '');
 function panel(z) {
   const x = SHOWS.find(x => 'show-' + x.id === F.zone);
-  if (x) { const has = k => z[k].filter(id => by(id).show === x.id).length, p = Object.keys(FLOW).filter(k => z[k] && has(k)); return `<h3>${esc(x.name)}</h3>${x.eps.map(e => `<p class="soft">${esc(e.name)}${e.note ? '. ' + esc(e.note) : ''}</p>`).join('')}${p.length ? `<ul class="rows" style="margin-top:8px">${p.map(k => `<li><button class="go" data-zone="${k}">${FLOW[k][0]}</button><b>${has(k)}</b></li>`).join('')}</ul>` : ''}<div class="seg"><button data-show="${x.id}">Open its page</button></div>` }
-  const k = F.zone, l = k === 'words' ? [] : z[k] || [], more = l.length > 12;
-  if (k === 'words') return `<h3>${WORDS.unmade.length} words with no card yet</h3><p class="soft">New to you, with a usable clip, but Claude hasn\u2019t made the card. Another ${WORDS.waiting.length} wait for a better clip.</p><div class="seg"><a class="btn" href="#cards-unmade">Pick the ones you want</a></div>`;
-  return `<h3>${FLOW[k][0]}: ${plural(l.length, 'card')}</h3><p class="soft">${FLOW[k][1]}</p>${k === 'hold' ? `<ul class="rows">${l.map(id => `<li><button class="go" data-card="${id}"><span lang="es">${esc(by(id).item)}</span><small>${esc(why(by(id)))}</small></button></li>`).join('')}</ul>` : l.length ? `<ul class="rows">${l.slice(0, 12).map((id, i) => row(by(id), k === 'line' || k === 'paused' ? i + 1 : 0)).join('')}</ul>${more ? `<p class="soft small" style="padding-top:10px">And ${l.length - 12} more on the Cards page.</p>` : ''}` : '<p style="padding-top:10px">Nothing here now.</p>'}`;
+  if (x) { const has = k => z[k].filter(id => by(id).show === x.id).length, p = Object.keys(FLOW).filter(k => z[k] && has(k)); return `<h3>${esc(x.name)}</h3>${x.eps.slice(0, 3).map(e => `<p class="soft">${esc(e.name)}${e.note ? '. ' + esc(e.note) : ''}</p>`).join('')}${x.eps.length > 3 ? `<p class="soft">And ${plural(x.eps.length - 3, 'more episode')}.</p>` : ''}${p.length ? `<ul class="rows" style="margin-top:8px">${p.map(k => `<li><button class="go" data-zone="${k}">${FLOW[k][0]}</button><b>${has(k)}</b></li>`).join('')}</ul>` : ''}<div class="seg"><button data-show="${x.id}">Open its page</button></div>` }
+  const k = F.zone, l = k === 'words' ? [] : mineOnly(z[k] || []), more = l.length > 12, from = F.pick ? ' from ' + esc(nameOf(F.pick)) : '';
+  if (k === 'words') return `<h3>${wordsOnly(WORDS.unmade).length} words with no card yet${from}</h3><p class="soft">New to you, with a usable clip, but Claude hasn\u2019t made the card. Another ${wordsOnly(WORDS.waiting).length} wait for a better clip.</p><div class="seg"><a class="btn" href="#cards-unmade">Pick the ones you want</a></div>`;
+  return `<h3>${FLOW[k][0]}: ${plural(l.length, 'card')}${from}</h3><p class="soft">${FLOW[k][1]}</p>${k === 'hold' ? `<ul class="rows">${l.map(id => `<li><button class="go" data-card="${id}"><span lang="es">${esc(by(id).item)}</span><small>${esc(why(by(id)))}</small></button></li>`).join('')}</ul>` : l.length ? `<ul class="rows">${l.slice(0, 12).map(id => row(by(id), k === 'line' || k === 'paused' ? z[k].indexOf(id) + 1 : 0)).join('')}</ul>${more ? `<p class="soft small" style="padding-top:10px">And ${l.length - 12} more on the Cards page.</p>` : ''}` : '<p style="padding-top:10px">Nothing here now.</p>'}`;
 }
 function flowPage() {
   const z = stages(), h = headline(z), old = F.opened && store('-climb'), now = Object.fromEntries(Object.entries(z).flatMap(([k, l]) => l.map(id => [id, k]))), diff = old ? Object.keys(now).filter(id => old[id] && old[id] !== now[id]) : []; F.opened = 0;
-  F.sim = false; if (!F.zone || (z[F.zone] && !z[F.zone].length)) F.zone = h.k === 'turn' ? 'tray' : h.k; const show = (x, i) => { const n = CARDS.filter(c => c.show === x.id).length, w = x.name.split(' '), two = innerWidth < 600 && x.name.length > 11, l = two ? [w[0], w.slice(1).join(' ')] : [x.name]; return l.map((t, j) => `<text x="12" y="${24 + 16 * j}" class="nm">${esc(t)}</text>`).join('') + `<text x="12" y="${innerWidth < 600 ? 62 : 46}" class="t2">${n ? `<tspan class="n"></tspan> cards` : 'no cards yet<tspan class="n"></tspan>'}</text>` };
+  F.sim = false; if (!F.zone || (z[F.zone] && !z[F.zone].length)) F.zone = h.k === 'turn' ? 'tray' : h.k;
   $('view').innerHTML = `<div class="two flow"><section><div class="stop" id="cap" aria-live="polite"><h2>${h.h}</h2><p>${h.p}</p><div class="seg">${h.b}<button id="sim">Preview the climb</button></div>${diff.length ? `<p class="soft small">Since you last looked, ${plural(diff.length, 'card')} moved.</p>` : ''}</div>${sizes()}
-  <div class="climb"><svg id="climb" role="group" aria-label="Where every card is, from its show at the bottom up to Anki"><path id="pipes"/><g id="srcs"></g><path id="gate"/>${Object.entries(FLOW).map(([k, [t]]) => `<g class="zone z-${k}" data-zone="${k}" role="button" tabindex="0"><rect rx="14"/><text x="12" y="27"><tspan class="n"></tspan><tspan class="t" dx="7">${k === 'line' ? 'In line' : k === 'study' && out() ? `In Anki now: batch ${out()[1].file}` : t}</tspan></text></g>`).join('')}${SHOWS.map((x, i) => `<g class="zone z-show ${CARDS.some(c => c.show === x.id) ? '' : 'none'}" style="--c:var(--s${i})" data-zone="show-${x.id}" role="button" tabindex="0"><rect rx="14"/>${show(x, i)}</g>`).join('')}<g id="slots"></g>${CARDS.map(c => `<g class="dot" data-dot="${c.id}" opacity="0"><circle r="11.5"/><text y="5" text-anchor="middle"></text></g>`).join('')}</svg></div>
-  <p class="soft small">Each dot is one card. Its color is its show. Its number is how often you\u2019d hear it: 1 is every day, 4 is rare. Tap a box or a show to see what\u2019s inside.</p></section><aside id="zone">${panel(z)}</aside></div>`;
-  pick();
+  <div id="only" aria-live="polite"></div><div class="climb"><svg id="climb" role="group" aria-label="Where every card is, from the bottom up to Anki"><path id="pipes"/><path id="gate"/>${Object.entries(FLOW).map(([k, [t]]) => `<g class="zone z-${k}" data-zone="${k}" role="button" tabindex="0"><rect rx="14"/><text x="12" y="27"><tspan class="n"></tspan><tspan class="t" dx="7">${k === 'line' ? 'In line' : k === 'study' && out() ? `In Anki now: batch ${out()[1].file}` : t}</tspan></text></g>`).join('')}<g id="slots"></g>${CARDS.map(c => `<g class="dot" data-dot="${c.id}" opacity="0"><circle r="11.5"/><text y="5" text-anchor="middle"></text></g>`).join('')}</svg></div>
+  <p class="soft small">Each dot is one card. Its number is how often you\u2019d hear it: 1 is every day, 4 is rare. A box draws its first ${MAX} cards. Tap a box to see what\u2019s inside.</p><h3 style="margin-top:26px">Shows <span class="soft">${SHOWS.length}</span></h3><p class="soft small">Tap a show to find its cards above.</p><div id="shl">${showList()}</div></section><aside id="zone">${panel(z)}</aside></div>`;
+  pick(); only();
   if (!F.at && diff.length) { const o = LIST7(); for (const id in now) o[old[id] in o ? old[id] : now[id]].push(id); moveTo(o, 1); const run = F.run; setTimeout(() => { if (run === F.run) moveTo(z) }, calm.matches ? 0 : 500) } else moveTo(z);
   store('-climb', now);
 }
 const pick = () => document.querySelectorAll('.zone').forEach(g => g.classList.toggle('sel', !F.sim && g.dataset.zone === F.zone));
+const FEW = 5;                                    // rows before "Show all"
+function showList() {
+  const a = bySize(), most = a[0]?.[1] || 1, cut = a.length > FEW + 1 && !F.all, l = cut ? a.filter(([x], i) => i < FEW || x.id === F.pick) : a;
+  return l.map(([x, n]) => `<button class="srow" data-pick="${x.id}" aria-pressed="${F.pick === x.id}" aria-label="${esc(x.name)}: ${n ? plural(n, 'card') : 'no cards yet'}"><span>${esc(x.name)}</span>${n ? `<i style="width:${Math.max(1.5, n / most * 100).toFixed(1)}%"></i><b>${n}</b>` : '<small>no cards yet</small>'}</button>`).join('') + (a.length > FEW + 1 ? `<button class="quiet" id="allshows" aria-expanded="${F.all}">${F.all ? 'Show fewer' : `Show all ${a.length}`}</button>` : '');
+}
+function only() {                                 // says which show is lit up, and whether some of its cards are too far back to be drawn
+  if (!F.pick) { $('only').innerHTML = ''; return }
+  const line = F.z ? F.z.line : [], mine = mineOnly(line), far = mine.filter(id => line.indexOf(id) >= MAX).length, lit = CARDS.filter(c => c.show === F.pick).length - far;
+  const t = !lit && !far ? 'has no cards yet.' : lit ? `is lit up.${far ? ` ${plural(far, 'more card')} in line ${far === 1 ? 'is' : 'are'} too far back to be drawn.` : ''}` : `has ${plural(far, 'card')} in line, too far back to be drawn. The first is number ${line.indexOf(mine[0]) + 1}.`;
+  $('only').innerHTML = `<p><b>${esc(nameOf(F.pick))}</b> ${t}</p><button id="unpick">Show every card</button>`;
+}
+function pickShow(id) {
+  F.pick = F.pick === id ? null : id; if (!F.pick) { const h = headline(stages()); F.zone = h.k === 'turn' ? 'tray' : h.k } else F.zone = 'show-' + id;
+  document.querySelectorAll('.dot').forEach(g => g.classList.toggle('dim', !!F.pick && by(g.dataset.dot).show !== F.pick)); document.querySelectorAll('[data-pick]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === F.pick));
+  counts(document.querySelector('.zone.neck')?.dataset.zone); only(); if (!F.sim) { $('zone').innerHTML = panel(stages()); pick() }
+  const up = $('only').getBoundingClientRect().top; if (F.pick && up < 0) $('only').scrollIntoView({ behavior: calm.matches || -up > 1.5 * innerHeight ? 'auto' : 'smooth', block: 'start' });
+}
 function openZone(k) { if (F.sim) return; F.zone = k; $('zone').innerHTML = panel(stages()); pick(); if (innerWidth <= 860) $('zone').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' }) }
 // A run-through that saves nothing: resume, then take every batch and find every card fine
 function preview() {
@@ -322,7 +368,7 @@ function preview() {
   }; tick();
 }
 document.addEventListener('keydown', e => { const g = e.target.closest?.('g[data-zone]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopImmediatePropagation(); openZone(g.dataset.zone) } }, true);
-$('view').addEventListener('click', e => { const g = e.target.closest('[data-zone]'), b = e.target.closest('button'); if (g) openZone(g.dataset.zone); else if (b?.id === 'sim') { if (F.sim) { F.sim = false; F.at = null; flowPage() } preview() } else if (b?.id === 'unsim') flowPage() });
+$('view').addEventListener('click', e => { const g = e.target.closest('[data-zone]'), b = e.target.closest('button'); if (g) openZone(g.dataset.zone); else if (b?.dataset.pick) pickShow(b.dataset.pick); else if (b?.id === 'unpick') pickShow(F.pick); else if (b?.id === 'allshows') { F.all = !F.all; $('shl').innerHTML = showList(); $('allshows').focus({ preventScroll: true }) } else if (b?.id === 'sim') { if (F.sim) { F.sim = false; F.at = null; flowPage() } preview() } else if (b?.id === 'unsim') flowPage() });
 let fw = 0; addEventListener('resize', () => { if (page === 'flow' && $('climb') && innerWidth !== fw) { fw = innerWidth; if (!F.sim) moveTo(stages(), 1) } });
 
 // ---- pages and clicks
@@ -347,7 +393,7 @@ $('view').addEventListener('click', e => {
     put('words', 'mine-' + slug(d.as), { item: d.as, mean: d.hm, line: c.text.map(x => x[0]).join(' '), from: c.id, do: on ? 'want' : '', at: new Date().toISOString() });
     if (on && !st(c).v && page === 'send' && hear) { const i = at; batch = null; start(); const n = batch.findIndex((id, k) => k >= i && !st(by(id)).v); if (n >= 0) at = n; if (batch[at]) fresh(by(batch[at])); sendPage(); scrollTo(0, 0); say(`\u201c${d.as}\u201d joined your list, and that card is on hold. Here\u2019s another one.`) } else render() }
   else if (d.hw) { const on = b.getAttribute('aria-pressed') !== 'true', h = new Set(st(c).hard || []); on ? h.add(d.hw) : h.delete(d.hw); b.setAttribute('aria-pressed', on); setCard(c, { hard: [...h] }); put('words', 'mine-' + slug(d.hw), { item: d.hw, mean: d.hm || '', line: c.text.map(x => x[0]).join(' '), from: c.id, do: on ? 'want' : '', at: new Date().toISOString() }) }
-  else if (d.lv) { setCard(c, { lv: +d.lv }); store('-n' + c.id, $('note').value || null); render(); const t = document.querySelector('details'); if (t) t.open = true }
+  else if (d.lv) { setCard(c, { lv: +d.lv }); store('-n' + c.id, $('note').value || null); render(); const t = document.querySelector('.lvl'); if (t) t.open = true }
   else if (d.at) move(+d.at); else if (b.id === 'back') move(at - 1); else if (b.id === 'skip') move(at + 1); else if (b.id === 'go') go();
   else if (b.id === 'get') get(best()); else if (b.id === 'hearfirst') { hear = true; batch = null; start(); if (batch[at]) fresh(by(batch[at])); render(); scrollTo(0, 0) } else if (b.id === 'nohear') { hear = false; render(); scrollTo(0, 0) }
   else if (d.size) { setting({ size: +d.size }); batch = null; render() } else if (b.id === 'finish') finish(); else if (b.id === 'reopen') { put('batches', finished, { ...S.batches[finished], done: '' }); finished = null; at = -1; render() }
@@ -377,11 +423,15 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) keepN
 $('view').addEventListener('input', e => { const i = e.target.id; if (i === 'q') { q = e.target.value; more = 60; $('list').innerHTML = listHTML() } else if (i === 'note') store('-n' + now().id, e.target.value || null) });
 $('view').addEventListener('change', e => { const i = e.target.id, v = e.target.value; if (i === 'size' || i === 'goal') { const n = Math.round(+v); if (n > 0) { setting({ [i]: n }); if (i === 'size') batch = null; render() } } if (i === 'deck' && v.trim()) setting({ deck: v.trim() }) });
 $('tell').onclick = () => { $('fbx').value = store('-fb') || ''; $('fb').returnValue = ''; $('fb').showModal() };
+$('how').onclick = () => {                  // the text is in index.html; only the counts are worked out here, the same way as on Flow
+  const z = CARDS.length && stages(), n = k => z[k].length;
+  $('infonow').textContent = z ? `Right now: ${n('tray')} in the next batch, ${n('line')} ready behind ${n('tray') === 1 ? 'it' : 'them'}, ${n('hold')} on hold, ${n('paused')} paused.` : ''; $('infonow').hidden = !z; $('info').showModal(); $('info').scrollTop = 0;
+};
 $('fbx').oninput = e => store('-fb', e.target.value);
 $('fb').addEventListener('close', () => { const t = $('fbx').value.trim(), k = document.querySelector('[name=kind]:checked').value; if ($('fb').returnValue !== 'yes' || !t) return; put('feedback', 'f' + Date.now(), { kind: k, text: t, page, card: now()?.id || '', at: new Date().toISOString() }); store('-fb', ''); if (page === 'history') render() });
 addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'note' && page === 'send' && out()) { e.target.blur(); return scrollTo(0, 0) }
-  const c = now(); if (!c || $('fb').open || /INPUT|TEXTAREA|SUMMARY/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key;
+  const c = now(); if (!c || $('fb').open || $('info').open || /INPUT|TEXTAREA|SUMMARY/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key;
   if (k === ' ') { e.preventDefault(); play(c) } else if (k === 'c' || k === 'C') play(c, 'ctx'); else if (k === 'Enter' && !revealed) { e.preventDefault(); revealed = true; render() }
   else if (k >= '1' && k <= '9') { e.preventDefault(); choose(c, ['keep', 'bury', ...WHY.map(w => w[0])][k - 1]) } else if (page !== 'send') return; else if (out()) { const n = at + { ArrowLeft: -1, ArrowRight: 1 }[k]; if (cardsOf(out()[1])[n]) one(n) } else if (k === 'ArrowLeft' && at) move(at - 1); else if (k === 'ArrowRight') move(at + 1);
 });

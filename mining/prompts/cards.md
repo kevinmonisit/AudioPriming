@@ -4,7 +4,7 @@ What Claude follows when it writes a card. A rule names where it came from.
 
 **From the December 2 model test**
 1. Never mention other clips or options on the card.
-2. Mark a vulgar word as vulgar, even when everyone uses it.
+2. Mark a vulgar word as vulgar, even when everyone uses it. It's a fact about the word, like "Mexican". It never decides whether or when the card comes (D58), and the English is as strong as the Spanish.
 3. Say when a word means something else in another country (*al pedo*: perfectly in Mexico, for nothing in Argentina).
 4. Change the draft English only when it gets the word wrong.
 5. Choose a clip only for what can be heard inside it.
@@ -22,3 +22,6 @@ What Claude follows when it writes a card. A rule names where it came from.
 13. **No card for a filler inside another filler.** The clip has to show what the word does.
 
 **Length:** meaning in a few words; English for the whole clip; one short note only if it helps.
+
+## Spanish explanations (D60, on trial with five cards)
+Write `es` (mean, scene, note, have) the way a Mexican friend would explain it out loud: natural phrases (*o sea*, *es como decir*, *le toca*) and no simplified or textbook Spanish. **As short as a friend would say it:** the meaning should fit into the line (*parejo* = igual para todos). Add a sentence only if it says something new, like when people use it. Never say the same thing twice. Explain, don't translate. Don't pile on slang to sound Mexican. Vulgar words are explained directly (D58). Every Spanish part has its English behind the tap.

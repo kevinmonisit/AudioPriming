@@ -179,7 +179,7 @@ Starts from the transcript in part 1. Scripts and instructions: [tools/episode](
 ### 3. Rank everything new
 - Level 1 Core (every day), 2 Common (most weeks), 3 Occasional, 4 Rare. Slang and standard words share one scale. Claude judges by [ranking.md](mining/prompts/ranking.md), and you can overrule any level.
 - Up one level: two different shows use it, or you say you missed it while listening. Down one: Boring.
-- Order: level, expressions before single words, easier clip (one speaker, 6 seconds or less, nothing else new, no broken words), then variety (no more than two vulgar cards in a row, no three on one topic).
+- Order: level, expressions before single words, easier clip (one speaker, 6 seconds or less, nothing else new, no broken words), then variety (no three in a row on one topic or from one show). Vulgarity never affects the order or the choice (D58).
 - After about 10 episodes, real counts replace the guess.
 - Levels come first. The clip finder then runs on every new item, and its result settles the order inside each level.
 - **Cards are written for the best ones first,** about 20 an episode (suggested). The rest keep their level and wait; ask for more any time. *The first episode was done the other way round: 42 picked by hand, then ranked.*
@@ -214,6 +214,9 @@ That's the website, part 4.
 - **What do you hear?** A garbled line stays out of batches until you've answered.
 - A word you asked for goes first.
 - **A counter** of new cards this week. It never stops you.
+
+### The "i" button
+In the top bar, on every page. A popup says how cards are ranked, how the next batch is chosen and how the shows are merged, with today's counts (D59).
 
 ### Flow
 Every card as a dot in its show's color, climbing from its show through the line and the next batch to Anki. It names the place where most are stuck, and can play a preview.

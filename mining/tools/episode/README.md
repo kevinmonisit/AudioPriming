@@ -25,6 +25,8 @@ WORKDIR/<episode>/cards/    copy these tools and mining/episodes/<episode>/* her
 | 8 | **i+1 check** | code lists, Claude judges | `review.py`. A second new thing: shorter clip, `after` or `hold` in `episode.json` |
 | 9 | Check the meanings blind | a fresh Opus | [blind_check.md](blind_check.md). Every note gets fixed or answered |
 | 10 | Cut the audio, build the lists | code | `WORKDIR=... add_episode.py <episode>` |
+| 10b | The conversation around each line: as much as it takes to follow it, with English | Opus 5.6 writes `episodes/<episode>/talk.txt`, code copies the Spanish | `talk.py cards.json <episode> <work folder>`. It stops if the lines, speakers or marked words don't fit |
+| 10c | The Spanish explanations (`es`), shown before the English. On trial with `politicos-3` only: ask the learner before doing it for other cards | Opus 5.6, by "Spanish explanations" in [cards.md](../../prompts/cards.md) | `ES` in `episodes/politicos-3/cards.py` is the example (D60) |
 | 11 | One ranked line for all shows | code | `WORKDIR=... merge_shows.py <episode> ...`, from `episodes/shows.json` |
 | 12 | Website | Claude | [mining/site](../../site/README.md): test, then update the live page |
 
@@ -37,6 +39,7 @@ After each batch the learner studies: [after-a-batch.md](../../prompts/after-a-b
 | `cashless` | No Hay Tos, "¿Un México Cashless?" | 70, made with its own older scripts (`spans.py`, `cut.py`, `site_data.py`) |
 | `loco` | No Hay Tos, "Loco México Mágico" | 40 |
 | `mextalki-192` | Mextalki #192, first 30 minutes | 39 |
+| `politicos-3` | Proyecto Escolar, "Incomodando Políticos 3" (YouTube) | 5, picked by hand with its own script (`cards.py`), each with a screenshot. The rest hasn't been read |
 
 **Measured on the first episode:** a second reading pass added 1 of 180 items. The next two were read once. About 1 likely transcript error per 300 words, mostly slang and names.
 

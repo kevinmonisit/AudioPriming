@@ -19,7 +19,7 @@ Compare with the anchors, not only with the descriptions. Ask: is it heard more 
 
 1. **Rate the meaning, not the word.** *Banda* = people is 2. *Banda* = stripe is 4.
 2. **Rate the learner's world:** casual spoken Mexican Spanish. Not writing, not Spain, not Spanish in general.
-3. **Standard and slang on the same scale.** Slang gets no bonus and no penalty. Neither does swearing.
+3. **Standard and slang on the same scale.** Slang gets no bonus and no penalty. Neither does swearing: a vulgar word or expression is never skipped, delayed, spaced out, softened or rated lower for being vulgar (D58).
 4. **Don't let the episode decide.** A word said seven times in one Day of the Dead episode can still be 4.
 5. **Don't rate difficulty, or how fun it is.** Only how often it's heard.
 6. **One level, one short reason.** If torn between two levels, choose the rarer one and add `?`. Evidence can move it up later.
@@ -41,9 +41,11 @@ Once about 10 episodes are in, real counts take over: the share of episodes a me
 
 ## From level to order
 
+The website's "i" popup explains this to the learner. If a rule here changes, change the popup in `mining/site/index.html` too (D59).
+
 1. **Level,** 1 first. Useful always beats slow.
 2. **Expressions before single words** within a level, then the easier clip: one speaker, 6 seconds or less, no broken-off words. How fast someone talks is measured (`tools/episode/speed.py`) but not used yet; the learner is deciding on a speed slider.
-3. **Variety:** no more than two vulgar cards in a row, and no three in a row on one topic.
+3. **Variety:** no three in a row on one topic or from one show, if the level has another. Vulgarity never counts (D58).
 
 If you study about 15 new cards a week (suggested, not decided yet), this order decides what gets learned at all. So **every new item gets a level first**, and cards are written from the top of the list.
 
