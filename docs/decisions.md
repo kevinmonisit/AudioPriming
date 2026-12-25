@@ -395,3 +395,8 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **How to write it:** the way a Mexican friend would naturally explain it, not in simplified language (the learner's choice after the first version, which was simplified to about B1). Explain the expression, don't translate it. The English tap is there for any harder word. As short as possible: a second sentence only if it adds something, because *parejo* first came out far longer than its English for no reason. Vulgar words are explained as directly as in English (D58).
 - **After the trial (Dec 25):** the learner likes the five as they are, so all 154 cards have it, until they give other feedback. They asked to drop "Never say the same thing twice" from the card rules: Claude had added it, they never said it.
 - **Changes:** a card has `es` (mean, scene, note, have, and `also` for the Anki back) in its data. The texts are in `mining/episodes/<episode>/es.txt`, added by `tools/episode/es.py`; those of the first five are in `politicos-3/cards.py`.
+
+### D61 — A player you can pause, continue and repeat (Dec 25) · **current**
+- **Decided:** the big button plays, pauses and continues. "Repeat" starts again from the beginning. Leaving the card, the page, the tab or the app pauses the sound, and it doesn't start again by itself.
+- **Why:** the learner couldn't pause, and the sound went on after they left the page.
+- **Changes:** "Hear before and after" turns into "Just the clip" while it's in use. Keys: space plays and pauses, R repeats, C switches. The checks are in part 2 of `test.js`.

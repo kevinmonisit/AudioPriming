@@ -45,11 +45,24 @@ const setting = o => put('settings', 'main', { ...set(), ...o });
 
 // ---- sound
 const au = new Audio(), pre = new Audio(); au.preload = pre.preload = 'auto'; let mode = 'clip';
-const lab = t => { const e = $('lab'); if (e) e.textContent = t };
-au.onplay = () => lab(mode === 'clip' ? 'Playing' : 'Playing with what came before and after');
-au.onended = () => lab('Play again'); au.onerror = () => { if (au.getAttribute('src')) lab('This clip didn\u2019t load. Skip it, or try again.') };
-au.ontimeupdate = () => { const h = document.querySelector('#play .hd'); if (h && mode === 'clip' && au.duration) { h.style.opacity = 1; h.style.left = Math.min(100, au.currentTime / au.duration * 100) + '%' } };
-function play(c, m = 'clip') { mode = m; const src = (m === 'clip' ? 'audio/' : 'ctx/') + c.id + '.mp3'; if (au.getAttribute('src') !== src) au.src = src; au.currentTime = 0; if (m === 'clip') plays++; else near++; au.play().catch(e => { if (e.name === 'NotAllowedError') lab('Tap to play') }) }
+const PLAY = 'M6 4l14 8-14 8z', PAUSE = 'M6 4h4v16H6zM14 4h4v16h-4z', mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+let heard = null, trouble = '';               // the card in the player, and what went wrong with it
+// the player always shows what the sound is really doing, also after the page was drawn again
+function sync() {
+  const b = $('play'); if (!b) return; const mine = heard && heard === now()?.id, on = mine && !au.paused && !au.ended, t = mine ? au.currentTime : 0, near = mine && mode !== 'clip', h = b.querySelector('.hd');
+  const say = mine && trouble || (on ? (near ? `Playing before and after, ${mmss(t)}` : 'Playing') : mine && au.ended ? 'Play again' : t ? `Paused${near ? ', ' + mmss(t) : ''}. Tap to continue` : 'Play the clip'), d = on ? PAUSE : PLAY, i = b.querySelector('.ico path');
+  if ($('lab').textContent !== say) $('lab').textContent = say; if (i.getAttribute('d') !== d) { i.setAttribute('d', d); b.setAttribute('aria-label', on ? 'Pause' : t && !au.ended ? 'Continue' : 'Play the clip') }
+  h.style.opacity = t && !near && au.duration ? 1 : 0; if (au.duration) h.style.left = Math.min(100, t / au.duration * 100) + '%'; const n = near ? 'Just the clip' : 'Hear before and after'; if ($('near').textContent !== n) $('near').textContent = n;
+}
+au.onplay = au.onplaying = au.onpause = au.onended = au.ontimeupdate = sync; au.onerror = () => { if (au.getAttribute('src')) { trouble = 'This clip didn\u2019t load. Skip it, or try again.'; sync() } };
+const sound = () => { trouble = ''; au.play().catch(e => { if (e.name === 'NotAllowedError') { trouble = 'Tap to play'; sync() } }); sync() };
+function play(c, m = 'clip') { mode = m; heard = c.id; const src = (m === 'clip' ? 'audio/' : 'ctx/') + c.id + '.mp3'; if (au.getAttribute('src') !== src || au.error) au.src = src; au.currentTime = 0; if (m === 'clip') plays++; else near++; sound() }      // always from the start
+function toggle(c) { if (heard !== c.id || au.ended || au.error || !au.currentTime && au.paused) play(c, heard === c.id ? mode : 'clip'); else if (au.paused) sound(); else au.pause() }     // the big button: play, pause, continue
+const repeat = c => play(c, heard === c.id ? mode : 'clip'), nearby = c => play(c, heard === c.id && mode !== 'clip' ? 'clip' : 'ctx');
+// leaving the card, the tab, the app or the page pauses it. It stays where it was, so you can continue
+new MutationObserver(() => { if (heard && heard !== now()?.id) { au.pause(); heard = null } sync() }).observe($('view'), { childList: true });
+document.addEventListener('visibilitychange', () => { if (document.hidden) au.pause() }); addEventListener('pagehide', () => au.pause());
+new IntersectionObserver(l => { if (!l.at(-1).isIntersecting) au.pause() }).observe(document.body);     // claude.ai put another page in front of this one
 
 // ---- one card, used on Send and on Cards
 let engOn = null;                           // the card whose English you opened (D60): the next card starts in Spanish again
@@ -58,7 +71,7 @@ let talkOpen = null;                         // the card whose conversation you 
 $('view').addEventListener('toggle', e => { if (e.target.isConnected && e.target.matches('.fold')) talkOpen = e.target.open ? e.target.closest('.card').dataset.id : null }, true);
 function cardHTML(c, solo, after) {         // after: it's in Anki, so what you can say about it comes right under the line
   const s = st(c), hide = !revealed, e = EP[c.ep], from = `<p class="from"><b>${esc(e.show.name)}</b> ${esc(e.name)}, ${esc(c.t)}</p>`;
-  const play = `<button id="play" aria-label="Play the clip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg><span class="w">${AnkiFile.wave(c)}<i class="hd"></i></span><span class="lab" id="lab">Play the clip</span></button>`, ctx = '<div class="under"><button id="near">Hear before and after</button></div>';
+  const play = `<div class="player"><button id="play" aria-label="Play the clip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg><span class="w">${AnkiFile.wave(c)}<i class="hd"></i></span><span class="lab" id="lab">Play the clip</span></button><button id="replay" aria-label="Repeat from the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.5-5.4M7 2.5v4.6h4.6"/></svg>Repeat</button></div>`, ctx = '<div class="under"><button id="near">Hear before and after</button></div>';
   const pic = c.img ? `<img class="pic" src="img/${c.id}.jpg" width="800" height="450" alt="The moment in the video when this is said">` : '';     // a screenshot from the line, shown with the text and never before it
   const words = (c.assume || []).map(([w, m]) => `<button class="mini" data-as="${esc(w)}" data-hm="${esc(m)}" aria-pressed="${!!s.hard?.includes(w)}"><span lang="es">${esc(w)}</span> <span class="soft${c.es ? ' en' : ''}">${esc(m)}</span></button>`).join(''), ear = c.ear.length ? `<div class="ask"><p>The transcript is unclear here. What do you hear?</p><div>${c.ear.map(x => `<button data-ear="${esc(x)}" aria-pressed="${s.heard === x}">${esc(x)}</button>`).join('')}</div></div>` : '';
   const level = `<details class="lvl"><summary>${lv(c)}, ${LEVEL[lv(c)]}</summary><p>${c.ask ? 'You asked for this one, so it goes first. ' : ''}${esc(c.why)}${c.sure || s.lv ? '' : ' <span class="soft">(Claude isn\u2019t sure.)</span>'}</p><p class="soft small">Level ${lv(c)} means ${OFTEN[lv(c)]}. Inside a level, expressions go before single words, and easier clips first.</p><div class="lv">${[1, 2, 3, 4].map(n => `<button data-lv="${n}" aria-pressed="${lv(c) === n}">${n} ${LEVEL[n]}</button>`).join('')}</div></details>`;
@@ -81,7 +94,7 @@ function decide(c, v) {
   setCard(c, { v, note: n, ...(IN[c.id] ? { late: !!n } : {}), plays: (s.plays || 0) + plays, near: (s.near || 0) + near, ms: (s.ms || 0) + Date.now() - t0, peeked: revealed }); store('-n' + c.id, null);
   plays = near = 0; t0 = Date.now();
 }
-function fresh(c) { revealed = !set().listen || !!st(c).v; plays = near = 0; t0 = Date.now(); au.pause() }
+function fresh(c) { revealed = !set().listen || !!st(c).v; plays = near = 0; t0 = Date.now(); au.pause(); heard = null }
 
 // ---- Send
 function start() {                         // listening first: what you decided here already, then the best of the rest
@@ -162,7 +175,7 @@ function sendPage(sound) {                  // one by one: listen, and decide be
     <button class="main big" id="go">${kept ? `Get ${plural(kept, 'card')} for Anki` : 'Nothing to get: go back'}</button>`;
   $('view').innerHTML = `<p style="margin-bottom:10px"><button class="quiet" id="nohear" style="padding:0">Back to the batch</button> <span class="soft small" id="fmsg" aria-live="polite"></span></p>
   <div class="two"><section><div class="dots">${B.map((c, i) => `<button data-at="${i}" class="${st(c).v === 'keep' ? 'keep' : st(c).v === 'bury' ? 'bury' : st(c).v ? 'no' : ''}" ${i === at ? 'aria-current="true"' : ''} aria-label="Card ${i + 1}, ${NAME[st(c).v] || 'not decided'}">${i + 1}</button>`).join('')}<button data-at="${B.length}" ${at >= B.length ? 'aria-current="true"' : ''} style="width:auto;padding:0 14px">Done</button></div>${body}</section>
-  <div>${picture(B, B)}${aside()}<p class="soft small keys" style="margin-top:20px">Keys: space plays, C plays the context, 1 keeps, 2 buries, 3 to 9 reject, arrows move.</p></div></div>`;
+  <div>${picture(B, B)}${aside()}<p class="soft small keys" style="margin-top:20px">Keys: space plays and pauses, R repeats, C plays the context, 1 keeps, 2 buries, 3 to 9 reject, arrows move.</p></div></div>`;
   if (B[at]) { if (sound) play(B[at]); const nx = B[at + 1]; if (nx) pre.src = 'audio/' + nx.id + '.mp3' }
 }
 function move(i, sound = true) { at = Math.max(0, Math.min(i, batch.length)); if (batch[at]) fresh(by(batch[at])); else au.pause(); sendPage(sound); scrollTo(0, 0) }
@@ -385,7 +398,7 @@ const show1 = f => { const e = $('note'), y = e?.getBoundingClientRect(); if (y 
 const one = i => { at = i; last = null; const x = cardsOf(out()[1])[at]; fresh(x); revealed = true; home(); show1() };
 $('view').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, c = now();
-  if (b.id === 'play') play(c); else if (b.id === 'near') play(c, 'ctx'); else if (b.id === 'hid') { revealed = true; const n = $('note').value; store('-n' + c.id, n || null); render() }
+  if (b.id === 'play') toggle(c); else if (b.id === 'replay') repeat(c); else if (b.id === 'near') nearby(c); else if (b.id === 'hid') { revealed = true; const n = $('note').value; store('-n' + c.id, n || null); render() }
   else if (d.v) { choose(c, d.v) }
   else if (d.ear) { setCard(c, { heard: d.ear }); b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)) }
   else if (d.as) {                         // "I don't know this": the clip isn't i+1 for you
@@ -432,9 +445,10 @@ $('fb').addEventListener('close', () => { const t = $('fbx').value.trim(), k = d
 addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'note' && page === 'send' && out()) { e.target.blur(); return scrollTo(0, 0) }
   const c = now(); if (!c || $('fb').open || $('info').open || /INPUT|TEXTAREA|SUMMARY/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key;
-  if (k === ' ') { e.preventDefault(); play(c) } else if (k === 'c' || k === 'C') play(c, 'ctx'); else if (k === 'Enter' && !revealed) { e.preventDefault(); revealed = true; render() }
+  if (k === ' ') { e.preventDefault(); if (!e.repeat) toggle(c) } else if (k === 'r' || k === 'R') repeat(c); else if (k === 'c' || k === 'C') nearby(c); else if (k === 'Enter' && !revealed) { e.preventDefault(); revealed = true; render() }
   else if (k >= '1' && k <= '9') { e.preventDefault(); choose(c, ['keep', 'bury', ...WHY.map(w => w[0])][k - 1]) } else if (page !== 'send') return; else if (out()) { const n = at + { ArrowLeft: -1, ArrowRight: 1 }[k]; if (cardsOf(out()[1])[n]) one(n) } else if (k === 'ArrowLeft' && at) move(at - 1); else if (k === 'ArrowRight') move(at + 1);
 });
+addEventListener('keyup', e => { if (e.key === ' ' && e.target.tagName === 'BUTTON' && now() && !$('fb').open && !$('info').open) e.preventDefault() });      // Firefox would press the button a second time
 addEventListener('hashchange', route);
 const same = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a < b ? -1 : 1)) : v);
 function refresh() {                        // something changed on another device: same place, new facts. Never while you're typing
