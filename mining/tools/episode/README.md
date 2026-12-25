@@ -30,15 +30,17 @@ WORKDIR/<episode>/cards/    copy these tools and mining/episodes/<episode>/* her
 | 11 | One ranked line for all shows | code | `WORKDIR=... merge_shows.py <episode> ...`, from `episodes/shows.json` |
 | 12 | Website | Claude | [mining/site](../../site/README.md): test, then update the live page |
 
+**More cards from an episode that was already read:** write them in `episodes/<episode>/more.txt` and run `more_cards.py`, then `talk.py`, `es.py`, the blind check and the tests. It uses the live site's word lists in place of the readers' files and the known list, and stops if another word in the clip is new.
+
 After each batch the learner studies: [after-a-batch.md](../../prompts/after-a-batch.md).
 
 ## The episodes so far
 
 | Folder | Episode | Cards |
 |---|---|---|
-| `cashless` | No Hay Tos, "¿Un México Cashless?" | 70, made with its own older scripts (`spans.py`, `cut.py`, `site_data.py`) |
-| `loco` | No Hay Tos, "Loco México Mágico" | 40 |
-| `mextalki-192` | Mextalki #192, first 30 minutes | 39 |
+| `cashless` | No Hay Tos, "¿Un México Cashless?" | 72: 70 made with its own older scripts (`spans.py`, `cut.py`, `site_data.py`), 2 in `more.txt` |
+| `loco` | No Hay Tos, "Loco México Mágico" | 45 (5 in `more.txt`) |
+| `mextalki-192` | Mextalki #192, first 30 minutes | 47 (8 in `more.txt`) |
 | `politicos-3` | Proyecto Escolar, "Incomodando Políticos 3" (YouTube) | 5, picked by hand with its own script (`cards.py`), each with a screenshot. The rest hasn't been read |
 
 **Measured on the first episode:** a second reading pass added 1 of 180 items. The next two were read once. About 1 likely transcript error per 300 words, mostly slang and names.

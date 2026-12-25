@@ -275,3 +275,12 @@ c76
 M lo que compras para poder entrar o viajar
 S Compró su pasaje de camión en una página falsa.
 N En México se dice así para todo: camiones, conciertos, cine.
+c190
+M qué, pero dicho con coraje
+S De niño no le gustaban ni los dulces ni las flores de Día de Muertos.
+N Vulgar. Va donde va el qué: ¿qué chingados quieres?
+c191
+M sobre todo, con más razón
+S Hay estafadores que usan logos oficiales para robarle a la gente.
+N Se oye mucho y más ahorita.
+H más = mayor cantidad

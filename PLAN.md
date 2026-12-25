@@ -69,7 +69,7 @@ Clear speech by one or two people works best. Many voices at once works worst.
 | Primed episodes, voice, private feed | **Working.** Built: a 30-second clip, 30 minutes of Mextalki #192, a full Radio Ambulante episode. Your reactions to the two long ones were never written down |
 | Known list from Anki | **Made, checked by Claude only.** 3,255 cards read; 2,829 different items count as known |
 | Reading an episode for cards | **Works by hand.** Three read: ¿Un México Cashless?, Loco México Mágico, Mextalki #192 (first 30 minutes) |
-| Clips, cards, blind check | **Works by hand.** 149 cards, 125 ready. You've judged 4 |
+| Clips, cards, blind check | **Works by hand.** 169 cards. You've judged 4 |
 | Ranking | **Every card is rated,** and all shows share one line. Words without a card aren't rated |
 | Website | **Up** (Dec 24): Send, Flow, Shows, Cards, History |
 | Anki file | **The website makes it.** The file is sound, but nobody has opened one in Anki yet |

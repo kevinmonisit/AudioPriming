@@ -158,3 +158,25 @@ c122
 M piénsalo nomás
 S Hablan del festival de mariscos.
 N También se dice como reacción: ¿tú crees?
+c176
+M un montón, muchísimo
+S El director hizo la película después de un viaje de estudiantes a Alvarado.
+N Vulgar, y en México se oye por todos lados. Aquí: muchísimo calor.
+c177
+M ¡claro que sí!, ¡a darle!
+S En la película, el alcalde ve un desfile que existe gracias a James Bond y se le ocurre una idea.
+N Vulgar. También es un simple "¡obvio!".
+c178
+M ser muy buena gente, de los que caen bien
+S Un estudiante de cine fue a Alvarado y acabó en la fiesta con la gente de ahí.
+N Vulgar, pero es un halago. Luego luego lo dice sin grosería: es muy buena onda.
+c179
+M muy, pero dicho con coraje
+S Hablan de por qué la gente acepta la despensa gratis de los políticos.
+N Vulgar. Aquí bien = muy.
+H pinche = maldito, para darle más fuerza
+c189
+M no servir para nada
+S Así le habla a la gente el alcalde de la película.
+N Vulgar. Aquí es un insulto.
+H valer madres = descomponerse, ya no servir

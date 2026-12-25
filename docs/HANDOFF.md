@@ -3,13 +3,15 @@
 Read `CLAUDE.md` first and follow its reading order. This note only says where the work stands.
 
 ## Where it stands
-- **154 cards** are on the private website: 70 Cashless, 40 Loco México, 39 Mextalki #192, 5 Proyecto Escolar. All have the labelled layout and their conversation (D56).
-- **Spanish first, English on a tap (D60)** is on all 154 cards since Dec 25. The learner said the first five read well; they have not judged the other 149 yet.
+- **169 cards** are on the private website: 72 Cashless, 45 Loco México, 47 Mextalki #192, 5 Proyecto Escolar. All have the labelled layout and their conversation (D56).
+- **15 of them are new since Dec 25** (c176 to c191; c184 was dropped): 14 vulgar expressions the learner said yes to, and *y más*, which has to come before *bien pinche caro*. Texts in `mining/episodes/<episode>/more.txt`, made with `tools/episode/more_cards.py`. That script checks the other words in a clip against the site's own word lists, so it doesn't need the known list.
+- **Spanish first, English on a tap (D60)** is on all cards. The learner said the first five read well; they have not judged the others yet.
 - **Vulgar words** are treated like any others (D58).
 
 ## Next
 1. **Fix any Spanish the learner says sounds off,** in `mining/episodes/<episode>/es.txt`, then `es.py`, test, update the page. Log it in `mining/FEEDBACK.md`.
-2. **Offer cards for about 25 vulgar expressions** that have none yet (*a huevo*, *un chingo de*, *valer madre*, *hacerla de pedo*…). They're on the website under Cards, No card yet. *A la verga* is on the waiting list: it has no clean clip. The learner hasn't answered this.
+2. **Five new cards are on hold** because their clip has one more new word: *bien vergas* (*artesanal*), *valer madre* (*a cada rato*), *tener pedo con* (*igual y*), *metérsela* (*hacer una tranza*), *qué chingados* (*servirle*). A card for that word, or another line, would free them.
+3. **Seven got no card** and moved to the waiting list: *el pedo de…*, *ese pedo*, *chingado tag*, *¡puta!*, *las bolas* and *los huevos* have no usable clip; *quedarse de huevos* has one, but its meaning is unsure. The learner's Anki already teaches the first two and *chingado*.
 
 ## Updating the website
 - Find the artifact "audioPrime cards" by title. Its `index.html`, `app.js` and `anki.js` match `mining/site/` as of this commit. Check that they still do before changing anything.

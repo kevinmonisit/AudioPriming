@@ -407,3 +407,17 @@ c40
 5417-5418* | Okay, man.
 5419-5420* | See you.
 5421-5421 | Bye.
+c190
+2041-2054 | And here, dude, they give you those little sugar skulls, dude, shitty as hell, honestly.
+2055-2055 | Uh-huh.
+2056-2057 | Pure sugar.
+2058-2062 | You never, never liked them.
+2063-2081* | I never liked them, dude, honestly. And then, um, the marigold, what the fuck good is the marigold to me, dude?
+2082-2084 | Well, it's for-
+2085-2087 | Now as an adult-
+2088-2088 | Mhm.
+2089-2092 | Now I appreciate it, you know?
+c191
+1067-1079 | I mean, to try to steal money, steal information from, from people.
+1080-1088* | Yeah, of course, of course. Especially now with AI.
+1089-1102 | I mean, for example, someone, some dude who makes a deepfake of Rocío Nahle.

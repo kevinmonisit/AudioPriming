@@ -154,3 +154,41 @@ S Hablan de una chela que se regó.
 c170
 M dos veces lo mismo
 S Hablan de cuánto cuesta casarse en el juzgado.
+c180
+M ¡órale!, ¿cómo que…?
+S El otro acaba de decir que el gobierno mexicano lo decepcionó.
+N Vulgar. Aquí es de sorpresa, no un insulto.
+H cabrón = muy difícil, pesado
+c181
+M hacer una tontería por no pensar
+S Su papá ya le había dicho que la jueza seguro quería dinero, y no le hizo caso.
+N Vulgar. Viene de pendejo = tonto.
+c182
+M estar enojadísimo
+S No hay cita, así que su novia no se puede casar ese día.
+N Vulgar. Ojo: cagado también puede ser asustado, o que algo da mucha risa.
+H cagada = muy enojada; está cagada = da mucha risa
+c183
+M armarle bronca a alguien, reclamarle
+S Una mesera se enojó por una propina del 10%. Con amigos mexicanos, dice, nadie se hubiera quejado.
+N Vulgar. Él le mete una a: de a pedo.
+H pedo = problema
+c185
+M verle la cara a alguien, cobrarle de más
+S A lo mejor en el juzgado querían una mordida.
+N Seguro es su propia versión de metérsela, que es lo mismo. Incrustar = meter algo a presión.
+c186
+M verle la cara a alguien, transarlo
+S A lo mejor en el juzgado querían una mordida.
+N Vulgar. Tal cual, "meterle eso" a alguien.
+H meter = poner algo adentro
+c187
+M que algo te moleste, no estar de acuerdo
+S Hablan de las propinas en México y en Canadá.
+N Vulgar. Aquí va con en + verbo: tener pedo en dejar...
+H pedo = problema
+c188
+M buenísimo, lo máximo
+S Alguien les mandó dinero para una cerveza artesanal, y están tomando una normal.
+N Muy vulgar. Se dice de cosas y de personas.
+H estuvo vergas = estuvo increíble

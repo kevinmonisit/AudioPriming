@@ -19,6 +19,13 @@ Everything you say sounds or looks wrong, and what changed because of it. Newest
 
 ---
 
+### F6 — "Estaba en la pendeja" (heard 2026-12-24, fixed 2026-12-25)
+- **Card:** c41, estar en la pendeja · ¿Un México Cashless?, 8:19
+- **You said:** on the website, that you hear *estaba en la pendeja*. The transcript had "estaban a pendeja".
+- **Problem:** the card still showed the garbled words and called itself unsure after you had answered.
+- **Change:** just this card: the line, the conversation and the item now say what you heard. The paid transcript stays as it was.
+- **Worked?** Not yet checked. After any update, look for answered "What do you hear?" questions in the saved data.
+
 ### F5 — Vulgar words must not be held back (2026-12-24)
 - **Card:** none in particular; the order of all cards.
 - **You said:** never filter vulgar words or expressions, and don't make that decision for you. Be objective: they're learning opportunities.
