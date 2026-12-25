@@ -5,6 +5,8 @@
 
 The private folder holds the learner's cards. Never put it in this repo (work/ is git-ignored and fine for tests).
   cards.json   every card at the last accepted run     report.json   what changed since then
+  decks.json   every deck with its counts, for the website's list of decks to choose from
+  settings.json  {"decks": ["<deck id>", ...]}  the learner's choice on the website; without it, DECKS below
 States: known = 21+ days and not suspended or being relearned; learning; new; suspended.
 """
 import argparse, collections, html, json, os, re, shutil, sqlite3, sys, tempfile
@@ -36,7 +38,20 @@ def state(queue, ctype, ivl):
     if ctype == 0: return 'new'
     return 'known' if ivl >= KNOWN_DAYS and ctype != 3 else 'learning'
 
-def read(collection, decks=DECKS):
+def deck_list(rows, names, chosen):
+    '''Every deck with cards in it or below it. Counts include its subdecks.'''
+    n = collections.defaultdict(collections.Counter); odd = collections.defaultdict(set)
+    for deck, kind, type_name, st in rows:
+        parts = deck.split('::')
+        for i in range(1, len(parts) + 1):
+            d = '::'.join(parts[:i]); n[d]['cards'] += 1; n[d][st] += 1
+            if kind is None: odd[d].add(type_name)
+    ids = {v: k for k, v in names.items()}
+    return [{'id': str(ids.get(d, d)), 'name': d, 'cards': c['cards'], **{k: c[k] for k in ('known', 'learning', 'new', 'suspended')},
+             'chosen': d in chosen, 'new_formats': sorted(odd[d])} for d, c in sorted(n.items())]
+
+def read(collection, decks=None):
+    '''decks: names or ids. An id survives a rename.'''
     with tempfile.TemporaryDirectory() as tmp:
         for end in ('', '-wal'):                                # the original is only ever copied
             if os.path.exists(collection + end): shutil.copyfile(collection + end, f'{tmp}/c.anki2{end}')
@@ -47,13 +62,16 @@ def read(collection, decks=DECKS):
         types = dict(db.execute('select id, name from notetypes'))
         fields = collections.defaultdict(list)
         for m, n in db.execute('select ntid, name from fields order by ntid, ord'): fields[m].append(n)
+        by_id = {str(i): n for i, n in names.items()}
+        decks = [by_id.get(d, d) for d in (DECKS if decks is None else decks)]
         gone = [d for d in decks if d not in names.values()]
         if gone: sys.exit(f'Deck not found: {gone}. Renamed? Nothing was changed.')   # else every card in it would look deleted
-        out, unknown = {}, collections.Counter()
+        out, unknown, rows = {}, collections.Counter(), []
         for cid, did, mid, flds, tags, q, t, ivl, lapses in db.execute('''select c.id, case when c.odid then c.odid else c.did end,
                 n.mid, n.flds, n.tags, c.queue, c.type, c.ivl, c.lapses from cards c join notes n on n.id = c.nid order by c.id'''):
             deck = names.get(did, '?')
             kind, want = FORMATS.get(types[mid], (None, None))
+            rows.append((deck, kind, types[mid], state(q, t, ivl)))
             if kind != 'website' and not any(deck == d or deck.startswith(d + '::') for d in decks): continue
             if kind is None: unknown[types[mid]] += 1
             f = dict(zip(fields[mid], flds.split('\x1f')))
@@ -62,14 +80,15 @@ def read(collection, decks=DECKS):
             out[str(cid)] = {'deck': deck, 'kind': kind or 'new format: ' + types[mid], 'text': body, 'tags': tags.split(),
                              'state': state(q, t, ivl), 'days': max(ivl, 0), 'lapses': lapses}
         db.close()
-        return out, dict(unknown)
+        return out, dict(unknown), deck_list(rows, names, decks)
 
-def compare(old, new):
-    r = {k: [] for k in ('became_known', 'forgotten', 'suspended', 'deleted_or_moved', 'text_changed', 'other')}
+def compare(old, new, decks=None):
+    r = {k: [] for k in ('became_known', 'forgotten', 'suspended', 'deleted_or_moved', 'deck_not_chosen', 'text_changed', 'other')}
     for i in sorted(old.keys() | new.keys()):
         a, b = old.get(i), new.get(i)
         if b is None:
-            r['deleted_or_moved'].append(i); continue
+            on = decks is None or any(a['deck'] == d or a['deck'].startswith(d + '::') for d in decks)
+            r['deleted_or_moved' if on else 'deck_not_chosen'].append(i); continue
         was, now = a['state'] if a else None, b['state']
         if was != now:
             if now == 'known': r['became_known'].append(i)
@@ -88,9 +107,10 @@ def main():
     a = p.parse_args(); os.makedirs(a.folder, exist_ok=True)
     last = os.path.join(a.folder, 'cards.json')
     old = json.load(open(last)) if os.path.exists(last) else {}
-    new, unknown = read(a.collection)
-    report = {'first_run': not old, 'states': dict(collections.Counter(c['state'] for c in new.values())), 'new_formats': unknown, **compare(old, new)}
-    save(os.path.join(a.folder, 'report.json'), report)
+    choice = os.path.join(a.folder, 'settings.json')
+    new, unknown, decks = read(a.collection, json.load(open(choice))['decks'] if os.path.exists(choice) else None)
+    report = {'first_run': not old, 'states': dict(collections.Counter(c['state'] for c in new.values())), 'new_formats': unknown, **compare(old, new, [d['name'] for d in decks if d['chosen']])}
+    save(os.path.join(a.folder, 'report.json'), report); save(os.path.join(a.folder, 'decks.json'), decks)
     if a.accept: save(last, new)
     print(json.dumps({k: len(v) if isinstance(v, list) else v for k, v in report.items()}, ensure_ascii=False, indent=1))
 
