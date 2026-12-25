@@ -25,9 +25,7 @@ Follow the **lemma** rule and the **`expressions`** section (with the **form** r
 
 ## How it runs
 
-1. `anki_export.py <private folder> --accept` copies the Anki collection, keeps the chosen decks, and says what changed.
-2. `known_list.py <private folder>` builds the list. No reading is needed for cards that were forgotten, suspended or deleted.
-3. If `to-read.jsonl` has cards, Claude reads them: [read_anki_cards.md](read_anki_cards.md).
-4. `known_list.py <private folder> --add answers.jsonl` checks and stores the answers, and rebuilds the list.
+1. **On the Mac, by itself:** when Anki closes (or is left alone for half an hour), `sync.py` reads a copy, keeps the chosen decks, rebuilds the list and pushes to a private GitHub repo. Forgotten, suspended and deleted cards need no reading, so they are handled here.
+2. **Claude, once a day and before a new batch:** copies the website's choices and reads the cards that became known: [read_anki_cards.md](read_anki_cards.md).
 
-The private folder holds the learner's cards and the list. **Never put it in this repo.** What each file is: top of the two scripts.
+The private repo holds the learner's cards and the list. **Never put them in this repo.** What each file is: top of the three scripts. After changing a script or a rule, run `sync.py --install <clone>` again.

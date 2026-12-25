@@ -55,7 +55,7 @@ Version 4 was checked by four readers against every document and test, and our c
 | "Make a card for X", or "from the part about the stamp, around 12:30" | Claude finds the line and makes the card | Planned |
 | "I'm done grading" | Claude fixes rejects and makes the Anki file | Planned |
 | "Show me my buried ones", "pause Mextalki" | the website, or Claude | Planned |
-| "Update my known list" | Claude reads a fresh copy of your Anki | Reading and comparing works; doing it by itself is planned |
+| "Update my known list" | Claude reads a fresh copy of your Anki | Works by itself since Dec 25: the Mac sends changes when Anki closes, Claude reads new cards once a day |
 | "Continue" | picks up after a usage limit; finished parts are kept | Works |
 
 Clear speech by one or two people works best. Many voices at once works worst.
@@ -372,7 +372,7 @@ The clips are cut differently on purpose. In an episode, chunks play in context,
 | Transcripts, primes, earlier tests, your card text | `work/` in this repo | public (D41) |
 | Primed episodes | `library/` on your Mac, copied to Cloudflare | yes, at an address only you have |
 | Keys, and the feed's address | `secrets.env` on your Mac | yes, never in the repo |
-| Known list | `known-list.json` on your Mac, with a copy in the project's private files | yes |
+| Known list | `known-list.json` in your private GitHub repo `audioprime-sync` | yes |
 | Cards, clips, your decisions | the website; Claude also saves a copy each time you're done | yes |
 | The two short hand-made examples, with audio | `priming/examples/` in this repo | public |
 | Episode audio | your Mac. Both No Hay Tos files are also in the current cloud session | yes |
