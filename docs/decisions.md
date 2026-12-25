@@ -407,3 +407,8 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **Decided:** three decks count (1 Sentence Mining, 1.31 Spanish Vocab, 1.2 Audio Sentence Mining), and the learner can change them on the website. A term they mark as unknown stays unknown, whatever Anki says.
 - **Replaces:** the rule that a card proves only what it teaches. *Tener razón* was on two learned cards and still counted as unknown.
 - **Changes:** the list is rebuilt, the website recounts, and waiting cards that turn out to be known are shown to the learner before any is removed. Rules: `mining/tools/known/RULES.md`.
+
+### D63 — Cards go from the website straight into Anki (Dec 25) · **current**
+- **Decided:** the website adds its cards through AnkiConnect, and shows whether Anki is connected, when cards are being added and when they're in.
+- **How:** a page can only reach the Mac from inside the Claude app there, through a small local helper: `mining/tools/anki/`. Elsewhere the request waits. The Anki file stays as the other way.
+- **Changes:** "never write to Anki" has one exception, the website's own cards. The helper can't delete and refuses anything else.

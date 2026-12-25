@@ -27,6 +27,7 @@ One learner's tools for understanding casual Mexican Spanish from real podcasts 
 | One episode's words and cards | `mining/episodes/<name>/` |
 | Rules for ranking, writing cards, and after a batch | `mining/prompts/` |
 | The list of what the learner knows | [mining/tools/known/](mining/tools/known/RULES.md) (the list itself is private) |
+| Adding the website's cards to Anki on the Mac | [mining/tools/anki/](mining/tools/anki/README.md) |
 | The website and the Anki file | [mining/site/](mining/site/README.md) |
 | Reviews and tests that led here | `mining/docs/reviews/`, `docs/reviews/` |
 | Retired things. Don't build from these | `mining/history/`, `priming/docs/history/` |
@@ -50,7 +51,7 @@ A second private artifact, **"audioPrime plan map"**, draws the plan (`docs/map/
 - The learner adds API keys. Never enter or write one. Ask before installing software.
 - Transcribing costs ElevenLabs credits. Show the cost and wait for a yes. Never transcribe the same thing twice.
 - Everything else runs in Claude Code, with Opus 5.6 for reading and writing, including the English primes. No other paid API without a yes.
-- Read the Anki collection only from copies. Never write to it.
+- Read the Anki collection only from copies. Never write to it. The one exception: cards the learner sends from the website, through `mining/tools/anki/` (D63).
 - Explain a design before building it. Commit when asked. Work from `main`; branch only when it's needed (D53).
 - Suggestions from reviewers or sub-agents are listed for the learner first. They enter the plan after a choice.
 - Log every complaint about a card or line in `mining/FEEDBACK.md`. The same one twice becomes a rule.
