@@ -11,5 +11,5 @@ for r in E:
     for l,w in r['places']: g['m'].setdefault(r['meaning'],set()).add(l)
     if r.get('misheard'): g['mis'].add(r['misheard'])
     if r.get('unsure'): g['uns'].add(r['unsure'])
-def T(i): return [x for x in K.get(i,[]) if x['status']=='target']
+def T(i): return K.get(i,[])
 def known(i): return bool(T(i))

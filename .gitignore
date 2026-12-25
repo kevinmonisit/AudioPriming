@@ -27,3 +27,7 @@ models/
 
 # Agent skill mirrors (kept local)
 .agents/
+
+# The learner's known list is private
+known-list.json
+known_items.csv

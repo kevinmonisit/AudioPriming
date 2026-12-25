@@ -55,7 +55,7 @@ Version 4 was checked by four readers against every document and test, and our c
 | "Make a card for X", or "from the part about the stamp, around 12:30" | Claude finds the line and makes the card | Planned |
 | "I'm done grading" | Claude fixes rejects and makes the Anki file | Planned |
 | "Show me my buried ones", "pause Mextalki" | the website, or Claude | Planned |
-| "Update my known list" | Claude reads a fresh copy of your Anki | Planned; on your Mac |
+| "Update my known list" | Claude reads a fresh copy of your Anki | Reading and comparing works; doing it by itself is planned |
 | "Continue" | picks up after a usage limit; finished parts are kept | Works |
 
 Clear speech by one or two people works best. Many voices at once works worst.
@@ -154,9 +154,8 @@ Starts from the transcript in part 1. Scripts and instructions: [tools/episode](
 
 ### Once: your known list
 - Opus reads a copy of your Anki cards that have reached 21 days, leaving out suspended ones and the conjugation deck. So far that means three decks: 1 Sentence Mining, 1.31 Spanish Vocab and 1.2 Audio Sentence Mining (3,255 cards). About 435 learned cards in other decks weren't read, so words that are only there will come up as new. It writes every word and expression on the card: root form, meaning, example. The rules: [known/RULES.md](mining/tools/known/RULES.md).
-- **Everything Spanish on a learned card is known** (D62): every word and expression, front and back, whatever the card was made to teach. Known still means a word in the meaning it has there, not the word alone. The list is being rebuilt on this rule; the counts above are from the old one.
+- **Everything Spanish on a learned card is known** (D62): every word and expression, front and back, whatever the card was made to teach. Known still means a word in the meaning it has there, not the word alone. The rebuilt list (Dec 25) has 4,441 words and 2,174 expressions.
 - **Known on a card isn't the same as caught by ear.** Half of these cards were last reviewed over a year ago, and many were learned by reading. Bury and Too hard show where that matters.
-- 292 cards were unclear. 206 of them count as known, 86 don't. If a word ever seems wrongly skipped, start there.
 - **It grows from** "Too easy", anything you mark as known, and a fresh copy of your Anki now and then. **It shrinks** when you say you've forgotten something.
 - A card you were sent isn't offered again, even before it counts as learned.
 
@@ -373,7 +372,7 @@ The clips are cut differently on purpose. In an episode, chunks play in context,
 | Transcripts, primes, earlier tests, your card text | `work/` in this repo | public (D41) |
 | Primed episodes | `library/` on your Mac, copied to Cloudflare | yes, at an address only you have |
 | Keys, and the feed's address | `secrets.env` on your Mac | yes, never in the repo |
-| Known list | `known_items.csv`, sent to you. Suggested home: the website's private storage; you decide (question 9) | yes |
+| Known list | `known-list.json` on your Mac, with a copy in the project's private files | yes |
 | Cards, clips, your decisions | the website; Claude also saves a copy each time you're done | yes |
 | The two short hand-made examples, with audio | `priming/examples/` in this repo | public |
 | Episode audio | your Mac. Both No Hay Tos files are also in the current cloud session | yes |
@@ -444,7 +443,6 @@ Only the rows with a D-number, the OpenAI row and the always-running program wer
 # Waiting for your decision
 
 **Only you can do these**
-- Download `known_items.csv` and `unsure_cards.csv` if you haven't; the cloud copies disappear.
 - Five of your own cards look wrong: *mamalona* (usually awesome), *mora* (blackberry), *plebes* (kids, guys), *pendiente* (suitor is *pretendiente*), *de mala suerte* (sketchy is *de mala muerte*).
 - On your iPhone: does the feed keep your place, show chapters and pick up new episodes?
 - Keep a copy of `secrets.env` in a password manager.

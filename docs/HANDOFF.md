@@ -31,7 +31,7 @@ Cutting new cards needs the exact file that was transcribed. If `work/<slug>/ful
 | `work/pod-8d624124a2/full.mp3` | `2c36085a3e00bb7d…` |
 
 ## Not in the cloud
-- The known list (`known_items.csv`) and the Anki collection. They're needed for the i+1 check on **new** cards.
+- The known list (`known-list.json`, rebuilt Dec 25) and the Anki collection. They're needed for the i+1 check on **new** cards.
 - `secrets.env`. The learner adds keys.
 
 ## Not checked

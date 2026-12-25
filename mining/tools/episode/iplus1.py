@@ -1,7 +1,7 @@
-"""i+1 check: lists every word AND expression in a clip, next to what the learner's cards teach.
+"""i+1 check: lists every word AND expression in a clip, next to its meaning on the learner's cards.
 Run it before writing cards: python3 iplus1.py [card ids]. review.py does the same check for the cards you wrote."""
 import json,re,io,contextlib,os,unicodedata,sys
-os.environ.setdefault('KNOWN','../../known_items.csv')
+os.environ.setdefault('KNOWN','../../known-list.json')
 with contextlib.redirect_stdout(io.StringIO()): from group import *
 B='../'
 W=json.load(open(B+'chunks.json')); W=W['chunks'] if isinstance(W,dict) else W
@@ -32,7 +32,6 @@ def inside(s,e):
             if s<=min(pos) and max(pos)<=e: o.setdefault((i,t),{}).setdefault(tuple(pos),m)
     return o
 def mine(i): return '; '.join(dict.fromkeys(x['meaning'] for x in T(i)))[:80]
-def seen(i): return any(x['status']!='target' for x in K.get(i,[]))
 if __name__=='__main__':
     C=json.load(open('site/data/cards.json')); P={p['after']:p for p in json.load(open('pauses.json'))}
     src={c['id']:c for c in json.load(open('cards.json'))}
@@ -46,6 +45,6 @@ if __name__=='__main__':
         for (i,t),v in inside(s,e).items():
             if t=='skip': continue
             m=next(iter(v.values()))
-            (kn if known(i) else no).append(f"{i} = {m[:46]}"+(f"  <card: {mine(i)}>" if known(i) else ('  (seen)' if seen(i) else ''))+(' [expr]' if t=='expr' else ''))
+            (kn if known(i) else no).append(f"{i} = {m[:46]}"+(f"  <card: {mine(i)}>" if known(i) else '')+(' [expr]' if t=='expr' else ''))
         cov={k for (i,t),v in inside(s,e).items() for p in v for k in p}; un=[IT[k]['text'] for k in range(s,e+1) if IT[k]['type']=='word' and k not in cov]
         print('   NOT ON A CARD:',' | '.join(no)); print('   on a card:',' | '.join(kn)); print('   not listed:',un)

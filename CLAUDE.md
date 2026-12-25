@@ -46,7 +46,7 @@ A **private claude.ai artifact called "audioPrime cards"**. Find it by that titl
 A second private artifact, **"audioPrime plan map"**, draws the plan (`docs/map/`). It's older than PLAN.md where they differ.
 
 ## Rules
-- **This repo is public.** Never commit `secrets.env`, `.agents/`, the known list (`known_items.csv`), episode audio, the feed's address or the website's address. The two short clips in `priming/examples/` are the only audio allowed.
+- **This repo is public.** Never commit `secrets.env`, `.agents/`, the known list (`known-list.json`, `known_items.csv`), episode audio, the feed's address or the website's address. The two short clips in `priming/examples/` are the only audio allowed.
 - The learner adds API keys. Never enter or write one. Ask before installing software.
 - Transcribing costs ElevenLabs credits. Show the cost and wait for a yes. Never transcribe the same thing twice.
 - Everything else runs in Claude Code, with Opus 5.6 for reading and writing, including the English primes. No other paid API without a yes.

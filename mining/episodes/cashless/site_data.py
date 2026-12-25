@@ -1,5 +1,5 @@
 import json,re,subprocess,shutil,numpy as np,os,concurrent.futures as cf
-os.environ.setdefault('KNOWN','../../known_items.csv')
+os.environ.setdefault('KNOWN','../../known-list.json')
 from rated import R
 O='site/'; W='../'
 IT=[x for x in json.load(open(W+'scribe.json'))['words'] if x['type']!='spacing']; P={p['after']:p for p in json.load(open('pauses.json'))}
