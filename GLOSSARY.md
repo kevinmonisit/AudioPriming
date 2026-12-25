@@ -47,11 +47,8 @@ _Avoid_: Part, section
 ## Mining
 
 **Known**:
-A word or expression in one meaning that a learned Anki card teaches, or that you marked as known.
+A word or expression, in one meaning, that is anywhere in the Spanish of a learned Anki card, or that you marked as known.
 _Avoid_: Mature, learned word
-
-**Seen**:
-Something that only appears in a card's sentence. It never counts as known.
 
 **Level**:
 How often you'd hear something in casual Mexican Spanish: 1 Core, 2 Common, 3 Occasional, 4 Rare. (In priming, a level is the size of the chunks.)

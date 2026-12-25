@@ -153,8 +153,8 @@ Clear speech by one or two people works best. Many voices at once works worst.
 Starts from the transcript in part 1. Scripts and instructions: [tools/episode](mining/tools/episode/README.md).
 
 ### Once: your known list
-- Opus reads a copy of your Anki cards that have reached 21 days, leaving out suspended ones and the conjugation deck. So far that means three decks: 1 Sentence Mining, 1.31 Spanish Vocab and 1.2 Audio Sentence Mining (3,255 cards). About 435 learned cards in other decks weren't read, so words that are only there will come up as new. It writes what each card **teaches**: root form, meaning, example. The rules: [known/RULES.md](mining/tools/known/RULES.md).
-- **Known means a word in one meaning,** not the word alone. Other expressions in a card's sentence are "seen", which never counts as known.
+- Opus reads a copy of your Anki cards that have reached 21 days, leaving out suspended ones and the conjugation deck. So far that means three decks: 1 Sentence Mining, 1.31 Spanish Vocab and 1.2 Audio Sentence Mining (3,255 cards). About 435 learned cards in other decks weren't read, so words that are only there will come up as new. It writes every word and expression on the card: root form, meaning, example. The rules: [known/RULES.md](mining/tools/known/RULES.md).
+- **Everything Spanish on a learned card is known** (D62): every word and expression, front and back, whatever the card was made to teach. Known still means a word in the meaning it has there, not the word alone. The list is being rebuilt on this rule; the counts above are from the old one.
 - **Known on a card isn't the same as caught by ear.** Half of these cards were last reviewed over a year ago, and many were learned by reading. Bury and Too hard show where that matters.
 - 292 cards were unclear. 206 of them count as known, 86 don't. If a word ever seems wrongly skipped, start there.
 - **It grows from** "Too easy", anything you mark as known, and a fresh copy of your Anki now and then. **It shrinks** when you say you've forgotten something.

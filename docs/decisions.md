@@ -400,3 +400,10 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 - **Decided:** the big button plays, pauses and continues. "Repeat" starts again from the beginning. Leaving the card, the page, the tab or the app pauses the sound, and it doesn't start again by itself.
 - **Why:** the learner couldn't pause, and the sound went on after they left the page.
 - **Changes:** "Hear before and after" turns into "Just the clip" while it's in use. Keys: space plays and pauses, R repeats, C switches. The checks are in part 2 of `test.js`.
+
+### D62 — Everything Spanish on a learned card is known (Dec 25) · **current**
+- **Decided:** every word and expression in the Spanish of a counted card is known, whatever the card was made to teach. The labels "target" and "seen" are gone, from the list and from the ongoing sync.
+- **Claude's reading, told to the learner:** Spanish on the back counts too; a word is known only in the meaning it has on the card; cards count from 21 days, as before.
+- **Decided:** three decks count (1 Sentence Mining, 1.31 Spanish Vocab, 1.2 Audio Sentence Mining), and the learner can change them on the website. A term they mark as unknown stays unknown, whatever Anki says.
+- **Replaces:** the rule that a card proves only what it teaches. *Tener razón* was on two learned cards and still counted as unknown.
+- **Changes:** the list is rebuilt, the website recounts, and waiting cards that turn out to be known are shown to the learner before any is removed. Rules: `mining/tools/known/RULES.md`.

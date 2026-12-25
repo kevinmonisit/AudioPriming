@@ -2,6 +2,21 @@
 
 The goal is a list of the Spanish the learner already knows, taken from their mature Anki cards. It will be used to find i+1 sentences, so a wrong root form or a wrong "target" makes a sentence look easier than it is.
 
+## What counts as known (D62, Dec 25): read this first
+
+**Everything Spanish on a counted card is known:** every word and every expression, in the sentence, the front, the back and the notes. It doesn't matter what the card was made to teach.
+
+- **Counted cards:** 21+ days, not suspended, in the decks chosen on the website.
+- **In the meaning it has there.** *mano* = hand on a card doesn't make *mano* = bro known.
+- **"I don't know it" on the website wins** over any card. The sync never changes those marks.
+- **When a card stops counting** (forgotten, suspended, deleted, deck turned off), its words and expressions stay known only if another counted card has them.
+- **Not known from this:** names, English words, and dictionary labels such as *v.* or *adj.*
+- **Output:** one entry per term and meaning, with a short meaning, one Spanish line from a card, and the ids of the cards and decks it's in. No `status`. No second entry that differs only in punctuation or an article.
+
+**The rest of this file was written for the first list (Dec 24).** Still in force: root forms, one row per meaning, slang interjections, spelling. No longer in force: `target`, `seen`, "what the card teaches", and "don't list the sentence's other single words". In old answers (`merged.json`) both labels now mean known. They were never complete for single words, so those have to be added.
+
+---
+
 First read the **lemma** rule and the whole **`expressions`** section (including the **form** rule) in `mining/prompts/ingest.md`. Item forms follow those rules. Everything below adds to them.
 
 ## The cards
