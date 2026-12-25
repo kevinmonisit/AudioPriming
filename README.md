@@ -1,59 +1,81 @@
-# audioPrime Natural
+# audioPrime
 
-Learning Spanish from real podcasts and videos. Two projects in one repo, sharing the step that turns a link into a transcript. **The whole plan is in [PLAN.md](PLAN.md).**
+Understand real Mexican Spanish, using the podcasts and videos you already like.
 
-| Project | What it makes | Status |
-|---|---|---|
-| [**priming/**](priming/README.md) | **Primed episodes**: each natural chunk of Spanish is introduced by a short English line (the prime), then plays in the speaker's real voice. Published to a private feed you follow in Apple Podcasts. | Working |
-| [**mining/**](PLAN.md#part-3-mining-cards-from-the-real-audio) | **Automatic mining**: finds the words and expressions in a source that are new to you, and turns them into Anki cards with the real audio. | 149 cards from three episodes, on a private website |
+You give Claude a link. It can make two things from it:
 
-## How you use it
-
-You work in Claude Code, in this folder, and just ask. The skills live at the top level (`.claude/skills/`) and know which project to run:
-
-| You say | Skill | Project |
-|---|---|---|
-| Paste a link, "prime this" (optionally a clip or a level) | `prime-episode` | priming |
-| "Delete the Lecumberri clip", "rename the spider story to La araña", "what's in my feed?" | `manage-library` | priming |
-| "Make cards from this" | by hand, following [the steps](mining/tools/episode/README.md) | mining |
-| "Do my card feedback" | by hand, following [these steps](mining/prompts/after-a-batch.md) | mining |
-
-Anything that costs ElevenLabs credits is shown and confirmed first.
-
-## Layout
-
-```
-.claude/skills/     the skills you talk to (top level for both projects)
-shared/             link → transcript: intake, ad removal, Scribe transcription, credit ledger
-priming/            primed episodes: chunker, primes, Kokoro voice, library and feed
-mining/             Anki cards from real audio
-  episodes/         one folder per episode: its words and cards
-  tools/            the steps from transcript to cards; the known-words list
-  prompts/          rules for reading, ranking and writing cards
-  site/             the website and the Anki file maker
-  docs/, history/   reviews; retired things
-CLAUDE.md           start here if you're an AI agent
-docs/decisions.md   the choices you've made and why, for both projects (read after PLAN.md)
-GLOSSARY.md         the words we use
-work/<slug>/        one folder per source, shared: transcript and primes are in git, audio stays local
-library/            (local) the primed-episode library, mirrored to R2
+```mermaid
+flowchart TD
+    link(["Podcast or video link"]) --> text["Transcript"]
+    text --> prime["<b>Priming</b><br/>an episode you can follow"]
+    text --> mine["<b>Mining</b><br/>cards for what's new to you"]
+    prime --> pod(["Apple Podcasts"])
+    mine --> anki(["Anki"])
 ```
 
-Commands run from the repo root with `.venv/bin/python`, e.g. `.venv/bin/python shared/intake.py "<link>"`.
+## Priming
+
+You hear a short English line, then the same thing in Spanish in the speaker's real voice, all the way through the episode.
+
+```mermaid
+flowchart LR
+    en["<b>English voice</b><br/>And everything<br/>was really dark."] --> es["<b>Real speaker</b><br/>y todo estaba<br/>muy oscuro."]
+    classDef en fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef es fill:#dcfce7,stroke:#16a34a,color:#111
+    class en en
+    class es es
+```
+
+[Listen to this example](priming/examples/example-01/example-01-prime-first.mp3) · [How priming works](priming/README.md)
+
+## Mining
+
+Each card plays a clip of the real audio with **one new word or expression** in it.
+
+```mermaid
+flowchart TD
+    a["List every word<br/>and expression"] --> b["Set aside<br/>what you know"]
+    b --> c["Rank the rest,<br/>most common first"]
+    c --> d["Cut a clip and<br/>write the card"]
+    d --> e["Take a batch from<br/>your private website"]
+    e --> f(["Study it in Anki"])
+    f -. "your feedback" .-> e
+```
+
+[How an episode becomes cards](mining/tools/episode/README.md) · [The card website](mining/site/README.md)
+
+## What to say
+
+Open this folder in Claude Code and ask:
+
+| Say | You get |
+|---|---|
+| "Prime this" and a link | A primed episode in your feed |
+| "What's in my feed?" | Your episodes, to rename or delete |
+| "Make cards from this" and a link | New cards on your website |
+| "Do my card feedback" | Bad cards fixed |
+
+Transcribing is the only step here that costs credits. Claude always asks first.
 
 ## Setup
+
+On a Mac:
 
 ```bash
 brew install ffmpeg
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-cp secrets.example.env secrets.env   # then fill in ELEVENLABS_API_KEY (used for transcription)
+cp secrets.example.env secrets.env   # then add your ELEVENLABS_API_KEY
 ```
 
-`secrets.env` is git-ignored and must never be committed. Priming needs two more one-time steps (the Kokoro voice and Cloudflare login): see [priming/README.md](priming/README.md#setup).
+Never commit `secrets.env`. Priming also needs [a voice and a place to upload](priming/README.md#setup).
 
-## Tests
+## Find your way around
 
-```bash
-.venv/bin/python -m unittest discover -s shared/tests -t shared                # ad removal
-python3 -m unittest discover -s priming/natural_interleave/tests -t priming     # chunker
-```
+| Folder | What's in it |
+|---|---|
+| [`shared/`](shared) | Link to transcript |
+| [`priming/`](priming) | Primed episodes |
+| [`mining/`](mining) | Anki cards and the website |
+| [`work/`](work) | Transcripts, one folder per source |
+
+More: [the whole plan](PLAN.md) · [decisions and why](docs/decisions.md) · [glossary](GLOSSARY.md) · [notes for AI agents, with the tests](CLAUDE.md)
