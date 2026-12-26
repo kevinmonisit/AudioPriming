@@ -411,4 +411,5 @@ Mining gets a grow-to-silence cutter; priming keeps fixed pads because the early
 ### D63 — Cards go from the website straight into Anki (Dec 25) · **current**
 - **Decided:** the website adds its cards through AnkiConnect, and shows whether Anki is connected, when cards are being added and when they're in.
 - **How:** a page can only reach the Mac from inside the Claude app there, through a small local helper: `mining/tools/anki/`. Elsewhere the request waits. The Anki file stays as the other way.
+- **Later that day:** the learner's Claude app didn't let the page reach the helper. So the button wakes a Claude chat, which copies the cards into `~/audioprime-anki-inbox` on the Mac and calls the helper. The learner agreed to the task, access to that one folder, and a first test with one card.
 - **Changes:** "never write to Anki" has one exception, the website's own cards. The helper can't delete and refuses anything else.

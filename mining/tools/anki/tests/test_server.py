@@ -1,6 +1,6 @@
 """The helper against a pretend AnkiConnect. With AUDIOPRIME_TEST_ANKI=http://127.0.0.1:<port> also against a real one:
 use a separate, empty Anki on another port for that (README.md), never the learner's."""
-import base64, http.server, io, json, os, re, shutil, subprocess, sys, tempfile, threading, time, unittest, zipfile
+import base64, hashlib, http.server, io, json, os, re, shutil, subprocess, sys, tempfile, threading, time, unittest, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__)); SERVER = os.path.join(HERE, '..', 'server.py')
 REAL = os.environ.get('AUDIOPRIME_TEST_ANKI'); assert not REAL or ':8765' not in REAL, "that's the learner's own Anki"
 
@@ -25,7 +25,7 @@ class Fake(http.server.BaseHTTPRequestHandler):
 
 class Client:
     def __init__(self, url, state):
-        self.p = subprocess.Popen([sys.executable, SERVER], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env={**os.environ, 'AUDIOPRIME_ANKI_URL': url, 'AUDIOPRIME_ANKI_STATE': state}); self.n = 0
+        self.p = subprocess.Popen([sys.executable, SERVER], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env={**os.environ, 'AUDIOPRIME_ANKI_URL': url, 'AUDIOPRIME_ANKI_STATE': state, 'AUDIOPRIME_ANKI_INBOX': state + '/inbox'}); self.n = 0
         self.ask('initialize', protocolVersion='2025-06-18', capabilities={}, clientInfo={'name': 't', 'version': '1'})
     def send(self, method, **params): self.n += 1; self.p.stdin.write(json.dumps({'jsonrpc': '2.0', 'id': self.n, 'method': method, 'params': params}) + '\n'); self.p.stdin.flush()
     def read(self): return json.loads(self.p.stdout.readline())
@@ -94,12 +94,32 @@ class Server(unittest.TestCase):
         self.assertTrue(self.c.tool('anki_add', **{**ok, 'cards': [{'key': 'a" OR deck:*', 'type': 'audioPrime listening'}]})['isError'])
         self.assertTrue(self.c.tool('anki_add', **{**ok, 'job': '../x'})['isError']); self.assertEqual(Fake.imports, 0)
 
+    def inbox(self, name, *keys, **o):
+        b = base64.b64decode(self.file(*keys)); os.makedirs(self.t.name + '/inbox', exist_ok=True); p = f'{self.t.name}/inbox/{name}'
+        with open(p, 'wb') as f: f.write(b)
+        a = {**self.add(name[:-5], *keys), 'file': name, 'sha256': hashlib.sha256(b).hexdigest()}; del a['package']; return p, {**a, **o}
+
+    def test_a_file_from_the_inbox(self):
+        p, a = self.inbox('u7.apkg', 'test-1', 'test-2'); Fake.lose = {'test-2'}
+        self.assertEqual(self.c.tool('anki_add', **a)['job']['state'], 'part'); self.assertTrue(os.path.exists(p), 'a second try needs it')
+        Fake.lose = set(); j = self.c.tool('anki_add', **a)['job']; self.assertEqual((j['state'], j['done']), ('done', 2)); self.assertFalse(os.path.exists(p))
+        self.assertEqual((self.c.tool('anki_add', **a)['job'], Fake.imports), (j, 2))      # asked again after its answer got lost
+        p, a = self.inbox('u8.apkg', 'test-3'); c = Client('http://127.0.0.1:9', self.t.name); self.assertEqual(c.tool('anki_add', **a)['job']['state'], 'failed'); c.close(); self.assertTrue(os.path.exists(p))
+
+    def test_refuses_other_files(self):
+        p, a = self.inbox('u7.apkg', 'test-1'); add = lambda **o: self.c.tool('anki_add', **{**a, **o})
+        for bad in ({'file': '../u7.apkg'}, {'file': p}, {'file': 'x.apkg'}, {'file': 'u7.apkg\n'}, {'sha256': 'x'}, {'sha256': None}, {'package': self.file('test-1')}, {'file': None}): self.assertTrue(add(**bad).get('isError'), bad.keys())
+        self.assertIn('whole', add(sha256='0' * 64)['job']['error']); self.assertIn('yet', add(file='u9.apkg')['job']['error'])
+        os.symlink(p, self.t.name + '/inbox/u5.apkg'); self.assertIn('opened', add(file='u5.apkg')['job']['error'])
+        os.mkfifo(self.t.name + '/inbox/u6.apkg'); self.assertIn('opened', add(file='u6.apkg')['job']['error'])
+        self.assertIn('asked for', add(cards=[{'key': 'test-2', 'type': 'audioPrime listening'}])['job']['error']); self.assertTrue(os.path.exists(p)); self.assertEqual(Fake.imports, 0)
+
     def test_register_keeps_the_rest(self):
-        sys.path.insert(0, os.path.join(HERE, '..')); import server; server.STATE = self.t.name + '/s'; f = self.t.name + '/c.json'
+        sys.path.insert(0, os.path.join(HERE, '..')); import server; server.STATE, server.INBOX = self.t.name + '/s', self.t.name + '/i'; f = self.t.name + '/c.json'
         def now():
             with open(f) as x: return json.load(x)
         with open(f, 'w') as x: x.write('{"preferences": {"a": 1}}')
-        server.register(True, f); self.assertEqual(now()['preferences'], {'a': 1}); self.assertTrue(os.path.exists(now()['mcpServers']['audioprime-anki']['args'][0]))
+        server.register(True, f); self.assertEqual(now()['preferences'], {'a': 1}); self.assertTrue(os.path.isdir(server.INBOX)); self.assertTrue(os.path.exists(now()['mcpServers']['audioprime-anki']['args'][0]))
         server.register(False, f); self.assertEqual(now(), {'preferences': {'a': 1}})
 
     def test_closed(self):

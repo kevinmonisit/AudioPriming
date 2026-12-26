@@ -1,6 +1,7 @@
 """audioprime-anki: lets the cards website, open in the Claude app on this Mac, add its cards to Anki.
 
 website -> this server (stdio MCP, started by the Claude app) -> AnkiConnect -> Anki. Python only, nothing to install.
+The package comes inside the call, or as a file that Claude put in INBOX (then the call has its name and sha256). A file is deleted once its cards are in.
 Two tools, agreed with the website (README.md): anki_status and anki_add. It adds the website's own cards and can't delete anything or touch other
 cards: a package may hold only the two audioPrime note types, with note ids (guids) that start with "ap-", in the deck it was sent for.
 Whether a card arrived is read from Anki afterwards, never from the import's own answer. Jobs are kept in STATE, so they survive a restart.
@@ -8,9 +9,10 @@ Whether a card arrived is read from Anki afterwards, never from the import's own
     python3 server.py --install    copy it to STATE and add it to the Claude app's local servers (needs the learner's yes, then a restart of the app)
     python3 server.py --remove     take it out again
 """
-import base64, binascii, datetime, fcntl, glob, io, json, os, re, shutil, socket, sqlite3, subprocess, sys, tempfile, threading, urllib.request, zipfile
+import base64, binascii, datetime, fcntl, glob, hashlib, io, json, os, re, shutil, socket, sqlite3, stat, subprocess, sys, tempfile, threading, urllib.request, zipfile
 URL = os.environ.get('AUDIOPRIME_ANKI_URL', 'http://127.0.0.1:8765')
 STATE = os.environ.get('AUDIOPRIME_ANKI_STATE', os.path.expanduser('~/Library/Application Support/audioprime-anki'))
+INBOX = os.environ.get('AUDIOPRIME_ANKI_INBOX', os.path.expanduser('~/audioprime-anki-inbox')); FILE = re.compile(r'u[0-9]{1,20}\.apkg'); SHA = re.compile(r'[0-9a-f]{64}')
 TYPES = ('audioPrime listening', 'audioPrime chunk'); MB = 1024 * 1024; LIMIT = 80 * MB; KEEP = 200
 KEY = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,79}'); JOB = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}'); BUSY = 'Still adding the last cards.'
 
@@ -66,11 +68,25 @@ def load(i):
     return job
 
 # ---- the package
-def inspect(package, deck, cards):
-    '''The .apkg as bytes. Refuses everything that isn't exactly the website's cards.'''
+def unpack(package):
     if len(package) > LIMIT * 4 // 3 + 4: raise Refused('The file is over 80 MB.')
     try: data = base64.b64decode(package, validate=True)
     except (binascii.Error, ValueError): raise Refused("The file didn't arrive whole.")
+    return data
+
+def fetch(name, sha):
+    '''A file from INBOX: a plain one, no link, and exactly the bytes that were sent.'''
+    try: fd = os.open(os.path.join(INBOX, name), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except FileNotFoundError: raise Refused("The file isn't on the Mac yet.")
+    except OSError: raise Refused("The file on the Mac can't be opened.")
+    with os.fdopen(fd, 'rb') as f:
+        if not stat.S_ISREG(os.fstat(fd).st_mode): raise Refused("The file on the Mac can't be opened.")
+        data = f.read(LIMIT + 1)
+    if len(data) <= LIMIT and hashlib.sha256(data).hexdigest() != sha: raise Refused("The file didn't arrive whole.")
+    return data
+
+def inspect(data, deck, cards):
+    '''Refuses everything that isn't exactly the website's cards.'''
     if len(data) > LIMIT: raise Refused('The file is over 80 MB.')
     try:
         z = zipfile.ZipFile(io.BytesIO(data)); names = z.namelist()
@@ -89,7 +105,6 @@ def inspect(package, deck, cards):
         if at is None or not str(guid).startswith('ap-'): raise Refused('The file has a card in it that is not from the cards website.')
         have.add((flds.split('\x1f')[at], m['name']))
     if have != {(c['key'], c['type']) for c in cards}: raise Refused("The cards in the file aren't the cards that were asked for.")
-    return data
 
 # ---- adding
 def look_up(cards):
@@ -116,8 +131,9 @@ def failed(i, cards, why, note=False):
     return save(job) if note else {**job, 'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
 
 def add(a):
-    i, deck, cards, package = a.get('job'), a.get('deck'), a.get('cards'), a.get('package')
-    if not isinstance(i, str) or not JOB.fullmatch(i) or not isinstance(deck, str) or not deck.strip() or not isinstance(package, str): raise ValueError('needs job, deck, cards and package')
+    i, deck, cards, package = a.get('job'), a.get('deck'), a.get('cards'), a.get('package'); name, sha = a.get('file'), a.get('sha256')
+    if not isinstance(i, str) or not JOB.fullmatch(i) or not isinstance(deck, str) or not deck.strip() or (package is None) == (name is None): raise ValueError('needs job, deck, cards, and either package or file')
+    if not isinstance(package, str) if name is None else not (isinstance(name, str) and FILE.fullmatch(name) and isinstance(sha, str) and SHA.fullmatch(sha)): raise ValueError('package is base64; file is a bare name like u123.apkg, with its sha256')
     if not isinstance(cards, list) or not cards or not all(isinstance(c, dict) and isinstance(c.get('key'), str) and KEY.fullmatch(c['key']) and c.get('type') in TYPES for c in cards): raise ValueError('each card needs a key and an audioPrime type')
     cards = [{'key': c['key'], 'type': c['type']} for c in cards]
     if len({(c['key'], c['type']) for c in cards}) != len(cards): raise ValueError('a card is listed twice')
@@ -126,7 +142,8 @@ def add(a):
     try:
         held.truncate(0); held.write(i); held.flush()
         last = load(i)
-        try: data = inspect(package, deck, cards)
+        if name and last and last['state'] == 'done' and {c['key'] for c in last['cards']} == {c['key'] for c in cards} and not os.path.lexists(os.path.join(INBOX, name)): return last      # its answer got lost
+        try: data = fetch(name, sha) if name else unpack(package); inspect(data, deck, cards)
         except Refused as e: return failed(i, cards, str(e), last is None)
         ok, why = check()
         if not ok: return failed(i, cards, WHY[why], last is None)                        # an earlier result stays: those cards may well be in Anki
@@ -134,7 +151,13 @@ def add(a):
         except Exception as e: return failed(i, cards, f"Anki didn't answer: {e}", last is None)
         was_new = {r['key'] for r in (last or {}).get('cards', []) if r['new']}; before = {r['key'] for r in found if r['note'] is not None} - was_new
         job = {'id': i, 'state': 'adding', 'done': 0, 'total': len(cards), 'error': '', 'cards': []}
-        if last and all(r['ok'] for r in found): return finish(job, found, before)
+        def end(*x):
+            j = finish(job, *x)
+            if name and j['state'] == 'done':                                             # until then a second try needs the file
+                try: os.remove(os.path.join(INBOX, name))
+                except OSError: pass
+            return j
+        if last and all(r['ok'] for r in found): return end(found, before)
         save(job); error = ''
         fd, path = tempfile.mkstemp(suffix='.apkg', prefix='audioprime-')
         try:
@@ -142,7 +165,7 @@ def add(a):
             anki('importPackage', 300, path=path)
         except Exception as e: error = f'Anki stopped the import: {e}'
         finally: os.remove(path)
-        try: return finish(job, look_up(cards), before, error)
+        try: return end(look_up(cards), before, error)
         except Exception as e: return save({**failed(i, cards, "Anki stopped answering, so I can't tell which cards arrived. Send them again: none will be added twice."), 'cards': []})
     finally: held.truncate(0); held.close()
 
@@ -158,7 +181,8 @@ TOOLS = [
     {'name': 'anki_status', 'title': 'Is Anki connected?', 'description': 'Says whether Anki on this Mac answers right now, and how an earlier anki_add job went. Changes nothing.',
      'inputSchema': {'type': 'object', 'properties': {'job': {'type': 'string'}}, 'additionalProperties': False}, 'annotations': {'readOnlyHint': True, 'openWorldHint': False}},
     {'name': 'anki_add', 'title': 'Add cards to Anki', 'description': "Adds the audioPrime website's own cards to Anki on this Mac, from an .apkg the website made, then checks each one. Never deletes. The same card twice stays one card.",
-     'inputSchema': {'type': 'object', 'properties': {'job': {'type': 'string'}, 'deck': {'type': 'string'}, 'cards': {'type': 'array', 'items': CARD, 'minItems': 1}, 'package': {'type': 'string', 'description': 'the .apkg, base64'}}, 'required': ['job', 'deck', 'cards', 'package'], 'additionalProperties': False},
+     'inputSchema': {'type': 'object', 'properties': {'job': {'type': 'string'}, 'deck': {'type': 'string'}, 'cards': {'type': 'array', 'items': CARD, 'minItems': 1}, 'package': {'type': 'string', 'description': 'the .apkg, base64. Either this, or file and sha256'},
+         'file': {'type': 'string', 'pattern': r'^u[0-9]{1,20}\.apkg$', 'description': f'the name of the .apkg in {INBOX}'}, 'sha256': {'type': 'string', 'pattern': '^[0-9a-f]{64}$'}}, 'required': ['job', 'deck', 'cards'], 'additionalProperties': False},
      'annotations': {'readOnlyHint': False, 'destructiveHint': False, 'idempotentHint': True, 'openWorldHint': False}}]
 
 def answer(m):
@@ -176,9 +200,11 @@ def answer(m):
 APP = os.path.expanduser('~/Library/Application Support/Claude/claude_desktop_config.json')
 def register(on, config=APP):
     with open(config) as f: c = json.load(f)
-    shutil.copyfile(config, config + '.before-audioprime'); servers = c.setdefault('mcpServers', {}); servers.pop('audioprime-anki', None)
+    servers = c.setdefault('mcpServers', {})
+    if 'audioprime-anki' not in servers: shutil.copyfile(config, config + '.before-audioprime')      # keep the copy from before the helper
+    servers.pop('audioprime-anki', None)
     if on:
-        os.makedirs(STATE, exist_ok=True); shutil.copyfile(os.path.abspath(__file__), os.path.join(STATE, 'server.py'))
+        os.makedirs(STATE, exist_ok=True); os.makedirs(INBOX, 0o700, exist_ok=True); shutil.copyfile(os.path.abspath(__file__), os.path.join(STATE, 'server.py'))
         servers['audioprime-anki'] = {'command': shutil.which('python3'), 'args': [os.path.join(STATE, 'server.py')]}
     if not servers: del c['mcpServers']
     with open(config + '.tmp', 'w') as f: json.dump(c, f, indent=2, ensure_ascii=False)
