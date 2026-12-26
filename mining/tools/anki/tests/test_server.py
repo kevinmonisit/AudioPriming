@@ -75,6 +75,11 @@ class Server(unittest.TestCase):
         self.assertEqual(second.tool('anki_add', **b)['job']['error'], 'Still adding the last cards.'); self.assertIsNone(second.tool('anki_status', job='u2')['job'])
         self.assertEqual(json.loads(self.c.read()['result']['content'][0]['text'])['job']['state'], 'done'); self.assertIsNone(second.tool('anki_status')['busy']); second.close()
 
+    def test_status_checks_never_look_like_a_job(self):
+        a, n = self.add('u0', 'test-1'), 40
+        for i in range(n): self.c.send('tools/call', name='anki_status', arguments={}); self.c.send('tools/call', name='anki_add', arguments={**a, 'job': f'u{i}', 'package': 'AAAA'}); self.assertEqual(len([self.c.read(), self.c.read()]), 2)
+        for i in range(n): self.assertNotIn('Still adding', (self.c.tool('anki_status', job=f'u{i}')['job'] or {'error': 'Still adding'})['error'])
+
     def test_a_helper_that_dies_halfway(self):
         Fake.slow = 1.5; d = Client(self.url, self.t.name); d.send('tools/call', name='anki_add', arguments=self.add('u1', 'test-1')); time.sleep(.6); d.close(kill=True)
         s = self.c.tool('anki_status', job='u1'); self.assertEqual((s['busy'], s['job']['state']), (None, 'failed'))

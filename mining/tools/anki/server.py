@@ -9,7 +9,7 @@ Whether a card arrived is read from Anki afterwards, never from the import's own
     python3 server.py --install    copy it to STATE and add it to the Claude app's local servers (needs the learner's yes, then a restart of the app)
     python3 server.py --remove     take it out again
 """
-import base64, binascii, datetime, fcntl, glob, hashlib, io, json, os, re, shutil, socket, sqlite3, stat, subprocess, sys, tempfile, threading, urllib.request, zipfile
+import base64, binascii, datetime, fcntl, glob, hashlib, io, json, os, re, shutil, socket, sqlite3, stat, subprocess, sys, tempfile, threading, time, urllib.request, zipfile
 URL = os.environ.get('AUDIOPRIME_ANKI_URL', 'http://127.0.0.1:8765')
 STATE = os.environ.get('AUDIOPRIME_ANKI_STATE', os.path.expanduser('~/Library/Application Support/audioprime-anki'))
 INBOX = os.environ.get('AUDIOPRIME_ANKI_INBOX', os.path.expanduser('~/audioprime-anki-inbox')); FILE = re.compile(r'u[0-9]{1,20}\.apkg'); SHA = re.compile(r'[0-9a-f]{64}')
@@ -138,6 +138,9 @@ def add(a):
     cards = [{'key': c['key'], 'type': c['type']} for c in cards]
     if len({(c['key'], c['type']) for c in cards}) != len(cards): raise ValueError('a card is listed twice')
     held = lock()
+    for _ in range(20):                                                                   # a status check holds the lock for an instant: that isn't another job
+        if held or busy(): break
+        time.sleep(.05); held = lock()
     if not held: return load(i) if busy() == i else failed(i, cards, BUSY)               # not saved: this must not hide the job that is running
     try:
         held.truncate(0); held.write(i); held.flush()
